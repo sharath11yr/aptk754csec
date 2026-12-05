@@ -1,0 +1,28 @@
+2026-12-05 21:03:58,056 INFO Already scheduled: ['2026-11-09T12:00:00+05:30', '2026-11-09T15:00:00+05:30', '2026-11-09T18:00:00+05:30', '2026-11-10T12:00:00+05:30', '2026-11-10T15:00:00+05:30', '2026-11-10T18:00:00+05:30']
+2026-12-05 21:03:58,061 INFO Next lesson: Kali Linux Tools Hands-On #72 - Wireshark Deep Internals: TCP Stream Reassembly, Window Scaling, and Congestion Control Analysis Part 2
+2026-12-05 21:04:14,439 INFO Using NVIDIA model: nvidia/nemotron-3.5-lightning-30b-a3b
+2026-12-05 21:04:33,395 INFO Using NVIDIA model: nvidia/nemotron-3.5-lightning-30b-a3b
+Traceback (most recent call last):
+  File "/home/runner/work/aptk754csec/aptk754csec/run.py", line 364, in <module>
+    asyncio.run(main(force="--force" in sys.argv))
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/aptk754csec/aptk754csec/run.py", line 81, in main
+    script = create_script()
+             ^^^^^^^^^^^^^^^
+  File "/home/runner/work/aptk754csec/aptk754csec/pipeline/script_writer.py", line 239, in create_script
+    return courses.create_script()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/aptk754csec/aptk754csec/pipeline/courses.py", line 243, in create_script
+    result = write_script(course, index)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/aptk754csec/aptk754csec/pipeline/courses.py", line 211, in write_script
+    raise RuntimeError(f"Script too short ({words} words)")
+RuntimeError: Script too short (0 words)
