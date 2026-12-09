@@ -3733,6 +3733,302 @@
 }
 },
 {
+"id": "i_hospital_ransomware",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.876,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Gang",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"H": {
+"label": "Hospital network",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"B": {
+"label": "Offline backups",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "H",
+"msg": "phish → spread for weeks",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "H",
+"text": "records + scheduling encrypted",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "H",
+"msg": "restore critical systems first",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How does ransomware shut down a whole hospital, and how do they recover?",
+"say": "How does ransomware shut down a whole hospital, and how do they recover?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A quiet start",
+"say": "Often a single phishing email or exposed remote access gives a foothold, weeks before anyone notices.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Spreading",
+"say": "Attackers steal admin credentials, map the network, and delete or encrypt backups they can reach.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Strike",
+"say": "Then, at night, they encrypt patient records, scheduling and lab systems. Ambulances are diverted, staff go back to paper.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Double extortion",
+"say": "They also threaten to leak patient data unless paid.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recovery",
+"say": "Recovery means isolating the network, restoring critical systems first from offline backups, and rebuilding.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Prevention",
+"say": "Segmentation, MFA on remote access, offline backups, patching and practised downtime procedures.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Why hospitals",
+"say": "Attackers pick hospitals because pressure to restore care quickly is enormous.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A quiet start. Spreading. Strike. Double extortion. Recovery.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Hospital ransomware: entry, spread, encrypt, extort",
+"say": "Hospital ransomware: entry, spread, encrypt, extort",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which systems should come back first?",
+"say": "Comment your answer! Which systems should come back first?",
+"step": 2
+}
+],
+"answer": "Hospital ransomware: entry, spread, encrypt, extort",
+"words": 124,
+"yt": {
+"title": "How does ransomware shut down a whole hospital, and how do they recover? #shorts",
+"description": "How does ransomware shut down a whole hospital, and how do they recover?\n\n• A quiet start\n• Spreading\n• Strike\n• Double extortion\n• Recovery\n• Prevention\n• Why hospitals\n\nAnswer: Hospital ransomware: entry, spread, encrypt, extort\n\nWhich systems should come back first?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"ransomware",
+"healthcare",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_segmentation_micro",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"W": {
+"label": "Web server",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "App server",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"D": {
+"label": "Database",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+},
+"X": {
+"label": "Other server",
+"icon": "server",
+"x": 500,
+"y": 280,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "W",
+"to": "A",
+"msg": "allowed: 443"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "D",
+"msg": "allowed: 5432",
+"c": "green"
+}
+],
+[
+{
+"a": "block",
+"from": "W",
+"at": "D",
+"msg": "web → DB: denied"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Inside a data centre, why can't every server talk to every other server?",
+"say": "Inside a data centre, why can't every server talk to every other server?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Flat networks",
+"say": "In a flat network, any server can connect to any other. One hacked server can reach everything.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Only needed paths",
+"say": "Microsegmentation allows only the exact connections each workload needs: web servers talk to app servers, app servers to the database.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Everything else denied",
+"say": "Web servers can't reach the database directly, or other unrelated servers.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Contains attacks",
+"say": "If the web server is hacked, the attacker can't jump straight to the data.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Policy by identity",
+"say": "Modern tools set rules by workload identity, not just IP addresses.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Part of zero trust",
+"say": "It's a key piece of zero trust architecture.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is microsegmentation.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Flat networks. Only needed paths. Everything else denied. Contains attacks. Policy by identity.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Microsegmentation",
+"say": "Microsegmentation",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which server should talk to the database?",
+"say": "Comment your answer! Which server should talk to the database?",
+"step": 2
+}
+],
+"answer": "Microsegmentation",
+"words": 108,
+"yt": {
+"title": "Inside a data centre, why can't every server talk to every other server? #shorts",
+"description": "Inside a data centre, why can't every server talk to every other server?\n\n• Flat networks\n• Only needed paths\n• Everything else denied\n• Contains attacks\n• Policy by identity\n• Part of zero trust\n• The name\n\nAnswer: Microsegmentation\n\nWhich server should talk to the database?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"microsegmentation",
+"zero trust",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_passive_eavesdrop",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -9098,6 +9394,294 @@
 }
 },
 {
+"id": "i_vendor_access",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.837,
+"visual": {
+"kind": "story",
+"actors": {
+"V": {
+"label": "HVAC vendor",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"R": {
+"label": "Retailer network",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Payment terminals",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "V",
+"to": "R",
+"msg": "vendor remote login",
+"c": "gold"
+}
+],
+[
+{
+"a": "infect",
+"who": "V"
+},
+{
+"a": "send",
+"from": "V",
+"to": "R",
+"msg": "stolen vendor credentials",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "R",
+"to": "P",
+"msg": "malware on tills",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A retailer's card data was stolen through its air-conditioning contractor. How?",
+"say": "A retailer's card data was stolen through its air-conditioning contractor. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Third parties need access",
+"say": "Companies give suppliers remote access to manage equipment: heating, cameras, software.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "The weakest link",
+"say": "Attackers phish the smaller supplier, which has weaker security, and steal its login to the big company.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Flat network",
+"say": "Inside, the network isn't separated, so the attacker moves from vendor systems to payment terminals.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Card data stolen",
+"say": "Malware on the tills captures card data from millions of customers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lessons",
+"say": "Give vendors access only to what they manage, require MFA, segment networks, and monitor third party accounts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Assess suppliers",
+"say": "Security reviews of suppliers are now standard.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a third party, or supply chain, breach.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Third parties need access. The weakest link. Flat network. Card data stolen. Lessons.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Third-party vendor compromise",
+"say": "Third-party vendor compromise",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What should a vendor account be able to reach?",
+"say": "Comment your answer! What should a vendor account be able to reach?",
+"step": 2
+}
+],
+"answer": "Third-party vendor compromise",
+"words": 113,
+"yt": {
+"title": "A retailer's card data was stolen through its air-conditioning contractor. How? #shorts",
+"description": "A retailer's card data was stolen through its air-conditioning contractor. How?\n\n• Third parties need access\n• The weakest link\n• Flat network\n• Card data stolen\n• Lessons\n• Assess suppliers\n• The name\n\nAnswer: Third-party vendor compromise\n\nWhat should a vendor account be able to reach?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"third party risk",
+"breach",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_netflow",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"N": {
+"label": "Router",
+"icon": "router",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"F": {
+"label": "Flow logs",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"A": {
+"label": "Analyst",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "N",
+"to": "F",
+"msg": "who, where, how much, when"
+}
+],
+[
+{
+"a": "mark",
+"who": "F",
+"text": "PC-17 → foreign IP, 40 GB, 3 a.m.",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "F",
+"to": "A",
+"msg": "investigate",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How can you spot data theft without reading the contents of packets?",
+"say": "How can you spot data theft without reading the contents of packets?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Summaries, not contents",
+"say": "Routers and cloud networks can record flows: source, destination, ports, bytes and timing for each connection.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Encrypted traffic too",
+"say": "Even if traffic is encrypted, flow records still show who talked to whom, and how much.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Patterns",
+"say": "Here, one PC sent 40 gigabytes to a foreign address at 3 a m. That's unusual.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Beaconing",
+"say": "Small regular connections every few minutes can reveal malware checking in.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Cheap and scalable",
+"say": "Flow logs are much smaller than full packet captures, so they can be kept for months.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is flow analysis, using NetFlow or cloud flow logs.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Summaries, not contents. Encrypted traffic too. Patterns. Beaconing.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Flow analysis (NetFlow)",
+"say": "Flow analysis (NetFlow)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does beaconing look like in flows?",
+"say": "Comment your answer! What does beaconing look like in flows?",
+"step": 2
+}
+],
+"answer": "Flow analysis (NetFlow)",
+"words": 110,
+"yt": {
+"title": "How can you spot data theft without reading the contents of packets? #shorts",
+"description": "How can you spot data theft without reading the contents of packets?\n\n• Summaries, not contents\n• Encrypted traffic too\n• Patterns\n• Beaconing\n• Cheap and scalable\n• The name\n\nAnswer: Flow analysis (NetFlow)\n\nWhat does beaconing look like in flows?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"netflow",
+"network monitoring",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_masquerade",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -13566,6 +14150,298 @@
 "tags": [
 "app security",
 "android",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_lost_laptop",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"L": {
+"label": "Stolen laptop",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"D": {
+"label": "Customer spreadsheet",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"C": {
+"label": "Customers",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "L",
+"text": "no disk encryption",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "50,000 records readable",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "D",
+"to": "C",
+"msg": "breach notification",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "An employee's laptop was stolen from a car. Why did the company have to notify thousands of customers?",
+"say": "An employee's laptop was stolen from a car. Why did the company have to notify thousands of customers?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A simple theft",
+"say": "No hacker. Just a stolen bag from a parked car.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "No encryption",
+"say": "The laptop's disk wasn't encrypted, so anyone could remove it and read the files.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Data that shouldn't be there",
+"say": "It held a spreadsheet of customer details, copied for convenience.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Legal duty",
+"say": "Because personal data was exposed, laws required notifying regulators and customers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Prevention",
+"say": "Full disk encryption on every device, remote wipe, and not storing bulk personal data on laptops.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "With encryption",
+"say": "With encryption, it's just a lost device, not a data breach.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A simple theft. No encryption. Data that shouldn't be there. Legal duty. Prevention.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "An unencrypted lost device = data breach",
+"say": "An unencrypted lost device equals data breach",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What makes a lost laptop 'just a lost laptop'?",
+"say": "Comment your answer! What makes a lost laptop 'just a lost laptop'?",
+"step": 2
+}
+],
+"answer": "An unencrypted lost device = data breach",
+"words": 109,
+"yt": {
+"title": "An employee's laptop was stolen from a car. Why did the company have to notify thousand... #shorts",
+"description": "An employee's laptop was stolen from a car. Why did the company have to notify thousands of customers?\n\n• A simple theft\n• No encryption\n• Data that shouldn't be there\n• Legal duty\n• Prevention\n• With encryption\n\nAnswer: An unencrypted lost device = data breach\n\nWhat makes a lost laptop 'just a lost laptop'?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"data breach",
+"encryption",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_egress_filtering",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.881,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Server",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"F": {
+"label": "Firewall",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"X": {
+"label": "Attacker server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "infect",
+"who": "S"
+},
+{
+"a": "send",
+"from": "S",
+"to": "X",
+"msg": "call home / exfiltrate",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "S",
+"at": "F",
+"msg": "egress: denied"
+}
+],
+[
+{
+"a": "mark",
+"who": "F",
+"text": "only updates allowed",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why should a company's servers be blocked from connecting OUT to the internet?",
+"say": "Why should a company's servers be blocked from connecting OUT to the internet?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Most rules face inward",
+"say": "Firewalls usually focus on blocking incoming connections.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Malware calls out",
+"say": "But malware needs outgoing connections: to fetch tools, receive commands, and send stolen data.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Servers rarely need it",
+"say": "Most servers only need to reach a few update servers and partners.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Block the rest",
+"say": "Egress filtering blocks all other outgoing traffic.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Breaks attacks",
+"say": "Many attacks, like Log4Shell, needed an outbound connection, and failed where egress was blocked.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Proxies",
+"say": "Allowing web traffic only through a proxy adds logging and filtering.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Alert on blocks",
+"say": "Blocked outbound attempts are also valuable alerts: a server trying to reach a strange address is a strong sign of infection.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is egress filtering.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Most rules face inward. Malware calls out. Servers rarely need it. Block the rest. Breaks attacks.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Egress (outbound) filtering",
+"say": "Egress (outbound) filtering",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why did egress filtering stop Log4Shell exploits?",
+"say": "Comment your answer! Why did egress filtering stop Log4Shell exploits?",
+"step": 2
+}
+],
+"answer": "Egress (outbound) filtering",
+"words": 95,
+"yt": {
+"title": "Why should a company's servers be blocked from connecting OUT to the internet? #shorts",
+"description": "Why should a company's servers be blocked from connecting OUT to the internet?\n\n• Most rules face inward\n• Malware calls out\n• Servers rarely need it\n• Block the rest\n• Breaks attacks\n• Proxies\n• The name\n\nAnswer: Egress (outbound) filtering\n\nWhy did egress filtering stop Log4Shell exploits?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"egress filtering",
+"firewall",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -19828,6 +20704,289 @@
 }
 },
 {
+"id": "i_internal_tool_abuse",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"E": {
+"label": "Support staff",
+"icon": "person",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"T": {
+"label": "Internal admin tool",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "E",
+"msg": "phone: I'm IT, log in here",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "E",
+"to": "X",
+"msg": "credentials + MFA",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "T",
+"msg": "reset celebrity accounts",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Hackers took over famous social media accounts by tricking employees, not the users. How?",
+"say": "Hackers took over famous social media accounts by tricking employees, not the users. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Powerful internal tools",
+"say": "Large platforms have internal tools that let staff manage any account: change emails, reset passwords.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Target the staff",
+"say": "Attackers phone support employees, pretending to be internal IT, and send them to a fake login page.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Captured live",
+"say": "They capture passwords and MFA codes in real time.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Admin access",
+"say": "With the internal tool, they take over high profile accounts and post scams.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lessons",
+"say": "Phishing resistant MFA like security keys, least privilege on internal tools, approvals for sensitive actions, and monitoring staff tool use.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Insiders",
+"say": "The same tools are also abused by bribed insiders.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Powerful internal tools. Target the staff. Captured live. Admin access. Lessons.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Internal admin tools abused via vishing",
+"say": "Internal admin tools abused via vishing",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why do security keys stop real-time phishing?",
+"say": "Comment your answer! Why do security keys stop real-time phishing?",
+"step": 2
+}
+],
+"answer": "Internal admin tools abused via vishing",
+"words": 113,
+"yt": {
+"title": "Hackers took over famous social media accounts by tricking employees, not the users. How? #shorts",
+"description": "Hackers took over famous social media accounts by tricking employees, not the users. How?\n\n• Powerful internal tools\n• Target the staff\n• Captured live\n• Admin access\n• Lessons\n• Insiders\n\nAnswer: Internal admin tools abused via vishing\n\nWhy do security keys stop real-time phishing?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"insider tools",
+"vishing",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_ngfw",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "User",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"N": {
+"label": "Next-gen firewall",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"I": {
+"label": "Internet",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "N",
+"msg": "port 443 traffic"
+}
+],
+[
+{
+"a": "mark",
+"who": "N",
+"text": "identifies app + user",
+"c": "gold"
+}
+],
+[
+{
+"a": "block",
+"from": "U",
+"at": "N",
+"msg": "games: blocked for interns"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A firewall that blocks 'Facebook' but allows 'Facebook messages'. How does it know?",
+"say": "A firewall that blocks 'Facebook' but allows 'Facebook messages'. How does it know?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Ports aren't enough",
+"say": "Almost everything now uses port 443, so blocking by port is too blunt.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Application awareness",
+"say": "Next generation firewalls identify the actual application in the traffic, using signatures and behaviour.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "User awareness",
+"say": "They link traffic to users from the directory, so rules can say: interns can't use file sharing apps.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Built-in IPS",
+"say": "They often include intrusion prevention, malware scanning and URL filtering.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "TLS inspection",
+"say": "To see inside encrypted traffic, some decrypt and re encrypt it, which raises privacy and trust issues.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Logging",
+"say": "They also log which applications each user ran, which helps investigations and spotting unapproved tools.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a next generation firewall, NGFW.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Ports aren't enough. Application awareness. User awareness. Built-in IPS. TLS inspection.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A next-generation firewall (NGFW)",
+"say": "A next-generation firewall (NGFW)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why is TLS inspection controversial?",
+"say": "Comment your answer! Why is TLS inspection controversial?",
+"step": 2
+}
+],
+"answer": "A next-generation firewall (NGFW)",
+"words": 104,
+"yt": {
+"title": "A firewall that blocks 'Facebook' but allows 'Facebook messages'. How does it know? #shorts",
+"description": "A firewall that blocks 'Facebook' but allows 'Facebook messages'. How does it know?\n\n• Ports aren't enough\n• Application awareness\n• User awareness\n• Built-in IPS\n• TLS inspection\n• The name\n\nAnswer: A next-generation firewall (NGFW)\n\nWhy is TLS inspection controversial?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"ngfw",
+"firewall",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_phishing",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -24167,6 +25326,293 @@
 "description": "Your phone joins Wi-Fi and instantly has an IP. Who gave it?\n\n• A new device\n• Discover\n• Offer\n• Request\n• Acknowledge\n• DORA\n• Rogue DHCP\n• DHCP\n\nAnswer: DHCP, with DORA\n\nWhat happens if two devices get the same IP?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
 "tags": [
 "dhcp",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_dns_provider_ddos",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "story",
+"actors": {
+"B": {
+"label": "Botnet (IoT)",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"D": {
+"label": "DNS provider",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"W": {
+"label": "Many websites",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "flood",
+"from": "B",
+"to": "D",
+"msg": "DNS queries",
+"n": 24
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "overwhelmed",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "W",
+"at": "D",
+"msg": "names can't resolve"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "One attack on a single company made dozens of famous websites unreachable. How?",
+"say": "One attack on a single company made dozens of famous websites unreachable. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Shared infrastructure",
+"say": "Many big websites use the same managed DNS provider.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Attack the provider",
+"say": "A huge botnet of hacked cameras and routers flooded that provider with traffic.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Names don't resolve",
+"say": "Browsers couldn't look up the websites' addresses, so the sites seemed down, even though their servers were fine.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Single point of failure",
+"say": "One shared dependency took out many services at once.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lessons",
+"say": "Use more than one DNS provider, and secure IoT devices so they can't be recruited.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Caching helps",
+"say": "Longer DNS cache times also help, because resolvers can keep answering from memory during an outage.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The point",
+"say": "Availability depends on your providers too.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Shared infrastructure. Attack the provider. Names don't resolve. Single point of failure. Lessons.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A DDoS on a shared DNS provider",
+"say": "A DDoS on a shared DNS provider",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why use two DNS providers?",
+"say": "Comment your answer! Why use two DNS providers?",
+"step": 2
+}
+],
+"answer": "A DDoS on a shared DNS provider",
+"words": 98,
+"yt": {
+"title": "One attack on a single company made dozens of famous websites unreachable. How? #shorts",
+"description": "One attack on a single company made dozens of famous websites unreachable. How?\n\n• Shared infrastructure\n• Attack the provider\n• Names don't resolve\n• Single point of failure\n• Lessons\n• The point\n\nAnswer: A DDoS on a shared DNS provider\n\nWhy use two DNS providers?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"ddos",
+"dns",
+"single point of failure",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_dns_filtering",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.85,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Devices",
+"icon": "phone",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"R": {
+"label": "Filtering DNS",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"B": {
+"label": "Bad domain",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "R",
+"msg": "malware.example?"
+}
+],
+[
+{
+"a": "block",
+"from": "D",
+"at": "R",
+"msg": "known bad: blocked"
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "set once on router",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How can one setting block phishing and malware sites for every device at home?",
+"say": "How can one setting block phishing and malware sites for every device at home?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Every connection starts with DNS",
+"say": "Before connecting to a site, devices look up its name.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A filtering resolver",
+"say": "Filtering DNS services keep lists of known malware, phishing and scam domains, and refuse to resolve them.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "For all devices",
+"say": "Set it on your router, and every phone, laptop and smart device is protected.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Companies too",
+"say": "Businesses use protective DNS to block command and control domains, and log lookups for investigations.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Limits",
+"say": "It can be bypassed by devices using their own DNS, or direct IP addresses.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Family filters",
+"say": "Some also offer adult content filtering for children.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is DNS filtering, or protective DNS.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Every connection starts with DNS. A filtering resolver. For all devices. Companies too. Limits.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Protective DNS filtering",
+"say": "Protective DNS filtering",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Where do you set DNS for the whole house?",
+"say": "Comment your answer! Where do you set DNS for the whole house?",
+"step": 2
+}
+],
+"answer": "Protective DNS filtering",
+"words": 114,
+"yt": {
+"title": "How can one setting block phishing and malware sites for every device at home? #shorts",
+"description": "How can one setting block phishing and malware sites for every device at home?\n\n• Every connection starts with DNS\n• A filtering resolver\n• For all devices\n• Companies too\n• Limits\n• Family filters\n• The name\n\nAnswer: Protective DNS filtering\n\nWhere do you set DNS for the whole house?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"dns filtering",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -30100,6 +31546,295 @@
 }
 },
 {
+"id": "i_bank_transfer_fraud",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.823,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"B": {
+"label": "Bank payment system",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"R": {
+"label": "Reports",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "B",
+"msg": "months of recon",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "X",
+"msg": "fake transfer orders",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "confirmations altered",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Attackers inside a bank's network sent fake international transfers. How did they hide it?",
+"say": "Attackers inside a bank's network sent fake international transfers. How did they hide it?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Patient attackers",
+"say": "Some groups break into banks and study them for months.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Learning the system",
+"say": "They learn exactly how the payment operators work, and steal their credentials.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Fake orders",
+"say": "Then they send fraudulent transfer messages through the bank's real international payment system.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Covering tracks",
+"say": "Malware alters printed confirmations and reports, so staff don't notice until it's too late.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lessons",
+"say": "Isolate payment systems, require multiple approvals, reconcile with independent records, and monitor for unusual transfers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Timing",
+"say": "Attackers often send transfers before weekends or holidays, when fewer staff are checking.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Industry response",
+"say": "The global payment network introduced mandatory security controls for member banks.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Patient attackers. Learning the system. Fake orders. Covering tracks. Lessons.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Payment-system fraud by insiders-in-the-network",
+"say": "Payment-system fraud by insiders-in-the-network",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why reconcile with independent records?",
+"say": "Comment your answer! Why reconcile with independent records?",
+"step": 2
+}
+],
+"answer": "Payment-system fraud by insiders-in-the-network",
+"words": 101,
+"yt": {
+"title": "Attackers inside a bank's network sent fake international transfers. How did they hide it? #shorts",
+"description": "Attackers inside a bank's network sent fake international transfers. How did they hide it?\n\n• Patient attackers\n• Learning the system\n• Fake orders\n• Covering tracks\n• Lessons\n• Industry response\n\nAnswer: Payment-system fraud by insiders-in-the-network\n\nWhy reconcile with independent records?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"bank fraud",
+"apt",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_doh",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.922,
+"visual": {
+"kind": "story",
+"actors": {
+"B": {
+"label": "Browser",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"N": {
+"label": "Network",
+"icon": "router",
+"x": 500,
+"y": 600,
+"color": "grey"
+},
+"R": {
+"label": "DoH resolver",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "B",
+"to": "R",
+"msg": "DNS inside HTTPS",
+"lock": true
+}
+],
+[
+{
+"a": "mark",
+"who": "N",
+"text": "can't see names",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "N",
+"text": "company filtering bypassed?",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Your browser now encrypts DNS lookups. What changes for privacy and for company security?",
+"say": "Your browser now encrypts DNS lookups. What changes for privacy and for company security?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "DNS used to be plain text",
+"say": "Traditional DNS lookups travel unencrypted, so anyone on the network can see which sites you look up, and even change answers.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Encrypted DNS",
+"say": "DNS over HTTPS and DNS over TLS encrypt lookups between your device and the resolver.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Better privacy",
+"say": "Wi Fi owners and internet providers can no longer see or tamper with your lookups.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "For companies",
+"say": "But company security tools that rely on watching or filtering DNS may be bypassed.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Managed settings",
+"say": "So companies configure browsers to use their own encrypted resolver.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Still visible",
+"say": "The destination IP address, and often the site name in TLS, can still be seen.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is DNS over HTTPS, DoH.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. DNS used to be plain text. Encrypted DNS. Better privacy. For companies. Managed settings.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "DNS over HTTPS (DoH)",
+"say": "DNS over HTTPS (DoH)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What can a network still see with DoH?",
+"say": "Comment your answer! What can a network still see with DoH?",
+"step": 2
+}
+],
+"answer": "DNS over HTTPS (DoH)",
+"words": 125,
+"yt": {
+"title": "Your browser now encrypts DNS lookups. What changes for privacy and for company security? #shorts",
+"description": "Your browser now encrypts DNS lookups. What changes for privacy and for company security?\n\n• DNS used to be plain text\n• Encrypted DNS\n• Better privacy\n• For companies\n• Managed settings\n• Still visible\n• The name\n\nAnswer: DNS over HTTPS (DoH)\n\nWhat can a network still see with DoH?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"doh",
+"dns privacy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_hash_passwords",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -34270,6 +36005,298 @@
 "tags": [
 "ssti",
 "web security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_city_ransomware",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Gang",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"C": {
+"label": "City network",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Public services",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "C",
+"msg": "old server, weak RDP",
+"c": "red"
+}
+],
+[
+{
+"a": "infect",
+"who": "C"
+},
+{
+"a": "mark",
+"who": "C",
+"text": "encrypted",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "P",
+"at": "C",
+"msg": "offline for weeks"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A whole city's services, from bill payments to permits, went offline. How do cities get hit?",
+"say": "A whole city's services, from bill payments to permits, went offline. How do cities get hit?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Many old systems",
+"say": "Local governments run many systems, often old, with small IT teams and tight budgets.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Easy entry",
+"say": "An unpatched server or remote desktop with a weak password is enough.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Encryption",
+"say": "Ransomware spreads across departments: billing, police records, courts, permits.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Weeks of disruption",
+"say": "Citizens can't pay bills or get documents. Recovery takes weeks and costs more than the ransom.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lessons",
+"say": "Patching, MFA, segmentation, offline backups, and shared regional security services.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Shared help",
+"say": "Many countries now run free security services and response teams for local governments, schools and hospitals.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Plans",
+"say": "Paper based fallback plans keep critical services running.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Many old systems. Easy entry. Encryption. Weeks of disruption. Lessons.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Ransomware against local government",
+"say": "Ransomware against local government",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why is recovery often more expensive than the ransom?",
+"say": "Comment your answer! Why is recovery often more expensive than the ransom?",
+"step": 2
+}
+],
+"answer": "Ransomware against local government",
+"words": 101,
+"yt": {
+"title": "A whole city's services, from bill payments to permits, went offline. How do cities get... #shorts",
+"description": "A whole city's services, from bill payments to permits, went offline. How do cities get hit?\n\n• Many old systems\n• Easy entry\n• Encryption\n• Weeks of disruption\n• Lessons\n• Plans\n\nAnswer: Ransomware against local government\n\nWhy is recovery often more expensive than the ransom?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"ransomware",
+"public sector",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_sinkhole",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"B": {
+"label": "Infected PCs",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"D": {
+"label": "C2 domain",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"S": {
+"label": "Sinkhole server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "B",
+"to": "D",
+"msg": "call home"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "now points to sinkhole",
+"c": "green"
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "S",
+"msg": "connections logged, no orders",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Researchers redirected a botnet's domain to their own server. What did that achieve?",
+"say": "Researchers redirected a botnet's domain to their own server. What did that achieve?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Malware calls a domain",
+"say": "Many botnets find their command server through a domain name.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Take the domain",
+"say": "With legal help or registrar cooperation, researchers take control of that domain.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Point it elsewhere",
+"say": "They point it at a harmless server they control, called a sinkhole.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Botnet cut off",
+"say": "Infected machines connect to the sinkhole instead, and receive no commands.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Counting victims",
+"say": "The sinkhole's logs reveal how many machines are infected and where, so owners can be notified.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Famous case",
+"say": "One worm was stopped when a researcher registered an unregistered domain it checked, acting as a kill switch.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is DNS sinkholing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Malware calls a domain. Take the domain. Point it elsewhere. Botnet cut off. Counting victims.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "DNS sinkholing",
+"say": "DNS sinkholing",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's a malware kill switch?",
+"say": "Comment your answer! What's a malware kill switch?",
+"step": 2
+}
+],
+"answer": "DNS sinkholing",
+"words": 106,
+"yt": {
+"title": "Researchers redirected a botnet's domain to their own server. What did that achieve? #shorts",
+"description": "Researchers redirected a botnet's domain to their own server. What did that achieve?\n\n• Malware calls a domain\n• Take the domain\n• Point it elsewhere\n• Botnet cut off\n• Counting victims\n• Famous case\n• The name\n\nAnswer: DNS sinkholing\n\nWhat's a malware kill switch?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"sinkhole",
+"botnet takedown",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -41300,6 +43327,303 @@
 }
 },
 {
+"id": "i_college_leak",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.856,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Student",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Portal",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"D": {
+"label": "Student DB",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "P",
+"msg": "/result?roll=1001"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "P",
+"msg": "/result?roll=1002…9999",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "D",
+"to": "S",
+"msg": "everyone's data",
+"back": true,
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A college's student portal exposed every student's marks and phone numbers. What usually goes wrong?",
+"say": "A college's student portal exposed every student's marks and phone numbers. What usually goes wrong?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Built quickly",
+"say": "Student portals are often built quickly, by small teams, and rarely tested for security.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Common bugs",
+"say": "A frequent bug: results pages that take a roll number, with no check that it's your own. That's IDOR.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Scraped",
+"say": "Someone loops through every roll number and downloads everyone's data.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Other causes",
+"say": "Default admin passwords, exposed databases, and spreadsheets shared publicly by link.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Consequences",
+"say": "Leaked phone numbers and addresses lead to scam calls and harassment.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Report responsibly",
+"say": "Students who find such bugs should report them to the college or CERT In, never download others' data.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fixes",
+"say": "Access checks, rate limits, security testing, and only collecting necessary data.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Built quickly. Common bugs. Scraped. Other causes. Consequences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Portal IDOR + weak access controls",
+"say": "Portal IDOR + weak access controls",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's IDOR again?",
+"say": "Comment your answer! What's IDOR again?",
+"step": 2
+}
+],
+"answer": "Portal IDOR + weak access controls",
+"words": 103,
+"yt": {
+"title": "A college's student portal exposed every student's marks and phone numbers. What usuall... #shorts",
+"description": "A college's student portal exposed every student's marks and phone numbers. What usually goes wrong?\n\n• Built quickly\n• Common bugs\n• Scraped\n• Other causes\n• Consequences\n• Fixes\n\nAnswer: Portal IDOR + weak access controls\n\nWhat's IDOR again?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"data leak",
+"idor",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_deception_canary",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.855,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Intruder",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"F": {
+"label": "Canary file",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"T": {
+"label": "Security team",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "F",
+"msg": "opens passwords.xlsx",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "F",
+"to": "T",
+"msg": "beacon: opened from 10.0.0.77",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "T",
+"text": "intruder located",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A fake file named 'passwords.xlsx' alerted the security team the moment it was opened. How?",
+"say": "A fake file named 'passwords.xlsx' alerted the security team the moment it was opened. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Bait files",
+"say": "Defenders plant fake but tempting files, accounts and credentials in their network.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Nobody legit opens them",
+"say": "No normal employee has a reason to touch them.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "A hidden tripwire",
+"say": "When opened, the file quietly contacts a monitoring server, revealing which machine opened it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Fast detection",
+"say": "That gives an early, high confidence alert that someone is snooping.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fake credentials",
+"say": "Fake admin accounts that alert on any login work the same way.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Cheap",
+"say": "They're cheap, easy, and have almost no false alarms.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Free tools",
+"say": "Free services let anyone create canary documents, links and fake AWS keys in minutes.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "These are canary tokens, or honeytokens.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Bait files. Nobody legit opens them. A hidden tripwire. Fast detection. Fake credentials.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Canary tokens (honeytokens)",
+"say": "Canary tokens (honeytokens)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why do canaries have few false alarms?",
+"say": "Comment your answer! Why do canaries have few false alarms?",
+"step": 2
+}
+],
+"answer": "Canary tokens (honeytokens)",
+"words": 101,
+"yt": {
+"title": "A fake file named 'passwords.xlsx' alerted the security team the moment it was opened. ... #shorts",
+"description": "A fake file named 'passwords.xlsx' alerted the security team the moment it was opened. How?\n\n• Bait files\n• Nobody legit opens them\n• A hidden tripwire\n• Fast detection\n• Fake credentials\n• Cheap\n• The name\n\nAnswer: Canary tokens (honeytokens)\n\nWhy do canaries have few false alarms?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"canary token",
+"deception",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_signature",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -46333,6 +48657,295 @@
 }
 },
 {
+"id": "i_formjacking_airline",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.85,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"W": {
+"label": "Airline checkout",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"U": {
+"label": "Customer",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "W",
+"msg": "inject 20 lines of JS",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "U",
+"to": "W",
+"msg": "card details"
+}
+],
+[
+{
+"a": "send",
+"from": "W",
+"to": "X",
+"msg": "copied silently",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Customers paid on a real airline website, and their cards were stolen anyway. How?",
+"say": "Customers paid on a real airline website, and their cards were stolen anyway. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Third-party scripts",
+"say": "Checkout pages load many scripts: analytics, chat, payment widgets, sometimes from other companies.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A small change",
+"say": "Attackers compromise one script, or the site itself, and add a few lines of JavaScript.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Copying the form",
+"say": "The script copies card details as customers type, and sends them to a look alike domain.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Payment still works",
+"say": "The real payment goes through normally, so nobody notices for weeks.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "Content security policy, subresource integrity hashes for scripts, monitoring script changes, and hosted payment pages.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fines",
+"say": "Regulators have fined companies heavily for such breaches, because checkout pages must be protected.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is formjacking, or a Magecart style attack.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Third-party scripts. A small change. Copying the form. Payment still works. Defences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Formjacking (Magecart-style)",
+"say": "Formjacking (Magecart-style)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does subresource integrity check?",
+"say": "Comment your answer! What does subresource integrity check?",
+"step": 2
+}
+],
+"answer": "Formjacking (Magecart-style)",
+"words": 102,
+"yt": {
+"title": "Customers paid on a real airline website, and their cards were stolen anyway. How? #shorts",
+"description": "Customers paid on a real airline website, and their cards were stolen anyway. How?\n\n• Third-party scripts\n• A small change\n• Copying the form\n• Payment still works\n• Defences\n• The name\n\nAnswer: Formjacking (Magecart-style)\n\nWhat does subresource integrity check?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"formjacking",
+"magecart",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_soar",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"R": {
+"label": "User report",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"S": {
+"label": "SOAR playbook",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"A": {
+"label": "Actions",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "R",
+"to": "S",
+"msg": "phish reported"
+}
+],
+[
+{
+"a": "mark",
+"who": "S",
+"text": "check links, sender, hashes",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "A",
+"msg": "delete from all inboxes, block domain",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How does a security team respond to a phishing report in 30 seconds, automatically?",
+"say": "How does a security team respond to a phishing report in 30 seconds, automatically?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Repetitive work",
+"say": "Many security tasks repeat: checking a reported email, blocking an address, disabling an account.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Playbooks",
+"say": "Security orchestration tools run playbooks: automated steps triggered by an alert.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Phishing example",
+"say": "When a user reports phishing, the playbook checks links and attachments against threat intelligence.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Automatic response",
+"say": "If malicious, it deletes the email from every inbox, blocks the sender and domain, and opens a ticket.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Humans decide the big things",
+"say": "Analysts approve risky actions, like isolating a server.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Faster",
+"say": "Minutes of work become seconds, and analysts focus on hard cases.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is SOAR: security orchestration, automation and response.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Repetitive work. Playbooks. Phishing example. Automatic response. Humans decide the big things.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "SOAR automation",
+"say": "SOAR automation",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which actions should still need a human?",
+"say": "Comment your answer! Which actions should still need a human?",
+"step": 2
+}
+],
+"answer": "SOAR automation",
+"words": 110,
+"yt": {
+"title": "How does a security team respond to a phishing report in 30 seconds, automatically? #shorts",
+"description": "How does a security team respond to a phishing report in 30 seconds, automatically?\n\n• Repetitive work\n• Playbooks\n• Phishing example\n• Automatic response\n• Humans decide the big things\n• Faster\n• The name\n\nAnswer: SOAR automation\n\nWhich actions should still need a human?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"soar",
+"automation",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_ids_ips",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -50815,6 +53428,294 @@
 "bcrypt",
 "argon2",
 "key stretching",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_cctv_exposed",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "story",
+"actors": {
+"C": {
+"label": "Home cameras",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"I": {
+"label": "Internet",
+"icon": "cloud",
+"x": 500,
+"y": 600,
+"color": "grey"
+},
+"W": {
+"label": "Viewer site",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "C",
+"to": "I",
+"msg": "port open, default password"
+}
+],
+[
+{
+"a": "send",
+"from": "W",
+"to": "C",
+"msg": "scan + log in",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "W",
+"text": "streams public",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Live feeds from thousands of home cameras appeared on a public website. How?",
+"say": "Live feeds from thousands of home cameras appeared on a public website. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Remote viewing",
+"say": "People want to watch their cameras from anywhere, so cameras open ports or use cloud services.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Defaults",
+"say": "Many still have default passwords, or none, and old firmware.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Scanned",
+"say": "Scanners find them, try defaults, and log in.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Published",
+"say": "Some websites have listed thousands of such feeds, from homes, shops and offices.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fix",
+"say": "Change passwords, update firmware, turn off port forwarding and UPnP, and use the vendor's secure app with MFA.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Buy carefully",
+"say": "Choose brands that ship security updates and require you to set a password during setup.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Placement",
+"say": "Avoid pointing cameras at private spaces, and cover or unplug indoor cameras when home.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Remote viewing. Defaults. Scanned. Published. Fix.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Exposed cameras with default passwords",
+"say": "Exposed cameras with default passwords",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Is your camera reachable from outside?",
+"say": "Comment your answer! Is your camera reachable from outside?",
+"step": 2
+}
+],
+"answer": "Exposed cameras with default passwords",
+"words": 106,
+"yt": {
+"title": "Live feeds from thousands of home cameras appeared on a public website. How? #shorts",
+"description": "Live feeds from thousands of home cameras appeared on a public website. How?\n\n• Remote viewing\n• Defaults\n• Scanned\n• Published\n• Fix\n• Placement\n\nAnswer: Exposed cameras with default passwords\n\nIs your camera reachable from outside?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"iot",
+"cctv security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_asset_inventory",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"I": {
+"label": "Inventory",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"K": {
+"label": "Known devices",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "green"
+},
+"U": {
+"label": "Unknown server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "K",
+"text": "patched, monitored",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "U",
+"text": "forgotten, unpatched",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "I",
+"to": "U",
+"msg": "discover + own it",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why is 'know what you own' the first rule of defence?",
+"say": "Why is 'know what you own' the first rule of defence?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "You can't protect what you don't know",
+"say": "Forgotten servers, old test systems, shadow cloud accounts and unknown devices are never patched or monitored.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Attackers find them",
+"say": "Attackers scan constantly, and often break in through exactly these forgotten assets.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Build an inventory",
+"say": "Keep an up to date list of hardware, software, cloud resources, owners and data.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Discover continuously",
+"say": "Network scans, cloud APIs and endpoint agents find new assets automatically.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Assign owners",
+"say": "Every asset gets an owner responsible for patching it, or retiring it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Software too",
+"say": "Knowing which software versions run where lets you answer instantly: are we affected by today's new vulnerability?",
+"step": 2
+},
+{
+"role": "explain",
+"show": "First control",
+"say": "Security frameworks list asset inventory as the very first control.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. You can't protect what you don't know. Attackers find them. Build an inventory. Discover continuously. Assign owners.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Asset inventory",
+"say": "Asset inventory",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Who should own each asset?",
+"say": "Comment your answer! Who should own each asset?",
+"step": 2
+}
+],
+"answer": "Asset inventory",
+"words": 96,
+"yt": {
+"title": "Why is 'know what you own' the first rule of defence? #shorts",
+"description": "Why is 'know what you own' the first rule of defence?\n\n• You can't protect what you don't know\n• Attackers find them\n• Build an inventory\n• Discover continuously\n• Assign owners\n• First control\n\nAnswer: Asset inventory\n\nWho should own each asset?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"asset management",
+"cis controls",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -56638,6 +59539,318 @@
 }
 },
 {
+"id": "i_money_motives",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.828,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Criminals",
+"icon": "hacker",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"R": {
+"label": "Ransom",
+"icon": "db",
+"x": 160,
+"y": 250,
+"color": "gold"
+},
+"D": {
+"label": "Data sales",
+"icon": "db",
+"x": 840,
+"y": 250,
+"color": "gold"
+},
+"F": {
+"label": "Fraud",
+"icon": "db",
+"x": 160,
+"y": 790,
+"color": "gold"
+},
+"A": {
+"label": "Access sales",
+"icon": "db",
+"x": 840,
+"y": 790,
+"color": "gold"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "R",
+"msg": "ransomware"
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "D",
+"msg": "stolen data"
+},
+{
+"a": "send",
+"from": "X",
+"to": "F",
+"msg": "card / bank fraud",
+"t0": 0.3
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "A",
+"msg": "selling footholds"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How do cybercriminals actually make money?",
+"say": "How do cybercriminals actually make money?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A business",
+"say": "Cybercrime is organised like an industry, with specialists and services.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Ransomware",
+"say": "Ransomware gangs extort companies, often splitting profits with affiliates who carry out attacks.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Data and fraud",
+"say": "Stolen data, cards and logins are sold in bulk, and used for fraud and account takeover.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Access brokers",
+"say": "Initial access brokers break into companies and sell that access to others.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Others",
+"say": "Cryptojacking, ad fraud, scam call centres and fake investment schemes.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Cash out",
+"say": "Money is laundered through mule accounts and cryptocurrency.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Services for criminals",
+"say": "Criminals even rent ransomware, phishing kits and botnets as services, so beginners can launch attacks.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Why it matters",
+"say": "Breaking any part of this chain, especially payments and mules, hurts them.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A business. Ransomware. Data and fraud. Access brokers. Others.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Ransom, data sales, fraud, access brokering",
+"say": "Ransom, data sales, fraud, access brokering",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's a money mule?",
+"say": "Comment your answer! What's a money mule?",
+"step": 2
+}
+],
+"answer": "Ransom, data sales, fraud, access brokering",
+"words": 100,
+"yt": {
+"title": "How do cybercriminals actually make money? #shorts",
+"description": "How do cybercriminals actually make money?\n\n• A business\n• Ransomware\n• Data and fraud\n• Access brokers\n• Others\n• Cash out\n• Why it matters\n\nAnswer: Ransom, data sales, fraud, access brokering\n\nWhat's a money mule?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"cybercrime economy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_vuln_management",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.823,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Scanner",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "violet"
+},
+"V": {
+"label": "5,000 findings",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"F": {
+"label": "Fix list",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "V",
+"msg": "scan all assets"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "rank: exploited? internet-facing? critical asset?",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "V",
+"to": "F",
+"msg": "top 50 this week",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A scan found 5,000 vulnerabilities. Which do you fix first?",
+"say": "A scan found 5,000 vulnerabilities. Which do you fix first?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Too many to fix at once",
+"say": "Large organisations always have thousands of known vulnerabilities.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Score isn't everything",
+"say": "Severity scores help, but a critical bug on an isolated test box matters less than a medium one on the internet.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Prioritise by risk",
+"say": "Ask: is it actively exploited? Is it internet facing? Does the system hold important data?",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Known exploited",
+"say": "Government lists of known exploited vulnerabilities flag bugs attackers are using right now.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Deadlines",
+"say": "Set fix deadlines by priority, track them, and verify with rescans.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Compensating controls",
+"say": "If something can't be patched yet, reduce risk with firewall rules or disabling the feature.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is risk based vulnerability management.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Too many to fix at once. Score isn't everything. Prioritise by risk. Known exploited. Deadlines.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Risk-based vulnerability management",
+"say": "Risk-based vulnerability management",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why prioritise known-exploited bugs?",
+"say": "Comment your answer! Why prioritise known-exploited bugs?",
+"step": 2
+}
+],
+"answer": "Risk-based vulnerability management",
+"words": 109,
+"yt": {
+"title": "A scan found 5,000 vulnerabilities. Which do you fix first? #shorts",
+"description": "A scan found 5,000 vulnerabilities. Which do you fix first?\n\n• Too many to fix at once\n• Score isn't everything\n• Prioritise by risk\n• Known exploited\n• Deadlines\n• Compensating controls\n• The name\n\nAnswer: Risk-based vulnerability management\n\nWhy prioritise known-exploited bugs?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"vulnerability management",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_arp_spoof",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -61809,6 +65022,288 @@
 "air gap",
 "stuxnet",
 "ot security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_money_mule",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Scammer",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"M": {
+"label": "Your account",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"C": {
+"label": "Criminal",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "M",
+"msg": "victims' money in",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "M",
+"to": "C",
+"msg": "forward 90%",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "M",
+"text": "account frozen, police case",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Someone offered ₹10,000 just to receive and forward money through your account. What's the catch?",
+"say": "Someone offered 10,000 rupees just to receive and forward money through your account. What's the catch?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Easy money offer",
+"say": "A job ad or message offers payment for letting money pass through your bank account.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Stolen money",
+"say": "The money comes from scam victims, and you forward it on, keeping a small cut.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "You're the trail",
+"say": "You become the visible link, while the criminals stay hidden.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Consequences",
+"say": "Your account gets frozen, you may face criminal charges, and you can lose access to banking.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Selling accounts",
+"say": "Selling or renting your bank account, SIM or UPI is the same crime.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a money mule. Never let anyone use your account.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Easy money offer. Stolen money. You're the trail. Consequences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Money muling (a crime)",
+"say": "Money muling (a crime)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What happens to a mule's bank account?",
+"say": "Comment your answer! What happens to a mule's bank account?",
+"step": 2
+}
+],
+"answer": "Money muling (a crime)",
+"words": 110,
+"yt": {
+"title": "Someone offered ₹10,000 just to receive and forward money through your account. What's ... #shorts",
+"description": "Someone offered ₹10,000 just to receive and forward money through your account. What's the catch?\n\n• Easy money offer\n• Stolen money\n• You're the trail\n• Consequences\n• Selling accounts\n• The name\n\nAnswer: Money muling (a crime)\n\nWhat happens to a mule's bank account?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"money mule",
+"fraud",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_mfa_everywhere",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.876,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"L": {
+"label": "Login",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"M": {
+"label": "MFA",
+"icon": "wall",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "L",
+"msg": "stolen password",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "X",
+"at": "M",
+"msg": "second factor missing"
+}
+],
+[
+{
+"a": "mark",
+"who": "M",
+"text": "phishing-resistant = best",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "If you could add only one security control to a company, which would stop the most attacks?",
+"say": "If you could add only one security control to a company, which would stop the most attacks?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Passwords leak constantly",
+"say": "Phishing, reuse and breaches mean many passwords are already in attackers' hands.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "MFA blocks most",
+"say": "Studies by major providers found that MFA blocks the vast majority of automated account takeover attempts.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Cover everything",
+"say": "Apply it to email, VPN, cloud consoles, remote desktop and admin accounts first.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Not all MFA is equal",
+"say": "SMS and push approvals can be phished or bombed. Security keys and passkeys resist phishing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Combine",
+"say": "It's not perfect alone, but it raises the cost of attacks enormously.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Service accounts",
+"say": "Accounts that can't use MFA, like old service accounts, should get long random passwords and restricted access.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "Strong multi factor authentication, everywhere.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Passwords leak constantly. MFA blocks most. Cover everything. Not all MFA is equal. Combine.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Multi-factor authentication everywhere",
+"say": "Multi-factor authentication everywhere",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which MFA type resists phishing?",
+"say": "Comment your answer! Which MFA type resists phishing?",
+"step": 2
+}
+],
+"answer": "Multi-factor authentication everywhere",
+"words": 101,
+"yt": {
+"title": "If you could add only one security control to a company, which would stop the most atta... #shorts",
+"description": "If you could add only one security control to a company, which would stop the most attacks?\n\n• Passwords leak constantly\n• MFA blocks most\n• Cover everything\n• Not all MFA is equal\n• Combine\n• The answer\n\nAnswer: Multi-factor authentication everywhere\n\nWhich MFA type resists phishing?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"mfa",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -67031,6 +70526,293 @@
 }
 },
 {
+"id": "i_access_broker",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.837,
+"visual": {
+"kind": "story",
+"actors": {
+"B": {
+"label": "Access broker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"M": {
+"label": "Market",
+"icon": "cloud",
+"x": 500,
+"y": 600,
+"color": "grey"
+},
+"G": {
+"label": "Ransomware gang",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "B",
+"to": "M",
+"msg": "VPN access: 5,000 employees"
+}
+],
+[
+{
+"a": "send",
+"from": "G",
+"to": "M",
+"msg": "buys",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "G",
+"text": "attack weeks later",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A company's VPN login was sold online for $2,000 before any attack happened. Who sells that?",
+"say": "A company's VPN login was sold online for $2,000 before any attack happened. Who sells that?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Specialists",
+"say": "Some criminals specialise only in breaking in, using stolen passwords, phishing or exposed services.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Listing for sale",
+"say": "They sell that access on criminal forums, listing company size, industry and access type.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Buyers",
+"say": "Ransomware groups and data thieves buy it, and attack later.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Why it matters",
+"say": "Early signs, like unusual VPN logins, are a chance to stop an attack weeks before ransomware.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "MFA on remote access, monitoring logins, and removing stale accounts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Prices",
+"say": "Prices depend on the victim's size and access level. Admin access to a large company sells for much more.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "These are initial access brokers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Specialists. Listing for sale. Buyers. Why it matters. Defences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Initial access brokers",
+"say": "Initial access brokers",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What early sign might reveal sold access?",
+"say": "Comment your answer! What early sign might reveal sold access?",
+"step": 2
+}
+],
+"answer": "Initial access brokers",
+"words": 98,
+"yt": {
+"title": "A company's VPN login was sold online for $2,000 before any attack happened. Who sells ... #shorts",
+"description": "A company's VPN login was sold online for $2,000 before any attack happened. Who sells that?\n\n• Specialists\n• Listing for sale\n• Buyers\n• Why it matters\n• Defences\n• The name\n\nAnswer: Initial access brokers\n\nWhat early sign might reveal sold access?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"initial access broker",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_jump_box",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Admin laptop",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"J": {
+"label": "Jump host",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"S": {
+"label": "Servers",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "J",
+"msg": "MFA login"
+}
+],
+[
+{
+"a": "send",
+"from": "J",
+"to": "S",
+"msg": "admin access (recorded)",
+"c": "green"
+}
+],
+[
+{
+"a": "block",
+"from": "A",
+"at": "S",
+"msg": "direct access denied"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do admins log into servers through one special 'jump' machine?",
+"say": "Why do admins log into servers through one special 'jump' machine?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Admin paths are targets",
+"say": "If admins can reach servers from any laptop, a phished laptop gives attackers the same reach.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "One controlled entry",
+"say": "A jump host, or bastion, is a hardened server that's the only allowed path for admin access.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Strong login",
+"say": "Admins log into it with MFA. From there, they reach the servers.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Recorded",
+"say": "Sessions can be recorded and monitored.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Firewall rules",
+"say": "Servers accept admin connections only from the jump host.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Privileged workstations",
+"say": "Some companies also give admins separate, locked down workstations just for admin work.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a jump host, or bastion host.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Admin paths are targets. One controlled entry. Strong login. Recorded. Firewall rules.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A jump host (bastion)",
+"say": "A jump host (bastion)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's a privileged access workstation?",
+"say": "Comment your answer! What's a privileged access workstation?",
+"step": 2
+}
+],
+"answer": "A jump host (bastion)",
+"words": 104,
+"yt": {
+"title": "Why do admins log into servers through one special 'jump' machine? #shorts",
+"description": "Why do admins log into servers through one special 'jump' machine?\n\n• Admin paths are targets\n• One controlled entry\n• Strong login\n• Recorded\n• Firewall rules\n• Privileged workstations\n• The name\n\nAnswer: A jump host (bastion)\n\nWhat's a privileged access workstation?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"bastion host",
+"privileged access",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_ransomware",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -71697,6 +75479,308 @@
 "description": "A cat photo hid a secret message that nobody noticed. How?\n\n• Hide, don't scramble\n• Tiny pixel changes\n• Bits of the secret\n• Looks innocent\n• The receiver extracts it\n• Used by malware\n• Combine with encryption\n• The name\n\nAnswer: Steganography\n\nCryptography vs steganography: what's the difference?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
 "tags": [
 "steganography",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_hacktivist_ddos",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.828,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Hacktivists",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"V": {
+"label": "Volunteers' PCs",
+"icon": "laptop",
+"x": 500,
+"y": 600,
+"color": "grey"
+},
+"G": {
+"label": "Gov websites",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "V",
+"msg": "download this tool"
+}
+],
+[
+{
+"a": "flood",
+"from": "V",
+"to": "G",
+"msg": "requests",
+"n": 24
+}
+],
+[
+{
+"a": "mark",
+"who": "G",
+"text": "CDN + rate limits",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "During a political event, government websites went down. Who does that, and how?",
+"say": "During a political event, government websites went down. Who does that, and how?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Attacks for a cause",
+"say": "Hacktivist groups attack to make political or social statements.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Crowdsourced floods",
+"say": "They often recruit volunteers to run simple flooding tools, or rent botnets.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Defacements and leaks",
+"say": "They also deface websites and leak data.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Mostly short",
+"say": "Most effects are short lived, but they grab headlines.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "DDoS protection services, CDNs, rate limiting, and patching web servers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Targets",
+"say": "Typical targets are government portals, banks and media sites linked to the cause.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Readiness",
+"say": "Organisations expecting attention during big events prepare in advance, with extra capacity and protection switched on.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Legal",
+"say": "Joining such attacks is a crime, even as a volunteer.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Attacks for a cause. Crowdsourced floods. Defacements and leaks. Mostly short. Defences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Hacktivist DDoS and defacement",
+"say": "Hacktivist DDoS and defacement",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Is joining a DDoS 'protest' legal?",
+"say": "Comment your answer! Is joining a DDoS 'protest' legal?",
+"step": 2
+}
+],
+"answer": "Hacktivist DDoS and defacement",
+"words": 83,
+"yt": {
+"title": "During a political event, government websites went down. Who does that, and how? #shorts",
+"description": "During a political event, government websites went down. Who does that, and how?\n\n• Attacks for a cause\n• Crowdsourced floods\n• Defacements and leaks\n• Mostly short\n• Defences\n• Legal\n\nAnswer: Hacktivist DDoS and defacement\n\nIs joining a DDoS 'protest' legal?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"hacktivism",
+"ddos",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_wifi_enterprise",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.882,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "Employee",
+"icon": "phone",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "Access point",
+"icon": "router",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"R": {
+"label": "RADIUS",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "A",
+"msg": "username + certificate"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "R",
+"msg": "check each user"
+},
+{
+"a": "send",
+"from": "R",
+"to": "A",
+"msg": "allow + unique keys",
+"back": true,
+"c": "green",
+"t0": 0.4
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "revoke one user anytime",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do offices use usernames for Wi-Fi instead of one shared password?",
+"say": "Why do offices use usernames for Wi-Fi instead of one shared password?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Shared passwords don't scale",
+"say": "With one shared Wi Fi password, everyone, including people who left, knows it. Changing it disrupts everyone.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Per-user login",
+"say": "Enterprise Wi Fi asks each person or device to authenticate individually, with a username and password or a certificate.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Checked centrally",
+"say": "The access point checks with a RADIUS server, linked to the company directory.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Unique keys",
+"say": "Each connection gets its own encryption keys, so users can't decrypt each other's traffic.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Revoke individually",
+"say": "When someone leaves, disabling their account removes their Wi Fi access.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Verify the server",
+"say": "Devices must be set to check the server's certificate, or fake networks can steal logins.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is WPA2 or WPA3 Enterprise, using 802.1X.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Shared passwords don't scale. Per-user login. Checked centrally. Unique keys. Revoke individually.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "WPA2/WPA3-Enterprise (802.1X)",
+"say": "WPA2/WPA3-Enterprise (802.1X)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why must devices check the RADIUS certificate?",
+"say": "Comment your answer! Why must devices check the RADIUS certificate?",
+"step": 2
+}
+],
+"answer": "WPA2/WPA3-Enterprise (802.1X)",
+"words": 121,
+"yt": {
+"title": "Why do offices use usernames for Wi-Fi instead of one shared password? #shorts",
+"description": "Why do offices use usernames for Wi-Fi instead of one shared password?\n\n• Shared passwords don't scale\n• Per-user login\n• Checked centrally\n• Unique keys\n• Revoke individually\n• Verify the server\n• The name\n\nAnswer: WPA2/WPA3-Enterprise (802.1X)\n\nWhy must devices check the RADIUS certificate?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"wpa enterprise",
+"wifi",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -76927,6 +81011,294 @@
 "description": "Your phone suddenly shows 'No SIM'. Then your bank OTPs stop. What happened?\n\n• Your number is your key\n• The attacker calls\n• Social engineering\n• No SIM\n• OTPs go to them\n• SIM swap\n• Defences\n\nAnswer: A SIM swap attack\n\nWhat should you do the moment 'No SIM' appears?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
 "tags": [
 "sim swap",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_password_vault_breach",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"C": {
+"label": "Company servers",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"V": {
+"label": "Encrypted vaults",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"U": {
+"label": "Users",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "C",
+"to": "V",
+"msg": "stolen vault backups",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "encrypted with master passwords",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "U",
+"text": "weak master → crackable",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A password manager company was breached. Were users' passwords exposed?",
+"say": "A password manager company was breached. Were users' passwords exposed?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Zero knowledge design",
+"say": "Good password managers encrypt each vault on your device with your master password. The company never sees it.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Stolen anyway",
+"say": "If attackers steal vault backups, they get encrypted blobs.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Offline guessing",
+"say": "They can try to guess master passwords offline. Strong master passwords hold; weak ones fall.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Metadata",
+"say": "Some unencrypted details, like website addresses, may also leak, helping phishing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "What users should do",
+"say": "Use a long passphrase as your master password, enable MFA, and change important passwords after such a breach.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Still better",
+"say": "A password manager is still far safer than reusing passwords.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Zero knowledge design. Stolen anyway. Offline guessing. Metadata. What users should do.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Encrypted vaults leak; strong master passwords hold",
+"say": "Encrypted vaults leak; strong master passwords hold",
+"step": 2
+},
+{
+"role": "cta",
+"show": "How long should a master password be?",
+"say": "Comment your answer! How long should a master password be?",
+"step": 2
+}
+],
+"answer": "Encrypted vaults leak; strong master passwords hold",
+"words": 108,
+"yt": {
+"title": "A password manager company was breached. Were users' passwords exposed? #shorts",
+"description": "A password manager company was breached. Were users' passwords exposed?\n\n• Zero knowledge design\n• Stolen anyway\n• Offline guessing\n• Metadata\n• What users should do\n• Still better\n\nAnswer: Encrypted vaults leak; strong master passwords hold\n\nHow long should a master password be?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"password manager",
+"breach",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_patch_tuesday",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.855,
+"visual": {
+"kind": "story",
+"actors": {
+"V": {
+"label": "Vendors",
+"icon": "cloud",
+"x": 150,
+"y": 600,
+"color": "green"
+},
+"A": {
+"label": "Admins",
+"icon": "person",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"X": {
+"label": "Attackers",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "V",
+"to": "A",
+"msg": "monthly patches (2nd Tuesday)"
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "V",
+"msg": "diff patches → exploits",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "test + deploy fast",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do so many security updates arrive on the same day each month?",
+"say": "Why do so many security updates arrive on the same day each month?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A predictable schedule",
+"say": "Microsoft and several other vendors release security updates on a regular monthly day, the second Tuesday.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Easier planning",
+"say": "Admins can plan testing and rollout, instead of reacting to random releases.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "A race begins",
+"say": "Attackers also study the patches to build exploits, sometimes within days.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Emergency patches",
+"say": "Critical bugs being actively exploited get out of band patches immediately.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Process",
+"say": "Test on a small group, then deploy widely, with critical fixes first.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Exploit Wednesday",
+"say": "Some joke about exploit Wednesday, because attackers move so quickly after the release.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Other vendors",
+"say": "Browsers and phones update even more often, usually automatically, which is why restarting when asked matters.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is Patch Tuesday.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A predictable schedule. Easier planning. A race begins. Emergency patches. Process.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Patch Tuesday",
+"say": "Patch Tuesday",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's an out-of-band patch?",
+"say": "Comment your answer! What's an out-of-band patch?",
+"step": 2
+}
+],
+"answer": "Patch Tuesday",
+"words": 88,
+"yt": {
+"title": "Why do so many security updates arrive on the same day each month? #shorts",
+"description": "Why do so many security updates arrive on the same day each month?\n\n• A predictable schedule\n• Easier planning\n• A race begins\n• Emergency patches\n• Process\n• The name\n\nAnswer: Patch Tuesday\n\nWhat's an out-of-band patch?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"patch tuesday",
+"patching",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -84158,6 +88530,297 @@
 "network forensics",
 "kali linux",
 "linux",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "i_fake_app_store",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.837,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"S": {
+"label": "App store",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"U": {
+"label": "Users",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "S",
+"msg": "copycat app, similar name/icon",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "U",
+"msg": "installs",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "U",
+"to": "X",
+"msg": "logins entered",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A fake version of a popular app reached the official store and stole logins. How?",
+"say": "A fake version of a popular app reached the official store and stole logins. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Copycats",
+"say": "Attackers publish apps that copy a popular app's name, icon and screenshots.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Slipping through",
+"say": "Store reviews catch many, but some get through, sometimes adding malicious features in a later update.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Stealing logins",
+"say": "Users log in, thinking it's the real app, and hand over their credentials.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Check before installing",
+"say": "Check the developer name, download count, reviews, and the app's official website link.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Report",
+"say": "Report fakes to the store.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Permissions clue",
+"say": "A fake app often asks for unusual permissions, like accessibility or SMS, that the real one doesn't need.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Banks",
+"say": "For banking, use links from your bank's official website.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Copycats. Slipping through. Stealing logins. Check before installing. Report.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Copycat apps in official stores",
+"say": "Copycat apps in official stores",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Where's the safest link to your bank's app?",
+"say": "Comment your answer! Where's the safest link to your bank's app?",
+"step": 2
+}
+],
+"answer": "Copycat apps in official stores",
+"words": 99,
+"yt": {
+"title": "A fake version of a popular app reached the official store and stole logins. How? #shorts",
+"description": "A fake version of a popular app reached the official store and stole logins. How?\n\n• Copycats\n• Slipping through\n• Stealing logins\n• Check before installing\n• Report\n• Banks\n\nAnswer: Copycat apps in official stores\n\nWhere's the safest link to your bank's app?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"fake apps",
+"mobile security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "nd_honeynet_research",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"R": {
+"label": "Research sensors",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"B": {
+"label": "Bots",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"D": {
+"label": "Dashboard",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "flood",
+"from": "B",
+"to": "R",
+"msg": "scans + logins",
+"n": 16
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "record every attempt",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "R",
+"to": "D",
+"msg": "top passwords, new exploits",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How do researchers learn what bots do the moment a new server goes online?",
+"say": "How do researchers learn what bots do the moment a new server goes online?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Sensors worldwide",
+"say": "Researchers run many internet facing sensors that pretend to be servers and devices.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Immediate attention",
+"say": "A new server receives scans within minutes, and login attempts within hours.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Everything recorded",
+"say": "Sensors log every attempt: usernames, passwords tried, commands typed, malware downloaded.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "What we learn",
+"say": "The most tried passwords, which new vulnerabilities are being exploited, and where attacks come from.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Early warning",
+"say": "When a new bug appears, these sensors show when mass exploitation starts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Shared",
+"say": "Findings are shared as threat intelligence.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "These are honeynets and internet sensor networks.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Sensors worldwide. Immediate attention. Everything recorded. What we learn. Early warning.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Honeynets / internet sensors",
+"say": "Honeynets / internet sensors",
+"step": 2
+},
+{
+"role": "cta",
+"show": "How fast is a new server scanned?",
+"say": "Comment your answer! How fast is a new server scanned?",
+"step": 2
+}
+],
+"answer": "Honeynets / internet sensors",
+"words": 104,
+"yt": {
+"title": "How do researchers learn what bots do the moment a new server goes online? #shorts",
+"description": "How do researchers learn what bots do the moment a new server goes online?\n\n• Sensors worldwide\n• Immediate attention\n• Everything recorded\n• What we learn\n• Early warning\n• Shared\n• The name\n\nAnswer: Honeynets / internet sensors\n\nHow fast is a new server scanned?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"honeynet",
+"threat research",
 "cybersecurity",
 "network security",
 "cryptography",
