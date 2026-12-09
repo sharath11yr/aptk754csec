@@ -8,6 +8,7 @@ on:
     inputs:
       count: {description: "How many samples", default: "5"}
       ids: {description: "comma-separated ids (blank = a varied pick)", default: ""}
+      upload: {description: "yes = upload PRIVATE to YouTube; no = only keep the MP4s as a run file", default: "yes"}
 
 concurrency: {group: cyber-feed, cancel-in-progress: false}
 permissions: {contents: write}
@@ -42,8 +43,12 @@ jobs:
               && npx remotion render src/index.ts CyberShort "$ROOT/$f" --props=props.json --concurrency=4 --crf=18 --log=error ) || { echo "::error::render failed: $id"; continue; }
             d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "$id: $d s"
             python3 -c "import sys; sys.exit(0 if float('$d') <= 60 else 1)" || { echo "::error::$id is $d s (> 60), not uploaded"; continue; }
-            python3 -m pipeline.cyber_feed upload "$id" ep.json "$f" --private | tee -a $GITHUB_STEP_SUMMARY
+            mkdir -p out && cp "$f" out/
+            [ "${{ inputs.upload || 'yes' }}" = "yes" ] && python3 -m pipeline.cyber_feed upload "$id" ep.json "$f" --private | tee -a $GITHUB_STEP_SUMMARY
           done
+          [ "${{ inputs.upload || 'yes' }}" = "yes" ] || exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/cyber_feed.json && git commit -qm "Cyber Shorts: private samples [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done
+      - uses: actions/upload-artifact@v4
+        with: {name: cyber-samples, path: out/*.mp4, retention-days: 3, if-no-files-found: ignore}
