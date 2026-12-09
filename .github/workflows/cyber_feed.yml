@@ -5,8 +5,8 @@ name: Cyber Shorts feed (2 a day from the rendered queue)
 # CYBER_SHORT_TIMES (IST), with title, description, #shorts and tags. state/cyber_feed.json records every
 # upload, so nothing repeats. one Short per queue item, about a year. To pause: put a # in front of the schedule lines.
 on:
-  # schedule:            # OFF until the owner approves the private samples
-  #   - cron: "47 17 * * *"    # 23:17 IST: uploads the next 2, scheduled for 10:00 and 19:00 IST next day
+  schedule:
+    - cron: "47 17 * * *"    # 23:17 IST: uploads the next 2, scheduled for 10:00 and 19:00 IST next day
   workflow_dispatch:
     inputs:
       count: {description: "How many to upload", default: "2"}

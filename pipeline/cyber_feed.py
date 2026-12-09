@@ -8,6 +8,7 @@ animation); nothing is cut from the long videos.
   python -m pipeline.cyber_feed upload ID ep.json video.mp4 [--private]
         public: scheduled at the next free CYBER_SHORT_TIMES slot (IST); --private: sample for review,
         recorded under "samples" so the real feed still publishes it later.
+  python -m pipeline.cyber_feed reels               posts to Instagram every Short whose YouTube time has come
 state/cyber_feed.json remembers every upload, so nothing repeats."""
 import datetime as dt, json, os, sys
 from pathlib import Path
@@ -55,6 +56,32 @@ def upload(key: str, ep_path: Path, video: Path, private: bool) -> None:
     STATE.write_text(json.dumps(state, indent=1))
 
 
+def reels() -> None:
+    """Instagram cannot schedule: post each Short as a Reel once its YouTube publish time has passed.
+    The MP4 comes from the release cyber-shorts. Any error is printed and retried next run."""
+    import subprocess
+    from pipeline import social
+    if not social._enabled():
+        print("No Instagram secrets - skipping Reels"); return
+    state = load(); now = dt.datetime.now(IST); q = {x["id"]: x for x in queue()}
+    for key, rec in state["done"].items():
+        if rec.get("ig") or dt.datetime.fromisoformat(rec["publish"]) > now + dt.timedelta(minutes=5):
+            continue
+        f = Path("".join(c if c.isalnum() or c in "_-" else "_" for c in key) + ".mp4")
+        try:
+            subprocess.run(["gh", "release", "download", os.getenv("TAG", "cyber-shorts"), "-p", f.name, "--clobber"], check=True)
+            meta = q[key]["yt"]; title = meta["title"].replace(" #shorts", "")
+            caption = f"{title}\n\nComment your answer! 👇\nFull Shorts on YouTube: GetYr_CYBERSEC\n\n#cybersecurity #ethicalhacking #networksecurity #cryptography #kalilinux #gate #reels"
+            ready = social._ig_ready(f)
+            rec["ig"] = social._instagram_upload(ready, caption) if os.getenv("IG_ACCESS_TOKEN") else social._instagram(social._release(ready, f"reel-{f.stem}"[:60]), caption)
+            print(f"Instagram Reel posted: {key}")
+        except Exception as exc:  # noqa: BLE001 - retried next run
+            print(f"::warning::Instagram Reel failed for {key}: {exc}")
+        finally:
+            f.unlink(missing_ok=True)
+        STATE.write_text(json.dumps(state, indent=1))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "next":
@@ -72,5 +99,7 @@ if __name__ == "__main__":
     elif cmd == "make":
         ep = next(x for x in queue() if x["id"] == sys.argv[2])
         Path(sys.argv[3]).write_text(json.dumps(ep, ensure_ascii=False))
+    elif cmd == "reels":
+        reels()
     elif cmd == "upload":
         upload(sys.argv[2], Path(sys.argv[3]), Path(sys.argv[4]), "--private" in sys.argv)

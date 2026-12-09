@@ -4,7 +4,9 @@ Stories and numericals are interleaved so consecutive Shorts differ. Already-pos
 (state/cyber_feed.json "done") keep their place, so the feed never repeats."""
 import json
 from pathlib import Path
-from . import stories, numericals, quizzes
+from . import stories, numericals, quizzes, kali, net
+
+TARGET = 751   # 365 days x 2 a day, plus spares
 
 OUT = Path("state/cyber_feed_queue.json")
 
@@ -20,7 +22,7 @@ def interleave(groups):
 
 def main():
     n = numericals
-    groups = [stories.build(), *quizzes.groups(), n.rsa_d(), n.rsa_enc(), n.dh(), n.modinv(), n.modexp(), n.phi(), n.caesar(), n.key_count(), n.keyspace()]
+    groups = [stories.build(), kali.build(), net.stories(), net.subnets(), *quizzes.groups(), n.rsa_d(), n.rsa_enc(), n.dh(), n.modinv()[:60], n.modexp(), n.phi(), n.caesar(), n.key_count(), n.keyspace()]
     q = interleave(groups)
     ids = [x["id"] for x in q]; assert len(ids) == len(set(ids)), "duplicate ids"
     hooks = [x["beats"][0]["show"] for x in q]; assert len(hooks) == len(set(hooks)), "duplicate hooks"

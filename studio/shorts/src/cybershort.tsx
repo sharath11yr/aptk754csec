@@ -67,10 +67,16 @@ export const Lock: React.FC<{ c: string; s?: number; open?: boolean }> = ({ c, s
   <path d={open ? "M-14,-6 L-14,-24 A14,14 0 0,1 14,-24 L14,-30" : "M-14,-6 L-14,-20 A14,14 0 0,1 14,-20 L14,-6"} fill="none" stroke={c} strokeWidth={6} />
   <rect x={-20} y={-8} width={40} height={30} rx={6} fill={c} /><circle cx={0} cy={6} r={4} fill="#fff" /></g>;
 
+const Phone: React.FC<{ c: string; f: number }> = ({ c, f }) => <g><rect x={-40} y={-75} width={80} height={150} rx={16} fill={K.soft} stroke={c} strokeWidth={6} />
+  <rect x={-30} y={-58} width={60} height={100} rx={6} fill={K.card} /><circle cy={58} r={6} fill={c} /><circle cx={0} cy={-8} r={10 + 3 * Math.sin(f / 5)} fill={K.red} opacity={0.8} /></g>;
+const Tower: React.FC<{ c: string; f: number }> = ({ c, f }) => <g stroke={c} strokeWidth={6} fill="none"><path d="M0,-60 L-40,90 M0,-60 L40,90 M-26,30 L26,30 M-14,-10 L14,-10" />
+  {[1, 2].map((k) => <path key={k} d={`M${-22 - k * 18},${-80 - k * 6} a${30 + k * 18},${30 + k * 18} 0 0 1 ${44 + k * 36},0`} opacity={(Math.floor(f / 8) + k) % 2 ? 1 : 0.35} />)}<circle cy={-60} r={8} fill={c} /></g>;
+const Sat: React.FC<{ c: string; f: number }> = ({ c, f }) => <g transform={`rotate(${-20 + 4 * Math.sin(f / 10)})`}><rect x={-26} y={-26} width={52} height={52} rx={8} fill={K.soft} stroke={c} strokeWidth={6} />
+  <rect x={-100} y={-16} width={64} height={32} fill={c} opacity={0.7} /><rect x={36} y={-16} width={64} height={32} fill={c} opacity={0.7} /></g>;
 const Actor: React.FC<{ a: any; f: number; hot?: number; tint?: string }> = ({ a, f, hot, tint }) => {
   const c = tint || col(a.color); const icon = a.icon || "person";
   const body = icon === "server" ? <Server c={c} f={f} hot={hot} /> : icon === "db" ? <Db c={c} /> : icon === "laptop" ? <Laptop c={c} /> :
-    icon === "wall" ? <Wall c={c} /> : icon === "cloud" ? <Cloud c={c} /> : icon === "router" ? <Router c={c} /> : icon === "bug" ? <Bug c={c} f={f} /> :
+    icon === "wall" ? <Wall c={c} /> : icon === "cloud" ? <Cloud c={c} /> : icon === "router" ? <Router c={c} /> : icon === "bug" ? <Bug c={c} f={f} /> : icon === "phone" ? <Phone c={c} f={f} /> : icon === "tower" ? <Tower c={c} f={f} /> : icon === "sat" ? <Sat c={c} f={f} /> :
     <Person c={c} bad={icon === "hacker"} f={f} />;
   return <g transform={`translate(${a.x},${a.y}) scale(${a.s || 1})`}>{body}
     {a.label && <T x={0} y={128} s={38} c={tint || K.text}>{a.label}</T>}</g>;
@@ -260,7 +266,26 @@ const Triad: React.FC<any> = ({ hl = -1, hl_at = 1, labels = ["Confidentiality",
     {note && step >= hl_at && <T x={W / 2} y={870} s={36} c={K.red}>{note}</T>}</g>;
 };
 
-export const CYBER_SCENES: Record<string, React.FC<any>> = { story: Story, stack: Stack, inject: Inject, hash: Hash, math: MathS, layers: Layers, table: Table, triad: Triad };
+// ------------------------------------------------------------------ 7. terminal (Linux / Kali tools)
+/* {kind:"term", cmd:"nmap -sV 10.0.0.5", out:["22/tcp open ssh"...], hl:[2], prompt:"kali@kali:~$"}
+   step 0: command typed, 1: output appears, 2+: highlighted lines */
+const Term: React.FC<any> = ({ cmd = "", out = [], hl = [], prompt = "kali@kali:~$", step, f, d }) => {
+  const p = interpolate(f, [d * 0.05, d * 0.6], [0, 1], cl); const n = step === 0 ? Math.floor(cmd.length * p) : cmd.length;
+  const lines = step >= 1 ? out : []; const shownL = step === 1 ? Math.ceil(lines.length * interpolate(f, [d * 0.05, d * 0.7], [0, 1], cl)) : lines.length;
+  const lh = Math.min(62, 620 / Math.max(6, out.length + 1)); const fs = Math.min(34, lh * 0.62);
+  return <g>
+    <rect x={30} y={40} width={940} height={820} rx={22} fill="#0b1f15" />
+    <rect x={30} y={40} width={940} height={60} rx={22} fill="#123526" /><rect x={30} y={80} width={940} height={20} fill="#123526" />
+    {[0, 1, 2].map((k) => <circle key={k} cx={70 + k * 34} cy={70} r={11} fill={["#ff5f57", "#febc2e", "#28c840"][k]} />)}
+    <T x={500} y={72} s={26} c="#9fe8c4" f={MONO}>terminal</T>
+    <text x={60} y={160} fontFamily={MONO} fontSize={fs} fill="#19ff8c" fontWeight={700}>{prompt} <tspan fill="#e8fff2">{cmd.slice(0, n)}{step === 0 && Math.floor(f / 12) % 2 === 0 ? "█" : ""}</tspan></text>
+    {lines.slice(0, shownL).map((l: string, i: number) => { const on = step >= 2 && hl.includes(i);
+      return <g key={i}>{on && <rect x={46} y={160 + (i + 1) * lh - lh * 0.72} width={908} height={lh * 0.95} rx={8} fill="rgba(255,181,71,0.22)" />}
+        <text x={60} y={160 + (i + 1) * lh} fontFamily={MONO} fontSize={fs} fill={on ? "#ffd58a" : "#cfe9db"}>{l}</text></g>; })}
+  </g>;
+};
+
+export const CYBER_SCENES: Record<string, React.FC<any>> = { story: Story, stack: Stack, inject: Inject, hash: Hash, math: MathS, layers: Layers, table: Table, triad: Triad, term: Term };
 
 // ------------------------------------------------------------------ layout (same as EceShort)
 export const FPS = 30;
@@ -300,8 +325,8 @@ export const CyberShort: React.FC<{ ep: any }> = ({ ep }) => {
   let at = 0;
   return <AbsoluteFill style={{ background: `repeating-linear-gradient(0deg, rgba(0,120,80,0.025) 0 2px, transparent 2px 6px), linear-gradient(${K.grid} 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(90deg, ${K.grid} 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(180deg, ${K.bg} 0%, ${K.bg1} 100%)`, color: K.text }}>
     {/* header: channel badge only (no category or year labels) */}
-    <div style={{ position: "absolute", top: 110, left: 60, right: 60, display: "flex", justifyContent: "center", fontFamily: SANS, fontWeight: 800 }}>
-      <div style={{ fontSize: 40, color: K.ink, background: BADGE, padding: "10px 30px", borderRadius: 18, letterSpacing: 3 }}>{ep.tag || "GETYR · CYBERSEC"}</div>
+    <div style={{ position: "absolute", top: 60, left: 50, right: 60, display: "flex", justifyContent: "flex-start", fontFamily: SANS, fontWeight: 800 }}>
+      <div style={{ fontSize: 34, color: K.ink, background: BADGE, padding: "8px 24px", borderRadius: 16, letterSpacing: 3 }}>{ep.tag || "GETYR · CYBERSEC"}</div>
     </div>
     {(ep.beats || []).map((b: any, i: number) => { const d = beatFrames(b); const from = at; at += d;
       return <Sequence key={i} from={from} durationInFrames={d}><Beat ep={ep} b={b} i={i} d={d} />{b.audio && <Audio src={staticFile(`audio/${b.audio}`)} />}</Sequence>; })}
