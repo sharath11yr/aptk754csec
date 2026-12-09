@@ -46,16 +46,20 @@ When a viewer comments that something is wrong (wrong diagram, wrong fact, missi
 one line to `state/viewer_feedback.json` (or ask Claude to). Every new script is written and
 fact-checked against these lessons, so the same mistake is not repeated.
 
-## Cybersecurity Shorts feed (2 a day, separate from the daily video)
-- Scripts: `state/cyber_feed_queue.json` (built by `python -m tools.cyber_queue.build`; every RSA,
-  Diffie-Hellman and modular-arithmetic number is computed and checked by code). Posted items:
-  `state/cyber_feed.json`, so nothing repeats.
-- Look: `studio/shorts` (Remotion + Kokoro voice, 9:16). Scenes are in `CYBER_SCENES` in
-  `studio/shorts/src/cybershort.tsx` (story, stack, inject, hash, math, layers, table, triad, term).
-- **Private samples:** Actions → *Cyber Shorts - private samples for review* → Run workflow.
-- **Switch the feed on** (after the samples are approved):
-  1. Actions → *Cyber Shorts - render the whole queue* → Run workflow (fills the release `cyber-shorts`).
-  2. The schedule in `.github/workflows/cyber_feed.yml` is on (23:17 IST). Instagram Reels: `cyber_reels.yml`.
-  3. `daily.yml` has `SHORTS: "off"`, so the daily video makes no YouTube Short and the number of
-     uploads a day (YouTube quota) does not go up. Change it to "on" to bring them back.
-- Publish times: 10:00 and 19:00 IST (`CYBER_SHORT_TIMES` in `cyber_feed.yml`).
+## Cybersecurity Shorts feed (2 a day, YouTube + Instagram) — the NotebookLM daily video is OFF
+- **Series:** 751 unique in-depth Shorts (60–90 s each): question → slow visual explanation → the concept named at the end
+  → "Comment your answer!". Scripts live in `tools/cyber_queue/concepts/c01.py … c33.py` (one topic per Short, never
+  repeated) plus `stories.py`, `kali.py`, `net.py`, `numericals.py`, `quizzes.py`. Every number (RSA, Diffie-Hellman,
+  subnetting, CRC, checksums…) is computed and checked by code. Rebuild the queue with
+  `python -m tools.cyber_queue.build` → `state/cyber_feed_queue.json` (the build refuses duplicates and any Short
+  outside 60–88 s). Posted items: `state/cyber_feed.json`, so nothing repeats.
+- **Look:** `studio/shorts` (Remotion + Kokoro voice, 9:16, light GETYR · CYBERSEC theme, name in the top-left corner).
+  Scenes: `CYBER_SCENES` in `studio/shorts/src/cybershort.tsx` (story, term, stack, inject, hash, math, layers, table, triad).
+- **Workflows:** `cyber_render_all.yml` renders every Short into the release `cyber-shorts`; `cyber_feed.yml` (nightly
+  23:17 IST) uploads the next 2 to YouTube, public at 10:00 and 19:00 IST; `cyber_reels.yml` posts each one to Instagram
+  as a Reel after its YouTube time; `cyber_samples.yml` makes private samples (or, with upload = no, MP4s on the
+  `cyber-samples` branch).
+- **Daily NotebookLM video:** switched off (`daily.yml` job has `if: ${{ false }}` and the workflow is disabled in
+  Actions). To bring it back: delete that line and enable the workflow. Its YouTube Short is also off (`SHORTS: "off"`).
+- **Change a script:** edit its file in `tools/cyber_queue/concepts/`, rebuild the queue, commit, then run
+  *Cyber Shorts - render the whole queue* with `only` = that id and `force` = yes.
