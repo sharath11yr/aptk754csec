@@ -4177,6 +4177,116 @@
 }
 },
 {
+"id": "cl_affine",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.884,
+"visual": {
+"kind": "math",
+"title": "affine cipher",
+"lines": [
+{
+"t": "A=0, B=1, …, Z=25",
+"at": 1
+},
+{
+"t": "H=7 → (5×7+8) mod 26 = 17 → R",
+"at": 2,
+"c": "gold"
+},
+{
+"t": "HELLO → RCLLA",
+"at": 3,
+"c": "green"
+},
+{
+"t": "decrypt: x = 21(y - 8) mod 26",
+"at": 3,
+"c": "blue"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Affine cipher E(x) = (5x + 8) mod 26. Encrypt HELLO.",
+"say": "Affine cipher E(x) equals (5x + 8) mod 26. Encrypt HELLO.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Letters as numbers",
+"say": "Number the letters: A is 0, B is 1, up to Z, 25.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Multiply and shift",
+"say": "An affine cipher multiplies each number by a, adds b, and takes the remainder mod 26. Here a is 5 and b is 8.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "First letter",
+"say": "H is 7. 5 times 7 plus 8 is 43. Mod 26 that's 17, the letter R.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Whole word",
+"say": "Doing every letter, HELLO becomes RCLLA.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Decryption",
+"say": "To decrypt, subtract 8, then multiply by the inverse of 5 mod 26, which is 21.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Key rule",
+"say": "a must share no factor with 26, otherwise two letters map to the same output and decryption fails.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Weak",
+"say": "There are only 312 keys, so it's easily brute forced, or broken by letter frequencies.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "HELLO → RCLLA",
+"say": "HELLO encrypts to R C L L A.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "Why can't a be 13?",
+"say": "Comment your answer! Why can't a be 13?",
+"step": 3
+}
+],
+"answer": "HELLO → RCLLA",
+"words": 136,
+"yt": {
+"title": "Affine cipher E(x) = (5x + 8) mod 26. Encrypt HELLO. #shorts",
+"description": "Affine cipher E(x) = (5x + 8) mod 26. Encrypt HELLO.\n\n• Letters as numbers\n• Multiply and shift\n• First letter\n• Whole word\n• Decryption\n• Key rule\n• Weak\n\nAnswer: HELLO → RCLLA\n\nWhy can't a be 13?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"affine cipher",
+"classical cipher",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "w_ip",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -5500,6 +5610,141 @@
 "tags": [
 "burp suite",
 "owasp zap",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "se_quid_pro_quo",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Scammer",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"V": {
+"label": "You",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "say",
+"who": "X",
+"text": "free IT help today!"
+}
+],
+[
+{
+"a": "say",
+"who": "X",
+"text": "disable antivirus, run this"
+}
+],
+[
+{
+"a": "send",
+"from": "V",
+"to": "X",
+"msg": "remote access granted",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A caller offered free IT help, then asked you to disable antivirus 'to fix it'. What's the trick?",
+"say": "A caller offered free IT help, then asked you to disable antivirus 'to fix it'. What's the trick?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Something for something",
+"say": "Quid pro quo means this for that. The attacker offers a favour, and asks for something in return.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Free help",
+"say": "They call many employees offering IT help, until they find someone who really has a problem.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "The request",
+"say": "To fix it, they ask the person to disable security, install a tool, or share login details.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Gratitude",
+"say": "People feel grateful and comply.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defence",
+"say": "Real IT support follows known channels, raises tickets, and never asks you to disable security.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Report it",
+"say": "Report unexpected support calls to your real IT team.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a quid pro quo social engineering attack.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Something for something. Free help. The request. Gratitude. Defence.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Quid pro quo social engineering",
+"say": "Quid pro quo social engineering",
+"step": 2
+},
+{
+"role": "cta",
+"show": "How would real IT contact you?",
+"say": "Comment your answer! How would real IT contact you?",
+"step": 2
+}
+],
+"answer": "Quid pro quo social engineering",
+"words": 121,
+"yt": {
+"title": "A caller offered free IT help, then asked you to disable antivirus 'to fix it'. What's ... #shorts",
+"description": "A caller offered free IT help, then asked you to disable antivirus 'to fix it'. What's the trick?\n\n• Something for something\n• Free help\n• The request\n• Gratitude\n• Defence\n• Report it\n• The name\n\nAnswer: Quid pro quo social engineering\n\nHow would real IT contact you?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"quid pro quo",
+"social engineering",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -10116,6 +10361,124 @@
 }
 },
 {
+"id": "cl_hill",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "math",
+"title": "Hill cipher",
+"lines": [
+{
+"t": "HI → (7, 8)",
+"at": 1
+},
+{
+"t": "(3·7 + 3·8) mod 26 = 19",
+"at": 2
+},
+{
+"t": "(2·7 + 5·8) mod 26 = 2",
+"at": 2
+},
+{
+"t": "→ TC",
+"at": 3,
+"c": "green"
+},
+{
+"t": "det = 9, gcd(det, 26) = 1 ✔",
+"at": 3,
+"c": "blue"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Hill cipher with key [[3,3],[2,5]]: encrypt HI.",
+"say": "Hill cipher with key [[3,3],[2,5]]: encrypt HI.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Blocks of letters",
+"say": "The Hill cipher encrypts letters in blocks, using matrix multiplication.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Letters to a vector",
+"say": "HI becomes the numbers 7 and 8.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Multiply by the key",
+"say": "Multiply the key matrix by this vector, mod 26. First row: 3 times 7 plus 3 times 8, mod 26, gives 19.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Second row",
+"say": "Second row: 2 times 7 plus 5 times 8, mod 26, gives 2.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Result",
+"say": "So HI encrypts to TC.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Invertible key",
+"say": "The key's determinant, 9, must be coprime with 26 so the matrix can be inverted for decryption.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Weakness",
+"say": "It mixes letters well, but it's linear, so a few known plaintext pairs reveal the key.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Blocks of letters. Letters to a vector. Multiply by the key. Second row. Result.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "HI → TC",
+"say": "HI encrypts to T C.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "Why must the determinant be coprime with 26?",
+"say": "Comment your answer! Why must the determinant be coprime with 26?",
+"step": 3
+}
+],
+"answer": "HI → TC",
+"words": 113,
+"yt": {
+"title": "Hill cipher with key [[3,3],[2,5]]: encrypt HI. #shorts",
+"description": "Hill cipher with key [[3,3],[2,5]]: encrypt HI.\n\n• Blocks of letters\n• Letters to a vector\n• Multiply by the key\n• Second row\n• Result\n• Invertible key\n• Weakness\n\nAnswer: HI → TC\n\nWhy must the determinant be coprime with 26?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"hill cipher",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_rbac",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -13507,6 +13870,140 @@
 "packet analysis",
 "kali linux",
 "linux",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "se_authority_urgency",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.85,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Scammer",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"V": {
+"label": "You",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "say",
+"who": "X",
+"text": "This is the police / your bank / your CEO"
+}
+],
+[
+{
+"a": "say",
+"who": "X",
+"text": "act in 10 minutes or else!"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "pause, verify, then act",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do almost all scams say 'urgent' and claim to be police, bank or boss?",
+"say": "Why do almost all scams say 'urgent' and claim to be police, bank or boss?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Psychology, not technology",
+"say": "Social engineers use predictable human reactions.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Authority",
+"say": "We tend to obey people in authority: police, bank officials, bosses.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Urgency and fear",
+"say": "Urgency and fear stop us from thinking carefully: your account will be blocked, you'll be arrested.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Other triggers",
+"say": "Others include greed, curiosity, helpfulness, and social proof, like everyone else already did it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Spot the pattern",
+"say": "When a message combines authority, urgency and a request for money, OTPs or secrecy, it's almost certainly a scam.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defence",
+"say": "Pause, hang up, and verify through a number you find yourself.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "These are the principles of influence used in social engineering.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Psychology, not technology. Authority. Urgency and fear. Other triggers. Spot the pattern.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Authority + urgency (influence principles)",
+"say": "Authority + urgency (influence principles)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which trigger works best on you?",
+"say": "Comment your answer! Which trigger works best on you?",
+"step": 2
+}
+],
+"answer": "Authority + urgency (influence principles)",
+"words": 116,
+"yt": {
+"title": "Why do almost all scams say 'urgent' and claim to be police, bank or boss? #shorts",
+"description": "Why do almost all scams say 'urgent' and claim to be police, bank or boss?\n\n• Psychology, not technology\n• Authority\n• Urgency and fear\n• Other triggers\n• Spot the pattern\n• Defence\n• The name\n\nAnswer: Authority + urgency (influence principles)\n\nWhich trigger works best on you?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"social engineering",
+"psychology",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -17262,6 +17759,124 @@
 }
 },
 {
+"id": "cl_rail_fence",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.882,
+"visual": {
+"kind": "math",
+"title": "rail fence cipher",
+"lines": [
+{
+"t": "write in a zigzag over 3 rails",
+"at": 1
+},
+{
+"t": "WECR",
+"at": 2
+},
+{
+"t": "ERDSOEE",
+"at": 2
+},
+{
+"t": "AIVD",
+"at": 2
+},
+{
+"t": "read row by row: WECRERDSOEEAIVD",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Rail fence cipher, 3 rails: encrypt WEAREDISCOVERED.",
+"say": "Rail fence cipher, 3 rails: encrypt WEAREDISCOVERED.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Zigzag",
+"say": "The rail fence cipher writes the message diagonally, down and up across a number of rails, like a zigzag fence.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Three rails",
+"say": "With three rails, letters go to row one, two, three, two, one, two, three, and so on.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "The rows",
+"say": "Each row collects every few letters of the message.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Read across",
+"say": "Reading the rows one after another gives the ciphertext: WECRERDSOEEAIVD.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Transposition",
+"say": "No letter is changed, only moved, so it's a transposition cipher.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Decrypting",
+"say": "To decrypt, rebuild the zigzag pattern for the message length, fill each rail with its letters, then read along the zigzag.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Weak",
+"say": "The number of rails is the whole key, so it's quickly broken by trying a few values.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Zigzag. Three rails. The rows. Read across. Transposition.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "WECRERDSOEEAIVD",
+"say": "The ciphertext is WECRERDSOEEAIVD.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "Is rail fence substitution or transposition?",
+"say": "Comment your answer! Is rail fence substitution or transposition?",
+"step": 3
+}
+],
+"answer": "WECRERDSOEEAIVD",
+"words": 104,
+"yt": {
+"title": "Rail fence cipher, 3 rails: encrypt WEAREDISCOVERED. #shorts",
+"description": "Rail fence cipher, 3 rails: encrypt WEAREDISCOVERED.\n\n• Zigzag\n• Three rails\n• The rows\n• Read across\n• Transposition\n• Weak\n\nAnswer: WECRERDSOEEAIVD\n\nIs rail fence substitution or transposition?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"rail fence",
+"classical cipher",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_mitm_wifi",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -20987,6 +21602,143 @@
 }
 },
 {
+"id": "se_impersonation_whatsapp",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.85,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "'Your relative'",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"V": {
+"label": "You",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "V",
+"msg": "new number, urgent money",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "call the OLD number",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "X",
+"text": "scam exposed",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "'Hi, it's me, new number. Can you send ₹20,000? Urgent.' What's the check?",
+"say": "'Hi, it's me, new number. Can you send 20,000 rupees? Urgent.' What's the check?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A familiar story",
+"say": "You get a message from an unknown number claiming to be your son, daughter or friend, with a new phone.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "An urgent need",
+"say": "Soon there's an emergency: a bill, a broken phone, a fine, and they need money right now.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "They avoid calls",
+"say": "They make excuses not to talk on a call.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Verify",
+"say": "Call the person on their old, known number, or ask a question only they'd know.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Voice clones",
+"say": "Some scammers now send cloned voice notes, so a voice message alone isn't proof.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Family safe word",
+"say": "Agree on a family safe word for emergencies.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is the family impersonation scam.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A familiar story. An urgent need. They avoid calls. Verify. Voice clones.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Family impersonation scam",
+"say": "Family impersonation scam",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Does your family have a safe word?",
+"say": "Comment your answer! Does your family have a safe word?",
+"step": 2
+}
+],
+"answer": "Family impersonation scam",
+"words": 116,
+"yt": {
+"title": "'Hi, it's me, new number. Can you send ₹20,000? Urgent.' What's the check? #shorts",
+"description": "'Hi, it's me, new number. Can you send ₹20,000? Urgent.' What's the check?\n\n• A familiar story\n• An urgent need\n• They avoid calls\n• Verify\n• Voice clones\n• Family safe word\n• The name\n\nAnswer: Family impersonation scam\n\nDoes your family have a safe word?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"impersonation scam",
+"whatsapp",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_phishing",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -23670,6 +24422,144 @@
 "tags": [
 "sql injection",
 "web security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cl_substitution_keyspace",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.864,
+"visual": {
+"kind": "story",
+"actors": {
+"C": {
+"label": "Ciphertext",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"F": {
+"label": "Frequency count",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"P": {
+"label": "Plaintext",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "C",
+"text": "huge keyspace: 26!",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "C",
+"to": "F",
+"msg": "count letters: most common = E?"
+}
+],
+[
+{
+"a": "send",
+"from": "F",
+"to": "P",
+"msg": "patterns: THE, AND → solved",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A substitution cipher has 26! ≈ 4×10²⁶ keys. Why is it still easy to break?",
+"say": "A substitution cipher has 26! about 4 times 10²⁶ keys. Why is it still easy to break?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Huge number of keys",
+"say": "A substitution cipher replaces each letter with another, using any arrangement of the alphabet. That's 26 factorial keys, about 4e+26.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Too many to try",
+"say": "Trying them all is impossible.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "But language leaks",
+"say": "Each plaintext letter always becomes the same ciphertext letter, so letter frequencies survive.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Count",
+"say": "In English, E is most common, then T, A and O. The most common ciphertext letter is probably E.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Patterns",
+"say": "Common short words like THE and AND, and double letters, reveal more.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Minutes, not centuries",
+"say": "With a paragraph of text, it can be solved by hand in minutes.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The lesson",
+"say": "A big keyspace isn't enough. A cipher must also hide statistical patterns, which is why modern ciphers use diffusion.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Frequency analysis beats the big keyspace",
+"say": "Frequency analysis beats the big keyspace",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which English letter is most common?",
+"say": "Comment your answer! Which English letter is most common?",
+"step": 2
+}
+],
+"answer": "Frequency analysis beats the big keyspace",
+"words": 133,
+"yt": {
+"title": "A substitution cipher has 26! ≈ 4×10²⁶ keys. Why is it still easy to break? #shorts",
+"description": "A substitution cipher has 26! ≈ 4×10²⁶ keys. Why is it still easy to break?\n\n• Huge number of keys\n• Too many to try\n• But language leaks\n• Count\n• Patterns\n• Minutes, not centuries\n• The lesson\n\nAnswer: Frequency analysis beats the big keyspace\n\nWhich English letter is most common?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"frequency analysis",
+"substitution cipher",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -28394,6 +29284,148 @@
 }
 },
 {
+"id": "se_job_offer_malware",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.895,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Fake recruiter",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"V": {
+"label": "Candidate",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "V",
+"msg": "great job offer!",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "V",
+"msg": "run this test project",
+"c": "red"
+}
+],
+[
+{
+"a": "infect",
+"who": "V"
+},
+{
+"a": "mark",
+"who": "V",
+"text": "wallet + passwords stolen",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A recruiter sent a coding test as a ZIP file. Running it infected your laptop. Why target job seekers?",
+"say": "A recruiter sent a coding test as a ZIP file. Running it infected your laptop. Why target job seekers?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Job seekers are eager",
+"say": "People looking for work respond quickly and want to impress.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Fake recruiters",
+"say": "Attackers pose as recruiters on professional networks with attractive offers, especially for developers.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "A test to run",
+"say": "They send a technical test or project that the candidate must download and run.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Malware inside",
+"say": "Hidden inside is malware that steals passwords, crypto wallets and company access.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "Verify the company and recruiter independently, run tests only in a virtual machine, and never on a work laptop.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Also money",
+"say": "Other job scams ask for training or visa fees, which real employers don't charge.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a fake job offer attack.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Job seekers are eager. Fake recruiters. A test to run. Malware inside. Defences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Fake job offer malware",
+"say": "Fake job offer malware",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Where should you run a stranger's code?",
+"say": "Comment your answer! Where should you run a stranger's code?",
+"step": 2
+}
+],
+"answer": "Fake job offer malware",
+"words": 122,
+"yt": {
+"title": "A recruiter sent a coding test as a ZIP file. Running it infected your laptop. Why targ... #shorts",
+"description": "A recruiter sent a coding test as a ZIP file. Running it infected your laptop. Why target job seekers?\n\n• Job seekers are eager\n• Fake recruiters\n• A test to run\n• Malware inside\n• Defences\n• Also money\n• The name\n\nAnswer: Fake job offer malware\n\nWhere should you run a stranger's code?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"job scam",
+"malware",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_cia_1",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -29633,6 +30665,149 @@
 "tags": [
 "modular arithmetic",
 "cryptography math",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cl_enigma",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.902,
+"visual": {
+"kind": "story",
+"actors": {
+"E": {
+"label": "Enigma",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "violet"
+},
+"B": {
+"label": "Codebreakers",
+"icon": "person",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"M": {
+"label": "Messages",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "gold"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "E",
+"text": "rotors step every key",
+"c": "violet"
+}
+],
+[
+{
+"a": "send",
+"from": "M",
+"to": "B",
+"msg": "flaws: no letter → itself, guessable phrases"
+}
+],
+[
+{
+"a": "mark",
+"who": "B",
+"text": "Bombe machines test settings",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Enigma had billions of settings. How was it broken in World War II?",
+"say": "Enigma had billions of settings. How was it broken in World War II?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A rotor machine",
+"say": "Enigma scrambled letters through rotating wheels. After every key press, the rotors moved, changing the substitution.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Enormous settings",
+"say": "With rotor choices, positions and a plugboard, settings ran into the quintillions.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A design flaw",
+"say": "But Enigma could never encrypt a letter to itself, which helped rule out guesses.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Human habits",
+"say": "Operators used predictable phrases, like weather reports and greetings, called cribs.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Machines against machines",
+"say": "Polish mathematicians made early breaks. Then at Bletchley Park, Alan Turing and others built electromechanical Bombes to test settings fast.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Impact",
+"say": "Reading Enigma traffic is believed to have shortened the war.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lessons",
+"say": "Small design flaws and predictable human behaviour can break even huge keyspaces.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A rotor machine. Enormous settings. A design flaw. Human habits. Machines against machines.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Design flaws + cribs + Bombe machines",
+"say": "Design flaws + cribs + Bombe machines",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's a 'crib' in cryptanalysis?",
+"say": "Comment your answer! What's a 'crib' in cryptanalysis?",
+"step": 2
+}
+],
+"answer": "Design flaws + cribs + Bombe machines",
+"words": 123,
+"yt": {
+"title": "Enigma had billions of settings. How was it broken in World War II? #shorts",
+"description": "Enigma had billions of settings. How was it broken in World War II?\n\n• A rotor machine\n• Enormous settings\n• A design flaw\n• Human habits\n• Machines against machines\n• Impact\n• Lessons\n\nAnswer: Design flaws + cribs + Bombe machines\n\nWhat's a 'crib' in cryptanalysis?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"enigma",
+"crypto history",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -35480,6 +36655,142 @@
 }
 },
 {
+"id": "se_charity_disaster",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Scammer",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"V": {
+"label": "You",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "V",
+"msg": "help victims: pay here",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "X",
+"text": "new site, personal UPI",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "donate via official channels",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "After a disaster, donation messages flood in. How do you know which are real?",
+"say": "After a disaster, donation messages flood in. How do you know which are real?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Exploiting kindness",
+"say": "Scammers move fast after disasters and tragedies, when people want to help.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Fake appeals",
+"say": "They create fake charity pages, crowdfunding campaigns and messages with emotional photos.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Red flags",
+"say": "Payment to a personal UPI ID or account, pressure to give immediately, brand new websites, and no registration details.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Check",
+"say": "Donate through official government relief funds or well known registered charities, using their official websites.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Tax receipts",
+"say": "Registered charities give receipts and registration numbers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fake disaster apps",
+"say": "Fake relief apps and social media pages also appear, collecting donations and personal data.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Verify first",
+"say": "If a friend forwards an appeal, check the charity's official website before paying, rather than using the forwarded link.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a charity scam.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Charity scams",
+"say": "Charity scams",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What details does a real charity show?",
+"say": "Comment your answer! What details does a real charity show?",
+"step": 2
+}
+],
+"answer": "Charity scams",
+"words": 96,
+"yt": {
+"title": "After a disaster, donation messages flood in. How do you know which are real? #shorts",
+"description": "After a disaster, donation messages flood in. How do you know which are real?\n\n• Exploiting kindness\n• Fake appeals\n• Red flags\n• Check\n• Tax receipts\n• The name\n\nAnswer: Charity scams\n\nWhat details does a real charity show?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"charity scam",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_kms",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -36005,6 +37316,138 @@
 "tags": [
 "ssti",
 "web security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cr_pepper",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.827,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Database",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "App server",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "D",
+"text": "hash + salt",
+"c": "blue"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "secret pepper (not in DB)",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "D",
+"to": "X",
+"msg": "stolen DB: can't crack without pepper",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Salt is stored next to the hash. What is a 'pepper', and where is it kept?",
+"say": "Salt is stored next to the hash. What is a 'pepper', and where is it kept?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Salts aren't secret",
+"say": "A salt is random per user and stored with the hash. It stops precomputed tables, but attackers who steal the database have it.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A pepper is secret",
+"say": "A pepper is an extra secret value mixed into every password hash, stored outside the database, in the app's configuration or a hardware module.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Database theft alone",
+"say": "If only the database is stolen, attackers can't even start guessing without the pepper.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Downsides",
+"say": "If the pepper leaks, it must be rotated, which is tricky because hashes depend on it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Combine",
+"say": "Use a slow hash like Argon2, a unique salt per user, and optionally a pepper.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a pepper.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A pepper (secret kept outside the DB)",
+"say": "A pepper (secret kept outside the DB)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Salt vs pepper: which is secret?",
+"say": "Comment your answer! Salt vs pepper: which is secret?",
+"step": 2
+}
+],
+"answer": "A pepper (secret kept outside the DB)",
+"words": 128,
+"yt": {
+"title": "Salt is stored next to the hash. What is a 'pepper', and where is it kept? #shorts",
+"description": "Salt is stored next to the hash. What is a 'pepper', and where is it kept?\n\n• Salts aren't secret\n• A pepper is secret\n• Database theft alone\n• Downsides\n• Combine\n• The name\n\nAnswer: A pepper (secret kept outside the DB)\n\nSalt vs pepper: which is secret?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"pepper",
+"password hashing",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -43624,6 +45067,291 @@
 }
 },
 {
+"id": "ph_clean_desk",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.856,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Desk",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"V": {
+"label": "Visitor",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "D",
+"text": "sticky note: password; unlocked PC",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "V",
+"to": "D",
+"msg": "reads, photographs",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "clean desk + Win+L",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do some offices require an empty desk and locked screen when you walk away?",
+"say": "Why do some offices require an empty desk and locked screen when you walk away?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Information everywhere",
+"say": "Desks collect printouts, sticky notes with passwords, client files and unlocked screens.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Visitors and cleaners",
+"say": "Visitors, contractors and anyone passing can read or photograph them.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Unlocked computers",
+"say": "An unlocked computer lets anyone send emails or copy files as you.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Simple habits",
+"say": "Lock your screen every time you leave, with Windows key plus L, or control command Q on Mac.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Clean desk",
+"say": "Put documents away at the end of the day, and never write passwords on notes.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Whiteboards",
+"say": "Meeting room whiteboards and printers left with documents are other common leaks in offices.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a clean desk and clear screen policy.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Information everywhere. Visitors and cleaners. Unlocked computers. Simple habits. Clean desk.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Clean desk, clear screen",
+"say": "Clean desk, clear screen",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's the shortcut to lock Windows?",
+"say": "Comment your answer! What's the shortcut to lock Windows?",
+"step": 2
+}
+],
+"answer": "Clean desk, clear screen",
+"words": 104,
+"yt": {
+"title": "Why do some offices require an empty desk and locked screen when you walk away? #shorts",
+"description": "Why do some offices require an empty desk and locked screen when you walk away?\n\n• Information everywhere\n• Visitors and cleaners\n• Unlocked computers\n• Simple habits\n• Clean desk\n• The name\n\nAnswer: Clean desk, clear screen\n\nWhat's the shortcut to lock Windows?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"physical security",
+"clean desk",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cr_nonce_reuse_gcm",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.882,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Sender",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"E": {
+"label": "Eve",
+"icon": "hacker",
+"x": 500,
+"y": 280,
+"color": "violet"
+},
+"B": {
+"label": "Receiver",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "B",
+"msg": "msg 1 (nonce 7)",
+"lock": true,
+"copy": "E"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "B",
+"msg": "msg 2 (nonce 7 again!)",
+"lock": true,
+"copy": "E",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "E",
+"text": "XOR reveals both + forgeries",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "AES-GCM is very secure. What single mistake breaks it completely?",
+"say": "AES-GCM is very secure. What single mistake breaks it completely?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A nonce per message",
+"say": "AES GCM needs a nonce, a number used once, for every message encrypted with the same key.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Reused nonce",
+"say": "If the same nonce is used twice, both messages are encrypted with the same keystream.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "XOR leaks",
+"say": "Combining the two ciphertexts cancels the keystream, revealing the two messages combined, often enough to recover both.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Forgeries",
+"say": "Worse, the authentication key can be recovered, letting attackers forge valid messages.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Real bugs",
+"say": "This has happened in real products, from TLS implementations to devices.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "Use random 96 bit nonces with care, counters that never repeat, or nonce misuse resistant modes like AES GCM SIV.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The rule",
+"say": "Never reuse a nonce with the same key.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A nonce per message. Reused nonce. XOR leaks. Forgeries. Real bugs.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Nonce reuse breaks AES-GCM",
+"say": "Nonce reuse breaks AES-GCM",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does 'nonce' stand for?",
+"say": "Comment your answer! What does 'nonce' stand for?",
+"step": 2
+}
+],
+"answer": "Nonce reuse breaks AES-GCM",
+"words": 122,
+"yt": {
+"title": "AES-GCM is very secure. What single mistake breaks it completely? #shorts",
+"description": "AES-GCM is very secure. What single mistake breaks it completely?\n\n• A nonce per message\n• Reused nonce\n• XOR leaks\n• Forgeries\n• Real bugs\n• Defences\n• The rule\n\nAnswer: Nonce reuse breaks AES-GCM\n\nWhat does 'nonce' stand for?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"aes gcm",
+"nonce reuse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_signature",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -49094,6 +50822,138 @@
 }
 },
 {
+"id": "cr_padding_oracle",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.851,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"S": {
+"label": "Server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "S",
+"msg": "tweaked ciphertext"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "X",
+"msg": "padding error / OK",
+"back": true,
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "X",
+"text": "byte by byte → plaintext",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "An error message that says 'bad padding' let attackers decrypt data. How?",
+"say": "An error message that says 'bad padding' let attackers decrypt data. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "CBC needs padding",
+"say": "CBC mode encrypts full blocks, so messages are padded to fill the last block, in a checkable format.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Different errors",
+"say": "Some servers reply differently when padding is wrong, versus when padding is right but the data is invalid.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "An oracle",
+"say": "That difference is a yes or no oracle: was the padding valid?",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Byte by byte",
+"say": "By changing ciphertext bytes and watching the replies, an attacker can work out the plaintext, one byte at a time, without the key.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Real attacks",
+"say": "This broke real systems, including web frameworks and older TLS.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "Use authenticated encryption like AES GCM, check a MAC before decrypting, and return the same error for all failures.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a padding oracle attack.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A padding oracle attack",
+"say": "A padding oracle attack",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why check the MAC before decrypting?",
+"say": "Comment your answer! Why check the MAC before decrypting?",
+"step": 2
+}
+],
+"answer": "A padding oracle attack",
+"words": 131,
+"yt": {
+"title": "An error message that says 'bad padding' let attackers decrypt data. How? #shorts",
+"description": "An error message that says 'bad padding' let attackers decrypt data. How?\n\n• CBC needs padding\n• Different errors\n• An oracle\n• Byte by byte\n• Real attacks\n• Defences\n• The name\n\nAnswer: A padding oracle attack\n\nWhy check the MAC before decrypting?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"padding oracle",
+"cbc",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_serverless",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -49873,6 +51733,144 @@
 "tags": [
 "email security",
 "safe links",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "ph_visitor_badges",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Stranger",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"O": {
+"label": "Office",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"G": {
+"label": "Guard",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "O",
+"msg": "confident walk, hi-vis vest",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "O",
+"text": "no visible badge check",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "G",
+"to": "S",
+"msg": "visitor badge? escort?",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A stranger walked around an office for an hour. Why did nobody stop them?",
+"say": "A stranger walked around an office for an hour. Why did nobody stop them?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Looking like you belong",
+"say": "People rarely question someone who looks confident, carries tools, or wears a uniform or hi vis vest.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Inside",
+"say": "Once inside, they can plug in devices, take photos, or steal laptops.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Badges",
+"say": "Visible badges help: staff badges look different from visitor badges, and visitors are escorted.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Culture",
+"say": "Staff should feel comfortable politely asking: can I help you find someone?",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Sign in",
+"say": "Visitor sign in, escorts and returning badges are simple but effective.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Tested",
+"say": "Physical penetration testers often walk in this way, which shows how important it is.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Looking like you belong. Inside. Badges. Culture. Sign in.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Physical access control: badges and escorts",
+"say": "Physical access control: badges and escorts",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Would you ask a stranger in your office?",
+"say": "Comment your answer! Would you ask a stranger in your office?",
+"step": 2
+}
+],
+"answer": "Physical access control: badges and escorts",
+"words": 111,
+"yt": {
+"title": "A stranger walked around an office for an hour. Why did nobody stop them? #shorts",
+"description": "A stranger walked around an office for an hour. Why did nobody stop them?\n\n• Looking like you belong\n• Inside\n• Badges\n• Culture\n• Sign in\n• Tested\n\nAnswer: Physical access control: badges and escorts\n\nWould you ask a stranger in your office?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"physical security",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -55677,6 +57675,142 @@
 }
 },
 {
+"id": "cr_length_extension",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.935,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "App",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "X",
+"msg": "msg + SHA256(secret‖msg)"
+}
+],
+[
+{
+"a": "mark",
+"who": "X",
+"text": "append data, extend hash",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "use HMAC",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why is hash(secret + message) a bad way to authenticate a message?",
+"say": "Why is hash(secret + message) a bad way to authenticate a message?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A homemade MAC",
+"say": "Some developers authenticate messages by hashing a secret key followed by the message.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "How SHA-256 works inside",
+"say": "Hashes like SHA 256 and SHA 1 process data in blocks, and the output is the internal state after the last block.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Continue from there",
+"say": "An attacker who sees the hash can continue hashing from that state, appending their own data, without knowing the secret.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "A valid forgery",
+"say": "They produce a valid looking tag for the original message plus extra data, like admin equals true.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Real bugs",
+"say": "This affected real APIs that used this pattern.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The fix",
+"say": "Use HMAC, which is designed to prevent this, or SHA 3, which isn't vulnerable.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a length extension attack.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A homemade MAC. How SHA-256 works inside. Continue from there. A valid forgery. Real bugs.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A length-extension attack (use HMAC)",
+"say": "A length-extension attack (use HMAC)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Is SHA-3 vulnerable to length extension?",
+"say": "Comment your answer! Is SHA-3 vulnerable to length extension?",
+"step": 2
+}
+],
+"answer": "A length-extension attack (use HMAC)",
+"words": 126,
+"yt": {
+"title": "Why is hash(secret + message) a bad way to authenticate a message? #shorts",
+"description": "Why is hash(secret + message) a bad way to authenticate a message?\n\n• A homemade MAC\n• How SHA-256 works inside\n• Continue from there\n• A valid forgery\n• Real bugs\n• The fix\n• The name\n\nAnswer: A length-extension attack (use HMAC)\n\nIs SHA-3 vulnerable to length extension?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"length extension",
+"hmac",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_deepfake",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -57691,6 +59825,156 @@
 "ot security",
 "scada",
 "ics",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "ph_shredding_devices",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.874,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Old drives",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"W": {
+"label": "Wipe / destroy",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"R": {
+"label": "Recycler",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "W",
+"msg": "certified wipe or shred"
+}
+],
+[
+{
+"a": "mark",
+"who": "W",
+"text": "certificate of destruction",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "W",
+"to": "R",
+"msg": "safe to recycle",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How should a company dispose of old hard drives and phones?",
+"say": "How should a company dispose of old hard drives and phones?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Data survives",
+"say": "Old drives, phones and printers can still hold data after deleting files or formatting.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Wipe",
+"say": "Use certified wiping tools, or the drive's secure erase function, and verify it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Encrypted devices",
+"say": "For encrypted devices, destroying the encryption key makes data unreadable.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Destroy",
+"say": "For highly sensitive data, physically shred or degauss drives.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Certificates",
+"say": "Disposal companies provide certificates of destruction for audits.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Track every device",
+"say": "Keep a register of every device, so none quietly goes missing on the way to recycling.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Standards",
+"say": "Guidelines like NIST 800 88 describe clear, purge and destroy methods for each type of media.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "SSDs need care",
+"say": "Solid state drives need their built in secure erase, because simple overwriting may miss hidden areas.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Printers and copiers",
+"say": "Office printers and copiers often have hard drives too.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Secure media sanitisation",
+"say": "Secure media sanitisation",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Do office printers store data?",
+"say": "Comment your answer! Do office printers store data?",
+"step": 2
+}
+],
+"answer": "Secure media sanitisation",
+"words": 85,
+"yt": {
+"title": "How should a company dispose of old hard drives and phones? #shorts",
+"description": "How should a company dispose of old hard drives and phones?\n\n• Data survives\n• Wipe\n• Encrypted devices\n• Destroy\n• Certificates\n• Printers and copiers\n\nAnswer: Secure media sanitisation\n\nDo office printers store data?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"data destruction",
+"media sanitization",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -61576,6 +63860,150 @@
 }
 },
 {
+"id": "cr_x509_fields",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"C": {
+"label": "Certificate",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"B": {
+"label": "Browser",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Website",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "C",
+"text": "subject, SAN: names",
+"c": "violet"
+}
+],
+[
+{
+"a": "mark",
+"who": "C",
+"text": "public key, issuer, validity",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "C",
+"msg": "check signature + name + dates",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What's actually inside a website's certificate?",
+"say": "What's actually inside a website's certificate?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A signed document",
+"say": "A certificate is a small signed data structure, in the X dot 509 format.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Who it's for",
+"say": "The subject and subject alternative names list the domains it covers, like example dot com and www dot example dot com.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "The key",
+"say": "It contains the site's public key.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Who vouches",
+"say": "The issuer field names the certificate authority that signed it, and the signature proves it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "When",
+"say": "Not before and not after dates set its validity.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Usage limits",
+"say": "Extensions say what it may be used for, like server authentication.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Browser checks",
+"say": "Browsers check the signature chain, the name, the dates and revocation before trusting it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A signed document. Who it's for. The key. Who vouches. When.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "X.509: names, key, issuer, validity, signature",
+"say": "X.509: names, key, issuer, validity, signature",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which field lists all covered domains?",
+"say": "Comment your answer! Which field lists all covered domains?",
+"step": 2
+}
+],
+"answer": "X.509: names, key, issuer, validity, signature",
+"words": 111,
+"yt": {
+"title": "What's actually inside a website's certificate? #shorts",
+"description": "What's actually inside a website's certificate?\n\n• A signed document\n• Who it's for\n• The key\n• Who vouches\n• When\n• Usage limits\n• Browser checks\n\nAnswer: X.509: names, key, issuer, validity, signature\n\nWhich field lists all covered domains?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"x509",
+"certificate",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_virus",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -65315,6 +67743,149 @@
 }
 },
 {
+"id": "pv_digital_footprint",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Search",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"R": {
+"label": "Results",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "S",
+"msg": "your name + city"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "R",
+"msg": "profiles, photos, old posts, phone"
+}
+],
+[
+{
+"a": "mark",
+"who": "Y",
+"text": "clean up, lock down",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Search your own name. What does the internet already know about you?",
+"say": "Search your own name. What does the internet already know about you?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Everything adds up",
+"say": "Your digital footprint is everything about you online: posts, photos, comments, accounts, and what others post about you.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Search yourself",
+"say": "Search your name, usernames, email and phone number, and look at images too.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Surprises",
+"say": "Old profiles, tagged photos and data broker listings often appear.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Clean up",
+"say": "Delete old accounts, remove or hide old posts, and ask friends to untag you.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lock down",
+"say": "Set profiles to private, and remove phone numbers and birthdays from public view.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Alerts",
+"say": "Set up alerts for your name, so you notice when something new about you appears online.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Why it matters",
+"say": "Employers, scammers and stalkers can all search the same way.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Everything adds up. Search yourself. Surprises. Clean up. Lock down.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Your digital footprint",
+"say": "Your digital footprint",
+"step": 2
+},
+{
+"role": "cta",
+"show": "When did you last search your own name?",
+"say": "Comment your answer! When did you last search your own name?",
+"step": 2
+}
+],
+"answer": "Your digital footprint",
+"words": 104,
+"yt": {
+"title": "Search your own name. What does the internet already know about you? #shorts",
+"description": "Search your own name. What does the internet already know about you?\n\n• Everything adds up\n• Search yourself\n• Surprises\n• Clean up\n• Lock down\n• Why it matters\n\nAnswer: Your digital footprint\n\nWhen did you last search your own name?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"digital footprint",
+"privacy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_worm",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -67909,6 +70480,155 @@
 "trojan",
 "malware",
 "rat",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cr_code_signing",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.856,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Developer",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"F": {
+"label": "Installer",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"U": {
+"label": "Your PC",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "key",
+"who": "D",
+"c": "red",
+"label": "code-signing key"
+},
+{
+"a": "send",
+"from": "D",
+"to": "F",
+"msg": "sign"
+}
+],
+[
+{
+"a": "send",
+"from": "F",
+"to": "U",
+"msg": "verify signature + certificate",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "U",
+"text": "unsigned → warning",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Windows says 'Verified publisher: Microsoft' before installing. What's being verified?",
+"say": "Windows says 'Verified publisher: Microsoft' before installing. What's being verified?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Signed software",
+"say": "Software publishers sign their programs with a private key, backed by a code signing certificate from a trusted authority.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Two checks",
+"say": "Before running, your system verifies the signature: the file hasn't changed since signing, and the certificate is valid and belongs to the named publisher.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Unsigned files",
+"say": "Unsigned or invalid files trigger warnings, like unknown publisher.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Stolen keys",
+"say": "Attackers who steal a company's signing key can sign malware, so keys are kept in hardware modules.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Timestamps",
+"say": "Signatures are timestamped, so software stays valid after the certificate expires.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Drivers",
+"say": "Windows requires kernel drivers to be signed, which blocks a lot of rootkits.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is code signing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Signed software. Two checks. Unsigned files. Stolen keys. Timestamps.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Code signing",
+"say": "Code signing",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What happens if a signing key is stolen?",
+"say": "Comment your answer! What happens if a signing key is stolen?",
+"step": 2
+}
+],
+"answer": "Code signing",
+"words": 107,
+"yt": {
+"title": "Windows says 'Verified publisher: Microsoft' before installing. What's being verified? #shorts",
+"description": "Windows says 'Verified publisher: Microsoft' before installing. What's being verified?\n\n• Signed software\n• Two checks\n• Unsigned files\n• Stolen keys\n• Timestamps\n• The name\n\nAnswer: Code signing\n\nWhat happens if a signing key is stolen?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"code signing",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -72376,6 +75096,143 @@
 }
 },
 {
+"id": "pv_children_safety",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"C": {
+"label": "Child's phone",
+"icon": "phone",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Parent controls",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"X": {
+"label": "Stranger",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "P",
+"text": "age limits, app approval, screen time",
+"c": "green"
+}
+],
+[
+{
+"a": "block",
+"from": "X",
+"at": "C",
+"msg": "unknown contacts / DMs"
+}
+],
+[
+{
+"a": "mark",
+"who": "C",
+"text": "talk openly about risks",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What online safety settings should a child's phone have?",
+"say": "What online safety settings should a child's phone have?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Built-in controls",
+"say": "Android and iPhone include family controls: approving app downloads, content filters, and screen time limits.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Privacy settings",
+"say": "Set social and gaming apps to private, limit who can message or add them, and turn off location sharing with strangers.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Strangers",
+"say": "Warn about people who ask for photos, secrecy, or to move to another app.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Talk, don't just block",
+"say": "Children should know they can tell you about anything uncomfortable without being punished.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Report",
+"say": "Use in app report tools, and in India, the cybercrime portal has a section for crimes against children.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The point",
+"say": "Controls plus conversation.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Built-in controls. Privacy settings. Strangers. Talk, don't just block. Report.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Parental controls + open conversation",
+"say": "Parental controls + open conversation",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which app does your child use most?",
+"say": "Comment your answer! Which app does your child use most?",
+"step": 2
+}
+],
+"answer": "Parental controls + open conversation",
+"words": 108,
+"yt": {
+"title": "What online safety settings should a child's phone have? #shorts",
+"description": "What online safety settings should a child's phone have?\n\n• Built-in controls\n• Privacy settings\n• Strangers\n• Talk, don't just block\n• Report\n• The point\n\nAnswer: Parental controls + open conversation\n\nWhich app does your child use most?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"child safety",
+"parental controls",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_cia_4",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -75045,6 +77902,150 @@
 "tags": [
 "osi model",
 "network attacks",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cr_key_rotation",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"K": {
+"label": "Old key",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"N": {
+"label": "New key",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+},
+"D": {
+"label": "Data",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "K",
+"text": "used for 1 year",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "N",
+"to": "D",
+"msg": "new data uses new key",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "K",
+"text": "retired, then destroyed",
+"c": "grey"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do security teams change encryption keys regularly, even if nothing leaked?",
+"say": "Why do security teams change encryption keys regularly, even if nothing leaked?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Keys age",
+"say": "The more data a key protects, and the longer it's used, the more damage if it leaks.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Rotation",
+"say": "Rotation means regularly creating a new key, and using it for new data.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Limits exposure",
+"say": "If an old key leaks, only data from its period is at risk.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Undetected leaks",
+"say": "It also cuts off attackers who stole a key without anyone noticing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Re-encrypting",
+"say": "Old data can be re encrypted with the new key, or old keys kept only for decryption.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Automated",
+"say": "Key management services rotate keys automatically on a schedule.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is key rotation.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Keys age. Rotation. Limits exposure. Undetected leaks. Re-encrypting.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Key rotation",
+"say": "Key rotation",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's the risk of a key used for 10 years?",
+"say": "Comment your answer! What's the risk of a key used for 10 years?",
+"step": 2
+}
+],
+"answer": "Key rotation",
+"words": 112,
+"yt": {
+"title": "Why do security teams change encryption keys regularly, even if nothing leaked? #shorts",
+"description": "Why do security teams change encryption keys regularly, even if nothing leaked?\n\n• Keys age\n• Rotation\n• Limits exposure\n• Undetected leaks\n• Re-encrypting\n• Automated\n• The name\n\nAnswer: Key rotation\n\nWhat's the risk of a key used for 10 years?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"key rotation",
+"key management",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -79914,6 +82915,137 @@
 }
 },
 {
+"id": "pv_social_post_risks",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "Your post",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"X": {
+"label": "Stranger",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "X",
+"msg": "photo: name + booking code + barcode",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "X",
+"text": "manage booking, change seat, cancel",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "Y",
+"text": "never post codes/IDs",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "You posted your boarding pass online. What could someone do with it?",
+"say": "You posted your boarding pass online. What could someone do with it?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Barcodes hold data",
+"say": "A boarding pass barcode can contain your name, booking reference and frequent flyer number.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Booking access",
+"say": "With the name and booking code, someone can log into the airline's manage booking page.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Changes",
+"say": "They might change seats, cancel flights, or see your phone and email.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Other risky posts",
+"say": "The same goes for tickets, ID cards, cheques, keys, and photos showing your house number.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Live location",
+"say": "Posting where you are right now tells people where you aren't: home.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The rule",
+"say": "Crop or blur codes, numbers and IDs, and post holidays after you return.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Barcodes hold data. Booking access. Changes. Other risky posts. Live location.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Oversharing: boarding passes and IDs",
+"say": "Oversharing: boarding passes and IDs",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What should you blur before posting a ticket?",
+"say": "Comment your answer! What should you blur before posting a ticket?",
+"step": 2
+}
+],
+"answer": "Oversharing: boarding passes and IDs",
+"words": 109,
+"yt": {
+"title": "You posted your boarding pass online. What could someone do with it? #shorts",
+"description": "You posted your boarding pass online. What could someone do with it?\n\n• Barcodes hold data\n• Booking access\n• Changes\n• Other risky posts\n• Live location\n• The rule\n\nAnswer: Oversharing: boarding passes and IDs\n\nWhat should you blur before posting a ticket?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"oversharing",
+"privacy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_zero_day",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -81011,6 +84143,149 @@
 "description": "Your phone suddenly shows 'No SIM'. Then your bank OTPs stop. What happened?\n\n• Your number is your key\n• The attacker calls\n• Social engineering\n• No SIM\n• OTPs go to them\n• SIM swap\n• Defences\n\nAnswer: A SIM swap attack\n\nWhat should you do the moment 'No SIM' appears?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
 "tags": [
 "sim swap",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cr_kdf",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.895,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Shared secret",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"E": {
+"label": "Encryption key",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"M": {
+"label": "MAC key",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "E",
+"msg": "HKDF(secret, 'enc')"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "M",
+"msg": "HKDF(secret, 'mac')"
+}
+],
+[
+{
+"a": "mark",
+"who": "S",
+"text": "independent keys",
+"c": "violet"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "One shared secret, but you need separate keys for encryption and authentication. How?",
+"say": "One shared secret, but you need separate keys for encryption and authentication. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "One secret, many uses",
+"say": "After a key exchange, both sides share one secret. But using the same key for everything is risky.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Derive keys",
+"say": "A key derivation function turns one secret into several independent keys, using labels like encryption and authentication.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "HKDF",
+"say": "HKDF, based on HMAC, is widely used in TLS 1.3, Signal and WireGuard.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Passwords are different",
+"say": "For passwords, slow derivation functions like PBKDF2, scrypt and Argon2 are used, to resist guessing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Independence",
+"say": "Knowing one derived key reveals nothing about the others.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Salt and context",
+"say": "A KDF can also take a salt and context information, so keys for different sessions and purposes never collide.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a key derivation function, KDF.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. One secret, many uses. Derive keys. HKDF. Passwords are different. Independence.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Key derivation functions (HKDF)",
+"say": "Key derivation functions (HKDF)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which KDFs are designed for passwords?",
+"say": "Comment your answer! Which KDFs are designed for passwords?",
+"step": 2
+}
+],
+"answer": "Key derivation functions (HKDF)",
+"words": 105,
+"yt": {
+"title": "One shared secret, but you need separate keys for encryption and authentication. How? #shorts",
+"description": "One shared secret, but you need separate keys for encryption and authentication. How?\n\n• One secret, many uses\n• Derive keys\n• HKDF\n• Passwords are different\n• Independence\n• The name\n\nAnswer: Key derivation functions (HKDF)\n\nWhich KDFs are designed for passwords?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"kdf",
+"hkdf",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -82188,8 +85463,8 @@
 "from": "C",
 "to": "Y",
 "msg": "Enc(8) → you decrypt 8",
-"back": true,
-"lock": true
+"lock": true,
+"back": true
 }
 ]
 ]
@@ -88821,6 +92096,292 @@
 "tags": [
 "honeynet",
 "threat research",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "se_insurance_policy_call",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.894,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Scammer",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"V": {
+"label": "You",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "say",
+"who": "X",
+"text": "policy bonus ₹2.5 lakh ready"
+}
+],
+[
+{
+"a": "say",
+"who": "X",
+"text": "pay GST/processing first"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "insurers never ask fees by phone",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "'Your LIC policy bonus is ready, pay processing fee to release it.' Real?",
+"say": "'Your LIC policy bonus is ready, pay processing fee to release it.' Real?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Using real names",
+"say": "Scammers pose as officials from insurance companies or regulators, sometimes knowing your real policy details from leaks.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Good news",
+"say": "They say a bonus, refund or maturity amount is waiting.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "A fee first",
+"say": "To release it, you must pay a processing fee, tax or agent charge.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Repeated",
+"say": "After the first payment, new fees appear.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Check",
+"say": "Real insurers pay into your registered bank account, without fees. Call the official number or visit a branch.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Report the number",
+"say": "Report such calls to the insurer and on the government's Sanchar Saathi Chakshu facility, which tracks fraud numbers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Regulators don't call",
+"say": "Insurance regulators never call individuals to collect fees.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is an advance fee insurance scam.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Using real names. Good news. A fee first. Repeated. Check.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Advance-fee insurance scam",
+"say": "Advance-fee insurance scam",
+"step": 2
+},
+{
+"role": "cta",
+"show": "How do real insurers pay maturity amounts?",
+"say": "Comment your answer! How do real insurers pay maturity amounts?",
+"step": 2
+}
+],
+"answer": "Advance-fee insurance scam",
+"words": 98,
+"yt": {
+"title": "'Your LIC policy bonus is ready, pay processing fee to release it.' Real? #shorts",
+"description": "'Your LIC policy bonus is ready, pay processing fee to release it.' Real?\n\n• Using real names\n• Good news\n• A fee first\n• Repeated\n• Check\n• The name\n\nAnswer: Advance-fee insurance scam\n\nHow do real insurers pay maturity amounts?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"insurance scam",
+"advance fee",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "cr_trusted_timestamp",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Document",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"T": {
+"label": "Timestamp authority",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"C": {
+"label": "Court",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "T",
+"msg": "hash of document"
+}
+],
+[
+{
+"a": "send",
+"from": "T",
+"to": "D",
+"msg": "signed: hash + time",
+"back": true,
+"c": "violet"
+}
+],
+[
+{
+"a": "send",
+"from": "D",
+"to": "C",
+"msg": "proof of existence",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How can you prove a document existed on a certain date, and wasn't changed since?",
+"say": "How can you prove a document existed on a certain date, and wasn't changed since?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Proving when",
+"say": "Sometimes you need to prove a contract, invention or code existed at a particular time.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Send a hash",
+"say": "You send the document's hash to a trusted timestamping authority. The document itself stays private.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Signed time",
+"say": "The authority signs the hash together with the current time.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Verify later",
+"say": "Later, anyone can hash the document, and check the signed timestamp matches.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Code signing",
+"say": "Software signatures use timestamps so they stay valid after certificates expire.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Blockchains",
+"say": "Publishing a hash in a blockchain is another way to prove existence.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is trusted timestamping.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Proving when. Send a hash. Signed time. Verify later. Code signing.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Trusted timestamping",
+"say": "Trusted timestamping",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why send only the hash?",
+"say": "Comment your answer! Why send only the hash?",
+"step": 2
+}
+],
+"answer": "Trusted timestamping",
+"words": 104,
+"yt": {
+"title": "How can you prove a document existed on a certain date, and wasn't changed since? #shorts",
+"description": "How can you prove a document existed on a certain date, and wasn't changed since?\n\n• Proving when\n• Send a hash\n• Signed time\n• Verify later\n• Code signing\n• Blockchains\n• The name\n\nAnswer: Trusted timestamping\n\nWhy send only the hash?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"timestamping",
+"digital signature",
 "cybersecurity",
 "network security",
 "cryptography",

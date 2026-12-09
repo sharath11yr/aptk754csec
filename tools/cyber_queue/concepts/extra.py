@@ -87,4 +87,12 @@ EXTRA = {
  "nd_asset_inventory": [(2, "Software too", "Knowing which software versions run where lets you answer instantly: are we affected by today's new vulnerability?")],
  "nd_mfa_everywhere": [(2, "Service accounts", "Accounts that can't use MFA, like old service accounts, should get long random passwords and restricted access.")],
  "nd_patch_tuesday": [(2, "Exploit Wednesday", "Some joke about exploit Wednesday, because attackers move so quickly after the release."), (2, "Other vendors", "Browsers and phones update even more often, usually automatically, which is why restarting when asked matters.")],
+ "se_charity_disaster": [(2, "Fake disaster apps", "Fake relief apps and social media pages also appear, collecting donations and personal data."), (2, "Verify first", "If a friend forwards an appeal, check the charity's official website before paying, rather than using the forwarded link.")],
+ "ph_clean_desk": [(2, "Whiteboards", "Meeting room whiteboards and printers left with documents are other common leaks in offices.")],
+ "ph_shredding_devices": [(2, "Track every device", "Keep a register of every device, so none quietly goes missing on the way to recycling."), (2, "Standards", "Guidelines like NIST 800 88 describe clear, purge and destroy methods for each type of media."), (2, "SSDs need care", "Solid state drives need their built in secure erase, because simple overwriting may miss hidden areas.")],
+ "pv_digital_footprint": [(2, "Alerts", "Set up alerts for your name, so you notice when something new about you appears online.")],
+ "se_insurance_policy_call": [(2, "Report the number", "Report such calls to the insurer and on the government's Sanchar Saathi Chakshu facility, which tracks fraud numbers."), (2, "Regulators don't call", "Insurance regulators never call individuals to collect fees.")],
+ "cl_rail_fence": [(3, "Decrypting", "To decrypt, rebuild the zigzag pattern for the message length, fill each rail with its letters, then read along the zigzag.")],
+ "cr_code_signing": [(2, "Drivers", "Windows requires kernel drivers to be signed, which blocks a lot of rootkits.")],
+ "cr_kdf": [(2, "Salt and context", "A KDF can also take a salt and context information, so keys for different sessions and purposes never collide.")],
 }
