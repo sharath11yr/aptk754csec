@@ -1,0 +1,78 @@
+name: Cyber Shorts - render the whole queue
+
+# Renders EVERY script in state/cyber_feed_queue.json (the whole queue) as a vertical Short and stores each MP4 as an
+# asset of the GitHub release "cyber-shorts" (named <id>.mp4). Nothing is uploaded to YouTube here:
+# cyber_feed.yml takes 2 a day from this ready queue. Re-running skips Shorts that are already rendered.
+on:
+  workflow_dispatch:
+    inputs:
+      batches: {description: "Parallel render jobs", default: "40"}
+      force: {description: "yes = re-render and overwrite Shorts already in the release", default: "no"}
+      only: {description: "comma-separated ids to render (blank = whole queue)", default: ""}
+
+permissions: {contents: write}
+env:
+  TAG: cyber-shorts
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs: {batches: "${{ steps.b.outputs.b }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release that holds the rendered queue
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release view $TAG -R ${{ github.repository }} >/dev/null 2>&1 || gh release create $TAG -R ${{ github.repository }} --target ${{ github.sha }} --title "Cyber Shorts (rendered queue)" --notes "Rendered vertical Shorts, one MP4 per script id. cyber_feed.yml uploads 2 a day from here."
+      - id: b
+        env: {ONLY: "${{ inputs.only }}"}
+        run: echo "b=$(python3 -m pipeline.cyber_feed batches ${{ inputs.batches || '40' }})" >> $GITHUB_OUTPUT
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {ids: "${{ fromJson(needs.prep.outputs.batches) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        working-directory: studio/shorts
+        run: |
+          npm ci || npm install
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile
+      - name: Render this batch and add each MP4 to the release
+        env: {GH_TOKEN: "${{ github.token }}", IDS: "${{ matrix.ids }}"}
+        run: |
+          have=$(gh release view $TAG -R ${{ github.repository }} --json assets -q '.assets[].name')
+          [ "${{ inputs.force }}" = "yes" ] && have=""
+          ROOT=$PWD; fail=0
+          for id in ${IDS//,/ }; do
+            f=$(echo "$id" | tr -c 'A-Za-z0-9_\n-' '_').mp4
+            echo "$have" | grep -qx "$f" && { echo "already rendered: $id"; continue; }
+            python -m pipeline.cyber_feed make "$id" ep.json
+            ( cd studio/shorts && rm -rf public/audio && python voice_short.py "$ROOT/ep.json" public props.json \
+              && npx remotion render src/index.ts CyberShort "$ROOT/$f" --props=props.json --concurrency=4 --crf=18 --log=error ) || { echo "::error::render failed: $id"; fail=1; continue; }
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            python -c "import sys; sys.exit(0 if float('$d') <= 60 else 1)" || { echo "::error::$id is $d s (> 60)"; fail=1; continue; }
+            for i in 1 2 3; do gh release upload $TAG "$f" -R ${{ github.repository }} --clobber && break; sleep $((i*10)); done
+            echo "rendered $id ($d s)"; rm -f "$f"
+          done
+          exit $fail
+
+  report:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          n=$(gh release view $TAG -R ${{ github.repository }} --json assets -q '.assets | length')
+          echo "Rendered Shorts in the queue: $n of $(python3 -c 'import json;print(len(json.load(open("state/cyber_feed_queue.json"))))')" | tee -a $GITHUB_STEP_SUMMARY

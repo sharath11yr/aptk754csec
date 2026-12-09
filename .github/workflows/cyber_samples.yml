@@ -1,0 +1,49 @@
+name: Cyber Shorts - private samples for review
+
+# Renders a few varied Shorts from state/cyber_feed_queue.json and uploads them PRIVATE, so the owner
+# can approve the look before the daily feed is switched on. Samples stay in the queue: the real feed
+# still publishes them later as public videos.
+on:
+  workflow_dispatch:
+    inputs:
+      count: {description: "How many samples", default: "5"}
+      ids: {description: "comma-separated ids (blank = a varied pick)", default: ""}
+
+concurrency: {group: cyber-feed, cancel-in-progress: false}
+permissions: {contents: write}
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile python-dotenv google-api-python-client google-auth httpx
+          cd studio/shorts && (npm ci || npm install)
+      - name: Render and upload private samples
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          ROOT=$PWD
+          ids="${{ inputs.ids }}"; [ -z "$ids" ] && ids=$(python3 -m pipeline.cyber_feed sample ${{ inputs.count || '5' }} | jq -r 'join(",")')
+          for id in ${ids//,/ }; do
+            f=$(echo "$id" | tr -c 'A-Za-z0-9_\n-' '_').mp4
+            python3 -m pipeline.cyber_feed make "$id" ep.json
+            ( cd studio/shorts && rm -rf public/audio && python voice_short.py "$ROOT/ep.json" public props.json \
+              && npx remotion render src/index.ts CyberShort "$ROOT/$f" --props=props.json --concurrency=4 --crf=18 --log=error ) || { echo "::error::render failed: $id"; continue; }
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "$id: $d s"
+            python3 -c "import sys; sys.exit(0 if float('$d') <= 60 else 1)" || { echo "::error::$id is $d s (> 60), not uploaded"; continue; }
+            python3 -m pipeline.cyber_feed upload "$id" ep.json "$f" --private | tee -a $GITHUB_STEP_SUMMARY
+          done
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/cyber_feed.json && git commit -qm "Cyber Shorts: private samples [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done

@@ -45,3 +45,17 @@ When every word has been used, the robot starts the list again with new stories.
 When a viewer comments that something is wrong (wrong diagram, wrong fact, missing steps), add
 one line to `state/viewer_feedback.json` (or ask Claude to). Every new script is written and
 fact-checked against these lessons, so the same mistake is not repeated.
+
+## Cybersecurity Shorts feed (2 a day, separate from the daily video)
+- Scripts: `state/cyber_feed_queue.json` (built by `python -m tools.cyber_queue.build`; every RSA,
+  Diffie-Hellman and modular-arithmetic number is computed and checked by code). Posted items:
+  `state/cyber_feed.json`, so nothing repeats.
+- Look: `studio/shorts` (Remotion + Kokoro voice, 9:16). Scenes are in `CYBER_SCENES` in
+  `studio/shorts/src/cybershort.tsx` (story, stack, inject, hash, math, layers, table, triad).
+- **Private samples:** Actions → *Cyber Shorts - private samples for review* → Run workflow.
+- **Switch the feed on** (after the samples are approved):
+  1. Actions → *Cyber Shorts - render the whole queue* → Run workflow (fills the release `cyber-shorts`).
+  2. In `.github/workflows/cyber_feed.yml`, remove the `#` in front of the two `schedule` lines.
+  3. Settings → Secrets and variables → Actions → Variables → add `CYBER_FEED` = `on`. This also stops the
+     YouTube Short of the daily video, so the number of uploads a day (YouTube quota) does not go up.
+- Publish times: 10:00 and 19:00 IST (`CYBER_SHORT_TIMES` in `cyber_feed.yml`).

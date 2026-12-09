@@ -1,0 +1,46 @@
+name: Cyber Shorts feed (2 a day from the rendered queue)
+
+# Every night: takes the next 2 Shorts (queue order, state/cyber_feed_queue.json) that are already rendered
+# in the release "cyber-shorts" (made by cyber_render_all.yml) and uploads them PUBLIC, scheduled at
+# CYBER_SHORT_TIMES (IST), with title, description, #shorts and tags. state/cyber_feed.json records every
+# upload, so nothing repeats. one Short per queue item, about a year. To pause: put a # in front of the schedule lines.
+on:
+  # schedule:            # OFF until the owner approves the private samples
+  #   - cron: "47 17 * * *"    # 23:17 IST: uploads the next 2, scheduled for 10:00 and 19:00 IST next day
+  workflow_dispatch:
+    inputs:
+      count: {description: "How many to upload", default: "2"}
+
+concurrency: {group: cyber-feed, cancel-in-progress: false}
+permissions: {contents: write}
+env: {CYBER_SHORT_TIMES: "10:00,19:00", TAG: cyber-shorts}
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Upload the next Shorts (public, scheduled)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q python-dotenv google-api-python-client google-auth httpx
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          have=$(gh release view $TAG -R ${{ github.repository }} --json assets -q '.assets[].name')
+          n=0; want=${{ inputs.count || '2' }}
+          for id in $(python3 -m pipeline.cyber_feed next 1000 | jq -r '.[]'); do
+            [ $n -ge $want ] && break
+            f=$(echo "$id" | tr -c 'A-Za-z0-9_\n-' '_').mp4
+            echo "$have" | grep -qx "$f" || { echo "::warning::not rendered yet, skipped for now: $id"; continue; }
+            gh release download $TAG -R ${{ github.repository }} -p "$f" --clobber
+            python -m pipeline.cyber_feed make "$id" ep.json
+            python -m pipeline.cyber_feed upload "$id" ep.json "$f" | tee -a $GITHUB_STEP_SUMMARY
+            n=$((n+1))
+          done
+          git add state/cyber_feed.json && git commit -qm "Cyber Shorts feed: uploaded $n [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done
