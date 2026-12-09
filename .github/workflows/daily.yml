@@ -97,9 +97,9 @@ jobs:
           VIDEO_LANGUAGE: en
           VIDEO_ENGINE: ${{ vars.VIDEO_ENGINE || 'notebooklm' }}   # Studio is being perfected on ECE first
           SEARCH_DOMAIN: cybersec
-          # YouTube Shorts now come from cyber_feed.yml. When the repo variable CYBER_FEED is "on", this
-          # workflow makes no YouTube Short, so the daily upload count (quota) stays the same.
-          SHORTS: ${{ vars.CYBER_FEED == 'on' && 'off' || 'on' }}
+          # YouTube Shorts now come from cyber_feed.yml (2 a day), so this workflow makes no YouTube
+          # Short and the daily upload count (quota) stays the same. Set to on to bring them back.
+          SHORTS: "off"
         run: |
           set -o pipefail
           python run.py ${{ inputs.force && '--force' || '' }} 2>&1 | tee run.log

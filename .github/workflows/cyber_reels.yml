@@ -15,7 +15,6 @@ env: {TAG: cyber-shorts}
 jobs:
   reels:
     runs-on: ubuntu-latest
-    if: vars.CYBER_FEED == 'on'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

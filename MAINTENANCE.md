@@ -56,6 +56,6 @@ fact-checked against these lessons, so the same mistake is not repeated.
 - **Switch the feed on** (after the samples are approved):
   1. Actions → *Cyber Shorts - render the whole queue* → Run workflow (fills the release `cyber-shorts`).
   2. The schedule in `.github/workflows/cyber_feed.yml` is on (23:17 IST). Instagram Reels: `cyber_reels.yml`.
-  3. Settings → Secrets and variables → Actions → Variables → add `CYBER_FEED` = `on`. This also stops the
-     YouTube Short of the daily video, so the number of uploads a day (YouTube quota) does not go up.
+  3. `daily.yml` has `SHORTS: "off"`, so the daily video makes no YouTube Short and the number of
+     uploads a day (YouTube quota) does not go up. Change it to "on" to bring them back.
 - Publish times: 10:00 and 19:00 IST (`CYBER_SHORT_TIMES` in `cyber_feed.yml`).
