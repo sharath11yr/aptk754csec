@@ -11,13 +11,24 @@ TARGET = 751   # 365 days x 2 a day, plus spares
 OUT = Path("state/cyber_feed_queue.json")
 
 
-WPS = 2.45   # Kokoro af_heart words per second (measured on the first rendered Shorts)
+WPS = 2.62   # Kokoro af_heart words per second at speed 1.0 (measured on rendered in-depth Shorts)
 
 
-def est(x):
-    """Estimated length in seconds: speech + the pauses voice_short.py adds."""
+def est(x, speed=None):
+    """Estimated length in seconds: speech (at the Short's voice speed) + the pauses voice_short.py adds."""
     pads = sum(1.2 if b["role"] == "hook" else 0.8 if b["role"] in ("answer", "cta") else 0.35 for b in x["beats"])
-    return sum(len(b["say"].split()) for b in x["beats"]) / WPS + pads
+    sp = speed or x.get("speed", 1.0)
+    return sum(len(b["say"].split()) for b in x["beats"]) / (WPS * sp) + pads
+
+
+def pace(x):
+    """Pick a natural voice speed (0.85-1.1) that puts the Short inside 62-86 s."""
+    t = est(x, 1.0)
+    x["speed"] = round(max(0.85, t / 64), 3) if t < 64 else round(min(1.1, t / 84), 3) if t > 84 else 1.0
+    if x["speed"] < 1.0:   # slower: recompute from speech only
+        sp = sum(len(b["say"].split()) for b in x["beats"]) / WPS; pads = t - sp
+        x["speed"] = round(max(0.85, sp / (64 - pads)), 3)
+    return x
 
 
 DEEP = {**deep1.DEEP, **deep2.DEEP, **deep3.DEEP}
@@ -29,6 +40,11 @@ for _k, _v in deep3.MORE.items():
 
 def deepen(x):
     """Replace a story's explanation beats with its in-depth narration, keeping hook, answer and CTA."""
+    from .concepts.extra import EXTRA
+    if x["id"] in EXTRA:   # concept Shorts: insert extra beats before the last explanation beat
+        b = x["beats"]; add = [{"role": "explain", "show": s, "say": t, "step": st} for st, s, t in EXTRA[x["id"]]]
+        x["beats"] = b[:-3] + add + b[-3:]
+        return x
     d = DEEP.get(x["id"])
     if not d:
         return x
@@ -48,24 +64,27 @@ def interleave(groups):
     return out
 
 
+def concept_groups():
+    import importlib, pkgutil
+    from . import concepts
+    mods = sorted(m.name for m in pkgutil.iter_modules(concepts.__path__) if m.name.startswith("c"))
+    return [importlib.import_module(f".concepts.{m}", __package__).ITEMS for m in mods]
+
+
 def main():
     n = numericals
-    groups = [stories.build(), kali.build(), net.stories(), net.subnets(), net.split(), *quizzes.groups(), n.rsa_d(), n.rsa_enc(), n.dh(), n.modinv()[:60], n.modexp(), n.phi(), n.caesar(), n.key_count(), n.keyspace(), n.entropy()]
-    groups = [[deepen(x) for x in g] for g in groups]
+    gate = [*n.rsa_d()[:2], *n.rsa_enc()[:1], *n.dh()[:2], *n.modinv()[:1], *n.modexp()[:1], *n.phi()[:1], *n.caesar()[:2],
+            *n.key_count()[:1], *n.keyspace()[:1], *n.entropy()[:1], *net.subnets()[:2], *net.split()[:2]]   # one or two of each kind, no repeats
+    q_ports, q_osi, q_cia = quizzes.groups()
+    groups = [*concept_groups(), stories.build(), kali.build(), net.stories(), gate, q_ports, q_osi, q_cia[:6]]
+    groups = [[pace(deepen(x)) for x in g] for g in groups]
     q = interleave(groups)
-    if len(q) > TARGET:   # keep every concept Short; drop surplus numericals from the end
-        extra = len(q) - TARGET; keep = []
-        for x in reversed(q):
-            if extra and x["id"].startswith(("n_", "g_")):
-                extra -= 1; continue
-            keep.append(x)
-        q = keep[::-1]
     ids = [x["id"] for x in q]; assert len(ids) == len(set(ids)), "duplicate ids"
     hooks = [x["beats"][0]["show"] for x in q]; assert len(hooks) == len(set(hooks)), "duplicate hooks"
     bad = [(x["id"], round(est(x))) for x in q if not 60 <= est(x) <= 88]
     assert not bad, f"{len(bad)} Shorts outside 60-88 s: {bad[:12]}"
     OUT.write_text(json.dumps(q, ensure_ascii=False, indent=0))
-    print(f"{len(q)} Shorts written to {OUT}")
+    print(f"{len(q)} Shorts written to {OUT}" + (f"  ({TARGET - len(q)} still to write)" if len(q) < TARGET else ""))
 
 
 if __name__ == "__main__":
