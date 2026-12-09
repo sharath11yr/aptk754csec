@@ -21,13 +21,24 @@ def est(x, speed=None):
     return sum(len(b["say"].split()) for b in x["beats"]) / (WPS * sp) + pads
 
 
+def recap(x):
+    """Short Shorts get a recap beat before the answer, built from their own step titles."""
+    ex = [b for b in x["beats"] if b["role"] == "explain" and not b["show"].lower().startswith("the name")]
+    pts = [b["show"].rstrip(".!?") for b in ex[:-1]][:5]
+    say = "Quick recap. " + ". ".join(pts) + "."
+    ia = next(i for i, b in enumerate(x["beats"]) if b["role"] == "answer")
+    x["beats"].insert(ia, {"role": "explain", "show": "Recap", "say": say, "step": x["beats"][ia - 1]["step"]})
+
+
 def pace(x):
     """Pick a natural voice speed (0.85-1.1) that puts the Short inside 62-86 s."""
+    if est(x, 0.85) < 62 and not any(b["show"] == "Recap" for b in x["beats"]):
+        recap(x)
     t = est(x, 1.0)
     x["speed"] = round(max(0.85, t / 64), 3) if t < 64 else round(min(1.1, t / 84), 3) if t > 84 else 1.0
     if x["speed"] < 1.0:   # slower: recompute from speech only
         sp = sum(len(b["say"].split()) for b in x["beats"]) / WPS; pads = t - sp
-        x["speed"] = round(max(0.85, sp / (64 - pads)), 3)
+        x["speed"] = round(max(0.82, sp / (64 - pads)), 3)
     return x
 
 

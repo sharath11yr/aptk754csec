@@ -17,7 +17,8 @@ def actors(spec):
     out = {}
     for part in spec.split("|"):
         f = [x.strip() for x in part.split(":")]
-        aid, label, icon, color, pos = (f + ["", "p", "blue", "C"])[:5]
+        aid, (icon, color, pos) = f[0], f[-3:]; label = ":".join(f[1:-3])   # labels may contain ':'
+
         x, y = POS[pos] if pos in POS else map(int, pos.split(","))
         out[aid] = {"label": label, "icon": ICON.get(icon, icon), "x": x, "y": y, "color": color}
     return out

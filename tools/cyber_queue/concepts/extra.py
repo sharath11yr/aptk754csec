@@ -29,4 +29,11 @@ EXTRA = {
  "c_security_questions": [(2, "Phone support", "Attackers also call customer support and answer the same questions to take over accounts, so many companies now add extra checks.")],
  "c_radius_tacacs": [(2, "Backup login", "Devices keep one local emergency account, in case the central server can't be reached.")],
  "c_session_timeout": [(2, "Re-confirm big actions", "For big actions like adding a payee, banks ask for a password or OTP again, even inside an active session.")],
+ "t_clamav": [(2, "Schedule it", "Admins schedule regular scans with cron, and scan uploaded files automatically before they are stored.")],
+ "t_curl_headers": [(2, "Other headers", "Also look for X Content Type Options, Referrer Policy, and cookies marked Secure and HttpOnly."), (2, "Online graders", "Free online header checkers give each site a grade, which is a quick way to track improvements.")],
+ "t_testssl": [(2, "Certificate too", "It also checks the certificate's expiry date, its chain, and whether the server supports forward secrecy."), (2, "Online option", "For public sites, the free SSL Labs test gives the same checks with a letter grade.")],
+ "t_whatweb": [(2, "Aggression levels", "whatweb has gentle and aggressive modes. The aggressive mode sends more requests, so use it only on sites you own.")],
+ "t_netdiscover": [(2, "Router list", "Compare the results with your router's list of connected devices to spot anything that doesn't match.")],
+ "t_last_logins": [(2, "Where the data lives", "The history comes from a file called wtmp. Attackers sometimes wipe it, so central logging keeps a copy elsewhere."), (2, "Alert on root", "Many teams alert on every root login, because normal admins should use their own accounts and sudo.")],
+ "t_journalctl": [(2, "Priority filter", "Minus p err shows only errors, which helps when a service keeps crashing."), (2, "Keep logs longer", "Configure the journal to keep enough history, and forward it to a central server for investigations.")],
 }
