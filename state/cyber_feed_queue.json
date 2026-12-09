@@ -3302,6 +3302,150 @@
 }
 },
 {
+"id": "sc_input_validation",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.876,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Developer",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "App",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "A",
+"msg": "age = -5 / 99999999 / <script>",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "X",
+"at": "A",
+"msg": "allow-list: 1-120 only"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "validate on the server",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why should an app check every input, even from its own form?",
+"say": "Why should an app check every input, even from its own form?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Never trust input",
+"say": "Anything coming from outside, forms, URLs, headers, files, APIs, can be controlled by an attacker.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Client checks aren't enough",
+"say": "Checks in the browser are easy to skip. Attackers send requests directly.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Validate on the server",
+"say": "The server must check type, length, format and range: an age between 1 and 120, an email that looks like an email.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Allow-lists",
+"say": "Accept only what's expected, rather than trying to block every bad character.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Not the only defence",
+"say": "Validation reduces risk, but injection is fixed by parameterised queries and output encoding too.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Reject clearly",
+"say": "Reject bad input with a clear, generic error.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The principle",
+"say": "Validate all input on the server, using allow lists.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Never trust input. Client checks aren't enough. Validate on the server. Allow-lists. Not the only defence.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Server-side input validation (allow-lists)",
+"say": "Server-side input validation (allow-lists)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why isn't JavaScript validation enough?",
+"say": "Comment your answer! Why isn't JavaScript validation enough?",
+"step": 2
+}
+],
+"answer": "Server-side input validation (allow-lists)",
+"words": 116,
+"yt": {
+"title": "Why should an app check every input, even from its own form? #shorts",
+"description": "Why should an app check every input, even from its own form?\n\n• Never trust input\n• Client checks aren't enough\n• Validate on the server\n• Allow-lists\n• Not the only defence\n• Reject clearly\n• The principle\n\nAnswer: Server-side input validation (allow-lists)\n\nWhy isn't JavaScript validation enough?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"input validation",
+"secure coding",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_tor",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -4922,6 +5066,144 @@
 "tags": [
 "des",
 "brute force",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "k_burp_proxy",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.942,
+"visual": {
+"kind": "story",
+"actors": {
+"B": {
+"label": "Browser",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Burp proxy",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"A": {
+"label": "Your test app",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "B",
+"to": "P",
+"msg": "request"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "pause, read, edit",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "A",
+"msg": "modified request (testing)",
+"c": "violet"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How do testers see and change every request their own web app sends?",
+"say": "How do testers see and change every request their own web app sends?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A proxy in the middle",
+"say": "Tools like Burp Suite and OWASP ZAP act as a proxy between your browser and the web app you're testing.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "See everything",
+"say": "Every request and response passes through it: headers, cookies, form data, API calls.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Pause and edit",
+"say": "You can pause a request, change a value, like a price or user ID, and send it on, to test how the server reacts.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Find bugs",
+"say": "This is how testers find IDOR, missing server side validation, and broken access control.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Scanners",
+"say": "They can also scan automatically for common issues, on apps you have permission to test.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "HTTPS too",
+"say": "They install their own certificate in the test browser so encrypted traffic can be inspected.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is an intercepting proxy, like Burp Suite or OWASP ZAP.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "An intercepting proxy (Burp Suite / ZAP)",
+"say": "An intercepting proxy (Burp Suite / ZAP)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why must the proxy's certificate be trusted in the browser?",
+"say": "Comment your answer! Why must the proxy's certificate be trusted in the browser?",
+"step": 2
+}
+],
+"answer": "An intercepting proxy (Burp Suite / ZAP)",
+"words": 145,
+"yt": {
+"title": "How do testers see and change every request their own web app sends? #shorts",
+"description": "How do testers see and change every request their own web app sends?\n\n• A proxy in the middle\n• See everything\n• Pause and edit\n• Find bugs\n• Scanners\n• HTTPS too\n• The name\n\nAnswer: An intercepting proxy (Burp Suite / ZAP)\n\nWhy must the proxy's certificate be trusted in the browser?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"burp suite",
+"owasp zap",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -7332,6 +7614,144 @@
 "tags": [
 "windows registry",
 "persistence",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "sc_output_encoding",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Developer",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "App",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "A",
+"msg": "name = <b onmouseover=…>",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "HTML-encode before display",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "&lt;b…&gt; shown as text",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "The same text is safe in one place and dangerous in another. Why?",
+"say": "The same text is safe in one place and dangerous in another. Why?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Context matters",
+"say": "Text from users ends up in HTML pages, JavaScript, URLs and SQL queries.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Special characters",
+"say": "Each has special characters: angle brackets in HTML, quotes in JavaScript and SQL.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Encoding",
+"say": "Output encoding converts those characters so they're shown as text, not interpreted as code. Less than becomes ampersand l t semicolon.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "The right encoder",
+"say": "Use the right encoding for each context: HTML, attribute, JavaScript, URL.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Frameworks help",
+"say": "Modern frameworks like React encode by default. Danger comes from bypasses like inner HTML.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Stops XSS",
+"say": "Correct output encoding is the main defence against cross site scripting.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Context matters. Special characters. Encoding. The right encoder. Frameworks help.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Context-aware output encoding",
+"say": "Context-aware output encoding",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which React feature bypasses encoding?",
+"say": "Comment your answer! Which React feature bypasses encoding?",
+"step": 2
+}
+],
+"answer": "Context-aware output encoding",
+"words": 107,
+"yt": {
+"title": "The same text is safe in one place and dangerous in another. Why? #shorts",
+"description": "The same text is safe in one place and dangerous in another. Why?\n\n• Context matters\n• Special characters\n• Encoding\n• The right encoder\n• Frameworks help\n• Stops XSS\n\nAnswer: Context-aware output encoding\n\nWhich React feature bypasses encoding?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"output encoding",
+"xss",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -12267,6 +12687,253 @@
 }
 },
 {
+"id": "sc_secure_defaults",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.842,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "User",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "New app",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "A",
+"text": "default: admin/admin, debug ON",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "secure default: random password, debug OFF",
+"c": "green"
+}
+],
+[
+{
+"a": "send",
+"from": "U",
+"to": "A",
+"msg": "works safely without tweaking",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why should software be secure 'out of the box'?",
+"say": "Why should software be secure 'out of the box'?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Most people never change settings",
+"say": "Users and admins rarely change defaults.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Insecure defaults",
+"say": "So default passwords, open ports, debug modes and public sharing become real world vulnerabilities.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Secure by default",
+"say": "Good software ships locked down: unique passwords, encryption on, debug off, least access.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Opt in to risk",
+"say": "Risky features should require an explicit choice, with a clear warning.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fail safe",
+"say": "If something fails, it should fail closed: deny access rather than allow it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Laws now require it",
+"say": "Some countries now legally ban selling connected devices with universal default passwords.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Hardening guides",
+"say": "Vendors should publish hardening guides, but the safest product needs none to be secure.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The principle",
+"say": "Secure defaults, and failing securely.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Most people never change settings. Insecure defaults. Secure by default. Opt in to risk. Fail safe.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Secure by default, fail securely",
+"say": "Secure by default, fail securely",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does 'fail closed' mean?",
+"say": "Comment your answer! What does 'fail closed' mean?",
+"step": 2
+}
+],
+"answer": "Secure by default, fail securely",
+"words": 84,
+"yt": {
+"title": "Why should software be secure 'out of the box'? #shorts",
+"description": "Why should software be secure 'out of the box'?\n\n• Most people never change settings\n• Insecure defaults\n• Secure by default\n• Opt in to risk\n• Fail safe\n• The principle\n\nAnswer: Secure by default, fail securely\n\nWhat does 'fail closed' mean?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"secure defaults",
+"secure design",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "k_wireshark_filters",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "term",
+"cmd": "tshark -r capture.pcap -Y 'dns.qry.name contains \"bank\" || http.request.method==\"POST\"'",
+"out": [
+"  12  192.168.1.23 → 192.168.1.1  DNS  Standard query A bank.example",
+"  48  192.168.1.23 → 203.0.113.9  HTTP POST /login"
+],
+"hl": [
+1
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Wireshark shows thousands of packets. How do you find the ones that matter?",
+"say": "Wireshark shows thousands of packets. How do you find the ones that matter?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Too much traffic",
+"say": "A few minutes of capture can contain hundreds of thousands of packets.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Display filters",
+"say": "Display filters show only matching packets, using fields like ip dot addr, tcp dot port, dns or http.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Combine conditions",
+"say": "Here: DNS lookups containing bank, or HTTP POST requests.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Findings",
+"say": "A login form posted over plain HTTP to an unknown address. That's worth investigating.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Useful filters",
+"say": "Others: tcp dot flags dot syn equals one for connection attempts, or http dot response dot code equals 404.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Follow stream",
+"say": "Follow TCP stream rebuilds a whole conversation in readable form.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "These are Wireshark display filters.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Too much traffic. Display filters. Combine conditions. Findings. Useful filters.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Wireshark display filters",
+"say": "Wireshark display filters",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which filter shows only SYN packets?",
+"say": "Comment your answer! Which filter shows only SYN packets?",
+"step": 2
+}
+],
+"answer": "Wireshark display filters",
+"words": 112,
+"yt": {
+"title": "Wireshark shows thousands of packets. How do you find the ones that matter? #shorts",
+"description": "Wireshark shows thousands of packets. How do you find the ones that matter?\n\n• Too much traffic\n• Display filters\n• Combine conditions\n• Findings\n• Useful filters\n• Follow stream\n• The name\n\nAnswer: Wireshark display filters\n\nWhich filter shows only SYN packets?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE\n\nOnly scan or test systems you own or have written permission for.",
+"tags": [
+"wireshark",
+"packet analysis",
+"kali linux",
+"linux",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_cia_0",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -16329,6 +16996,144 @@
 }
 },
 {
+"id": "sc_error_handling",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Visitor",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"A": {
+"label": "App",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "A",
+"msg": "bad input"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "X",
+"msg": "stack trace + DB connection string",
+"back": true,
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "generic error + private log",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A crash page showed the database password to the whole internet. How?",
+"say": "A crash page showed the database password to the whole internet. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Errors happen",
+"say": "Every app hits unexpected errors.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Debug pages",
+"say": "In development, frameworks show detailed error pages: code, file paths, variables, sometimes configuration.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Left on in production",
+"say": "If debug mode stays on in production, anyone can trigger an error and read those details.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Valuable to attackers",
+"say": "Paths, versions, query structure and secrets help attackers plan their next step.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Do it right",
+"say": "Show a friendly generic message with an error ID, and log full details privately.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Status codes",
+"say": "Return the right status code, like 400 or 500, without the details, so monitoring still sees the errors.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Check",
+"say": "Make sure debug is off in every production deployment.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Errors happen. Debug pages. Left on in production. Valuable to attackers. Do it right.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Verbose errors leaked secrets",
+"say": "Verbose errors leaked secrets",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What should a production error page show?",
+"say": "Comment your answer! What should a production error page show?",
+"step": 2
+}
+],
+"answer": "Verbose errors leaked secrets",
+"words": 95,
+"yt": {
+"title": "A crash page showed the database password to the whole internet. How? #shorts",
+"description": "A crash page showed the database password to the whole internet. How?\n\n• Errors happen\n• Debug pages\n• Left on in production\n• Valuable to attackers\n• Do it right\n• Check\n\nAnswer: Verbose errors leaked secrets\n\nWhat should a production error page show?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"error handling",
+"information disclosure",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_use_after_free",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -18878,6 +19683,151 @@
 }
 },
 {
+"id": "k_vm_networking",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.856,
+"visual": {
+"kind": "story",
+"actors": {
+"H": {
+"label": "Your PC",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"V": {
+"label": "Vulnerable VM",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"N": {
+"label": "Home network",
+"icon": "router",
+"x": 850,
+"y": 600,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "link",
+"from": "V",
+"to": "N",
+"label": "bridged: on home network",
+"c": "red"
+}
+],
+[
+{
+"a": "link",
+"from": "V",
+"to": "H",
+"label": "NAT: hidden behind PC",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "host-only / internal: isolated",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Your vulnerable practice VM should never touch your home network. Which network mode do you pick?",
+"say": "Your vulnerable practice VM should never touch your home network. Which network mode do you pick?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Virtual networks",
+"say": "Virtualisation software offers several network modes for each virtual machine.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Bridged",
+"say": "Bridged puts the VM directly on your home network, like another physical device. Others on the network can reach it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "NAT",
+"say": "NAT hides the VM behind your computer, sharing its internet connection.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Host-only and internal",
+"say": "Host only and internal networks connect VMs only to each other, and your host, with no internet.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "For vulnerable machines",
+"say": "Vulnerable practice machines belong on host only or internal networks, so they can't be attacked from outside, or spread malware.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Snapshots",
+"say": "Take snapshots before experiments, and restore when done.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "Host only or internal network.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Virtual networks. Bridged. NAT. Host-only and internal. For vulnerable machines.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Host-only / internal network",
+"say": "Host-only / internal network",
+"step": 2
+},
+{
+"role": "cta",
+"show": "When is bridged mode risky?",
+"say": "Comment your answer! When is bridged mode risky?",
+"step": 2
+}
+],
+"answer": "Host-only / internal network",
+"words": 119,
+"yt": {
+"title": "Your vulnerable practice VM should never touch your home network. Which network mode do... #shorts",
+"description": "Your vulnerable practice VM should never touch your home network. Which network mode do you pick?\n\n• Virtual networks\n• Bridged\n• NAT\n• Host-only and internal\n• For vulnerable machines\n• Snapshots\n• The answer\n\nAnswer: Host-only / internal network\n\nWhen is bridged mode risky?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"virtualbox",
+"home lab",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_phishing",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -20354,6 +21304,149 @@
 "tags": [
 "rdp",
 "ransomware",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "sc_secrets_management",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.869,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "App",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"V": {
+"label": "Secrets vault",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"G": {
+"label": "Git repo",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "block",
+"from": "A",
+"at": "G",
+"msg": "not in code!"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "V",
+"msg": "fetch at runtime (with identity)",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "rotated, audited",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Where should an app keep its passwords and API keys?",
+"say": "Where should an app keep its passwords and API keys?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Secrets everywhere",
+"say": "Apps need database passwords, API keys and certificates.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Not in code",
+"say": "Putting them in source code means everyone with access to the code, and its whole history, has them.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Not in plain config files",
+"say": "Plain text config files on servers can leak through backups or misconfigured web folders.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "A vault",
+"say": "Use a secrets manager. The app proves its identity and fetches secrets at runtime.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Rotation",
+"say": "Secrets can be rotated automatically, and every access is logged.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Least privilege for secrets",
+"say": "Each app should only be able to read its own secrets, nothing else in the vault.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Scanning",
+"say": "Secret scanning in code repositories catches mistakes before they spread.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Secrets everywhere. Not in code. Not in plain config files. A vault. Rotation.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A secrets manager (never in code)",
+"say": "A secrets manager (never in code)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What should you do if a secret is committed?",
+"say": "Comment your answer! What should you do if a secret is committed?",
+"step": 2
+}
+],
+"answer": "A secrets manager (never in code)",
+"words": 102,
+"yt": {
+"title": "Where should an app keep its passwords and API keys? #shorts",
+"description": "Where should an app keep its passwords and API keys?\n\n• Secrets everywhere\n• Not in code\n• Not in plain config files\n• A vault\n• Rotation\n• Scanning\n\nAnswer: A secrets manager (never in code)\n\nWhat should you do if a secret is committed?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"secrets management",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -25576,6 +26669,285 @@
 }
 },
 {
+"id": "sc_crypto_dont_roll",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.85,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Developer",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"C": {
+"label": "Homemade cipher",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"X": {
+"label": "Cryptanalyst",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "C",
+"msg": "clever XOR scheme"
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "C",
+"msg": "breaks it in an afternoon",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "use vetted libraries (AES-GCM)",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A developer invented their own encryption algorithm. Why is that a bad idea?",
+"say": "A developer invented their own encryption algorithm. Why is that a bad idea?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Hard to get right",
+"say": "Designing encryption that resists experts takes years of public analysis.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Looks secure, isn't",
+"say": "A homemade cipher usually looks scrambled, but falls quickly to known techniques.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Even using good algorithms",
+"say": "Even AES can be used wrongly: ECB mode, reused nonces, no integrity check, weak keys.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Use vetted libraries",
+"say": "Use well reviewed libraries with high level functions, like authenticated encryption with AES GCM or ChaCha20 Poly1305.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Kerckhoffs again",
+"say": "Real security comes from the key, not from keeping the design secret.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "History",
+"say": "Many famous breaks, from old DVD protection to some smart locks, came from custom or misused cryptography.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The rule",
+"say": "Don't roll your own crypto.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Hard to get right. Looks secure, isn't. Even using good algorithms. Use vetted libraries. Kerckhoffs again.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Don't roll your own crypto",
+"say": "Don't roll your own crypto",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's authenticated encryption?",
+"say": "Comment your answer! What's authenticated encryption?",
+"step": 2
+}
+],
+"answer": "Don't roll your own crypto",
+"words": 95,
+"yt": {
+"title": "A developer invented their own encryption algorithm. Why is that a bad idea? #shorts",
+"description": "A developer invented their own encryption algorithm. Why is that a bad idea?\n\n• Hard to get right\n• Looks secure, isn't\n• Even using good algorithms\n• Use vetted libraries\n• Kerckhoffs again\n• The rule\n\nAnswer: Don't roll your own crypto\n\nWhat's authenticated encryption?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"cryptography",
+"secure coding",
+"cybersecurity",
+"network security",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "k_kali_vs_parrot",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"K": {
+"label": "Kali",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Parrot",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "K",
+"text": "Debian, pentest focus",
+"c": "blue"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "Debian, privacy + pentest",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "K",
+"text": "learn concepts, not just a distro",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Kali Linux or Parrot OS: which one should you use?",
+"say": "Kali Linux or Parrot OS: which one should you use?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Two security distributions",
+"say": "Both are Debian based Linux distributions with many security tools preinstalled.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Kali",
+"say": "Kali, by Offensive Security, focuses on penetration testing, with huge documentation and community support.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Parrot",
+"say": "Parrot adds privacy tools and a lighter desktop, and can be used more as a daily system.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Same tools",
+"say": "Most tools, like nmap, Wireshark and Burp, are available on both, or on any Linux.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "What matters",
+"say": "Understanding networking, Linux and how attacks work matters far more than the distribution.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Use a VM",
+"say": "Either way, run it in a virtual machine for labs.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "Either. Kali has more learning material, Parrot suits light daily use.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Two security distributions. Kali. Parrot. Same tools. What matters.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Either; concepts matter more",
+"say": "Either; concepts matter more",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which would you install first?",
+"say": "Comment your answer! Which would you install first?",
+"step": 2
+}
+],
+"answer": "Either; concepts matter more",
+"words": 113,
+"yt": {
+"title": "Kali Linux or Parrot OS: which one should you use? #shorts",
+"description": "Kali Linux or Parrot OS: which one should you use?\n\n• Two security distributions\n• Kali\n• Parrot\n• Same tools\n• What matters\n• Use a VM\n• The answer\n\nAnswer: Either; concepts matter more\n\nWhich would you install first?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"kali linux",
+"parrot os",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_cia_1",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -29404,6 +30776,137 @@
 }
 },
 {
+"id": "sc_randomness",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "App",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "A",
+"text": "token = rand() seeded with time",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "A",
+"msg": "predicts next tokens",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "use secure random (CSPRNG)",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why did password reset tokens become guessable? The random numbers weren't random.",
+"say": "Why did password reset tokens become guessable? The random numbers weren't random.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Predictable randomness",
+"say": "Ordinary random functions in programming languages are designed for games and simulations, not security.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Seeds",
+"say": "They're often seeded with the time, so an attacker who knows roughly when a token was made can recreate it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Guessable tokens",
+"say": "Reset links, session IDs and API keys made this way can be predicted.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Cryptographic randomness",
+"say": "Security values must come from a cryptographically secure random generator, like the secrets module in Python or crypto random in JavaScript.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Enough length",
+"say": "And be long enough, at least 128 bits.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The principle",
+"say": "Use a CSPRNG for every security token.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Predictable randomness. Seeds. Guessable tokens. Cryptographic randomness. Enough length.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Use a cryptographically secure RNG",
+"say": "Use a cryptographically secure RNG",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which Python module gives secure tokens?",
+"say": "Comment your answer! Which Python module gives secure tokens?",
+"step": 2
+}
+],
+"answer": "Use a cryptographically secure RNG",
+"words": 109,
+"yt": {
+"title": "Why did password reset tokens become guessable? The random numbers weren't random. #shorts",
+"description": "Why did password reset tokens become guessable? The random numbers weren't random.\n\n• Predictable randomness\n• Seeds\n• Guessable tokens\n• Cryptographic randomness\n• Enough length\n• The principle\n\nAnswer: Use a cryptographically secure RNG\n\nWhich Python module gives secure tokens?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"randomness",
+"csprng",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_insider_threat",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -32098,6 +33601,150 @@
 }
 },
 {
+"id": "em_header_analysis",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"M": {
+"label": "Email",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"H": {
+"label": "Headers",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"A": {
+"label": "Analyst",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "M",
+"to": "H",
+"msg": "show original"
+}
+],
+[
+{
+"a": "mark",
+"who": "H",
+"text": "Return-Path: x@cheapmail.ru, SPF: fail",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "H",
+"to": "A",
+"msg": "verdict: spoofed",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How do you tell if an email really came from your bank? Read the headers.",
+"say": "How do you tell if an email really came from your bank? Read the headers.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "The hidden part",
+"say": "Every email carries headers: technical lines showing its route and checks. Most apps hide them.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Show original",
+"say": "Use show original or view source to see them.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "What to check",
+"say": "Check the real sender in Return Path, the servers in the Received lines, and the authentication results.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Results",
+"say": "SPF fail, DKIM fail or DMARC fail on a bank email is a strong sign it's fake.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Reply-To trick",
+"say": "Watch for a Reply To address different from the From address.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Tools",
+"say": "Online header analysers lay it out clearly.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The point",
+"say": "Headers don't lie as easily as the display name.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. The hidden part. Show original. What to check. Results. Reply-To trick.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Email header analysis",
+"say": "Email header analysis",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does 'SPF: fail' mean?",
+"say": "Comment your answer! What does 'SPF: fail' mean?",
+"step": 2
+}
+],
+"answer": "Email header analysis",
+"words": 111,
+"yt": {
+"title": "How do you tell if an email really came from your bank? Read the headers. #shorts",
+"description": "How do you tell if an email really came from your bank? Read the headers.\n\n• The hidden part\n• Show original\n• What to check\n• Results\n• Reply-To trick\n• Tools\n• The point\n\nAnswer: Email header analysis\n\nWhat does 'SPF: fail' mean?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"email headers",
+"phishing analysis",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_kms",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -34170,6 +35817,150 @@
 "tags": [
 "application control",
 "applocker",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "sc_code_review",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Author",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"R": {
+"label": "Reviewer",
+"icon": "person",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"M": {
+"label": "Main branch",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "R",
+"msg": "pull request"
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "missing auth check on /export",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "R",
+"to": "M",
+"msg": "approved after fix",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why does a second developer read every change before it's released?",
+"say": "Why does a second developer read every change before it's released?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Fresh eyes",
+"say": "Authors miss their own mistakes. A reviewer reads the change with fresh eyes.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Security questions",
+"say": "Reviewers ask: is every input validated? Is access checked? Are secrets safe? Are errors handled?",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Caught",
+"say": "Here, a new export feature forgot to check whether the user is allowed to export data.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Required",
+"say": "Teams protect the main branch so nothing merges without approval and passing tests.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Also against insiders",
+"say": "It also stops a single malicious insider slipping in a backdoor or logic bomb.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Tools help",
+"say": "Automated scanners flag common issues, so humans focus on logic.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The practice",
+"say": "This is secure code review.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Fresh eyes. Security questions. Caught. Required. Also against insiders.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Secure code review",
+"say": "Secure code review",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What would you check first in a new API endpoint?",
+"say": "Comment your answer! What would you check first in a new API endpoint?",
+"step": 2
+}
+],
+"answer": "Secure code review",
+"words": 113,
+"yt": {
+"title": "Why does a second developer read every change before it's released? #shorts",
+"description": "Why does a second developer read every change before it's released?\n\n• Fresh eyes\n• Security questions\n• Caught\n• Required\n• Also against insiders\n• Tools help\n• The practice\n\nAnswer: Secure code review\n\nWhat would you check first in a new API endpoint?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"code review",
+"appsec",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -39214,6 +41005,301 @@
 }
 },
 {
+"id": "sc_complete_mediation",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "User",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "App",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"D": {
+"label": "Data",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "A",
+"msg": "page 1: checked ✔"
+}
+],
+[
+{
+"a": "send",
+"from": "U",
+"to": "D",
+"msg": "direct API call: no check",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "check every request",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "An app checked permissions only on the first page. What principle did it break?",
+"say": "An app checked permissions only on the first page. What principle did it break?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Check once?",
+"say": "Some apps check permissions when you open a page, and assume later requests are fine.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Skip the page",
+"say": "Attackers skip the page and call the underlying API directly, or reuse an old request after their access was removed.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Every access",
+"say": "Every request to every resource must be checked, every time.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Caching permissions",
+"say": "Caching a permission decision too long creates the same gap.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Central checks",
+"say": "Putting access checks in one central place makes them harder to forget.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Revoked access",
+"say": "When someone's access is removed, already open sessions and cached tokens must stop working too.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The principle",
+"say": "This is complete mediation, one of the classic secure design principles.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Check once. Skip the page. Every access. Caching permissions. Central checks.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Complete mediation",
+"say": "Complete mediation",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which design principle says 'check every access'?",
+"say": "Comment your answer! Which design principle says 'check every access'?",
+"step": 2
+}
+],
+"answer": "Complete mediation",
+"words": 104,
+"yt": {
+"title": "An app checked permissions only on the first page. What principle did it break? #shorts",
+"description": "An app checked permissions only on the first page. What principle did it break?\n\n• Check once?\n• Skip the page\n• Every access\n• Caching permissions\n• Central checks\n• The principle\n\nAnswer: Complete mediation\n\nWhich design principle says 'check every access'?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"secure design principles",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "em_pgp_smime",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.902,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Sender",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Mail servers",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "grey"
+},
+"B": {
+"label": "Recipient",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "key",
+"who": "B",
+"c": "green",
+"label": "public key shared"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "S",
+"msg": "encrypted with B's public key",
+"lock": true
+},
+{
+"a": "send",
+"from": "S",
+"to": "B",
+"msg": "still encrypted",
+"lock": true,
+"t0": 0.5
+}
+],
+[
+{
+"a": "mark",
+"who": "S",
+"text": "can't read",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How can an email be readable only by the recipient, even on the mail server?",
+"say": "How can an email be readable only by the recipient, even on the mail server?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Email is usually readable",
+"say": "Normal email is encrypted in transit, but servers can read it.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Public key encryption",
+"say": "With PGP or S slash MIME, the sender encrypts the message with the recipient's public key.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Only the private key opens it",
+"say": "Only the recipient's private key can decrypt it, so servers just store ciphertext.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Signatures too",
+"say": "Both also support signing, proving who sent it and that it wasn't changed.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Why it's rare",
+"say": "Key exchange and setup are awkward, so most people use end to end encrypted messengers instead.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Where it's used",
+"say": "S slash MIME is common in companies and government with managed certificates.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The names",
+"say": "PGP and S slash MIME.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Email is usually readable. Public key encryption. Only the private key opens it. Signatures too. Why it's rare.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "End-to-end email encryption (PGP / S/MIME)",
+"say": "End-to-end email encryption (PGP / S/MIME)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which header data stays visible even with PGP?",
+"say": "Comment your answer! Which header data stays visible even with PGP?",
+"step": 2
+}
+],
+"answer": "End-to-end email encryption (PGP / S/MIME)",
+"words": 118,
+"yt": {
+"title": "How can an email be readable only by the recipient, even on the mail server? #shorts",
+"description": "How can an email be readable only by the recipient, even on the mail server?\n\n• Email is usually readable\n• Public key encryption\n• Only the private key opens it\n• Signatures too\n• Why it's rare\n• Where it's used\n• The names\n\nAnswer: End-to-end email encryption (PGP / S/MIME)\n\nWhich header data stays visible even with PGP?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"pgp",
+"smime",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_signature",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -43203,6 +45289,141 @@
 }
 },
 {
+"id": "sc_economy_mechanism",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Simple design",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "green"
+},
+"C": {
+"label": "Complex design",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "S",
+"text": "easy to review, few paths",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "C",
+"text": "many paths, hidden bugs",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "S",
+"text": "smaller attack surface",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why are simple security designs safer than clever complex ones?",
+"say": "Why are simple security designs safer than clever complex ones?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Complexity hides bugs",
+"say": "Every extra feature, option and code path is another place for mistakes.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Hard to review",
+"say": "Complex security logic is hard for reviewers to understand, so flaws survive.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Simple is verifiable",
+"say": "A small, simple mechanism can be fully tested and reasoned about.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Related principles",
+"say": "Least privilege, fail safe defaults, and open design all come from the same classic list of principles by Saltzer and Schroeder.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "In practice",
+"say": "Prefer a few well understood controls over many custom ones.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Example",
+"say": "A single, well tested login service used by every app is safer than each app writing its own login code.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The principle",
+"say": "This is economy of mechanism: keep it simple.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Complexity hides bugs. Hard to review. Simple is verifiable. Related principles. In practice.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Economy of mechanism (keep it simple)",
+"say": "Economy of mechanism (keep it simple)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Name another Saltzer-Schroeder principle.",
+"say": "Comment your answer! Name another Saltzer-Schroeder principle.",
+"step": 2
+}
+],
+"answer": "Economy of mechanism (keep it simple)",
+"words": 97,
+"yt": {
+"title": "Why are simple security designs safer than clever complex ones? #shorts",
+"description": "Why are simple security designs safer than clever complex ones?\n\n• Complexity hides bugs\n• Hard to review\n• Simple is verifiable\n• Related principles\n• In practice\n• The principle\n\nAnswer: Economy of mechanism (keep it simple)\n\nName another Saltzer-Schroeder principle.\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"secure design principles",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_risk_treatment",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -44896,6 +47117,149 @@
 "tags": [
 "birthday attack",
 "hash collision",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "em_link_rewriting",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"E": {
+"label": "Email",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"G": {
+"label": "Security gateway",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"U": {
+"label": "User",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "E",
+"to": "G",
+"msg": "link: bad.example"
+}
+],
+[
+{
+"a": "mark",
+"who": "G",
+"text": "rewrite → check at click time",
+"c": "gold"
+}
+],
+[
+{
+"a": "block",
+"from": "U",
+"at": "G",
+"msg": "site now malicious: blocked"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do links in work emails look like long 'safelinks' addresses?",
+"say": "Why do links in work emails look like long 'safelinks' addresses?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Links change after delivery",
+"say": "Attackers send links that are harmless when delivered, then switch them to malicious later.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Rewritten links",
+"say": "Email security gateways rewrite every link to go through their own checking service.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Checked at click",
+"say": "When you click, the service checks the real destination at that moment, and blocks it if it's now malicious.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Attachments too",
+"say": "Attachments are opened in a sandbox first, to see if they misbehave.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Not perfect",
+"say": "Attackers use QR codes and file sharing sites to dodge these checks.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Still check",
+"say": "Even with protection, hover over links and check the real domain before entering passwords.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is URL rewriting with time of click protection.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Links change after delivery. Rewritten links. Checked at click. Attachments too. Not perfect.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Time-of-click link protection",
+"say": "Time-of-click link protection",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why use QR codes to dodge it?",
+"say": "Comment your answer! Why use QR codes to dodge it?",
+"step": 2
+}
+],
+"answer": "Time-of-click link protection",
+"words": 103,
+"yt": {
+"title": "Why do links in work emails look like long 'safelinks' addresses? #shorts",
+"description": "Why do links in work emails look like long 'safelinks' addresses?\n\n• Links change after delivery\n• Rewritten links\n• Checked at click\n• Attachments too\n• Not perfect\n• The name\n\nAnswer: Time-of-click link protection\n\nWhy use QR codes to dodge it?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"email security",
+"safe links",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -47976,6 +50340,153 @@
 "tags": [
 "database exposure",
 "misconfiguration",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "pk_revocation",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Website",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"CA": {
+"label": "CA",
+"icon": "cloud",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"B": {
+"label": "Browser",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "CA",
+"msg": "revoke my certificate!",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "CA",
+"text": "CRL / OCSP: revoked",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "CA",
+"msg": "still valid?"
+},
+{
+"a": "send",
+"from": "CA",
+"to": "B",
+"msg": "revoked",
+"back": true,
+"c": "red",
+"t0": 0.4
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A website's private key was stolen today, but its certificate is valid for another year. Now what?",
+"say": "A website's private key was stolen today, but its certificate is valid for another year. Now what?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Certificates last a while",
+"say": "A certificate says a public key belongs to a site until an expiry date.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Key stolen",
+"say": "If the private key is stolen, an attacker could impersonate the site until then.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Revoke",
+"say": "So the site asks its certificate authority to revoke the certificate.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Publishing revocation",
+"say": "The authority publishes it in a certificate revocation list, and answers live queries using OCSP.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Not perfect",
+"say": "Browsers don't always check reliably, so short certificate lifetimes, like 90 days, limit the damage.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Stapling",
+"say": "OCSP stapling lets the server include a fresh signed status itself.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Certificates last a while. Key stolen. Revoke. Publishing revocation. Not perfect.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Revoke via CRL / OCSP",
+"say": "Revoke via CRL / OCSP",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why are short certificate lifetimes helpful?",
+"say": "Comment your answer! Why are short certificate lifetimes helpful?",
+"step": 2
+}
+],
+"answer": "Revoke via CRL / OCSP",
+"words": 111,
+"yt": {
+"title": "A website's private key was stolen today, but its certificate is valid for another year... #shorts",
+"description": "A website's private key was stolen today, but its certificate is valid for another year. Now what?\n\n• Certificates last a while\n• Key stolen\n• Revoke\n• Publishing revocation\n• Not perfect\n• Stapling\n\nAnswer: Revoke via CRL / OCSP\n\nWhy are short certificate lifetimes helpful?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"certificate revocation",
+"pki",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -51995,6 +54506,290 @@
 "tags": [
 "encryption at rest",
 "database security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "pk_self_signed",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"B": {
+"label": "Browser",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "gold"
+},
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 500,
+"y": 280,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "B",
+"msg": "cert signed by itself"
+}
+],
+[
+{
+"a": "mark",
+"who": "B",
+"text": "encrypted, but identity unverified",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "S",
+"msg": "MITM can present own cert",
+"via": "X",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Your browser warns 'Not secure: self-signed certificate'. Is the connection encrypted?",
+"say": "Your browser warns 'Not secure: self-signed certificate'. Is the connection encrypted?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Signed by itself",
+"say": "A self signed certificate isn't signed by a trusted authority. The server vouches for itself.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Encryption still works",
+"say": "The connection can still be encrypted.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "But who are you?",
+"say": "Your browser can't verify you're talking to the real server. An attacker in the middle could present their own self signed certificate.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "When it's fine",
+"say": "On your own lab or internal devices, where you check the fingerprint yourself, it can be acceptable.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Public sites",
+"say": "For public sites, use free trusted certificates, like Let's Encrypt.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Don't click through",
+"say": "On sites you don't control, treat the warning seriously.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Signed by itself. Encryption still works. But who are you. When it's fine. Public sites.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Encrypted, but identity unverified",
+"say": "Encrypted, but identity unverified",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Where can you get a free trusted certificate?",
+"say": "Comment your answer! Where can you get a free trusted certificate?",
+"step": 2
+}
+],
+"answer": "Encrypted, but identity unverified",
+"words": 105,
+"yt": {
+"title": "Your browser warns 'Not secure: self-signed certificate'. Is the connection encrypted? #shorts",
+"description": "Your browser warns 'Not secure: self-signed certificate'. Is the connection encrypted?\n\n• Signed by itself\n• Encryption still works\n• But who are you?\n• When it's fine\n• Public sites\n• Don't click through\n\nAnswer: Encrypted, but identity unverified\n\nWhere can you get a free trusted certificate?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"self-signed certificate",
+"tls",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "ot_scada",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "story",
+"actors": {
+"C": {
+"label": "Control room",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "PLC",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"V": {
+"label": "Valve / pump",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "gold"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "C",
+"to": "P",
+"msg": "open valve 30%"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "V",
+"msg": "physical action",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "old, unpatched, no auth",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Power grids and water plants run on computers too. What's different about securing them?",
+"say": "Power grids and water plants run on computers too. What's different about securing them?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Industrial control systems",
+"say": "Factories, power grids and water plants use control systems: computers that drive physical machines.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "PLCs",
+"say": "Programmable logic controllers read sensors and control valves, pumps and motors.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Different priorities",
+"say": "Here, availability and safety come first. A reboot or a patch can stop a plant.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Old and trusting",
+"say": "Many systems run for decades, and older protocols like Modbus have no authentication at all.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Physical consequences",
+"say": "An attack can damage equipment, poison water or cause blackouts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "Strict network separation, monitoring, controlled remote access, and safety systems that work independently.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is operational technology, OT, or industrial control system security.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Industrial control systems. PLCs. Different priorities. Old and trusting. Physical consequences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "OT / ICS security",
+"say": "OT / ICS security",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why is patching harder in a factory?",
+"say": "Comment your answer! Why is patching harder in a factory?",
+"step": 2
+}
+],
+"answer": "OT / ICS security",
+"words": 116,
+"yt": {
+"title": "Power grids and water plants run on computers too. What's different about securing them? #shorts",
+"description": "Power grids and water plants run on computers too. What's different about securing them?\n\n• Industrial control systems\n• PLCs\n• Different priorities\n• Old and trusting\n• Physical consequences\n• Defences\n• The name\n\nAnswer: OT / ICS security\n\nWhy is patching harder in a factory?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"ot security",
+"scada",
+"ics",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -57097,6 +59892,146 @@
 }
 },
 {
+"id": "pk_pinning",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Bank app",
+"icon": "phone",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"X": {
+"label": "Interception proxy",
+"icon": "hacker",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"S": {
+"label": "Bank server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "S",
+"msg": "connect",
+"via": "X",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "cert not the pinned key → refuse",
+"c": "green"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "S",
+"msg": "pinned key ✔",
+"lock": true
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Some banking apps refuse to connect even with a valid certificate. Why?",
+"say": "Some banking apps refuse to connect even with a valid certificate. Why?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Any trusted CA",
+"say": "Normally, any trusted certificate authority can issue a certificate for any site.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A risk",
+"say": "If one authority is compromised, or a device has an extra trusted root installed, traffic can be intercepted with a valid looking certificate.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Pinning",
+"say": "Some apps pin the expected key or certificate of their own server inside the app.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Refuse others",
+"say": "They refuse any other certificate, even if it's technically valid.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Trade-off",
+"say": "Pinning makes key changes harder, so apps pin backup keys too, and browsers dropped it for websites.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Testers",
+"say": "Security testers must bypass pinning in test builds to inspect app traffic.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Any trusted CA. A risk. Pinning. Refuse others. Trade-off.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Certificate pinning",
+"say": "Certificate pinning",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why do browsers no longer use pinning for websites?",
+"say": "Comment your answer! Why do browsers no longer use pinning for websites?",
+"step": 2
+}
+],
+"answer": "Certificate pinning",
+"words": 115,
+"yt": {
+"title": "Some banking apps refuse to connect even with a valid certificate. Why? #shorts",
+"description": "Some banking apps refuse to connect even with a valid certificate. Why?\n\n• Any trusted CA\n• A risk\n• Pinning\n• Refuse others\n• Trade-off\n• Testers\n\nAnswer: Certificate pinning\n\nWhy do browsers no longer use pinning for websites?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"certificate pinning",
+"mobile security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_file_integrity",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -58728,6 +61663,152 @@
 "tags": [
 "home lab",
 "virtualbox",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "ot_air_gap",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "USB drive",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"A": {
+"label": "Air-gapped network",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"M": {
+"label": "Machines",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "A",
+"msg": "infected USB carried in",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "M",
+"msg": "spreads + changes PLC code",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "M",
+"text": "reports normal while failing",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A nuclear facility's computers weren't on the internet, yet malware reached them. How?",
+"say": "A nuclear facility's computers weren't on the internet, yet malware reached them. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Air gaps",
+"say": "Some critical networks are physically disconnected from the internet, called air gapped.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "But people cross the gap",
+"say": "Engineers carry laptops and USB drives in and out to update systems.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Malware rides along",
+"say": "Malware designed for this spreads through USB drives, waiting to reach the isolated network.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Targeting machines",
+"say": "A famous example, discovered in 2010, altered controller code to damage centrifuges, while showing operators normal readings.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lessons",
+"say": "Air gaps help, but need strict control of removable media, scanning stations, and monitoring inside.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Physical-digital",
+"say": "It showed that code can cause physical damage.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is crossing the air gap, as in the Stuxnet case.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Air gaps. But people cross the gap. Malware rides along. Targeting machines. Lessons.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Air gaps can be crossed (USB)",
+"say": "Air gaps can be crossed (USB)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "How can removable media be controlled?",
+"say": "Comment your answer! How can removable media be controlled?",
+"step": 2
+}
+],
+"answer": "Air gaps can be crossed (USB)",
+"words": 117,
+"yt": {
+"title": "A nuclear facility's computers weren't on the internet, yet malware reached them. How? #shorts",
+"description": "A nuclear facility's computers weren't on the internet, yet malware reached them. How?\n\n• Air gaps\n• But people cross the gap\n• Malware rides along\n• Targeting machines\n• Lessons\n• Physical-digital\n• The name\n\nAnswer: Air gaps can be crossed (USB)\n\nHow can removable media be controlled?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"air gap",
+"stuxnet",
+"ot security",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -61063,6 +64144,138 @@
 "tags": [
 "database auditing",
 "insider threat",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "pk_lets_encrypt",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.897,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Website",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"L": {
+"label": "Let's Encrypt",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "L",
+"msg": "I want a cert for site.com"
+}
+],
+[
+{
+"a": "send",
+"from": "L",
+"to": "S",
+"msg": "prove it: put this token on the site"
+}
+],
+[
+{
+"a": "send",
+"from": "L",
+"to": "S",
+"msg": "90-day cert, auto-renew",
+"back": true,
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "HTTPS used to cost money. How did it become free and automatic for almost every site?",
+"say": "HTTPS used to cost money. How did it become free and automatic for almost every site?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A free authority",
+"say": "Let's Encrypt is a non profit certificate authority, launched in 2015, that issues certificates for free.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Automated proof",
+"say": "Using a protocol called ACME, the server proves it controls the domain, by placing a token on the website or in DNS.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Short-lived",
+"say": "Certificates last 90 days and renew automatically, which limits damage if a key leaks.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Huge impact",
+"say": "It helped move the web from mostly HTTP to mostly HTTPS.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Not a trust badge",
+"say": "A padlock means encrypted to that domain, not that the site is honest. Phishing sites get certificates too.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Tools",
+"say": "Tools like certbot set it all up in minutes.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A free authority. Automated proof. Short-lived. Huge impact. Not a trust badge.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Free automated certificates (Let's Encrypt / ACME)",
+"say": "Free automated certificates (Let's Encrypt / ACME)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Does a padlock mean a site is honest?",
+"say": "Comment your answer! Does a padlock mean a site is honest?",
+"step": 2
+}
+],
+"answer": "Free automated certificates (Let's Encrypt / ACME)",
+"words": 124,
+"yt": {
+"title": "HTTPS used to cost money. How did it become free and automatic for almost every site? #shorts",
+"description": "HTTPS used to cost money. How did it become free and automatic for almost every site?\n\n• A free authority\n• Automated proof\n• Short-lived\n• Huge impact\n• Not a trust badge\n• Tools\n\nAnswer: Free automated certificates (Let's Encrypt / ACME)\n\nDoes a padlock mean a site is honest?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"lets encrypt",
+"https",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -65065,6 +68278,311 @@
 "tags": [
 "redis",
 "misconfiguration",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "pk_shamir",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.889,
+"visual": {
+"kind": "story",
+"actors": {
+"K": {
+"label": "Master key",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"A": {
+"label": "Share 1",
+"icon": "person",
+"x": 160,
+"y": 250,
+"color": "blue"
+},
+"B": {
+"label": "Share 2",
+"icon": "person",
+"x": 840,
+"y": 250,
+"color": "blue"
+},
+"D": {
+"label": "Share 3",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"E": {
+"label": "Share 4",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "blue"
+},
+"F": {
+"label": "Share 5",
+"icon": "person",
+"x": 500,
+"y": 790,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "spread",
+"from": "K",
+"to": [
+"A",
+"B",
+"D",
+"E",
+"F"
+]
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "2 shares: nothing learned",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "K",
+"text": "any 3 shares → key",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How can a secret key be split so that any 3 of 5 people can rebuild it, but 2 can't?",
+"say": "How can a secret key be split so that any 3 of 5 people can rebuild it, but 2 can't?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Too important for one person",
+"say": "Some keys, like a company's root key or a crypto vault, shouldn't depend on one person.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Points on a curve",
+"say": "The secret becomes the starting value of a random polynomial. For a threshold of three, a curve of degree two.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Shares",
+"say": "Each person gets one point on that curve.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Three points define it",
+"say": "Any three points determine exactly one such curve, revealing the secret.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Two reveal nothing",
+"say": "With only two points, every possible secret is equally likely. Mathematically, nothing leaks.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Used for",
+"say": "Root key ceremonies, backups of master passwords, and crypto custody use this.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is Shamir's secret sharing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Too important for one person. Points on a curve. Shares. Three points define it. Two reveal nothing.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Shamir's secret sharing",
+"say": "Shamir's secret sharing",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why do 2 shares reveal nothing?",
+"say": "Comment your answer! Why do 2 shares reveal nothing?",
+"step": 2
+}
+],
+"answer": "Shamir's secret sharing",
+"words": 117,
+"yt": {
+"title": "How can a secret key be split so that any 3 of 5 people can rebuild it, but 2 can't? #shorts",
+"description": "How can a secret key be split so that any 3 of 5 people can rebuild it, but 2 can't?\n\n• Too important for one person\n• Points on a curve\n• Shares\n• Three points define it\n• Two reveal nothing\n• Used for\n• The name\n\nAnswer: Shamir's secret sharing\n\nWhy do 2 shares reveal nothing?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"secret sharing",
+"cryptography",
+"cybersecurity",
+"network security",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "ot_modbus",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Anyone on network",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"P": {
+"label": "PLC (Modbus)",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "P",
+"msg": "write coil 1 = ON",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "no login, no encryption",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "segment + monitor + allow-list",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why can anyone on a factory network command a machine using Modbus?",
+"say": "Why can anyone on a factory network command a machine using Modbus?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "An old protocol",
+"say": "Modbus was designed in 1979, for closed serial networks where everyone was trusted.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "No authentication",
+"say": "It has no login, no passwords and no encryption. Any device that can reach it can send commands.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Now on IP networks",
+"say": "Today it often runs over normal TCP networks, port 502.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Danger",
+"say": "If an attacker reaches that network, they can read sensors or switch machines on and off.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "Keep OT networks separate, allow only specific controllers to talk to each PLC, and monitor for unexpected commands.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Secure versions",
+"say": "Newer variants add TLS, but old equipment is replaced slowly.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is Modbus's lack of authentication.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. An old protocol. No authentication. Now on IP networks. Danger. Defences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Modbus has no authentication",
+"say": "Modbus has no authentication",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which TCP port does Modbus use?",
+"say": "Comment your answer! Which TCP port does Modbus use?",
+"step": 2
+}
+],
+"answer": "Modbus has no authentication",
+"words": 116,
+"yt": {
+"title": "Why can anyone on a factory network command a machine using Modbus? #shorts",
+"description": "Why can anyone on a factory network command a machine using Modbus?\n\n• An old protocol\n• No authentication\n• Now on IP networks\n• Danger\n• Defences\n• Secure versions\n• The name\n\nAnswer: Modbus has no authentication\n\nWhich TCP port does Modbus use?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"modbus",
+"ics",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -69942,6 +73460,129 @@
 }
 },
 {
+"id": "pk_zkp",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.833,
+"visual": {
+"kind": "story",
+"actors": {
+"P": {
+"label": "Prover",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"V": {
+"label": "Verifier",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "V",
+"to": "P",
+"msg": "random challenge"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "V",
+"msg": "answer only the secret-holder can give"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "convinced, learned nothing",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Can you prove you know a password without revealing it?",
+"say": "Can you prove you know a password without revealing it?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "The goal",
+"say": "A zero knowledge proof convinces someone a statement is true, without revealing anything else.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "The cave story",
+"say": "Picture a ring shaped cave with a locked door in the middle. You claim to know the password. The verifier waits outside, and shouts which side you must come out of.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Repeat",
+"say": "If you know the password, you can always obey. If you don't, you'll fail half the time. After 20 rounds, cheating is almost impossible.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Nothing learned",
+"say": "The verifier is convinced, but never hears the password.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Real uses",
+"say": "Zero knowledge proofs are used in some cryptocurrencies for privacy, in password protocols, and for proving age without revealing a birth date.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a zero knowledge proof.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A zero-knowledge proof",
+"say": "A zero-knowledge proof",
+"step": 2
+},
+{
+"role": "cta",
+"show": "How could ZKP prove you're over 18?",
+"say": "Comment your answer! How could ZKP prove you're over 18?",
+"step": 2
+}
+],
+"answer": "A zero-knowledge proof",
+"words": 129,
+"yt": {
+"title": "Can you prove you know a password without revealing it? #shorts",
+"description": "Can you prove you know a password without revealing it?\n\n• The goal\n• The cave story\n• Repeat\n• Nothing learned\n• Real uses\n• The name\n\nAnswer: A zero-knowledge proof\n\nHow could ZKP prove you're over 18?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"zero knowledge proof",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_iac_scanning",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -72045,6 +75686,150 @@
 }
 },
 {
+"id": "ot_safety_systems",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.837,
+"visual": {
+"kind": "story",
+"actors": {
+"C": {
+"label": "Control system",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Safety system",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"P": {
+"label": "Process",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "gold"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "C",
+"to": "P",
+"msg": "normal control"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "pressure too high!",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "P",
+"msg": "independent emergency shutdown",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do industrial plants have a second, separate safety computer?",
+"say": "Why do industrial plants have a second, separate safety computer?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Control vs safety",
+"say": "The control system runs the process day to day.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A separate guardian",
+"say": "A safety instrumented system watches independently, and shuts the process down safely if limits are crossed.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Why separate",
+"say": "If the control system fails or is hacked, the safety system should still protect people and equipment.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Targeted",
+"say": "Attackers have targeted safety systems themselves, which is especially dangerous.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Protect it",
+"say": "Safety systems need the strictest isolation and change control.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Engineering, not just IT",
+"say": "Safety engineers design these systems with separate sensors, separate logic and fail safe valves that close if power is lost.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Testing",
+"say": "They are tested regularly, because a safety system that never acts could fail silently.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a safety instrumented system, SIS.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A safety instrumented system (SIS)",
+"say": "A safety instrumented system (SIS)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why is attacking a safety system so dangerous?",
+"say": "Comment your answer! Why is attacking a safety system so dangerous?",
+"step": 2
+}
+],
+"answer": "A safety instrumented system (SIS)",
+"words": 94,
+"yt": {
+"title": "Why do industrial plants have a second, separate safety computer? #shorts",
+"description": "Why do industrial plants have a second, separate safety computer?\n\n• Control vs safety\n• A separate guardian\n• Why separate\n• Targeted\n• Protect it\n• The name\n\nAnswer: A safety instrumented system (SIS)\n\nWhy is attacking a safety system so dangerous?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"safety systems",
+"ics",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_zero_day",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -73974,6 +77759,145 @@
 "tags": [
 "least privilege",
 "windows",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "pk_homomorphic",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.882,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"C": {
+"label": "Cloud",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "C",
+"msg": "Enc(5), Enc(3)",
+"lock": true
+}
+],
+[
+{
+"a": "mark",
+"who": "C",
+"text": "computes Enc(5)+Enc(3) = Enc(8)",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "C",
+"to": "Y",
+"msg": "Enc(8) → you decrypt 8",
+"back": true,
+"lock": true
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Can a cloud compute on your data without ever decrypting it?",
+"say": "Can a cloud compute on your data without ever decrypting it?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Normally you must decrypt",
+"say": "To process data, a server usually needs to decrypt it, which means trusting the server.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Math on ciphertexts",
+"say": "Homomorphic encryption allows certain calculations directly on encrypted data.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Example",
+"say": "Send the cloud the encryption of 5 and of 3. It adds the ciphertexts, getting an encryption of 8, without learning any number.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Only you decrypt",
+"say": "You decrypt the result and get 8.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Slow but improving",
+"say": "Fully homomorphic encryption supports any computation, but is still much slower, so it's used for special cases like private medical analytics.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Partial schemes",
+"say": "Some everyday systems already use simpler schemes that support only addition or only multiplication, like certain e voting designs.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is homomorphic encryption.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Normally you must decrypt. Math on ciphertexts. Example. Only you decrypt. Slow but improving.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Homomorphic encryption",
+"say": "Homomorphic encryption",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's the main drawback today?",
+"say": "Comment your answer! What's the main drawback today?",
+"step": 2
+}
+],
+"answer": "Homomorphic encryption",
+"words": 100,
+"yt": {
+"title": "Can a cloud compute on your data without ever decrypting it? #shorts",
+"description": "Can a cloud compute on your data without ever decrypting it?\n\n• Normally you must decrypt\n• Math on ciphertexts\n• Example\n• Only you decrypt\n• Slow but improving\n• The name\n\nAnswer: Homomorphic encryption\n\nWhat's the main drawback today?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"homomorphic encryption",
+"privacy",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -79987,6 +83911,258 @@
 "network security",
 "cryptography",
 "ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "pk_qkd",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Alice",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"E": {
+"label": "Eve",
+"icon": "hacker",
+"x": 500,
+"y": 280,
+"color": "violet"
+},
+"B": {
+"label": "Bob",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "B",
+"msg": "single photons",
+"c": "violet"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "B",
+"msg": "photons",
+"via": "E",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "B",
+"text": "errors appear → abort",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Can physics detect eavesdropping on a key exchange?",
+"say": "Can physics detect eavesdropping on a key exchange?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Keys in photons",
+"say": "Quantum key distribution sends key bits encoded on single particles of light, in random orientations.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Measuring disturbs",
+"say": "Quantum physics says measuring a photon in the wrong basis disturbs it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Eve leaves traces",
+"say": "If Eve intercepts and measures photons, she introduces errors.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Detected",
+"say": "Alice and Bob compare a sample. Too many errors means someone listened, so they throw the key away.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Limits",
+"say": "It needs special hardware, works over limited distances, and still needs authenticated channels.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Not the same as post-quantum",
+"say": "It's different from post quantum cryptography, which uses new maths on normal computers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is quantum key distribution, for example the BB84 protocol.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Keys in photons. Measuring disturbs. Eve leaves traces. Detected. Limits.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Quantum key distribution (BB84)",
+"say": "Quantum key distribution (BB84)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's the difference between QKD and post-quantum crypto?",
+"say": "Comment your answer! What's the difference between QKD and post-quantum crypto?",
+"step": 2
+}
+],
+"answer": "Quantum key distribution (BB84)",
+"words": 113,
+"yt": {
+"title": "Can physics detect eavesdropping on a key exchange? #shorts",
+"description": "Can physics detect eavesdropping on a key exchange?\n\n• Keys in photons\n• Measuring disturbs\n• Eve leaves traces\n• Detected\n• Limits\n• Not the same as post-quantum\n• The name\n\nAnswer: Quantum key distribution (BB84)\n\nWhat's the difference between QKD and post-quantum crypto?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"qkd",
+"quantum",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "k_tshark_stats",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.83,
+"visual": {
+"kind": "term",
+"cmd": "tshark -r capture.pcap -q -z conv,ip | head -6",
+"out": [
+"IPv4 Conversations",
+"Address A        Address B        Frames  Bytes",
+"192.168.1.23     203.0.113.9      48211   61 MB",
+"192.168.1.40     192.168.1.1        902   210 kB"
+],
+"hl": [
+2
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Which computers on the network talk the most? One command summarises a capture.",
+"say": "Which computers on the network talk the most? One command summarises a capture.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Big picture first",
+"say": "Before reading individual packets, analysts look at who talked to whom, and how much.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Conversation stats",
+"say": "tshark with minus z conv comma ip lists every pair of addresses, with frames and bytes.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Sorted",
+"say": "The biggest conversations stand out immediately.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Suspicious",
+"say": "One laptop sent 61 megabytes to an unknown external address. That could be a backup, or data being stolen.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Next steps",
+"say": "Check what that address is, what protocol was used, and what process on the laptop made the connection.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Other stats",
+"say": "Other statistics show protocol breakdowns, top DNS names and HTTP hosts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is traffic summarisation with tshark statistics.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Big picture first. Conversation stats. Sorted. Suspicious. Next steps.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "tshark conversation statistics",
+"say": "tshark conversation statistics",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What might large outbound traffic mean?",
+"say": "Comment your answer! What might large outbound traffic mean?",
+"step": 2
+}
+],
+"answer": "tshark conversation statistics",
+"words": 116,
+"yt": {
+"title": "Which computers on the network talk the most? One command summarises a capture. #shorts",
+"description": "Which computers on the network talk the most? One command summarises a capture.\n\n• Big picture first\n• Conversation stats\n• Sorted\n• Suspicious\n• Next steps\n• Other stats\n• The name\n\nAnswer: tshark conversation statistics\n\nWhat might large outbound traffic mean?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE\n\nOnly scan or test systems you own or have written permission for.",
+"tags": [
+"tshark",
+"network forensics",
+"kali linux",
+"linux",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
 "information security",
 "shorts"
 ]

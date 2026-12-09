@@ -62,4 +62,13 @@ EXTRA = {
  "d_db_audit": [(2, "Real cases", "Hospitals have caught staff browsing records of celebrities and neighbours this way, leading to dismissals.")],
  "w_event_cleared": [(2, "Other tricks", "Attackers may also stop the logging service or change audit settings, which create their own events to watch."), (2, "Linux too", "On Linux, the same applies to deleted or truncated log files and a stopped logging daemon.")],
  "g_bdp_window": [(3, "Why it matters", "Long, fast links like satellite or intercontinental fibre have huge bandwidth delay products, so TCP uses window scaling to allow windows much larger than 64 kilobytes.")],
+ "sc_secure_defaults": [(2, "Laws now require it", "Some countries now legally ban selling connected devices with universal default passwords."), (2, "Hardening guides", "Vendors should publish hardening guides, but the safest product needs none to be secure.")],
+ "sc_error_handling": [(2, "Status codes", "Return the right status code, like 400 or 500, without the details, so monitoring still sees the errors.")],
+ "sc_secrets_management": [(2, "Least privilege for secrets", "Each app should only be able to read its own secrets, nothing else in the vault.")],
+ "sc_crypto_dont_roll": [(2, "History", "Many famous breaks, from old DVD protection to some smart locks, came from custom or misused cryptography.")],
+ "sc_complete_mediation": [(2, "Revoked access", "When someone's access is removed, already open sessions and cached tokens must stop working too.")],
+ "sc_economy_mechanism": [(2, "Example", "A single, well tested login service used by every app is safer than each app writing its own login code.")],
+ "pk_homomorphic": [(2, "Partial schemes", "Some everyday systems already use simpler schemes that support only addition or only multiplication, like certain e voting designs.")],
+ "em_link_rewriting": [(2, "Still check", "Even with protection, hover over links and check the real domain before entering passwords.")],
+ "ot_safety_systems": [(2, "Engineering, not just IT", "Safety engineers design these systems with separate sensors, separate logic and fail safe valves that close if power is lost."), (2, "Testing", "They are tested regularly, because a safety system that never acts could fail silently.")],
 }
