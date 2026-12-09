@@ -40,4 +40,8 @@ EXTRA = {
  "l_systemctl": [(2, "Masking", "systemctl mask goes further and stops a service from being started at all, even by other services.")],
  "l_man": [(2, "Sections", "Manual pages are grouped in sections. Section 1 is commands, section 5 is file formats, and section 8 is admin tools.")],
  "l_uname_patch": [(2, "Check which ones matter", "Security advisories from your distribution explain which bugs each update fixes, so you can patch the critical ones first."), (2, "Plan reboots", "On servers, schedule a maintenance window for reboots, so kernel fixes don't wait for months.")],
+ "h_hardware_trojan": [(2, "Counterfeit parts", "A more common real problem is counterfeit chips: cheap fakes sold as genuine parts, which fail or behave differently.")],
+ "h_tempest": [(2, "History", "The idea goes back decades: militaries discovered that teleprinters and cipher machines leaked signals that could be read from a distance."), (2, "Modern twist", "Researchers have even shown data leaking from air gapped computers through fan noise, blinking lights and power lines.")],
+ "b_rug_pull": [(2, "Do your checks", "Before buying any new token, check whether liquidity is locked, who holds most of the supply, and whether the contract was independently audited.")],
+ "b_crypto_anonymity": [(2, "Forever public", "Because the ledger is permanent, a payment made today can be traced years later, when analysis tools are better."), (2, "Privacy coins", "Some coins are designed for stronger privacy, but exchanges and regulators restrict many of them.")],
 }
