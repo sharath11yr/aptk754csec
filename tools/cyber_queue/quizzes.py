@@ -2,6 +2,14 @@
 import random
 from .common import ep
 
+DESC = {"SSH": ("encrypted remote login to a server", "use keys, not passwords"), "Telnet": ("remote login in plain text", "replace it with SSH"), "SMTP": ("sending email between mail servers", "require TLS"),
+ "DNS": ("turning names into IP addresses", "use DNSSEC and trusted resolvers"), "HTTP": ("loading web pages, unencrypted", "redirect to HTTPS"), "HTTPS": ("web pages over TLS encryption", "keep certificates valid"),
+ "FTP control": ("file transfer commands, in plain text", "use SFTP instead"), "FTP data": ("FTP file contents, in plain text", "use SFTP instead"), "POP3": ("downloading email, unencrypted", "use POP3S on 995"), "IMAP": ("reading email on the server", "use IMAPS on 993"),
+ "SNMP": ("monitoring network devices", "never leave the community string as public"), "LDAP": ("company user directories", "use LDAPS on 636"), "SMB": ("Windows file sharing", "never expose it to the internet"), "RDP": ("Windows remote desktop", "put it behind a VPN"),
+ "MySQL": ("MySQL databases", "allow only the app server to connect"), "DHCP server": ("handing out IP addresses", "enable DHCP snooping on switches"), "TFTP": ("simple file transfer with no login", "keep it inside the network"), "NTP": ("synchronising clocks", "use trusted time servers"),
+ "Kerberos": ("Windows domain logins with tickets", "use strong service account passwords"), "BGP": ("routing between internet providers", "use route filtering"), "IMAPS": ("reading email over TLS", "keep it patched"), "POP3S": ("downloading email over TLS", "keep it patched"),
+ "LDAPS": ("directory lookups over TLS", "check certificates"), "Syslog": ("collecting log messages", "send logs over TLS"), "PostgreSQL": ("PostgreSQL databases", "allow only trusted hosts")}
+
 PORTS = [("SSH", 22), ("Telnet", 23), ("SMTP", 25), ("DNS", 53), ("HTTP", 80), ("HTTPS", 443), ("FTP control", 21), ("FTP data", 20),
          ("POP3", 110), ("IMAP", 143), ("SNMP", 161), ("LDAP", 389), ("SMB", 445), ("RDP", 3389), ("MySQL", 3306), ("DHCP server", 67),
          ("TFTP", 69), ("NTP", 123), ("Kerberos", 88), ("BGP", 179), ("IMAPS", 993), ("POP3S", 995), ("LDAPS", 636), ("Syslog", 514),
@@ -52,16 +60,17 @@ def tbl(rows, hl, head=None):
 def ports():
     out = []; rnd = random.Random(3); nums = [p for _, p in PORTS]
     for name, p in PORTS:
+        what, fix = DESC[name]
         opts = sorted(rnd.sample([x for x in nums if x != p], 3) + [p]); k = opts.index(p)
         out.append(ep(f"q_port_{p}", f"Which port does {name} use by default?", tbl([[str(o)] for o in opts], k),
-            [("Well-known ports: 0 to 1023", "Servers listen on fixed port numbers so clients know where to knock.", 0)],
-            f"{name}: port {p}", "Which port is the secure version of this?" if name in ("HTTP", "POP3", "IMAP", "LDAP") else "Is it TCP, UDP or both?",
-            tags=["port numbers", "networking"], think=("?", 0)))
-    for name, p in PORTS:
-        names = [n for n, _ in PORTS if n != name]; opts = rnd.sample(names, 3) + [name]; rnd.shuffle(opts); k = opts.index(name)
-        out.append(ep(f"q_portrev_{p}", f"A scan finds port {p} open. Which service is it?", tbl([[o] for o in opts], k),
-            [("Port number tells the service", f"Port {p} is the default port for one well-known service.", 0)],
-            f"Port {p}: {name}", "Should this port be open to the whole internet?", tags=["port numbers", "port scanning"], think=("?", 0)))
+            [("One IP, many services", "A server has one IP address, but it can run many services at once: a website, email, file sharing. How does a packet find the right one?", 0),
+             ("Ports are doors", "Each service listens on a numbered door called a port. There are 65,535 of them. The packet carries the IP address and the port number.", 0),
+             ("Well-known ports", "Ports below 1024 are the well known ports, fixed by convention, so every client knows where to knock.", 0),
+             (f"{name}", f"{name} is used for {what}.", 1),
+             (f"Port {p}", f"Its default port is {p}. Of the four options, {p} is the right one.", 1),
+             ("Why attackers care", f"A port scan shows which doors are open. An open {name} port tells an attacker what is running, so only open what you need. For {name}: {fix}.", 1)],
+            f"{name}: port {p}", "Name one port you'd close on your home router.", tags=["port numbers", "networking"],
+            ans_say=f"{name} uses port {p}."))
     return out
 
 
@@ -70,19 +79,36 @@ def osi():
     for name, i, why in ATTACKS:
         out.append(ep(f"q_osi_{name.lower().replace(' ', '_').replace('(', '').replace(')', '').replace('-', '_')}", f"{name}: which OSI layer does it attack?",
             {"kind": "layers", "layers": OSI, "hl": [i], "note": why},
-            [("Seven layers", "Data passes through seven layers, from the application down to the wire.", 0),
-             (why, f"{name} works by this: {why}.", 1)],
-            f"Layer {OSI[i]}", "Which layer does a firewall packet filter work at?", tags=["osi model", "network attacks"], think=("?", 0)))
+            [("Networks in layers", "To send anything over a network, the work is split into seven layers. Each layer does one job and hands the data to the next.", 0),
+             ("Top: what you use", "At the top, layer seven, the application: your browser, email, apps. Below it, presentation handles formats and encryption, and session keeps conversations open.", 0),
+             ("Middle: delivery", "Layer four, transport, splits data into segments with ports, using TCP or UDP. Layer three, network, adds IP addresses and routes packets between networks.", 0),
+             ("Bottom: the wire", "Layer two, data link, moves frames between devices on the same local network using MAC addresses. Layer one is the physical cable or radio signal.", 0),
+             (name, f"Now, {name}. It works like this: {why}.", 1),
+             (f"Layer {OSI[i]}", f"That happens at layer {OSI[i]}, so that is where the defence must sit.", 1),
+             ("Why it matters", "Knowing the layer tells you the right defence, and in exams, the layer is often the whole question.", 1)],
+            f"Layer {OSI[i]}", "Which layer does a packet-filter firewall work at?", tags=["osi model", "network attacks"],
+            ans_say=f"{name} attacks layer {OSI[i]}."))
     return out
+
+
+CTRL = ["encryption and access control", "hashes, digital signatures and change logs", "backups, redundancy and DDoS protection"]
 
 
 def cia():
     out = []
-    for i, (s, k) in enumerate(CIA):
-        out.append(ep(f"q_cia_{i}", f"“{s}”: which part of the CIA triad?", {"kind": "triad", "hl": k},
-            [("Confidentiality, Integrity, Availability", "Confidentiality: only the right people can read. Integrity: nobody can change it unnoticed. Availability: it works when needed.", 0),
-             (s, f"Here: {s}.", 1)],
-            ["Confidentiality", "Integrity", "Availability"][k], "Give your own example for the other two.", tags=["cia triad", "security basics"], think=("C, I or A?", 0)))
+    for i, (sc, k) in enumerate(CIA):
+        nm = ["Confidentiality", "Integrity", "Availability"][k]
+        out.append(ep(f"q_cia_{i}", f"“{sc}”: which part of the CIA triad?", {"kind": "triad", "hl": k},
+            [("Three goals of security", "Every security problem breaks one of three goals. Together they are called the CIA triad.", 0),
+             ("C: Confidentiality", "Confidentiality: only the right people can see the information. Stolen passwords or someone reading your chats break it.", 0),
+             ("I: Integrity", "Integrity: nobody can change the information without it being noticed. A changed bank balance breaks it.", 0),
+             ("A: Availability", "Availability: the system works when you need it. A website knocked offline breaks it.", 0),
+             (sc, f"Now our case: {sc}. Ask yourself: was it seen, changed, or made unavailable?", 1),
+             (nm, f"Here the problem is {nm.lower()}.", 1),
+             ("The fix", f"{nm} is protected by {CTRL[k]}.", 1),
+             ("Use it everywhere", "Security teams use the triad for every risk: what could leak, what could be changed, and what could go down. Then they pick a control for each.", 1)],
+            nm, "Give your own example for the other two.", tags=["cia triad", "security basics"],
+            ans_say=f"{nm}. This is the CIA triad."))
     return out
 
 
@@ -96,4 +122,4 @@ def facts():
 
 
 def groups():
-    return [ports(), osi(), cia(), facts()]
+    return [ports(), osi(), cia()]

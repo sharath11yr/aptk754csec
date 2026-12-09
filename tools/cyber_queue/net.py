@@ -1,5 +1,5 @@
 """Computer networking and phone-location stories, plus subnetting numericals (checked with ipaddress)."""
-import ipaddress, random
+import ipaddress, math, random
 from .common import ep
 
 P = {"label": "Your phone", "icon": "phone", "x": 500, "y": 620, "color": "blue"}
@@ -73,7 +73,7 @@ def stories():
 def subnets():
     out = []; rnd = random.Random(5); seen = set()
     for pfx in range(20, 31):
-        for _ in range(4):
+        for _ in range(6):
             ip = f"{rnd.choice([10, 172, 192])}.{rnd.randint(0, 255)}.{rnd.randint(0, 255)}.{rnd.randint(1, 254)}"
             net = ipaddress.ip_network(f"{ip}/{pfx}", strict=False)
             if (pfx, str(net)) in seen:
@@ -83,11 +83,40 @@ def subnets():
             out.append(ep(f"g_sub_{ip.replace('.', '_')}_{pfx}", f"IP {ip}/{pfx}: network address, broadcast, and usable hosts?",
                 {"kind": "math", "title": "subnetting", "lines": [{"t": f"mask = {mask}", "at": 1}, {"t": f"host bits = 32 - {pfx} = {32 - pfx}", "at": 1},
                  {"t": f"network = {net.network_address}", "at": 2, "c": "gold"}, {"t": f"broadcast = {net.broadcast_address}", "at": 2, "c": "gold"}, {"t": f"hosts = 2^{32 - pfx} - 2 = {hosts}", "at": 3, "c": "green"}]},
-                [(f"/{pfx} = {mask}", f"Slash {pfx} means {pfx} network bits, so {32 - pfx} bits are left for hosts.", 1),
-                 ("Zero the host bits, then fill them", "Set all host bits to zero for the network address, and to one for the broadcast.", 2),
-                 ("Minus network and broadcast", f"Two to the {32 - pfx}, minus two.", 3)],
+                [("An IP has two parts", "An IPv4 address is 32 bits, written as four numbers. The first part says which network you are on, like a street name. The rest says which device, like a house number.", 0),
+                 (f"/{pfx} draws the line", f"The slash {pfx} says the first {pfx} bits are the network. That leaves 32 minus {pfx}, so {32 - pfx} bits for devices.", 1),
+                 (f"Mask = {mask}", f"Written as a subnet mask, {pfx} ones followed by zeros is {mask}.", 1),
+                 ("Network address", f"To get the network address, keep the network bits and set every host bit to zero. That gives {net.network_address}.", 2),
+                 ("Broadcast address", f"Set every host bit to one instead, and you get the broadcast address, {net.broadcast_address}. A packet sent there reaches every device on this network.", 2),
+                 ("Usable hosts", f"{32 - pfx} host bits give 2 to the {32 - pfx} addresses, which is {net.num_addresses}. The network and broadcast addresses can't be given to devices, so subtract two: {hosts}.", 3),
+                 ("Why security cares", "Splitting networks into small subnets limits how far an attacker can move after breaking into one machine.", 3)],
                 f"{net.network_address} / {net.broadcast_address} / {hosts} hosts", "Why subtract 2?", tags=["subnetting", "gate cse", "cidr"], think=("?", 1),
                 ans_say=f"Network {net.network_address}, broadcast {net.broadcast_address}, and {hosts} usable hosts."))
+    return out
+
+
+def split():
+    out = []
+    for base_p in (16, 20, 22, 24):
+        for need in (2, 3, 4, 6, 8, 12, 16, 30):
+            borrow = max(1, math.ceil(math.log2(need))); newp = base_p + borrow
+            if newp > 30:
+                continue
+            subs, hosts = 2 ** borrow, 2 ** (32 - newp) - 2
+            base = ipaddress.ip_network(f"10.{base_p}.0.0/{base_p}", strict=False)
+            first = list(base.subnets(new_prefix=newp))[:2]; assert len(list(base.subnets(new_prefix=newp))) == subs
+            out.append(ep(f"g_split_{base_p}_{need}", f"Split {base} into at least {need} equal subnets. New prefix and hosts per subnet?",
+                {"kind": "math", "title": "subnetting a network", "lines": [{"t": f"2^n ≥ {need} → n = {borrow}", "at": 1, "c": "gold"}, {"t": f"/{base_p} + {borrow} = /{newp}", "at": 2},
+                 {"t": f"subnets = 2^{borrow} = {subs}", "at": 2}, {"t": f"hosts = 2^{32 - newp} - 2 = {hosts}", "at": 3, "c": "green"}, {"t": f"{first[0]}, {first[1]}, …", "at": 4, "c": "blue"}]},
+                [("Why split a network", "Companies split one big network into smaller subnets: one for staff, one for servers, one for guests. Then a break in one doesn't reach the others.", 0),
+                 ("Borrow host bits", f"To make subnets, we borrow bits from the host part. n borrowed bits make 2 to the n subnets.", 1),
+                 (f"n = {borrow}", f"We need at least {need}. 2 to the {borrow} is {subs}, the first power of two that is big enough. So we borrow {borrow} bits.", 1),
+                 (f"/{newp}", f"The prefix grows from slash {base_p} to slash {newp}.", 2),
+                 ("Hosts left", f"That leaves 32 minus {newp}, so {32 - newp} host bits. 2 to the {32 - newp}, minus the network and broadcast addresses, gives {hosts} usable hosts per subnet.", 3),
+                 ("The subnets", f"The first two subnets are {first[0]} and {first[1]}, and so on.", 4),
+                 ("Segmentation", "Separating networks like this is called network segmentation, a key defence against attackers moving sideways.", 4)],
+                f"/{newp}, {subs} subnets, {hosts} hosts each", "What if you needed 33 subnets instead?", tags=["subnetting", "gate cse", "network segmentation"],
+                ans_say=f"Slash {newp}, giving {subs} subnets with {hosts} hosts each."))
     return out
 
 

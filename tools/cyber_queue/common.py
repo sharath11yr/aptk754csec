@@ -40,14 +40,13 @@ def ep(id, hook, visual, explain, answer, cta, tags=(), hook_say=None, ans_say=N
     for show, say, step in explain:
         beats.append({"role": "explain", "show": show, "say": say, "step": step})
     last = explain[-1][2] if explain else 0
-    if think:
-        beats.append({"role": "explain", "show": think[0], "say": "Pause and work it out.", "think": True, "step": think[1]})
     beats.append({"role": "answer", "show": answer, "say": ans_say or say_text(answer), "step": last})
     beats.append({"role": "cta", "show": cta, "say": "Comment your answer! " + cta, "step": last})
     title = hook if len(hook) <= 90 else hook[:87] + "..."
     bullets = "\n".join("• " + s for s, _, _ in explain if s)
     d = desc or f"{hook}\n\n{bullets}\n\nAnswer: {answer}\n\n{cta}\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE"
     words = sum(len(b["say"].split()) for b in beats)
+    # in-depth: about 150-215 spoken words = 60-90 seconds with Kokoro at speed 1.0 (checked again after voicing)
     return {"id": id, "engine": "kokoro", "kokoro_voice": "af_heart", "speed": 1.0, "visual": visual, "beats": beats,
             "answer": answer, "words": words,
             "yt": {"title": f"{title} #shorts", "description": d, "tags": list(dict.fromkeys(list(tags) + TAGS))}}

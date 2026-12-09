@@ -23,7 +23,7 @@ for i, b in enumerate(ep["beats"]):
     sf.write(str(wav), audio, 24000)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "160k", str(mp3)], check=True); wav.unlink()
     d = len(audio) / 24000
-    pad = 3.2 if b.get("think") else (0.6 if b.get("role") in ("hook", "answer", "cta") else 0.3)
+    pad = 1.2 if b.get("role") == "hook" else (0.8 if b.get("role") in ("answer", "cta") else 0.35)   # answer starts ~1 s after the question
     b["frames"] = int((d + pad) * FPS); b["audio"] = mp3.name; total += d + pad
     print(f"beat {i} {b.get('role','explain'):8s} {d:5.1f}s")
 print(f"total {total:.1f}s")

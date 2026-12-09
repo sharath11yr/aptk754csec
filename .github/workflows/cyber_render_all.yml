@@ -60,7 +60,7 @@ jobs:
             ( cd studio/shorts && rm -rf public/audio && python voice_short.py "$ROOT/ep.json" public props.json \
               && npx remotion render src/index.ts CyberShort "$ROOT/$f" --props=props.json --concurrency=4 --crf=18 --log=error ) || { echo "::error::render failed: $id"; fail=1; continue; }
             d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
-            python -c "import sys; sys.exit(0 if float('$d') <= 60 else 1)" || { echo "::error::$id is $d s (> 60)"; fail=1; continue; }
+            python -c "import sys; sys.exit(0 if float('$d') <= 90 else 1)" || { echo "::error::$id is $d s (> 90)"; fail=1; continue; }
             for i in 1 2 3; do gh release upload $TAG "$f" -R ${{ github.repository }} --clobber && break; sleep $((i*10)); done
             echo "rendered $id ($d s)"; rm -f "$f"
           done

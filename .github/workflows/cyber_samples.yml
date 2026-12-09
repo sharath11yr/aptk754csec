@@ -42,7 +42,7 @@ jobs:
             ( cd studio/shorts && rm -rf public/audio && python voice_short.py "$ROOT/ep.json" public props.json \
               && npx remotion render src/index.ts CyberShort "$ROOT/$f" --props=props.json --concurrency=4 --crf=18 --log=error ) || { echo "::error::render failed: $id"; continue; }
             d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); echo "$id: $d s"
-            python3 -c "import sys; sys.exit(0 if float('$d') <= 60 else 1)" || { echo "::error::$id is $d s (> 60), not uploaded"; continue; }
+            python3 -c "import sys; sys.exit(0 if float('$d') <= 90 else 1)" || { echo "::error::$id is $d s (> 90), not uploaded"; continue; }
             mkdir -p out && cp "$f" out/
             [ "${{ inputs.upload || 'yes' }}" = "yes" ] && python3 -m pipeline.cyber_feed upload "$id" ep.json "$f" --private | tee -a $GITHUB_STEP_SUMMARY
           done
