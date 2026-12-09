@@ -36,4 +36,8 @@ EXTRA = {
  "t_netdiscover": [(2, "Router list", "Compare the results with your router's list of connected devices to spot anything that doesn't match.")],
  "t_last_logins": [(2, "Where the data lives", "The history comes from a file called wtmp. Attackers sometimes wipe it, so central logging keeps a copy elsewhere."), (2, "Alert on root", "Many teams alert on every root login, because normal admins should use their own accounts and sudo.")],
  "t_journalctl": [(2, "Priority filter", "Minus p err shows only errors, which helps when a service keeps crashing."), (2, "Keep logs longer", "Configure the journal to keep enough history, and forward it to a central server for investigations.")],
+ "l_scp": [(2, "Host keys", "The first connection asks you to confirm the server's fingerprint, which protects the copy from a man in the middle."), (2, "Keys, not passwords", "With SSH keys set up, scp needs no password, which makes automated backups safe and easy.")],
+ "l_systemctl": [(2, "Masking", "systemctl mask goes further and stops a service from being started at all, even by other services.")],
+ "l_man": [(2, "Sections", "Manual pages are grouped in sections. Section 1 is commands, section 5 is file formats, and section 8 is admin tools.")],
+ "l_uname_patch": [(2, "Check which ones matter", "Security advisories from your distribution explain which bugs each update fixes, so you can patch the critical ones first."), (2, "Plan reboots", "On servers, schedule a maintenance window for reboots, so kernel fixes don't wait for months.")],
 }
