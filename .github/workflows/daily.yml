@@ -24,6 +24,9 @@ permissions:
 
 jobs:
   video:
+    # NotebookLM daily video is switched OFF (owner's request): the channel now posts the Cyber Shorts
+    # feed (cyber_feed.yml). Delete the next line to switch it back on.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
