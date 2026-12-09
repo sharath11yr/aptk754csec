@@ -32,13 +32,13 @@ def recap(x):
 
 def pace(x):
     """Pick a natural voice speed (0.85-1.1) that puts the Short inside 62-86 s."""
-    if est(x, 0.85) < 62 and not any(b["show"] == "Recap" for b in x["beats"]):
+    if est(x, 0.85) < 65 and not any(b["show"] == "Recap" for b in x["beats"]):
         recap(x)
     t = est(x, 1.0)
-    x["speed"] = round(max(0.85, t / 64), 3) if t < 64 else round(min(1.1, t / 84), 3) if t > 84 else 1.0
+    x["speed"] = round(max(0.85, t / 66), 3) if t < 66 else round(min(1.1, t / 84), 3) if t > 84 else 1.0
     if x["speed"] < 1.0:   # slower: recompute from speech only
         sp = sum(len(b["say"].split()) for b in x["beats"]) / WPS; pads = t - sp
-        x["speed"] = round(max(0.82, sp / (64 - pads)), 3)
+        x["speed"] = round(max(0.82, sp / (66 - pads)), 3)
     return x
 
 
