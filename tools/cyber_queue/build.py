@@ -31,7 +31,7 @@ def recap(x):
 
 
 # Rendered over 90 s at the computed speed: pinned faster.
-FAST = {"g_sub_192_14_238_199_20": 1.1}
+FAST = {"g_sub_192_14_238_199_20": 1.1, "g_sub_192_130_183_204_20": 1.1}
 
 
 def pace(x):
