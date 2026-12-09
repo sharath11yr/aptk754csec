@@ -30,6 +30,10 @@ def recap(x):
     x["beats"].insert(ia, {"role": "explain", "show": "Recap", "say": say, "step": x["beats"][ia - 1]["step"]})
 
 
+# Rendered over 90 s at the computed speed: pinned faster.
+FAST = {"g_sub_192_14_238_199_20": 1.1}
+
+
 def pace(x):
     """Pick a natural voice speed (0.85-1.1) that puts the Short inside 62-86 s."""
     if est(x, 0.85) < 65 and not any(b["show"] == "Recap" for b in x["beats"]):
@@ -39,6 +43,8 @@ def pace(x):
     if x["speed"] < 1.0:   # slower: recompute from speech only
         sp = sum(len(b["say"].split()) for b in x["beats"]) / WPS; pads = t - sp
         x["speed"] = round(max(0.82, sp / (66 - pads)), 3)
+    if x["id"] in FAST:   # spoken numbers run longer than the word count suggests
+        x["speed"] = FAST[x["id"]]
     return x
 
 
