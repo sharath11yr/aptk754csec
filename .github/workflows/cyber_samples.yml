@@ -46,7 +46,11 @@ jobs:
             mkdir -p out && cp "$f" out/
             [ "${{ inputs.upload || 'yes' }}" = "yes" ] && python3 -m pipeline.cyber_feed upload "$id" ep.json "$f" --private | tee -a $GITHUB_STEP_SUMMARY
           done
-          [ "${{ inputs.upload || 'yes' }}" = "yes" ] || exit 0
+          if [ "${{ inputs.upload || 'yes' }}" != "yes" ]; then   # keep the MP4s on the branch cyber-samples (no YouTube upload)
+            cd out && git init -q && git checkout -q -b cyber-samples && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A && git commit -qm "Rendered sample Shorts" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" cyber-samples
+            exit 0
+          fi
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/cyber_feed.json && git commit -qm "Cyber Shorts: private samples [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done
