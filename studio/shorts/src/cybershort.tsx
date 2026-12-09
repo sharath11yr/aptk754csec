@@ -11,9 +11,9 @@ import "@fontsource/jetbrains-mono/700.css";
 
 export const MONO = `"JetBrains Mono", monospace`;
 // the ECE light lab theme (gptk755blend src/lab.tsx THEMES.ece light)
-export const K = {   // the dark GETYR · CYBERSEC theme (gptk755blend src/lab.tsx THEMES.cyber)
-  bg: "#030605", bg1: "#07140e", panel: "#06110c", card: "#0b1f16", soft: "#0f2a1e", line: "#2b4236", text: "#dfffee", dim: "#5f8a74",
-  cyan: "#38d6ff", gold: "#ffb547", green: "#19ff8c", red: "#ff4d4d", violet: "#b48cff", wire: "#8fbfa6", grid: "rgba(0,255,140,0.06)", ink: "#03100a",
+export const K = {   // the light GETYR · CYBERSEC theme (gptk755blend src/lab.tsx light THEMES.cyber)
+  bg: "#f4faf6", bg1: "#dff1e6", panel: "#ffffff", card: "#ffffff", soft: "#eaf5ee", line: "#bdd4c6", text: "#0b1f15", dim: "#557563",
+  cyan: "#0077b6", gold: "#d96c00", green: "#00875a", red: "#d62828", violet: "#6a3fd6", wire: "#2d4a3b", grid: "rgba(0,120,80,0.06)", ink: "#ffffff",
 };
 const BADGE = K.green;   // channel badge colour
 const W = 1000, H = 900;
@@ -113,7 +113,7 @@ const Story: React.FC<any> = ({ actors = {}, acts = [], step, f, d }) => {
     if (x.a === "key") { const [ax, ay] = pos(A, x.who); const dx = x.dx ?? 90; out.push(<g key={k} opacity={o} transform={`translate(${ax + dx},${ay + (x.dy ?? 40)})`}><KeyIcon c={col(x.c)} s={1.3} />{x.label && <T x={6} y={44} s={26} c={col(x.c)}>{x.label}</T>}</g>); }
     if (x.a === "link") { const [x1, y1] = pos(A, x.from), [x2, y2] = pos(A, x.to); out.unshift(<g key={k} opacity={o}><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={col(x.c) || K.line} strokeWidth={x.w || 8} strokeDasharray={x.dash ? "18 14" : undefined} strokeLinecap="round" opacity={0.5} />
       {x.label && <T x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 34} s={28} c={col(x.c) || K.dim}>{x.label}</T>}</g>); }
-    if (x.a === "tunnel") { const [x1, y1] = pos(A, x.from), [x2, y2] = pos(A, x.to); out.unshift(<g key={k} opacity={o}><rect x={x1} y={y1 - 50} width={x2 - x1} height={100} rx={50} fill="rgba(25,255,140,0.10)" stroke={K.green} strokeWidth={5} strokeDasharray="14 10" />
+    if (x.a === "tunnel") { const [x1, y1] = pos(A, x.from), [x2, y2] = pos(A, x.to); out.unshift(<g key={k} opacity={o}><rect x={x1} y={y1 - 50} width={x2 - x1} height={100} rx={50} fill="rgba(0,135,90,0.10)" stroke={K.green} strokeWidth={5} strokeDasharray="14 10" />
       <T x={(x1 + x2) / 2} y={y1 - 78} s={28} c={K.green}>{x.label || "encrypted tunnel"}</T></g>); }
   };
   past.forEach((x: any, i: number) => persistent(x, `p${i}`, 1));
@@ -198,8 +198,8 @@ const Inject: React.FC<any> = ({ field = "username", typed = "", pre = "", post 
     <T x={100} y={152} a="start" s={44} f={MONO} c={K.text}>{typed.slice(0, n) + caret}</T>
     {step >= 1 && <g opacity={fade(f, 0, 10)}>
       <T x={80} y={270} a="start" s={30} c={K.dim}>{mode === "sql" ? "the server builds the query:" : "the page shows the comment:"}</T>
-      <rect x={70} y={300} width={860} height={170} rx={18} fill="#000000" />
-      <text x={95} y={355} fontFamily={MONO} fontSize={30} fill="#7dffc0">{pre}<tspan fill="#ff8a8a" fontWeight={700}>{typed}</tspan>{post}</text>
+      <rect x={70} y={300} width={860} height={170} rx={18} fill="#0b1f15" />
+      <text x={95} y={355} fontFamily={MONO} fontSize={30} fill="#9fe8c4">{pre}<tspan fill="#ff8a8a" fontWeight={700}>{typed}</tspan>{post}</text>
       {mode === "sql" && <T x={500} y={430} s={28} c="#ffd58a" f={MONO}>{"'1'='1' is always TRUE"}</T>}</g>}
     {step >= 2 && (mode === "sql" ? <g transform="translate(500,620)"><Db c={K.red} />
       {rows.map((r: string, i: number) => { const t = interpolate(f, [i * 6, i * 6 + 18], [0, 1], cl); return <g key={i} opacity={t}><rect x={-400 + (i % 2) * 420} y={90 + Math.floor(i / 2) * 60 - 0 * t} width={380} height={50} rx={12} fill="rgba(255,77,77,0.18)" stroke={K.red} strokeWidth={3} /><T x={-210 + (i % 2) * 420} y={115 + Math.floor(i / 2) * 60} s={26} f={MONO} c={K.red}>{r}</T></g>; })}</g>
@@ -247,12 +247,12 @@ const Table: React.FC<any> = ({ rows = [], hl = -1, hl_at = 1, head, step, f }) 
   const rh = Math.min(110, 780 / (rows.length + (head ? 1 : 0)));
   const all = head ? [head, ...rows] : rows;
   return <g>{all.map((r: string[], i: number) => { const isH = head && i === 0; const on = !isH && step >= hl_at && (head ? i - 1 : i) === hl; const vis = isH || step >= ((r as any).at ?? 0);
-    return vis ? <g key={i} opacity={fade(f, 0, 8)}><rect x={60} y={50 + i * rh} width={880} height={rh - 10} rx={12} fill={isH ? "#123526" : on ? "rgba(25,255,140,0.16)" : K.card} stroke={on ? K.green : K.line} strokeWidth={on ? 5 : 3} />
-      {r.map((c: string, j: number) => <T key={j} x={60 + (880 / r.length) * (j + 0.5)} y={50 + i * rh + (rh - 10) / 2} s={Math.min(40, rh * 0.42)} f={j === 0 ? SANS : MONO} c={isH ? K.green : on ? K.green : K.text}>{c}</T>)}</g> : null; })}</g>;
+    return vis ? <g key={i} opacity={fade(f, 0, 8)}><rect x={60} y={50 + i * rh} width={880} height={rh - 10} rx={12} fill={isH ? K.green : on ? "rgba(0,135,90,0.14)" : K.card} stroke={on ? K.green : K.line} strokeWidth={on ? 5 : 3} />
+      {r.map((c: string, j: number) => <T key={j} x={60 + (880 / r.length) * (j + 0.5)} y={50 + i * rh + (rh - 10) / 2} s={Math.min(40, rh * 0.42)} f={j === 0 ? SANS : MONO} c={isH ? K.ink : on ? K.green : K.text}>{c}</T>)}</g> : null; })}</g>;
 };
 const Triad: React.FC<any> = ({ hl = -1, hl_at = 1, labels = ["Confidentiality", "Integrity", "Availability"], note, step, f }) => {
   const P = [[500, 120], [190, 680], [810, 680]]; const tc = [K.cyan, K.green, K.gold];
-  return <g><polygon points={P.map((p) => p.join(",")).join(" ")} fill="rgba(25,255,140,0.05)" stroke={K.wire} strokeWidth={6} />
+  return <g><polygon points={P.map((p) => p.join(",")).join(" ")} fill="rgba(0,135,90,0.05)" stroke={K.wire} strokeWidth={6} />
     {P.map(([x, y], i) => { const on = step >= hl_at && hl === i; return <g key={i} transform={`translate(${x},${y}) scale(${on ? 1.12 + 0.03 * Math.sin(f / 4) : 1})`}>
       <circle r={86} fill={on ? tc[i] : K.card} stroke={tc[i]} strokeWidth={7} /><T x={0} y={4} s={64} c={on ? K.ink : tc[i]}>{labels[i][0]}</T>
       <T x={0} y={130} s={38} c={tc[i]}>{labels[i]}</T></g>; })}
@@ -279,13 +279,13 @@ const Beat: React.FC<{ ep: any; b: any; i: number; d: number }> = ({ ep, b, i, d
   const big = b.show || "";
   const thinkLeft = b.think ? Math.max(0, Math.ceil((d - f) / FPS)) : 0;
   return <AbsoluteFill>
-    {(!isCta || ep.visual) && <div style={{ position: "absolute", left: 40, top: panelY, width: 1000, height: panelH, borderRadius: 40, background: K.panel, border: `3px solid ${K.line}`, boxShadow: "0 0 50px rgba(25,255,140,0.10), inset 0 0 0 1px rgba(25,255,140,0.08)", padding: isHook ? 30 : 20, boxSizing: "border-box", opacity: isCta ? 0.12 : 1 }}>
+    {(!isCta || ep.visual) && <div style={{ position: "absolute", left: 40, top: panelY, width: 1000, height: panelH, borderRadius: 40, background: K.panel, border: `3px solid ${K.line}`, boxShadow: "0 10px 40px rgba(11,31,21,0.10)", padding: isHook ? 30 : 20, boxSizing: "border-box", opacity: isCta ? 0.12 : 1 }}>
       <div style={{ width: "100%", height: "100%" }}><Visual v={{ ...ep.visual, ...(b.visual || {}) }} step={b.step ?? i} f={f} d={d} /></div></div>}
     {isHook && <div style={{ position: "absolute", left: 60, right: 60, top: 230, height: 560, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
       <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: big.length > 70 ? 70 : 84, lineHeight: 1.15, color: K.text, opacity: fade(f, 0, 8), transform: `scale(${interpolate(f, [0, 14], [1.12, 1], { extrapolateRight: "clamp" })})` }}>{big}</div></div>}
     {!isHook && !isCta && !b.think && big && <div style={{ position: "absolute", left: 60, right: 60, top: 1235, minHeight: 260, display: "flex", alignItems: "flex-start", justifyContent: "center", textAlign: "center" }}>
       <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: isAns ? (big.length > 40 ? 54 : big.length > 24 ? 66 : 84) : (big.length > 60 ? 54 : 64), lineHeight: 1.2, color: isAns ? K.green : K.text, opacity: fade(f, 2, 8), transform: `translateY(${rise(f, 2, 30)}px)`,
-        ...(isAns ? { background: "rgba(25,255,140,0.08)", border: `5px solid ${K.green}`, borderRadius: 30, padding: "20px 40px" } : {}) }}>{isAns && <div style={{ fontSize: 36, letterSpacing: 6, color: K.green, marginBottom: 8 }}>ANSWER</div>}{big}</div></div>}
+        ...(isAns ? { background: "rgba(0,135,90,0.10)", border: `5px solid ${K.green}`, borderRadius: 30, padding: "20px 40px" } : {}) }}>{isAns && <div style={{ fontSize: 36, letterSpacing: 6, color: K.green, marginBottom: 8 }}>ANSWER</div>}{big}</div></div>}
     {b.think && <div style={{ position: "absolute", top: 1235, width: "100%", textAlign: "center", fontFamily: SANS, fontWeight: 800 }}>
       <div style={{ fontSize: 60, color: K.text }}>{big}</div><div style={{ fontSize: 46, color: K.gold, marginTop: 14 }}>Pause and think!</div><div style={{ fontSize: 130, color: K.gold, marginTop: 0 }}>{thinkLeft || ""}</div></div>}
     {isCta && <div style={{ position: "absolute", left: 60, right: 60, top: 520, textAlign: "center", fontFamily: SANS }}>
@@ -298,7 +298,7 @@ const Beat: React.FC<{ ep: any; b: any; i: number; d: number }> = ({ ep, b, i, d
 export const CyberShort: React.FC<{ ep: any }> = ({ ep }) => {
   const f = useCurrentFrame(); const { durationInFrames } = useVideoConfig();
   let at = 0;
-  return <AbsoluteFill style={{ background: `repeating-linear-gradient(0deg, rgba(0,255,140,0.035) 0 2px, transparent 2px 6px), linear-gradient(${K.grid} 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(90deg, ${K.grid} 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(180deg, ${K.bg} 0%, ${K.bg1} 100%)`, color: K.text }}>
+  return <AbsoluteFill style={{ background: `repeating-linear-gradient(0deg, rgba(0,120,80,0.025) 0 2px, transparent 2px 6px), linear-gradient(${K.grid} 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(90deg, ${K.grid} 2px, transparent 2px) 0 0 / 60px 60px, linear-gradient(180deg, ${K.bg} 0%, ${K.bg1} 100%)`, color: K.text }}>
     {/* header: channel badge only (no category or year labels) */}
     <div style={{ position: "absolute", top: 110, left: 60, right: 60, display: "flex", justifyContent: "center", fontFamily: SANS, fontWeight: 800 }}>
       <div style={{ fontSize: 40, color: K.ink, background: BADGE, padding: "10px 30px", borderRadius: 18, letterSpacing: 3 }}>{ep.tag || "GETYR · CYBERSEC"}</div>
