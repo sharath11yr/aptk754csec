@@ -1399,6 +1399,143 @@
 }
 },
 {
+"id": "e_face_unlock",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.916,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Phone",
+"icon": "phone",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"E": {
+"label": "Secure enclave",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "P",
+"msg": "infrared dots + camera"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "E",
+"msg": "compare to stored math model"
+}
+],
+[
+{
+"a": "mark",
+"who": "E",
+"text": "match → unlock key",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually happens when you unlock your phone with your face?",
+"say": "What actually happens when you unlock your phone with your face?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Not a photo",
+"say": "Secure face unlock doesn't just take a photo. It projects thousands of invisible infrared dots onto your face, and reads their pattern.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A depth map",
+"say": "That builds a 3D depth map, so a flat photo or a screen won't work.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Compared in a vault",
+"say": "The map is turned into a mathematical model and compared, inside a separate secure chip, with the one stored when you set it up.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Never leaves",
+"say": "Your face data never leaves that chip, and isn't uploaded.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Unlocks a key",
+"say": "A match releases a key that unlocks the phone's encrypted data.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Cheaper phones",
+"say": "Some phones use only the normal camera, which is less secure. They often don't allow it for payments.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "PIN still matters",
+"say": "After restarts or failed tries, the PIN is required, which protects the encryption.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "3D depth map checked in a secure chip",
+"say": "3D depth map checked in a secure chip",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Can a photo unlock your phone?",
+"say": "Comment your answer! Can a photo unlock your phone?",
+"step": 2
+}
+],
+"answer": "3D depth map checked in a secure chip",
+"words": 141,
+"yt": {
+"title": "What actually happens when you unlock your phone with your face? #shorts",
+"description": "What actually happens when you unlock your phone with your face?\n\n• Not a photo\n• A depth map\n• Compared in a vault\n• Never leaves\n• Unlocks a key\n• Cheaper phones\n• PIN still matters\n\nAnswer: 3D depth map checked in a secure chip\n\nCan a photo unlock your phone?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"face unlock",
+"biometrics",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_auth_factors",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -3010,6 +3147,150 @@
 "tags": [
 "emv",
 "card security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "w_defender",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"P": {
+"label": "Windows PC",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"D": {
+"label": "Defender",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"M": {
+"label": "Malware",
+"icon": "bug",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "M",
+"to": "D",
+"msg": "known + new behaviour",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "M",
+"at": "D",
+"msg": "blocked + cloud check"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "keep updates + SmartScreen on",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Is the free antivirus built into Windows good enough?",
+"say": "Is the free antivirus built into Windows good enough?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Built in",
+"say": "Windows includes Microsoft Defender Antivirus, turned on automatically if no other antivirus is installed.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "More than signatures",
+"say": "It uses signatures, behaviour monitoring, and cloud lookups for new files, updated many times a day.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Extra features",
+"say": "It adds ransomware protection for chosen folders, exploit protection, and SmartScreen warnings for unknown downloads and sites.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Independent tests",
+"say": "In independent tests, it scores close to paid products for most home users.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Your habits matter more",
+"say": "Updates, not running pirated software, and careful clicking matter more than which antivirus you pick.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Businesses",
+"say": "Companies add endpoint detection and response on top.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "For most home users, yes, if kept on and updated.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Built in. More than signatures. Extra features. Independent tests. Your habits matter more.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Mostly yes, if enabled and updated",
+"say": "Mostly yes, if enabled and updated",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does Controlled Folder Access do?",
+"say": "Comment your answer! What does Controlled Folder Access do?",
+"step": 2
+}
+],
+"answer": "Mostly yes, if enabled and updated",
+"words": 117,
+"yt": {
+"title": "Is the free antivirus built into Windows good enough? #shorts",
+"description": "Is the free antivirus built into Windows good enough?\n\n• Built in\n• More than signatures\n• Extra features\n• Independent tests\n• Your habits matter more\n• Businesses\n• The answer\n\nAnswer: Mostly yes, if enabled and updated\n\nWhat does Controlled Folder Access do?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"windows defender",
+"antivirus",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -4795,6 +5076,156 @@
 }
 },
 {
+"id": "e_otp_login",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.902,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "You",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Website",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"P": {
+"label": "Your phone",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "S",
+"msg": "password ✔"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "P",
+"msg": "SMS: 482913 (expires 5 min)"
+}
+],
+[
+{
+"a": "send",
+"from": "U",
+"to": "S",
+"msg": "482913",
+"c": "green"
+},
+{
+"a": "mark",
+"who": "S",
+"text": "matches + fresh → in",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually happens when a website sends you an OTP?",
+"say": "What actually happens when a website sends you an OTP?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Step one",
+"say": "You type your password. The website checks it, but wants a second proof.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A random code",
+"say": "The server generates a random six digit code, stores it briefly, and sends it to your registered phone by SMS.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Short life",
+"say": "The code is valid only for a few minutes, and only once.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "You type it",
+"say": "You type it back. The server checks it matches and hasn't expired.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Why it helps",
+"say": "A stolen password alone isn't enough now. The attacker would also need your phone.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Weak points",
+"say": "SMS can be intercepted with SIM swaps, and scammers trick people into reading codes out. Never share OTPs.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Stronger options",
+"say": "Authenticator apps and passkeys are safer than SMS.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Step one. A random code. Short life. You type it. Why it helps.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A one-time code as a second factor",
+"say": "A one-time code as a second factor",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why does an OTP expire quickly?",
+"say": "Comment your answer! Why does an OTP expire quickly?",
+"step": 2
+}
+],
+"answer": "A one-time code as a second factor",
+"words": 123,
+"yt": {
+"title": "What actually happens when a website sends you an OTP? #shorts",
+"description": "What actually happens when a website sends you an OTP?\n\n• Step one\n• A random code\n• Short life\n• You type it\n• Why it helps\n• Weak points\n• Stronger options\n\nAnswer: A one-time code as a second factor\n\nWhy does an OTP expire quickly?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"otp",
+"2fa",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_replay",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -5741,6 +6172,121 @@
 }
 },
 {
+"id": "g_crc",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "math",
+"title": "cyclic redundancy check",
+"lines": [
+{
+"t": "generator degree 4 → append 0000",
+"at": 1
+},
+{
+"t": "11010110110000 ÷ 10011 (XOR division)",
+"at": 2
+},
+{
+"t": "remainder = 1110",
+"at": 3,
+"c": "gold"
+},
+{
+"t": "sent: 11010110111110",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "CRC: message 1101011011, generator 10011. What is the CRC?",
+"say": "CRC: message 1101011011, generator 10011. What is the CRC?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Detecting errors",
+"say": "Noise on a link can flip bits. CRC lets the receiver detect that.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Append zeros",
+"say": "The generator 10011 has degree 4, so append four zeros to the message.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Divide with XOR",
+"say": "Divide by the generator using binary long division, where subtraction is XOR, with no carries.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The remainder",
+"say": "The remainder is 1110. That's the CRC.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Send it",
+"say": "Replace the four zeros with 1110, and send 11010110111110.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Receiver checks",
+"say": "The receiver divides the whole frame by the generator. Remainder zero means no detected error.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Not security",
+"say": "CRC catches accidents, not attackers, who can recompute it. For tampering, use a MAC.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Detecting errors. Append zeros. Divide with XOR. The remainder. Send it.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "CRC = 1110",
+"say": "The CRC is 1110.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "Why can't CRC stop deliberate tampering?",
+"say": "Comment your answer! Why can't CRC stop deliberate tampering?",
+"step": 3
+}
+],
+"answer": "CRC = 1110",
+"words": 108,
+"yt": {
+"title": "CRC: message 1101011011, generator 10011. What is the CRC? #shorts",
+"description": "CRC: message 1101011011, generator 10011. What is the CRC?\n\n• Detecting errors\n• Append zeros\n• Divide with XOR\n• The remainder\n• Send it\n• Receiver checks\n• Not security\n\nAnswer: CRC = 1110\n\nWhy can't CRC stop deliberate tampering?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"crc",
+"gate cse",
+"computer networks",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_osi_mac_flooding",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -6642,6 +7188,150 @@
 "tags": [
 "tokenization",
 "mobile payments",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "w_registry_run",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"M": {
+"label": "Malware",
+"icon": "bug",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"R": {
+"label": "Registry Run key",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"B": {
+"label": "Boot",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "M",
+"to": "R",
+"msg": "HKCU\\…\\Run: updater.exe",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "R",
+"msg": "start everything listed"
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "check autoruns",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Malware started every time Windows booted. Where did it register itself?",
+"say": "Malware started every time Windows booted. Where did it register itself?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Starting automatically",
+"say": "Programs that should start at login can be listed in special places Windows checks at startup.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Run keys",
+"say": "The most famous are the Run keys in the registry, under the current user or the whole machine.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Abused by malware",
+"say": "Malware adds itself there with an innocent name, like updater, to survive reboots.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Other places",
+"say": "Other spots include the startup folder, scheduled tasks, and services.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Finding them",
+"say": "Tools like Autoruns list every automatic start location, highlighting unsigned or unusual entries.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Monitoring",
+"say": "Security tools alert when new entries appear.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is persistence through registry run keys.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Starting automatically. Run keys. Abused by malware. Other places. Finding them.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Registry Run keys (persistence)",
+"say": "Registry Run keys (persistence)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Name another Windows persistence location.",
+"say": "Comment your answer! Name another Windows persistence location.",
+"step": 2
+}
+],
+"answer": "Registry Run keys (persistence)",
+"words": 107,
+"yt": {
+"title": "Malware started every time Windows booted. Where did it register itself? #shorts",
+"description": "Malware started every time Windows booted. Where did it register itself?\n\n• Starting automatically\n• Run keys\n• Abused by malware\n• Other places\n• Finding them\n• Monitoring\n• The name\n\nAnswer: Registry Run keys (persistence)\n\nName another Windows persistence location.\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"windows registry",
+"persistence",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -8268,6 +8958,149 @@
 "tags": [
 "dep",
 "nx bit",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_forgot_password",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.825,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "You",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Website",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"M": {
+"label": "Your email",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "S",
+"msg": "forgot password: email"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "M",
+"msg": "link with one-time token (30 min)"
+}
+],
+[
+{
+"a": "send",
+"from": "U",
+"to": "S",
+"msg": "new password via token",
+"c": "green"
+},
+{
+"a": "mark",
+"who": "S",
+"text": "old sessions ended",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually happens when you click 'Forgot password'?",
+"say": "What actually happens when you click 'Forgot password'?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Your password isn't sent",
+"say": "Good sites can't send you your old password, because they only store a hash of it.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A token instead",
+"say": "They create a long random token, save its hash with an expiry time, and email you a link containing it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Prove you own the email",
+"say": "Clicking the link proves you control that inbox.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Set a new one",
+"say": "You choose a new password. The token is destroyed so it can't be reused.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Good practice",
+"say": "The site should log out other sessions, and email you that the password changed.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Your email is the key",
+"say": "This is why your email account needs the strongest password and MFA: it can reset everything else.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Warning sign",
+"say": "If a site emails you your actual password, it's storing passwords badly.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A one-time reset token sent to your email",
+"say": "A one-time reset token sent to your email",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why must your email be well protected?",
+"say": "Comment your answer! Why must your email be well protected?",
+"step": 2
+}
+],
+"answer": "A one-time reset token sent to your email",
+"words": 127,
+"yt": {
+"title": "What actually happens when you click 'Forgot password'? #shorts",
+"description": "What actually happens when you click 'Forgot password'?\n\n• Your password isn't sent\n• A token instead\n• Prove you own the email\n• Set a new one\n• Good practice\n• Your email is the key\n• Warning sign\n\nAnswer: A one-time reset token sent to your email\n\nWhy must your email be well protected?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"password reset",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -11290,6 +12123,150 @@
 }
 },
 {
+"id": "w_group_policy",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.823,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Admin",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "violet"
+},
+"D": {
+"label": "Domain controller",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "PCs",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "D",
+"msg": "policy: screen lock 5 min, USB off"
+}
+],
+[
+{
+"a": "send",
+"from": "D",
+"to": "P",
+"msg": "applied at login + refresh",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "users can't change",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How does a company enforce the same security settings on 5,000 Windows PCs?",
+"say": "How does a company enforce the same security settings on 5,000 Windows PCs?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "One place to set rules",
+"say": "In a Windows domain, admins create group policy objects: collections of settings.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Linked to groups",
+"say": "They link them to groups of computers or users, like all laptops, or the finance team.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Applied automatically",
+"say": "Computers download and apply them at startup, login, and every 90 minutes or so.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Security settings",
+"say": "Typical settings: password rules, screen lock, firewall on, block USB storage, disable macros, enable logging.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Locked",
+"say": "Normal users can't override them.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Attackers too",
+"say": "An attacker with domain admin rights could push malicious policies to every machine, which is why those rights are guarded.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is Group Policy.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. One place to set rules. Linked to groups. Applied automatically. Security settings. Locked.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Group Policy",
+"say": "Group Policy",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why are domain admin rights so valuable?",
+"say": "Comment your answer! Why are domain admin rights so valuable?",
+"step": 2
+}
+],
+"answer": "Group Policy",
+"words": 111,
+"yt": {
+"title": "How does a company enforce the same security settings on 5,000 Windows PCs? #shorts",
+"description": "How does a company enforce the same security settings on 5,000 Windows PCs?\n\n• One place to set rules\n• Linked to groups\n• Applied automatically\n• Security settings\n• Locked\n• Attackers too\n• The name\n\nAnswer: Group Policy\n\nWhy are domain admin rights so valuable?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"group policy",
+"active directory",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_cia_0",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -11784,6 +12761,144 @@
 "tags": [
 "stack canary",
 "buffer overflow",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_install_app",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.884,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Developer",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Play Store",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"P": {
+"label": "Phone",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "S",
+"msg": "signed app"
+}
+],
+[
+{
+"a": "mark",
+"who": "S",
+"text": "scanned for malware",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "P",
+"msg": "install: verify signature, sandbox",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually happens when you install an app from the Play Store?",
+"say": "What actually happens when you install an app from the Play Store?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Signed by the developer",
+"say": "Developers sign their apps with a private key. Updates must be signed with the same key, so nobody else can push a fake update.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Scanned",
+"say": "The store scans apps for malware and policy problems, though some still slip through.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Checked on your phone",
+"say": "When installing, your phone verifies the signature, and on Android, Play Protect scans it again.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Its own sandbox",
+"say": "The app gets its own user ID and storage, separated from other apps.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Permissions",
+"say": "It can only use the camera, location or contacts if you grant permission.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Your part",
+"say": "Check the developer name, reviews and permissions, especially for apps that handle money.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Signed by the developer. Scanned. Checked on your phone. Its own sandbox. Permissions.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Signature check + scan + sandbox",
+"say": "Signature check + scan + sandbox",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why must updates use the same signing key?",
+"say": "Comment your answer! Why must updates use the same signing key?",
+"step": 2
+}
+],
+"answer": "Signature check + scan + sandbox",
+"words": 121,
+"yt": {
+"title": "What actually happens when you install an app from the Play Store? #shorts",
+"description": "What actually happens when you install an app from the Play Store?\n\n• Signed by the developer\n• Scanned\n• Checked on your phone\n• Its own sandbox\n• Permissions\n• Your part\n\nAnswer: Signature check + scan + sandbox\n\nWhy must updates use the same signing key?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"app security",
+"android",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -13494,6 +14609,119 @@
 }
 },
 {
+"id": "g_ip_checksum",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.843,
+"visual": {
+"kind": "math",
+"title": "Internet checksum",
+"lines": [
+{
+"t": "add all 16-bit words (checksum = 0)",
+"at": 1
+},
+{
+"t": "sum = 0x24E17",
+"at": 2
+},
+{
+"t": "fold carry → 0x4E19",
+"at": 2
+},
+{
+"t": "checksum = ~0x4E19 = 0xB1E6",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How is the IPv4 header checksum computed? (Real header example)",
+"say": "How is the IPv4 header checksum computed? (Real header example)",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A simple integrity check",
+"say": "Every IPv4 header carries a 16 bit checksum, so routers can spot corrupted headers.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Add the words",
+"say": "Set the checksum field to zero, split the header into 16 bit words, and add them all.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Fold the carry",
+"say": "The sum is 0x24E17. Carries above 16 bits are added back in, called one's complement addition, giving 0x4E19.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Invert",
+"say": "Flip every bit. The checksum is 0xB1E6.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Check",
+"say": "The receiver adds every word including the checksum. A correct header gives all ones.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recomputed at each hop",
+"say": "Routers decrease the TTL, so they recompute the checksum at every hop.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Weak",
+"say": "It catches simple errors only, and gives no security.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A simple integrity check. Add the words. Fold the carry. Invert. Check.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "0xB1E6",
+"say": "The checksum is hex B1E6.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "Why does each router recompute it?",
+"say": "Comment your answer! Why does each router recompute it?",
+"step": 3
+}
+],
+"answer": "0xB1E6",
+"words": 115,
+"yt": {
+"title": "How is the IPv4 header checksum computed? (Real header example) #shorts",
+"description": "How is the IPv4 header checksum computed? (Real header example)\n\n• A simple integrity check\n• Add the words\n• Fold the carry\n• Invert\n• Check\n• Recomputed at each hop\n• Weak\n\nAnswer: 0xB1E6\n\nWhy does each router recompute it?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"ip checksum",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "k_nav",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -14951,6 +16179,156 @@
 }
 },
 {
+"id": "w_laps",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "PC 1",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"B": {
+"label": "PC 2",
+"icon": "laptop",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"C": {
+"label": "PC 3",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "infect",
+"who": "A"
+},
+{
+"a": "mark",
+"who": "A",
+"text": "local admin: Welcome1",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "B",
+"msg": "same password",
+"c": "red"
+},
+{
+"a": "send",
+"from": "A",
+"to": "C",
+"msg": "same password",
+"c": "red",
+"t0": 0.3
+}
+],
+[
+{
+"a": "mark",
+"who": "B",
+"text": "LAPS: unique per PC",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Every PC in a company had the same local admin password. Why is that a disaster?",
+"say": "Every PC in a company had the same local admin password. Why is that a disaster?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Local admin accounts",
+"say": "Every Windows PC has a local administrator account, separate from domain accounts.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Same everywhere",
+"say": "If IT set the same password on all of them, compromising one PC reveals it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Instant spread",
+"say": "The attacker can then log into every other PC as admin, moving laterally.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Unique, rotating passwords",
+"say": "Microsoft's LAPS gives every PC a unique random local admin password, changed automatically and stored securely in the directory.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Only who needs it",
+"say": "Only authorised IT staff can read a specific PC's password, and it's logged.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is LAPS, the local administrator password solution.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Local admin accounts. Same everywhere. Instant spread. Unique, rotating passwords.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Shared local admin passwords (use LAPS)",
+"say": "Shared local admin passwords (use LAPS)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does LAPS store, and where?",
+"say": "Comment your answer! What does LAPS store, and where?",
+"step": 2
+}
+],
+"answer": "Shared local admin passwords (use LAPS)",
+"words": 111,
+"yt": {
+"title": "Every PC in a company had the same local admin password. Why is that a disaster? #shorts",
+"description": "Every PC in a company had the same local admin password. Why is that a disaster?\n\n• Local admin accounts\n• Same everywhere\n• Instant spread\n• Unique, rotating passwords\n• Only who needs it\n• The name\n\nAnswer: Shared local admin passwords (use LAPS)\n\nWhat does LAPS store, and where?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"laps",
+"lateral movement",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_use_after_free",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -15085,6 +16463,144 @@
 "tags": [
 "use after free",
 "memory safety",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_delete_file",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.851,
+"visual": {
+"kind": "story",
+"actors": {
+"F": {
+"label": "File",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"D": {
+"label": "Disk",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"R": {
+"label": "Recovery tool",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "F",
+"to": "D",
+"msg": "delete: only the index entry removed"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "data still there until overwritten",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "R",
+"to": "D",
+"msg": "recover!",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "When you delete a file and empty the bin, is it really gone?",
+"say": "When you delete a file and empty the bin, is it really gone?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Deleting isn't erasing",
+"say": "When you delete a file, the system usually removes only its entry in the index, and marks the space as free.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "The data stays",
+"say": "The actual data stays on the disk until something new is written over it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Recoverable",
+"say": "Recovery tools can often bring it back. That's how forensic investigators find deleted evidence.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "SSDs are different",
+"say": "Solid state drives often clean up freed space automatically, making recovery harder, but not guaranteed.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Truly erasing",
+"say": "To really destroy data, use disk encryption and then destroy the key, use secure erase commands, or physically destroy the drive.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Selling devices",
+"say": "Before selling a laptop or phone, encrypt it, then factory reset.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "Usually not, until it's overwritten.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "No: data stays until overwritten",
+"say": "No: data stays until overwritten",
+"step": 2
+},
+{
+"role": "cta",
+"show": "How do you safely wipe a laptop before selling?",
+"say": "Comment your answer! How do you safely wipe a laptop before selling?",
+"step": 2
+}
+],
+"answer": "No: data stays until overwritten",
+"words": 131,
+"yt": {
+"title": "When you delete a file and empty the bin, is it really gone? #shorts",
+"description": "When you delete a file and empty the bin, is it really gone?\n\n• Deleting isn't erasing\n• The data stays\n• Recoverable\n• SSDs are different\n• Truly erasing\n• Selling devices\n• The answer\n\nAnswer: No: data stays until overwritten\n\nHow do you safely wipe a laptop before selling?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"data deletion",
+"forensics",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -18293,6 +19809,151 @@
 }
 },
 {
+"id": "e_factory_reset",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.935,
+"visual": {
+"kind": "story",
+"actors": {
+"P": {
+"label": "Old phone",
+"icon": "phone",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"K": {
+"label": "Encryption key",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"B": {
+"label": "Buyer",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "grey"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "P",
+"text": "data encrypted by default",
+"c": "green"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "K",
+"msg": "reset: destroy key",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "B",
+"msg": "unreadable data",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "You're selling your old phone. Is a factory reset enough?",
+"say": "You're selling your old phone. Is a factory reset enough?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Modern phones are encrypted",
+"say": "Modern Android phones and iPhones encrypt storage by default.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Reset destroys the key",
+"say": "A factory reset deletes the encryption keys, making old data unreadable, even if the bytes remain.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Remove accounts first",
+"say": "First sign out of your Google or Apple account, so the phone isn't locked to you, and remove it from Find My.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Back up",
+"say": "Back up photos and chats you want to keep, and remove the SIM and memory card.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Old devices",
+"say": "Very old phones without encryption may still leak data after a reset.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Also",
+"say": "Unlink the phone from WhatsApp, banking apps and your accounts' trusted devices.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "For modern encrypted phones, yes, after signing out of your accounts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Modern phones are encrypted. Reset destroys the key. Remove accounts first. Back up. Old devices.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Yes for encrypted phones (sign out first)",
+"say": "Yes for encrypted phones (sign out first)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why sign out of your Google account first?",
+"say": "Comment your answer! Why sign out of your Google account first?",
+"step": 2
+}
+],
+"answer": "Yes for encrypted phones (sign out first)",
+"words": 126,
+"yt": {
+"title": "You're selling your old phone. Is a factory reset enough? #shorts",
+"description": "You're selling your old phone. Is a factory reset enough?\n\n• Modern phones are encrypted\n• Reset destroys the key\n• Remove accounts first\n• Back up\n• Old devices\n• Also\n• The answer\n\nAnswer: Yes for encrypted phones (sign out first)\n\nWhy sign out of your Google account first?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"factory reset",
+"data privacy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_mitre_attack",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -18562,6 +20223,137 @@
 "tags": [
 "pci dss",
 "compliance",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "w_rdp_exposed",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.825,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"R": {
+"label": "RDP:3389",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "flood",
+"from": "X",
+"to": "R",
+"msg": "password guesses",
+"n": 18
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "weak password → in",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "VPN + MFA, no direct exposure",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Ransomware gangs love one open port above all others. Which one?",
+"say": "Ransomware gangs love one open port above all others. Which one?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Remote desktop",
+"say": "Windows Remote Desktop lets you control a computer over the network, on port 3389.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Exposed to the internet",
+"say": "Many businesses expose it directly to the internet for convenience.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Constant guessing",
+"say": "Bots scan for it constantly, and try common passwords.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Full desktop",
+"say": "One weak password gives an attacker a full desktop session, often as admin. Ransomware frequently starts this way.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Defences",
+"say": "Never expose RDP directly. Put it behind a VPN or gateway with MFA, enable network level authentication, and limit who can use it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lockout and logs",
+"say": "Monitor failed logins, and patch, since serious RDP bugs have been found.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Remote desktop. Exposed to the internet. Constant guessing. Full desktop. Defences.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "RDP (port 3389) exposed to the internet",
+"say": "RDP (port 3389) exposed to the internet",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What should sit in front of RDP?",
+"say": "Comment your answer! What should sit in front of RDP?",
+"step": 2
+}
+],
+"answer": "RDP (port 3389) exposed to the internet",
+"words": 114,
+"yt": {
+"title": "Ransomware gangs love one open port above all others. Which one? #shorts",
+"description": "Ransomware gangs love one open port above all others. Which one?\n\n• Remote desktop\n• Exposed to the internet\n• Constant guessing\n• Full desktop\n• Defences\n• Lockout and logs\n\nAnswer: RDP (port 3389) exposed to the internet\n\nWhat should sit in front of RDP?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"rdp",
+"ransomware",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -20931,6 +22723,114 @@
 }
 },
 {
+"id": "g_stop_and_wait",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "math",
+"title": "stop-and-wait efficiency",
+"lines": [
+{
+"t": "Tt = 8000 / 10⁶ = 8 ms",
+"at": 1
+},
+{
+"t": "Tp = 2×10⁶ / 2×10⁸ = 10 ms",
+"at": 2
+},
+{
+"t": "η = Tt / (Tt + 2Tp) = 8 / 28",
+"at": 3,
+"c": "gold"
+},
+{
+"t": "η ≈ 28.6%",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Stop-and-wait: 1 KB frames, 1 Mbps link, 2000 km, signal 2×10⁸ m/s. Efficiency?",
+"say": "Stop-and-wait: 1 KB frames, 1 Mbps link, 2000 km, signal 2 times 10⁸ m/s. Efficiency?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Send one, wait",
+"say": "In stop and wait, the sender sends one frame, then waits for its acknowledgement before sending the next.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Transmission time",
+"say": "Putting 8,000 bits onto a 1 megabit per second link takes 8 milliseconds.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Propagation time",
+"say": "The signal travels 2,000 kilometres at 2 times 10 to the 8 metres per second: 10 milliseconds one way.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Mostly waiting",
+"say": "Each cycle takes the transmission time plus a round trip: 8 plus 20 milliseconds.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Efficiency",
+"say": "Useful time divided by total: about 28.6 percent.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "The fix",
+"say": "Sliding window protocols send many frames before waiting, filling the pipe.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Send one, wait. Transmission time. Propagation time. Mostly waiting. Efficiency.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "≈ 28.6%",
+"say": "The efficiency is about 29 percent.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "What window size would give ~100%?",
+"say": "Comment your answer! What window size would give ~100%?",
+"step": 3
+}
+],
+"answer": "≈ 28.6%",
+"words": 113,
+"yt": {
+"title": "Stop-and-wait: 1 KB frames, 1 Mbps link, 2000 km, signal 2×10⁸ m/s. Efficiency? #shorts",
+"description": "Stop-and-wait: 1 KB frames, 1 Mbps link, 2000 km, signal 2×10⁸ m/s. Efficiency?\n\n• Send one, wait\n• Transmission time\n• Propagation time\n• Mostly waiting\n• Efficiency\n• The fix\n\nAnswer: ≈ 28.6%\n\nWhat window size would give ~100%?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"stop and wait",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_osi_cross_site_scripting",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -21961,6 +23861,145 @@
 "tags": [
 "race condition",
 "toctou",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_new_device_alert",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.936,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Service",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "green"
+},
+"Y": {
+"label": "You",
+"icon": "phone",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"X": {
+"label": "Unknown login",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "S",
+"msg": "login"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "Y",
+"msg": "alert: new device",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "Y",
+"to": "S",
+"msg": "not me: secure account",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "You got an email: 'New login from Chrome on Windows, Delhi.' What should you do?",
+"say": "You got an email: 'New login from Chrome on Windows, Delhi.' What should you do?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Services notice new devices",
+"say": "Many services remember your usual devices and locations, and alert you when something new appears.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Was it you?",
+"say": "If it was you, on a new laptop or travelling, fine.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Beware fake alerts",
+"say": "But don't click links in the alert. Phishing emails copy these. Open the app or website yourself.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "If not you",
+"say": "Change your password, sign out all other sessions, and turn on two factor authentication.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Check what changed",
+"say": "Check recovery email and phone, forwarding rules, and connected apps, which attackers change to stay in.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Location isn't exact",
+"say": "IP based locations can be off by hundreds of kilometres, so don't rely only on the city.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Services notice new devices. Was it you. Beware fake alerts. If not you. Check what changed.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Verify in the app; if not you, secure the account",
+"say": "Verify in the app; if not you, secure the account",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why not click links in the alert email?",
+"say": "Comment your answer! Why not click links in the alert email?",
+"step": 2
+}
+],
+"answer": "Verify in the app; if not you, secure the account",
+"words": 126,
+"yt": {
+"title": "You got an email: 'New login from Chrome on Windows, Delhi.' What should you do? #shorts",
+"description": "You got an email: 'New login from Chrome on Windows, Delhi.' What should you do?\n\n• Services notice new devices\n• Was it you?\n• Beware fake alerts\n• If not you\n• Check what changed\n• Location isn't exact\n\nAnswer: Verify in the app; if not you, secure the account\n\nWhy not click links in the alert email?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"login alert",
+"account security",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -23375,6 +25414,157 @@
 "description": "UPI moves money in seconds. What stops someone else using your UPI from their phone?\n\n• Device binding\n• Two factors\n• PIN stays secret\n• Another phone\n• Where fraud happens\n• Limits\n• The point\n\nAnswer: Device binding + UPI PIN\n\nCan someone use your UPI with just your UPI ID?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
 "tags": [
 "upi security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "w_powershell_logging",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.842,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"P": {
+"label": "PowerShell",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"L": {
+"label": "Event logs",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "P",
+"msg": "encoded command",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "L",
+"msg": "script block log: decoded!",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "L",
+"text": "send to SIEM",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How do defenders see exactly what an attacker typed in PowerShell?",
+"say": "How do defenders see exactly what an attacker typed in PowerShell?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A favourite tool",
+"say": "PowerShell is powerful and built in, so attackers use it heavily, often with encoded, obfuscated commands.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Script block logging",
+"say": "Windows can log the actual code each PowerShell script block runs, after decoding.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Readable",
+"say": "So even an encoded command appears in the logs in readable form.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Module and transcription logs",
+"say": "Module logging and transcription add more detail.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Ship logs off",
+"say": "Send them to a SIEM, because attackers delete local logs.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Restrict too",
+"say": "Constrained language mode and application control limit what scripts can do.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Enable by policy",
+"say": "Companies switch these logs on for every computer at once with group policy.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is PowerShell script block logging.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A favourite tool. Script block logging. Readable. Module and transcription logs. Ship logs off.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "PowerShell script block logging",
+"say": "PowerShell script block logging",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why send logs off the machine?",
+"say": "Comment your answer! Why send logs off the machine?",
+"step": 2
+}
+],
+"answer": "PowerShell script block logging",
+"words": 99,
+"yt": {
+"title": "How do defenders see exactly what an attacker typed in PowerShell? #shorts",
+"description": "How do defenders see exactly what an attacker typed in PowerShell?\n\n• A favourite tool\n• Script block logging\n• Readable\n• Module and transcription logs\n• Ship logs off\n• Restrict too\n• The name\n\nAnswer: PowerShell script block logging\n\nWhy send logs off the machine?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"powershell",
+"logging",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -25703,6 +27893,150 @@
 }
 },
 {
+"id": "e_cookie_banner",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.895,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S": {
+"label": "Website",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"T": {
+"label": "Ad partners",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "S",
+"msg": "accept all"
+}
+],
+[
+{
+"a": "send",
+"from": "S",
+"to": "T",
+"msg": "set tracking cookies (dozens)",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "Y",
+"text": "reject non-essential = only needed cookies",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually happens when you click 'Accept all cookies'?",
+"say": "What actually happens when you click 'Accept all cookies'?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Privacy laws",
+"say": "In many places, websites must ask before setting cookies that aren't essential.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Accept all",
+"say": "Accept all allows analytics and advertising cookies, often from dozens of partners.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Tracking",
+"say": "Those partners can recognise you across many sites and build an interest profile.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Reject or choose",
+"say": "Reject all or manage options keeps only cookies needed for the site to work, like your login or cart.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Dark patterns",
+"say": "Some banners make rejecting deliberately harder. Look for reject or settings.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Essential cookies",
+"say": "Essential cookies, like the one keeping you logged in or remembering your cart, don't need consent, because the site can't work without them.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Clear later",
+"say": "You can clear cookies anytime, or block third party cookies in browser settings.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Privacy laws. Accept all. Tracking. Reject or choose. Dark patterns.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "You allow tracking partners",
+"say": "You allow tracking partners",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Is 'reject all' allowed under GDPR?",
+"say": "Comment your answer! Is 'reject all' allowed under GDPR?",
+"step": 2
+}
+],
+"answer": "You allow tracking partners",
+"words": 102,
+"yt": {
+"title": "What actually happens when you click 'Accept all cookies'? #shorts",
+"description": "What actually happens when you click 'Accept all cookies'?\n\n• Privacy laws\n• Accept all\n• Tracking\n• Reject or choose\n• Dark patterns\n• Clear later\n\nAnswer: You allow tracking partners\n\nIs 'reject all' allowed under GDPR?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"cookies",
+"privacy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_security_groups",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -26914,6 +29248,151 @@
 "tags": [
 "card not present",
 "formjacking",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "w_smb_signing",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "PC",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"M": {
+"label": "Attacker relay",
+"icon": "hacker",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"S": {
+"label": "File server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "S",
+"msg": "SMB login",
+"via": "M",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "M",
+"text": "relay to another server",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "M",
+"at": "S",
+"msg": "signing required: fails"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why should Windows file-sharing traffic be signed?",
+"say": "Why should Windows file-sharing traffic be signed?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "File sharing",
+"say": "Windows shares files and printers over SMB.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Relay attacks",
+"say": "An attacker in the middle can capture an SMB login attempt and relay it to another server, logging in as the victim without knowing the password.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Signing",
+"say": "With SMB signing, every message is signed with a key derived from the session, so relayed or altered messages fail.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Encryption",
+"say": "SMB 3 can also encrypt traffic.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Old versions",
+"say": "SMB version 1 should be disabled entirely, as it was used by major worms.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Default in new Windows",
+"say": "Newer Windows versions require SMB signing by default, but older servers and devices may still need it switched on.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Block from the internet",
+"say": "SMB should never be reachable from the internet, so block port 445 at the edge.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The point",
+"say": "Require SMB signing on servers and clients.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "SMB signing (stop relay attacks)",
+"say": "SMB signing (stop relay attacks)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why disable SMBv1?",
+"say": "Comment your answer! Why disable SMBv1?",
+"step": 2
+}
+],
+"answer": "SMB signing (stop relay attacks)",
+"words": 98,
+"yt": {
+"title": "Why should Windows file-sharing traffic be signed? #shorts",
+"description": "Why should Windows file-sharing traffic be signed?\n\n• File sharing\n• Relay attacks\n• Signing\n• Encryption\n• Old versions\n• The point\n\nAnswer: SMB signing (stop relay attacks)\n\nWhy disable SMBv1?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"smb",
+"ntlm relay",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -28429,6 +30908,120 @@
 }
 },
 {
+"id": "g_bdp_window",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.895,
+"visual": {
+"kind": "math",
+"title": "bandwidth-delay product",
+"lines": [
+{
+"t": "RTT = 2 × 10 ms = 20 ms",
+"at": 1
+},
+{
+"t": "bandwidth × RTT = 10⁶ × 0.02 = 20,000 bits",
+"at": 2,
+"c": "gold"
+},
+{
+"t": "÷ 8000 bits/frame ≈ 2 frames",
+"at": 3
+},
+{
+"t": "window ≥ 1 + 2 = 4",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Same link: how many frames must be 'in flight' to use it fully?",
+"say": "Same link: how many frames must be 'in flight' to use it fully?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Fill the pipe",
+"say": "To use a link fully, the sender must keep sending while waiting for acknowledgements.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Round trip",
+"say": "The round trip time is 20 milliseconds.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Bandwidth-delay product",
+"say": "Bandwidth times round trip time is how many bits fit in the pipe: 20,000 bits.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "In frames",
+"say": "That's about 2 frames of 8,000 bits.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Window size",
+"say": "So the window must allow about 4 frames: the one being sent, plus those in flight.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Why it matters",
+"say": "Long, fast links like satellite or intercontinental fibre have huge bandwidth delay products, so TCP uses window scaling to allow windows much larger than 64 kilobytes.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Sequence numbers",
+"say": "That also sets how many bits are needed for sequence numbers.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Fill the pipe. Round trip. Bandwidth-delay product. In frames. Window size.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "Window ≈ 4 frames",
+"say": "About 4 frames.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "How many sequence bits for this window in Go-Back-N?",
+"say": "Comment your answer! How many sequence bits for this window in Go-Back-N?",
+"step": 3
+}
+],
+"answer": "Window ≈ 4 frames",
+"words": 98,
+"yt": {
+"title": "Same link: how many frames must be 'in flight' to use it fully? #shorts",
+"description": "Same link: how many frames must be 'in flight' to use it fully?\n\n• Fill the pipe\n• Round trip\n• Bandwidth-delay product\n• In frames\n• Window size\n• Sequence numbers\n\nAnswer: Window ≈ 4 frames\n\nHow many sequence bits for this window in Go-Back-N?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"sliding window",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "k_grep",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -28957,6 +31550,144 @@
 "tags": [
 "secure boot",
 "tpm",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_airplane_mode",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.923,
+"visual": {
+"kind": "story",
+"actors": {
+"P": {
+"label": "Phone",
+"icon": "phone",
+"x": 500,
+"y": 600,
+"color": "blue"
+},
+"T": {
+"label": "Cell tower",
+"icon": "tower",
+"x": 150,
+"y": 600,
+"color": "grey"
+},
+"G": {
+"label": "GPS",
+"icon": "sat",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "block",
+"from": "P",
+"at": "T",
+"msg": "cellular off"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "Wi-Fi/Bluetooth off (can re-enable)",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "G",
+"to": "P",
+"msg": "GPS still receives",
+"c": "violet"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually turns off when you switch on airplane mode?",
+"say": "What actually turns off when you switch on airplane mode?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Transmitters off",
+"say": "Airplane mode turns off the phone's radios that transmit: cellular, and by default Wi Fi and Bluetooth.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "No network location",
+"say": "With cellular off, towers can no longer see your phone.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Can turn some back on",
+"say": "You can switch Wi Fi and Bluetooth back on while staying in airplane mode.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "GPS still works",
+"say": "GPS only receives, so the phone can still know its position, though nothing is sent unless another radio is on.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "A security trick",
+"say": "If you suspect a scammer has remote access or you clicked a bad link, airplane mode cuts the connection while you call your bank from another phone.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Not a full off",
+"say": "Some phones keep low power Bluetooth for finding networks even when off.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Transmitters off. No network location. Can turn some back on. GPS still works. A security trick.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Transmitting radios (cellular, Wi-Fi, Bluetooth)",
+"say": "Transmitting radios (cellular, Wi-Fi, Bluetooth)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Does GPS work in airplane mode?",
+"say": "Comment your answer! Does GPS work in airplane mode?",
+"step": 2
+}
+],
+"answer": "Transmitting radios (cellular, Wi-Fi, Bluetooth)",
+"words": 124,
+"yt": {
+"title": "What actually turns off when you switch on airplane mode? #shorts",
+"description": "What actually turns off when you switch on airplane mode?\n\n• Transmitters off\n• No network location\n• Can turn some back on\n• GPS still works\n• A security trick\n• Not a full off\n\nAnswer: Transmitting radios (cellular, Wi-Fi, Bluetooth)\n\nDoes GPS work in airplane mode?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"airplane mode",
+"mobile",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -31295,6 +34026,161 @@
 }
 },
 {
+"id": "w_app_control",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.867,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "User",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "App control",
+"icon": "wall",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"E": {
+"label": "Unknown .exe",
+"icon": "bug",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "E",
+"msg": "double-click"
+}
+],
+[
+{
+"a": "block",
+"from": "E",
+"at": "A",
+"msg": "not on allow-list"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "signed, approved apps only",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How can a company stop employees running any unknown program at all?",
+"say": "How can a company stop employees running any unknown program at all?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Allow-listing",
+"say": "Instead of trying to block every bad program, application control allows only approved ones.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Rules",
+"say": "Rules can allow programs by publisher signature, file path, or hash.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Unknown blocked",
+"say": "Anything else, like a malware file from email, simply won't run.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Very effective",
+"say": "It stops most commodity malware and ransomware.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Effort",
+"say": "It needs planning, because legitimate new tools must be approved.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Tools",
+"say": "Windows has AppLocker and App Control for Business.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Audit mode first",
+"say": "Teams usually start in audit mode, logging what would be blocked, then fix the rules before enforcing them.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Scripts too",
+"say": "Good policies also cover scripts, installers and libraries, not only programs.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recommended",
+"say": "Government security guides list application control among the most effective defences against ransomware.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is application allow listing.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Application allow-listing",
+"say": "Application allow-listing",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Allow-list vs block-list: which is stronger?",
+"say": "Comment your answer! Allow-list vs block-list: which is stronger?",
+"step": 2
+}
+],
+"answer": "Application allow-listing",
+"words": 89,
+"yt": {
+"title": "How can a company stop employees running any unknown program at all? #shorts",
+"description": "How can a company stop employees running any unknown program at all?\n\n• Allow-listing\n• Rules\n• Unknown blocked\n• Very effective\n• Effort\n• Tools\n• The name\n\nAnswer: Application allow-listing\n\nAllow-list vs block-list: which is stronger?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"application control",
+"applocker",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_passkeys",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -32240,6 +35126,158 @@
 "tags": [
 "tpm",
 "hardware security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_atm_withdrawal",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.902,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "ATM",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"B": {
+"label": "Your bank",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "A",
+"msg": "card + PIN"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "B",
+"msg": "encrypted PIN block + chip cryptogram",
+"lock": true
+}
+],
+[
+{
+"a": "send",
+"from": "B",
+"to": "A",
+"msg": "approved",
+"back": true,
+"c": "green"
+},
+{
+"a": "mark",
+"who": "A",
+"text": "dispense",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually happens between your PIN and the cash coming out?",
+"say": "What actually happens between your PIN and the cash coming out?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Card first",
+"say": "The ATM reads your card's chip, which creates a one time cryptogram for this transaction.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "PIN encrypted at once",
+"say": "The keypad itself encrypts your PIN the instant you type it. The ATM's computer never sees it in plain form.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "To your bank",
+"say": "The request travels over a secure network, through the ATM operator and card network, to your bank.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Checks",
+"say": "Your bank verifies the PIN and cryptogram, checks your balance and fraud rules, and replies.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Cash",
+"say": "If approved, the ATM dispenses cash and records everything.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "In seconds",
+"say": "All of this takes a few seconds.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Your part",
+"say": "Cover your PIN, check for skimmers, and watch for SMS alerts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Card first. PIN encrypted at once. To your bank. Checks. Cash.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Encrypted PIN + chip cryptogram verified by your bank",
+"say": "Encrypted PIN + chip cryptogram verified by your bank",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Does the ATM ever see your plain PIN?",
+"say": "Comment your answer! Does the ATM ever see your plain PIN?",
+"step": 2
+}
+],
+"answer": "Encrypted PIN + chip cryptogram verified by your bank",
+"words": 125,
+"yt": {
+"title": "What actually happens between your PIN and the cash coming out? #shorts",
+"description": "What actually happens between your PIN and the cash coming out?\n\n• Card first\n• PIN encrypted at once\n• To your bank\n• Checks\n• Cash\n• In seconds\n• Your part\n\nAnswer: Encrypted PIN + chip cryptogram verified by your bank\n\nDoes the ATM ever see your plain PIN?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"atm",
+"payment security",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -35798,6 +38836,384 @@
 }
 },
 {
+"id": "e_print_shop",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.877,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"P": {
+"label": "Café PC",
+"icon": "laptop",
+"x": 500,
+"y": 600,
+"color": "gold"
+},
+"N": {
+"label": "Next customer",
+"icon": "person",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "P",
+"msg": "download Aadhaar.pdf + print"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "file in Downloads, recent files",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "N",
+"to": "P",
+"msg": "finds it",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "You printed your Aadhaar at a cyber café. What did you leave behind?",
+"say": "You printed your Aadhaar at a cyber café. What did you leave behind?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Shared computers keep things",
+"say": "On public computers, downloaded files stay in the Downloads folder, and browsers remember recent files and logins.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Easy to find",
+"say": "The next customer, or the café owner, can find your Aadhaar, bank statements, or still logged in email.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Identity theft",
+"say": "That data can be used for SIM cards, loans or fraud in your name.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Before you leave",
+"say": "Delete the file, empty the recycle bin, log out of every account, and close the browser.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Better",
+"say": "Use incognito mode, email the file to the shop instead of logging in, or print from your phone.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Use masked Aadhaar",
+"say": "Download a masked Aadhaar, which hides most digits, when full numbers aren't needed.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Shared computers keep things. Easy to find. Identity theft. Before you leave. Better.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Your files and logins",
+"say": "Your files and logins",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's a masked Aadhaar?",
+"say": "Comment your answer! What's a masked Aadhaar?",
+"step": 2
+}
+],
+"answer": "Your files and logins",
+"words": 120,
+"yt": {
+"title": "You printed your Aadhaar at a cyber café. What did you leave behind? #shorts",
+"description": "You printed your Aadhaar at a cyber café. What did you leave behind?\n\n• Shared computers keep things\n• Easy to find\n• Identity theft\n• Before you leave\n• Better\n• Use masked Aadhaar\n\nAnswer: Your files and logins\n\nWhat's a masked Aadhaar?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"aadhaar privacy",
+"public computers",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "w_bitlocker_recovery",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.871,
+"visual": {
+"kind": "story",
+"actors": {
+"P": {
+"label": "PC",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"T": {
+"label": "TPM",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"A": {
+"label": "Your account",
+"icon": "cloud",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "mark",
+"who": "T",
+"text": "boot changed → key withheld",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "P",
+"to": "A",
+"msg": "find recovery key"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "saved in Microsoft account / IT",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Your PC suddenly asks for a 48-digit BitLocker recovery key. Why, and where is it?",
+"say": "Your PC suddenly asks for a 48-digit BitLocker recovery key. Why, and where is it?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Protecting the disk",
+"say": "BitLocker encrypts the drive, and the TPM chip releases the key only if the boot looks normal.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Something changed",
+"say": "A firmware update, hardware change, or boot setting change makes the TPM refuse.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Recovery key",
+"say": "Then Windows asks for the 48 digit recovery key, the backup way in.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Where it is",
+"say": "For personal PCs, it's often saved in your Microsoft account online. In companies, IT stores it in the directory.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Beware scams",
+"say": "Never give the recovery key to a random caller.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lose it, lose data",
+"say": "Without the key, the data can't be recovered. That's the point of encryption.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Protecting the disk. Something changed. Recovery key. Where it is. Beware scams.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "TPM saw a change; key is in your account or with IT",
+"say": "TPM saw a change; key is in your account or with IT",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Where is your recovery key saved?",
+"say": "Comment your answer! Where is your recovery key saved?",
+"step": 2
+}
+],
+"answer": "TPM saw a change; key is in your account or with IT",
+"words": 120,
+"yt": {
+"title": "Your PC suddenly asks for a 48-digit BitLocker recovery key. Why, and where is it? #shorts",
+"description": "Your PC suddenly asks for a 48-digit BitLocker recovery key. Why, and where is it?\n\n• Protecting the disk\n• Something changed\n• Recovery key\n• Where it is\n• Beware scams\n• Lose it, lose data\n\nAnswer: TPM saw a change; key is in your account or with IT\n\nWhere is your recovery key saved?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"bitlocker",
+"disk encryption",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "g_gbn_sr",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.924,
+"visual": {
+"kind": "math",
+"title": "sequence numbers",
+"lines": [
+{
+"t": "Go-Back-N: W ≤ 2^k - 1",
+"at": 1
+},
+{
+"t": "7 ≤ 2^k - 1 → k = 3",
+"at": 1,
+"c": "green"
+},
+{
+"t": "Selective Repeat: W ≤ 2^(k-1)",
+"at": 2
+},
+{
+"t": "7 ≤ 2^(k-1) → k = 4",
+"at": 2,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Window size 7: how many sequence-number bits for Go-Back-N vs Selective Repeat?",
+"say": "Window size 7: how many sequence-number bits for Go-Back-N vs Selective Repeat?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Sequence numbers wrap",
+"say": "Frames are numbered with k bits, so numbers wrap around after 2 to the k.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Go-Back-N",
+"say": "In Go Back N, the receiver accepts only the next expected frame. The window can be up to 2 to the k, minus 1.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Here",
+"say": "For a window of 7, we need 2 to the k at least 8: k equals 3.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Selective Repeat",
+"say": "In Selective Repeat, the receiver buffers out of order frames, so old and new frames must never share numbers. The window can be at most half the sequence space.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Here",
+"say": "So 2 to the k minus 1 must be at least 7: k equals 4.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Why",
+"say": "Otherwise a retransmitted old frame could be mistaken for a new one.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "GBN: 3 bits, SR: 4 bits",
+"say": "Go Back N needs 3 bits, Selective Repeat needs 4.",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Max SR window with 3 bits?",
+"say": "Comment your answer! Max SR window with 3 bits?",
+"step": 2
+}
+],
+"answer": "GBN: 3 bits, SR: 4 bits",
+"words": 143,
+"yt": {
+"title": "Window size 7: how many sequence-number bits for Go-Back-N vs Selective Repeat? #shorts",
+"description": "Window size 7: how many sequence-number bits for Go-Back-N vs Selective Repeat?\n\n• Sequence numbers wrap\n• Go-Back-N\n• Here\n• Selective Repeat\n• Here\n• Why\n\nAnswer: GBN: 3 bits, SR: 4 bits\n\nMax SR window with 3 bits?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"go back n",
+"selective repeat",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_signature",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -38461,6 +41877,143 @@
 }
 },
 {
+"id": "e_unsubscribe_spam",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.869,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"X": {
+"label": "Spammer",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "X",
+"msg": "click unsubscribe",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "X",
+"text": "address confirmed active!",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "Y",
+"text": "use Report spam instead",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Should you click 'unsubscribe' in a spam email?",
+"say": "Should you click 'unsubscribe' in a spam email?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Legitimate vs spam",
+"say": "From real companies you signed up with, unsubscribe links usually work fine.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "From spammers",
+"say": "In real spam, clicking tells the sender your address is active and read. You may get more spam.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Or worse",
+"say": "Some unsubscribe links lead to phishing pages or malware.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Report instead",
+"say": "Use your email provider's report spam or block button. It trains the filter for everyone.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Built-in unsubscribe",
+"say": "Gmail and Outlook show their own unsubscribe button for bulk senders, which is safer than links in the message.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Filter rules",
+"say": "You can also create a filter that sends messages from that sender straight to the bin.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "For real spam, no. Report it instead.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Legitimate vs spam. From spammers. Or worse. Report instead. Built-in unsubscribe.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "No: report it as spam instead",
+"say": "No: report it as spam instead",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What does clicking confirm to a spammer?",
+"say": "Comment your answer! What does clicking confirm to a spammer?",
+"step": 2
+}
+],
+"answer": "No: report it as spam instead",
+"words": 104,
+"yt": {
+"title": "Should you click 'unsubscribe' in a spam email? #shorts",
+"description": "Should you click 'unsubscribe' in a spam email?\n\n• Legitimate vs spam\n• From spammers\n• Or worse\n• Report instead\n• Built-in unsubscribe\n• The answer\n\nAnswer: No: report it as spam instead\n\nWhat does clicking confirm to a spammer?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"spam",
+"email security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_mfa_fatigue",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -39502,6 +43055,143 @@
 "tags": [
 "51 percent attack",
 "blockchain",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "d_db_least_priv",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.837,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "Web app",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"D": {
+"label": "Database",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "D",
+"msg": "user: sa (full admin)",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "DROP TABLE allowed",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "app user: SELECT/INSERT only",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A web app's SQL injection deleted every table. Why did the app's account even have that power?",
+"say": "A web app's SQL injection deleted every table. Why did the app's account even have that power?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "The app's database account",
+"say": "Every app connects to its database with an account.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Too powerful",
+"say": "Often it's the full administrator account, because it's easiest.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Injection makes it worse",
+"say": "If an SQL injection is found, the attacker gets those same powers: drop tables, read everything, even run system commands.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Limit it",
+"say": "Give the app's account only what it needs: read and write specific tables, no schema changes, no admin functions.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Separate accounts",
+"say": "Use separate accounts for reporting, admin tasks and migrations.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Damage contained",
+"say": "Then even a successful injection does far less harm.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The principle",
+"say": "Least privilege for database accounts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. The app's database account. Too powerful. Injection makes it worse. Limit it. Separate accounts.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Least-privilege database accounts",
+"say": "Least-privilege database accounts",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Should a web app connect as the DB admin?",
+"say": "Comment your answer! Should a web app connect as the DB admin?",
+"step": 2
+}
+],
+"answer": "Least-privilege database accounts",
+"words": 112,
+"yt": {
+"title": "A web app's SQL injection deleted every table. Why did the app's account even have that... #shorts",
+"description": "A web app's SQL injection deleted every table. Why did the app's account even have that power?\n\n• The app's database account\n• Too powerful\n• Injection makes it worse\n• Limit it\n• Separate accounts\n• Damage contained\n• The principle\n\nAnswer: Least-privilege database accounts\n\nShould a web app connect as the DB admin?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"database security",
+"least privilege",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -41636,6 +45326,151 @@
 }
 },
 {
+"id": "e_location_permission",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "App",
+"icon": "phone",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"L": {
+"label": "Location history",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"C": {
+"label": "Company servers",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "L",
+"msg": "even when closed",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "L",
+"to": "C",
+"msg": "home, work, routines",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "choose: while using / approximate",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "An app asks for location 'Always'. What does that let it do?",
+"say": "An app asks for location 'Always'. What does that let it do?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Three choices",
+"say": "Phones offer location permissions like: only while using, ask every time, or always.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Always means always",
+"say": "Always lets the app get your location in the background, even when it's closed.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Patterns",
+"say": "Over weeks, that reveals your home, workplace, gym, and who you visit.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Often sold",
+"say": "Some apps share location data with advertisers and data brokers.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Precise vs approximate",
+"say": "You can also allow only approximate location, enough for weather or local news.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Usage indicators",
+"say": "Phones show an icon when an app uses location, and a weekly summary of which apps accessed it in the background.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Review",
+"say": "Check location permissions regularly, and use while using for almost everything.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Three choices. Always means always. Patterns. Often sold. Precise vs approximate.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Background tracking of your movements",
+"say": "Background tracking of your movements",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which apps really need 'Always'?",
+"say": "Comment your answer! Which apps really need 'Always'?",
+"step": 2
+}
+],
+"answer": "Background tracking of your movements",
+"words": 98,
+"yt": {
+"title": "An app asks for location 'Always'. What does that let it do? #shorts",
+"description": "An app asks for location 'Always'. What does that let it do?\n\n• Three choices\n• Always means always\n• Patterns\n• Often sold\n• Precise vs approximate\n• Review\n\nAnswer: Background tracking of your movements\n\nWhich apps really need 'Always'?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"location permission",
+"privacy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "s_vpn",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -43329,6 +47164,114 @@
 }
 },
 {
+"id": "g_tcp_slow_start",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "math",
+"title": "TCP congestion control",
+"lines": [
+{
+"t": "slow start: double each RTT",
+"at": 1
+},
+{
+"t": "1 → 2 → 4 → 8 → 16",
+"at": 2,
+"c": "gold"
+},
+{
+"t": "then +1 per RTT (congestion avoidance)",
+"at": 3
+},
+{
+"t": "16 → 17 → 18 → 19",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "TCP starts at 1 segment, threshold 16. What is the window after each round trip?",
+"say": "TCP starts at 1 segment, threshold 16. What is the window after each round trip?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Don't flood the network",
+"say": "TCP doesn't know the network's capacity, so it starts slowly and grows.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Slow start",
+"say": "In slow start, the congestion window doubles every round trip: 1, 2, 4, 8.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Threshold",
+"say": "When it reaches the threshold, 16 segments, growth becomes cautious.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Congestion avoidance",
+"say": "Now it adds just one segment per round trip: 17, 18, 19.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "On loss",
+"say": "If packets are lost, TCP cuts the window, and sets a new, lower threshold.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Fairness",
+"say": "This keeps the internet from collapsing when many users share links.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Don't flood the network. Slow start. Threshold. Congestion avoidance. On loss.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "1 → 2 → 4 → 8 → 16 → 17 → 18 → 19",
+"say": "One, two, four, eight, sixteen, then seventeen, eighteen, nineteen.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "What happens to the window after a timeout?",
+"say": "Comment your answer! What happens to the window after a timeout?",
+"step": 3
+}
+],
+"answer": "1 → 2 → 4 → 8 → 16 → 17 → 18 → 19",
+"words": 108,
+"yt": {
+"title": "TCP starts at 1 segment, threshold 16. What is the window after each round trip? #shorts",
+"description": "TCP starts at 1 segment, threshold 16. What is the window after each round trip?\n\n• Don't flood the network\n• Slow start\n• Threshold\n• Congestion avoidance\n• On loss\n• Fairness\n\nAnswer: 1 → 2 → 4 → 8 → 16 → 17 → 18 → 19\n\nWhat happens to the window after a timeout?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"tcp congestion control",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "t_os",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -43901,6 +47844,138 @@
 "tags": [
 "seed phrase",
 "crypto wallet",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "d_exposed_db",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Scanner",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"D": {
+"label": "Open database:27017",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "D",
+"msg": "connect: no auth"
+}
+],
+[
+{
+"a": "send",
+"from": "D",
+"to": "X",
+"msg": "download all",
+"back": true,
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "D",
+"text": "bind localhost + auth + firewall",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Millions of records leaked from a database that had no password at all. How common is that?",
+"say": "Millions of records leaked from a database that had no password at all. How common is that?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Defaults",
+"say": "Some databases, like older MongoDB, Redis and Elasticsearch, once installed with no password and listening on all addresses.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Found in hours",
+"say": "Scanners find these exposed databases within hours of them going online.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Downloaded or wiped",
+"say": "Attackers copy the data, or delete it and leave a ransom note.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Very common",
+"say": "Thousands of such leaks have exposed customer records worldwide.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fix",
+"say": "Enable authentication, bind to localhost or private networks, firewall the port, and never expose databases to the internet.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Check",
+"say": "Search engines for devices also list exposed databases, so check your own ranges.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Defaults. Found in hours. Downloaded or wiped. Very common. Fix.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Exposed, unauthenticated databases",
+"say": "Exposed, unauthenticated databases",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which port does MongoDB use?",
+"say": "Comment your answer! Which port does MongoDB use?",
+"step": 2
+}
+],
+"answer": "Exposed, unauthenticated databases",
+"words": 109,
+"yt": {
+"title": "Millions of records leaked from a database that had no password at all. How common is t... #shorts",
+"description": "Millions of records leaked from a database that had no password at all. How common is that?\n\n• Defaults\n• Found in hours\n• Downloaded or wiped\n• Very common\n• Fix\n• Check\n\nAnswer: Exposed, unauthenticated databases\n\nWhich port does MongoDB use?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"database exposure",
+"misconfiguration",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -45066,6 +49141,145 @@
 "tags": [
 "uac",
 "windows security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_email_attachment",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.827,
+"visual": {
+"kind": "story",
+"actors": {
+"A": {
+"label": "You",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"S1": {
+"label": "Your provider",
+"icon": "server",
+"x": 330,
+"y": 450,
+"color": "violet"
+},
+"S2": {
+"label": "Their provider",
+"icon": "server",
+"x": 670,
+"y": 450,
+"color": "violet"
+},
+"B": {
+"label": "Colleague",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "A",
+"to": "S1",
+"msg": "TLS",
+"lock": true
+}
+],
+[
+{
+"a": "send",
+"from": "S1",
+"to": "S2",
+"msg": "TLS (usually)",
+"lock": true
+}
+],
+[
+{
+"a": "mark",
+"who": "S2",
+"text": "providers can read",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "You email a PDF to a colleague. Who can read it on the way?",
+"say": "You email a PDF to a colleague. Who can read it on the way?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Encrypted in transit",
+"say": "Your email app connects to your provider using TLS, so people on your Wi Fi can't read it.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Server to server",
+"say": "Between providers, mail is usually sent over TLS too, but not always, depending on both servers.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Readable at rest",
+"say": "Both providers' servers store the message, and can technically read it, scan it, and hand it over to authorities.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Truly private",
+"say": "For sensitive files, encrypt the file itself, or use end to end encrypted email or sharing with access control.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Wrong recipient",
+"say": "The biggest real risk is sending to the wrong address, so double check autocomplete.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Links expire",
+"say": "Sharing a link with expiry and permissions gives more control than attachments.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Encrypted in transit, readable by providers",
+"say": "Encrypted in transit, readable by providers",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What's safer than attaching a sensitive file?",
+"say": "Comment your answer! What's safer than attaching a sensitive file?",
+"step": 2
+}
+],
+"answer": "Encrypted in transit, readable by providers",
+"words": 128,
+"yt": {
+"title": "You email a PDF to a colleague. Who can read it on the way? #shorts",
+"description": "You email a PDF to a colleague. Who can read it on the way?\n\n• Encrypted in transit\n• Server to server\n• Readable at rest\n• Truly private\n• Wrong recipient\n• Links expire\n\nAnswer: Encrypted in transit, readable by providers\n\nWhat's safer than attaching a sensitive file?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"email security",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -47654,6 +51868,144 @@
 }
 },
 {
+"id": "d_encryption_at_rest",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.864,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "DB disk",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"X": {
+"label": "Thief",
+"icon": "hacker",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"K": {
+"label": "Key service",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "X",
+"msg": "stolen disk",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "X",
+"text": "encrypted: unreadable",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "K",
+"text": "keys stored separately",
+"c": "gold"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "If someone steals the database server's disk, can they read the data?",
+"say": "If someone steals the database server's disk, can they read the data?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Data at rest",
+"say": "Data stored on disks and backups is called data at rest.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Encrypt the storage",
+"say": "Databases can encrypt their files, often called transparent data encryption, so stolen disks or backups are unreadable.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Keys elsewhere",
+"say": "The keys must be stored separately, in a key management service or hardware module.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Doesn't stop SQL injection",
+"say": "But while the database runs, it decrypts data for any authorised query. So it doesn't stop injection or a stolen app password.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Column encryption",
+"say": "Very sensitive fields, like card numbers, can be encrypted individually by the app.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The answer",
+"say": "Not if encryption at rest is enabled, and the keys are kept elsewhere.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Data at rest. Encrypt the storage. Keys elsewhere. Doesn't stop SQL injection. Column encryption.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Not with encryption at rest",
+"say": "Not with encryption at rest",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Does encryption at rest stop SQL injection?",
+"say": "Comment your answer! Does encryption at rest stop SQL injection?",
+"step": 2
+}
+],
+"answer": "Not with encryption at rest",
+"words": 117,
+"yt": {
+"title": "If someone steals the database server's disk, can they read the data? #shorts",
+"description": "If someone steals the database server's disk, can they read the data?\n\n• Data at rest\n• Encrypt the storage\n• Keys elsewhere\n• Doesn't stop SQL injection\n• Column encryption\n• The answer\n\nAnswer: Not with encryption at rest\n\nDoes encryption at rest stop SQL injection?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"encryption at rest",
+"database security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_cia_3",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -48830,6 +53182,144 @@
 "tags": [
 "windows event log",
 "forensics",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_app_update",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Developer",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"U": {
+"label": "Update",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"P": {
+"label": "Your phone",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "U",
+"msg": "security fix (quietly)"
+}
+],
+[
+{
+"a": "send",
+"from": "U",
+"to": "P",
+"msg": "auto-update",
+"c": "green"
+}
+],
+[
+{
+"a": "mark",
+"who": "P",
+"text": "closed hole before attackers used it",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do app updates so often say 'bug fixes and improvements'?",
+"say": "Why do app updates so often say 'bug fixes and improvements'?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Many updates are security fixes",
+"say": "A large share of updates fix security bugs, found internally or reported by researchers.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Quiet descriptions",
+"say": "Companies keep notes vague so they don't give attackers a roadmap before everyone has updated.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "The race",
+"say": "Once a fix is out, attackers can compare versions to find the bug, so delaying updates is risky.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Automatic updates",
+"say": "Turn on automatic updates for apps and the system.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Abandoned apps",
+"say": "Remove apps that haven't been updated in years, especially ones with lots of permissions.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The point",
+"say": "Bug fixes and improvements often means: a security hole closed.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Many updates are security fixes. Quiet descriptions. The race. Automatic updates. Abandoned apps.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Often silent security fixes",
+"say": "Often silent security fixes",
+"step": 2
+},
+{
+"role": "cta",
+"show": "When did you last update all apps?",
+"say": "Comment your answer! When did you last update all apps?",
+"step": 2
+}
+],
+"answer": "Often silent security fixes",
+"words": 105,
+"yt": {
+"title": "Why do app updates so often say 'bug fixes and improvements'? #shorts",
+"description": "Why do app updates so often say 'bug fixes and improvements'?\n\n• Many updates are security fixes\n• Quiet descriptions\n• The race\n• Automatic updates\n• Abandoned apps\n• The point\n\nAnswer: Often silent security fixes\n\nWhen did you last update all apps?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"app updates",
+"patching",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -50466,6 +54956,108 @@
 "cryptography",
 "ethical hacking",
 "gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "g_hamming_distance",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.833,
+"visual": {
+"kind": "math",
+"title": "Hamming distance",
+"lines": [
+{
+"t": "detect up to d - 1",
+"at": 1
+},
+{
+"t": "= 2 errors",
+"at": 1,
+"c": "green"
+},
+{
+"t": "correct up to ⌊(d - 1)/2⌋",
+"at": 2
+},
+{
+"t": "= 1 error",
+"at": 2,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A code has minimum Hamming distance 3. How many bit errors can it detect, and correct?",
+"say": "A code has minimum Hamming distance 3. How many bit errors can it detect, and correct?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Distance between codewords",
+"say": "The Hamming distance between two codewords is the number of bit positions where they differ.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Minimum distance",
+"say": "A code's minimum distance is the smallest distance between any two of its valid codewords.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Detection",
+"say": "With minimum distance 3, up to 2 flipped bits can't turn one valid codeword into another, so they're always detected.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Correction",
+"say": "To correct, the received word must stay closer to the original than to any other. That works for up to 1 error.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Formulas",
+"say": "Detect d minus 1. Correct the floor of d minus 1 over 2.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Used in",
+"say": "Memory with ECC and many network codes use these ideas.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Detect 2, correct 1",
+"say": "It can detect 2 errors and correct 1.",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Minimum distance needed to correct 2 errors?",
+"say": "Comment your answer! Minimum distance needed to correct 2 errors?",
+"step": 2
+}
+],
+"answer": "Detect 2, correct 1",
+"words": 129,
+"yt": {
+"title": "A code has minimum Hamming distance 3. How many bit errors can it detect, and correct? #shorts",
+"description": "A code has minimum Hamming distance 3. How many bit errors can it detect, and correct?\n\n• Distance between codewords\n• Minimum distance\n• Detection\n• Correction\n• Formulas\n• Used in\n\nAnswer: Detect 2, correct 1\n\nMinimum distance needed to correct 2 errors?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"hamming distance",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
 "information security",
 "shorts"
 ]
@@ -52360,6 +56952,151 @@
 }
 },
 {
+"id": "d_backup_exposure",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.863,
+"visual": {
+"kind": "story",
+"actors": {
+"D": {
+"label": "Database",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "green"
+},
+"B": {
+"label": "Backup file",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"X": {
+"label": "Anyone",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "D",
+"to": "B",
+"msg": "nightly dump to web folder",
+"c": "gold"
+}
+],
+[
+{
+"a": "send",
+"from": "X",
+"to": "B",
+"msg": "download db_backup.sql",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "B",
+"text": "encrypt + private storage",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "The live database was secure, but the data leaked anyway. From where?",
+"say": "The live database was secure, but the data leaked anyway. From where?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Backups are copies",
+"say": "Every backup is a full copy of the data, and needs the same protection.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Careless places",
+"say": "Backups get left in web folders, public cloud storage, shared drives, or old servers.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Easy to find",
+"say": "Files named backup dot sql or dump dot zip are common targets for scanners.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Leaked",
+"say": "Attackers download them, and get everything, without touching the protected database.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fix",
+"say": "Encrypt backups, store them in private, access controlled locations, and delete old ones.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Old servers",
+"say": "Retired servers and test copies of production data are another common source of leaks, so they must be wiped or protected too.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Developers' laptops",
+"say": "Copies on developers' laptops for testing should use fake or masked data instead.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Test and track",
+"say": "Keep an inventory of where every copy lives.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "An unprotected backup file",
+"say": "An unprotected backup file",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Should backups be encrypted?",
+"say": "Comment your answer! Should backups be encrypted?",
+"step": 2
+}
+],
+"answer": "An unprotected backup file",
+"words": 97,
+"yt": {
+"title": "The live database was secure, but the data leaked anyway. From where? #shorts",
+"description": "The live database was secure, but the data leaked anyway. From where?\n\n• Backups are copies\n• Careless places\n• Easy to find\n• Leaked\n• Fix\n• Test and track\n\nAnswer: An unprotected backup file\n\nShould backups be encrypted?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"backups",
+"data leak",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_file_integrity",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -52492,6 +57229,145 @@
 "description": "How can you tell if a hacker quietly changed a system file?\n\n• Attackers modify files\n• Take a baseline\n• Check regularly\n• A mismatch\n• Expected changes\n• Tools\n• Compliance\n• The name\n\nAnswer: File integrity monitoring (FIM)\n\nWhat should be stored safely: the baseline or the files?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
 "tags": [
 "file integrity monitoring",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_public_pc_login",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.832,
+"visual": {
+"kind": "story",
+"actors": {
+"F": {
+"label": "Friend's laptop",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "gold"
+},
+"G": {
+"label": "Gmail",
+"icon": "cloud",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"Y": {
+"label": "You",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "F",
+"to": "G",
+"msg": "session still open",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "F",
+"text": "anyone can read, reset other accounts",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "Y",
+"to": "G",
+"msg": "Sign out of all other sessions",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "You logged into Gmail on a friend's laptop and forgot to log out. What can happen?",
+"say": "You logged into Gmail on a friend's laptop and forgot to log out. What can happen?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Sessions stay open",
+"say": "Browsers keep you logged in using session cookies, often for weeks.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Anyone using it",
+"say": "Anyone who opens that browser has your email: reading messages, and resetting passwords of other accounts linked to it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Saved passwords",
+"say": "If you clicked save password, it's stored on their computer too.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Fix remotely",
+"say": "From your phone, open your Google account security page and sign out of that device, or all other sessions.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Change password",
+"say": "If you saved the password there, change it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Next time",
+"say": "Use a guest profile or incognito window on borrowed devices, and never save passwords.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Sessions stay open. Anyone using it. Saved passwords. Fix remotely. Change password.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "They stay logged in as you",
+"say": "They stay logged in as you",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Where can you sign out other devices?",
+"say": "Comment your answer! Where can you sign out other devices?",
+"step": 2
+}
+],
+"answer": "They stay logged in as you",
+"words": 114,
+"yt": {
+"title": "You logged into Gmail on a friend's laptop and forgot to log out. What can happen? #shorts",
+"description": "You logged into Gmail on a friend's laptop and forgot to log out. What can happen?\n\n• Sessions stay open\n• Anyone using it\n• Saved passwords\n• Fix remotely\n• Change password\n• Next time\n\nAnswer: They stay logged in as you\n\nWhere can you sign out other devices?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"session security",
+"shared devices",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -55628,6 +60504,144 @@
 }
 },
 {
+"id": "e_payment_link",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.884,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Shop",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"G": {
+"label": "Payment gateway",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"B": {
+"label": "Your bank",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "G",
+"msg": "create order ₹999"
+}
+],
+[
+{
+"a": "send",
+"from": "G",
+"to": "B",
+"msg": "you approve with OTP / UPI PIN"
+}
+],
+[
+{
+"a": "send",
+"from": "G",
+"to": "S",
+"msg": "signed confirmation",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What actually happens when you pay through a payment link from a shop?",
+"say": "What actually happens when you pay through a payment link from a shop?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "A hosted page",
+"say": "The shop asks a payment gateway to create an order, and sends you a link to the gateway's own page.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Card details go to the gateway",
+"say": "Your card or UPI details go to the gateway, not the shop, which reduces risk.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Your bank approves",
+"say": "Your bank asks for an OTP or UPI PIN to confirm.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Confirmation",
+"say": "The gateway tells the shop, using a signed message, that payment succeeded.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Check the link",
+"say": "Real links use the gateway's known domain. Scammers send look alike links, so check the address and the payee name.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Don't pay strangers' links",
+"say": "Only pay links from shops you contacted yourself.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. A hosted page. Card details go to the gateway. Your bank approves. Confirmation. Check the link.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Your details go to the gateway; bank approves",
+"say": "Your details go to the gateway; bank approves",
+"step": 2
+},
+{
+"role": "cta",
+"show": "What should you check before paying a link?",
+"say": "Comment your answer! What should you check before paying a link?",
+"step": 2
+}
+],
+"answer": "Your details go to the gateway; bank approves",
+"words": 118,
+"yt": {
+"title": "What actually happens when you pay through a payment link from a shop? #shorts",
+"description": "What actually happens when you pay through a payment link from a shop?\n\n• A hosted page\n• Card details go to the gateway\n• Your bank approves\n• Confirmation\n• Check the link\n• Don't pay strangers' links\n\nAnswer: Your details go to the gateway; bank approves\n\nWhat should you check before paying a link?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"payment gateway",
+"online payments",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_tabletop",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -55905,6 +60919,150 @@
 "tags": [
 "wallet drainer",
 "web3 security",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "d_db_audit",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.85,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "Staff user",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"D": {
+"label": "Patient DB",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"L": {
+"label": "Audit log",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "violet"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "D",
+"msg": "view record #8812"
+}
+],
+[
+{
+"a": "send",
+"from": "D",
+"to": "L",
+"msg": "who, when, what",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "L",
+"text": "alert: no treatment link",
+"c": "red"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Who looked at the celebrity's medical record? How would the hospital know?",
+"say": "Who looked at the celebrity's medical record? How would the hospital know?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Access isn't everything",
+"say": "Many staff legitimately have access to many records, so access control alone can't stop curiosity or misuse.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Record every access",
+"say": "Database audit logging records who viewed or changed which records, and when.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Analyse",
+"say": "Rules flag suspicious patterns: viewing a famous patient's record without being on their care team, or exporting thousands of rows.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Deterrence",
+"say": "Telling staff that every access is logged deters misuse.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Protect the logs",
+"say": "Logs must be tamper proof, and kept away from the admins being monitored.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Real cases",
+"say": "Hospitals have caught staff browsing records of celebrities and neighbours this way, leading to dismissals.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is database activity auditing.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Access isn't everything. Record every access. Analyse. Deterrence. Protect the logs.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Database audit logging",
+"say": "Database audit logging",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why keep audit logs away from DB admins?",
+"say": "Comment your answer! Why keep audit logs away from DB admins?",
+"step": 2
+}
+],
+"answer": "Database audit logging",
+"words": 102,
+"yt": {
+"title": "Who looked at the celebrity's medical record? How would the hospital know? #shorts",
+"description": "Who looked at the celebrity's medical record? How would the hospital know?\n\n• Access isn't everything\n• Record every access\n• Analyse\n• Deterrence\n• Protect the logs\n• The name\n\nAnswer: Database audit logging\n\nWhy keep audit logs away from DB admins?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"database auditing",
+"insider threat",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -58253,6 +63411,110 @@
 }
 },
 {
+"id": "g_token_bucket",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.838,
+"visual": {
+"kind": "math",
+"title": "token bucket",
+"lines": [
+{
+"t": "burst time S = C / (M - ρ)",
+"at": 1,
+"c": "gold"
+},
+{
+"t": "C = 8 Mb, M = 6 Mbps, ρ = 2 Mbps",
+"at": 2
+},
+{
+"t": "S = 8 / (6 - 2) = 2 s",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Token bucket: 1 MB bucket, 2 Mbps token rate, 6 Mbps peak. How long can it burst?",
+"say": "Token bucket: 1 MB bucket, 2 Mbps token rate, 6 Mbps peak. How long can it burst?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Shaping traffic",
+"say": "A token bucket limits how fast a sender can transmit, while allowing short bursts.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Tokens",
+"say": "Tokens drip into a bucket at a steady rate. Sending data uses tokens.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Bursting",
+"say": "A full bucket lets the sender burst above the steady rate, until the tokens run out.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "The formula",
+"say": "Burst time equals bucket capacity divided by peak rate minus token rate.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Here",
+"say": "Capacity 8 megabits, peak 6 megabits per second, tokens 2: 8 over 4, which is 2 seconds.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Uses",
+"say": "Internet providers and APIs use this to enforce fair usage and rate limits, also against abuse.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Shaping traffic. Tokens. Bursting. The formula. Here.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "2 seconds",
+"say": "It can burst for 2 seconds.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "What happens after the bucket empties?",
+"say": "Comment your answer! What happens after the bucket empties?",
+"step": 3
+}
+],
+"answer": "2 seconds",
+"words": 120,
+"yt": {
+"title": "Token bucket: 1 MB bucket, 2 Mbps token rate, 6 Mbps peak. How long can it burst? #shorts",
+"description": "Token bucket: 1 MB bucket, 2 Mbps token rate, 6 Mbps peak. How long can it burst?\n\n• Shaping traffic\n• Tokens\n• Bursting\n• The formula\n• Here\n• Uses\n\nAnswer: 2 seconds\n\nWhat happens after the bucket empties?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"token bucket",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "t_ping",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -58829,6 +64091,137 @@
 "description": "The attacker got in as a normal user. Why is that not the end of the story?\n\n• A foothold\n• Limited power\n• Looking for a way up\n• Becoming admin\n• Horizontal too\n• Defences\n• Detection\n• The name\n\nAnswer: Privilege escalation\n\nVertical vs horizontal escalation?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
 "tags": [
 "privilege escalation",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_smart_tv_tracking",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.832,
+"visual": {
+"kind": "story",
+"actors": {
+"T": {
+"label": "Smart TV",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "ACR service",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "T",
+"to": "A",
+"msg": "screen fingerprints every few sec",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "A",
+"text": "matches shows + ads",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "T",
+"text": "turn off ACR in settings",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Your smart TV knows what you watch, even from a set-top box. How?",
+"say": "Your smart TV knows what you watch, even from a set-top box. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Recognising the screen",
+"say": "Many smart TVs use automatic content recognition: they regularly capture tiny fingerprints of what's on screen.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Matched",
+"say": "Those are sent to a server and matched against a database of shows and ads, whatever the source, even an HDMI box.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Sold for advertising",
+"say": "The viewing data is used for targeted ads and sold to partners.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Turn it off",
+"say": "Look in privacy settings for options like viewing information, live plus, or ACR, and turn them off.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Microphones and cameras",
+"say": "Check voice assistant and camera settings too.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Updates",
+"say": "Smart TVs also need firmware updates, as they're computers on your network.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Recognising the screen. Matched. Sold for advertising. Turn it off. Microphones and cameras.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Automatic content recognition (ACR)",
+"say": "Automatic content recognition (ACR)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Have you checked your TV's privacy settings?",
+"say": "Comment your answer! Have you checked your TV's privacy settings?",
+"step": 2
+}
+],
+"answer": "Automatic content recognition (ACR)",
+"words": 113,
+"yt": {
+"title": "Your smart TV knows what you watch, even from a set-top box. How? #shorts",
+"description": "Your smart TV knows what you watch, even from a set-top box. How?\n\n• Recognising the screen\n• Matched\n• Sold for advertising\n• Turn it off\n• Microphones and cameras\n• Updates\n\nAnswer: Automatic content recognition (ACR)\n\nHave you checked your TV's privacy settings?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"smart tv",
+"privacy",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -59533,6 +64926,145 @@
 "tags": [
 "rug pull",
 "crypto scam",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "d_redis_noauth",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"R": {
+"label": "Redis:6379",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"S": {
+"label": "Server",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "R",
+"msg": "no password: CONFIG SET dir",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "R",
+"to": "S",
+"msg": "writes attacker SSH key",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "R",
+"text": "auth + bind + rename commands",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A server got infected through a cache service that only stored temporary data. How?",
+"say": "A server got infected through a cache service that only stored temporary data. How?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "In-memory caches",
+"say": "Redis is a fast in memory data store, used for caching and sessions.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "No auth by default",
+"say": "Older setups often had no password and listened on all addresses.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Powerful commands",
+"say": "It has admin commands that can change where it saves data to disk.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Writing files",
+"say": "Attackers used that to write their own SSH key into the server's authorised keys file, then logged in.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Fix",
+"say": "Require passwords, bind to localhost, firewall the port, disable dangerous commands, and run it as a low privilege user.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Lesson",
+"say": "Temporary data services still need security.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. In-memory caches. No auth by default. Powerful commands. Writing files. Fix.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Unauthenticated Redis (file write to takeover)",
+"say": "Unauthenticated Redis (file write to takeover)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Which port does Redis use?",
+"say": "Comment your answer! Which port does Redis use?",
+"step": 2
+}
+],
+"answer": "Unauthenticated Redis (file write to takeover)",
+"words": 108,
+"yt": {
+"title": "A server got infected through a cache service that only stored temporary data. How? #shorts",
+"description": "A server got infected through a cache service that only stored temporary data. How?\n\n• In-memory caches\n• No auth by default\n• Powerful commands\n• Writing files\n• Fix\n• Lesson\n\nAnswer: Unauthenticated Redis (file write to takeover)\n\nWhich port does Redis use?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"redis",
+"misconfiguration",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -62366,6 +67898,150 @@
 }
 },
 {
+"id": "e_two_step_whatsapp",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.869,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"W": {
+"label": "WhatsApp",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "green"
+},
+"Y": {
+"label": "You",
+"icon": "phone",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "W",
+"msg": "register your number + stolen SMS code",
+"c": "red"
+}
+],
+[
+{
+"a": "block",
+"from": "X",
+"at": "W",
+"msg": "6-digit PIN required"
+}
+],
+[
+{
+"a": "mark",
+"who": "Y",
+"text": "set PIN + email",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What does WhatsApp's 'two-step verification' actually protect against?",
+"say": "What does WhatsApp's 'two-step verification' actually protect against?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Account = phone number",
+"say": "WhatsApp accounts are registered by receiving an SMS code to your number.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Stolen codes",
+"say": "If an attacker tricks you into sharing that code, or SIM swaps you, they can register your account on their phone.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "A second lock",
+"say": "Two step verification adds a six digit PIN you choose, needed when registering your number again.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Blocked",
+"say": "Without the PIN, the attacker can't complete registration.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recovery email",
+"say": "Add an email to reset the PIN if you forget it.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Different from the SMS code",
+"say": "The SMS code proves you have the number right now. The PIN proves you're the person who set up the account.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Also turn on",
+"say": "Use passkeys and security notifications where available.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Account = phone number. Stolen codes. A second lock. Blocked. Recovery email.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Account hijack via stolen SMS codes",
+"say": "Account hijack via stolen SMS codes",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Have you set your WhatsApp PIN?",
+"say": "Comment your answer! Have you set your WhatsApp PIN?",
+"step": 2
+}
+],
+"answer": "Account hijack via stolen SMS codes",
+"words": 98,
+"yt": {
+"title": "What does WhatsApp's 'two-step verification' actually protect against? #shorts",
+"description": "What does WhatsApp's 'two-step verification' actually protect against?\n\n• Account = phone number\n• Stolen codes\n• A second lock\n• Blocked\n• Recovery email\n• Also turn on\n\nAnswer: Account hijack via stolen SMS codes\n\nHave you set your WhatsApp PIN?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"whatsapp security",
+"2fa",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_steganography",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -64129,6 +69805,143 @@
 }
 },
 {
+"id": "w_windows_hello",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.858,
+"visual": {
+"kind": "story",
+"actors": {
+"P": {
+"label": "PIN",
+"icon": "db",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"T": {
+"label": "TPM",
+"icon": "server",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"X": {
+"label": "Remote attacker",
+"icon": "hacker",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "P",
+"to": "T",
+"msg": "unlocks key on THIS device only"
+}
+],
+[
+{
+"a": "block",
+"from": "X",
+"at": "T",
+"msg": "PIN useless elsewhere"
+}
+],
+[
+{
+"a": "mark",
+"who": "T",
+"text": "anti-hammering",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Windows Hello PIN is only 4 digits. Why is it safer than a long password?",
+"say": "Windows Hello PIN is only 4 digits. Why is it safer than a long password?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Tied to the device",
+"say": "A Windows Hello PIN unlocks a key stored in this computer's TPM chip. It isn't sent to any server.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Useless elsewhere",
+"say": "If someone learns your PIN, it only works on your physical device, not over the internet.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Passwords travel",
+"say": "A password, by contrast, works from anywhere, so a leaked password can be used remotely.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Limited guesses",
+"say": "The TPM limits guesses and locks out after too many wrong tries.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Then a key signs in",
+"say": "The unlocked key signs your login to your account, like a passkey.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Still choose well",
+"say": "Avoid obvious PINs like 1234, and use biometrics where possible.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Tied to the device. Useless elsewhere. Passwords travel. Limited guesses. Then a key signs in.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "It's device-bound, protected by the TPM",
+"say": "It's device-bound, protected by the TPM",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Can someone use your Hello PIN remotely?",
+"say": "Comment your answer! Can someone use your Hello PIN remotely?",
+"step": 2
+}
+],
+"answer": "It's device-bound, protected by the TPM",
+"words": 115,
+"yt": {
+"title": "Windows Hello PIN is only 4 digits. Why is it safer than a long password? #shorts",
+"description": "Windows Hello PIN is only 4 digits. Why is it safer than a long password?\n\n• Tied to the device\n• Useless elsewhere\n• Passwords travel\n• Limited guesses\n• Then a key signs in\n• Still choose well\n\nAnswer: It's device-bound, protected by the TPM\n\nCan someone use your Hello PIN remotely?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"windows hello",
+"tpm",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_iac_scanning",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -65447,6 +71260,111 @@
 }
 },
 {
+"id": "g_parity",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "math",
+"title": "parity bit",
+"lines": [
+{
+"t": "ones in 1011001 = 4",
+"at": 1
+},
+{
+"t": "even parity → bit = 0",
+"at": 2,
+"c": "green"
+},
+{
+"t": "2 flipped bits → undetected",
+"at": 3,
+"c": "red"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Even parity for 1011001: what is the parity bit, and what can't it catch?",
+"say": "Even parity for 1011001: what is the parity bit, and what can't it catch?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "The simplest check",
+"say": "A parity bit is one extra bit added so the total number of ones is even, or odd.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Count",
+"say": "1011001 has 4 ones.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Even parity",
+"say": "For even parity, add 0, so the total is even.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Single errors",
+"say": "If one bit flips, the count becomes odd, and the error is detected.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "The weakness",
+"say": "But if two bits flip, the count is even again, and the error goes unnoticed.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Better codes",
+"say": "That's why links use CRCs, and memory uses Hamming based ECC codes.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. The simplest check. Count. Even parity. Single errors. The weakness.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "Parity bit = 0; misses even numbers of errors",
+"say": "The parity bit is 0. It can't detect an even number of flipped bits.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "Odd parity for 1110?",
+"say": "Comment your answer! Odd parity for 1110?",
+"step": 3
+}
+],
+"answer": "Parity bit = 0; misses even numbers of errors",
+"words": 107,
+"yt": {
+"title": "Even parity for 1011001: what is the parity bit, and what can't it catch? #shorts",
+"description": "Even parity for 1011001: what is the parity bit, and what can't it catch?\n\n• The simplest check\n• Count\n• Even parity\n• Single errors\n• The weakness\n• Better codes\n\nAnswer: Parity bit = 0; misses even numbers of errors\n\nOdd parity for 1110?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"parity",
+"error detection",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "q_osi_route_bgp_hijacking",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -65809,6 +71727,144 @@
 "tags": [
 "backup",
 "3-2-1",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_browser_save_password",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"B": {
+"label": "Browser",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"V": {
+"label": "Password store",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"M": {
+"label": "Malware",
+"icon": "bug",
+"x": 850,
+"y": 600,
+"color": "red"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "B",
+"to": "V",
+"msg": "saved, encrypted, synced"
+}
+],
+[
+{
+"a": "send",
+"from": "M",
+"to": "V",
+"msg": "infostealer on PC?",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "V",
+"text": "protect device + use MFA",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Is it safe to let your browser save passwords?",
+"say": "Is it safe to let your browser save passwords?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Better than reuse",
+"say": "A browser's password manager is much better than reusing one password everywhere.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Protected by your account",
+"say": "Passwords are encrypted and synced through your Google, Apple or Microsoft account.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Phishing protection",
+"say": "It only fills on the real site, which helps against fake pages.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Weak spot",
+"say": "Malware running on your computer, like infostealers, targets browser password stores.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Make it safer",
+"say": "Protect your account with MFA, use a device lock, keep the system clean, and consider a dedicated password manager with a master password.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Passkeys",
+"say": "Many browsers now store passkeys too, which can't be phished at all.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Better than reuse. Protected by your account. Phishing protection. Weak spot. Make it safer.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Fairly safe, but protect the device and account",
+"say": "Fairly safe, but protect the device and account",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Is your Google account protected with MFA?",
+"say": "Comment your answer! Is your Google account protected with MFA?",
+"step": 2
+}
+],
+"answer": "Fairly safe, but protect the device and account",
+"words": 109,
+"yt": {
+"title": "Is it safe to let your browser save passwords? #shorts",
+"description": "Is it safe to let your browser save passwords?\n\n• Better than reuse\n• Protected by your account\n• Phishing protection\n• Weak spot\n• Make it safer\n• Passkeys\n\nAnswer: Fairly safe, but protect the device and account\n\nIs your Google account protected with MFA?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"password manager",
+"browser security",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -67791,6 +73847,144 @@
 }
 },
 {
+"id": "w_uac_bypass_admin",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"U": {
+"label": "Admin user",
+"icon": "person",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"M": {
+"label": "Malware",
+"icon": "bug",
+"x": 500,
+"y": 600,
+"color": "red"
+},
+"S": {
+"label": "System",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "U",
+"to": "M",
+"msg": "opens attachment"
+}
+],
+[
+{
+"a": "send",
+"from": "M",
+"to": "S",
+"msg": "admin rights: install rootkit, disable AV",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "U",
+"text": "standard account limits damage",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "Why do security teams say 'don't use an admin account for daily work'?",
+"say": "Why do security teams say 'don't use an admin account for daily work'?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Malware gets your rights",
+"say": "Anything you run gets your permissions.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "As admin",
+"say": "If you're an administrator, malware can more easily install drivers, disable antivirus, and hide deeply.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "As a standard user",
+"say": "As a standard user, it's limited to your files, and needs another bug to go further.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Prompts help, but",
+"say": "User account control prompts help, but people click yes, and some techniques bypass prompts.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Separate accounts",
+"say": "Use a standard account daily, and a separate admin account only when needed.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Companies",
+"say": "In companies, users don't get local admin rights at all.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Malware gets your rights. As admin. As a standard user. Prompts help, but. Separate accounts.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Admin rights magnify malware damage",
+"say": "Admin rights magnify malware damage",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Do you use an admin account daily?",
+"say": "Comment your answer! Do you use an admin account daily?",
+"step": 2
+}
+],
+"answer": "Admin rights magnify malware damage",
+"words": 102,
+"yt": {
+"title": "Why do security teams say 'don't use an admin account for daily work'? #shorts",
+"description": "Why do security teams say 'don't use an admin account for daily work'?\n\n• Malware gets your rights\n• As admin\n• As a standard user\n• Prompts help, but\n• Separate accounts\n• Companies\n\nAnswer: Admin rights magnify malware damage\n\nDo you use an admin account daily?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"least privilege",
+"windows",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
 "id": "c_devsecops",
 "engine": "kokoro",
 "kokoro_voice": "af_heart",
@@ -69245,6 +75439,143 @@
 "rpo",
 "rto",
 "disaster recovery",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_ai_chat_privacy",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"Y": {
+"label": "You",
+"icon": "laptop",
+"x": 150,
+"y": 600,
+"color": "blue"
+},
+"A": {
+"label": "AI service",
+"icon": "cloud",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"L": {
+"label": "Logs / training",
+"icon": "db",
+"x": 850,
+"y": 600,
+"color": "gold"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "Y",
+"to": "A",
+"msg": "question + personal details"
+}
+],
+[
+{
+"a": "send",
+"from": "A",
+"to": "L",
+"msg": "stored? reviewed? trained on?",
+"c": "gold"
+}
+],
+[
+{
+"a": "mark",
+"who": "Y",
+"text": "check settings, avoid secrets",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "What happens to what you type into an AI chatbot?",
+"say": "What happens to what you type into an AI chatbot?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Sent to servers",
+"say": "Your messages travel to the company's servers, where the model generates a reply.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Stored",
+"say": "Conversations are often stored in your history, and kept for some time for safety and debugging.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Training",
+"say": "Depending on settings and plan, they may be used to improve future models, and reviewed by people.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Settings",
+"say": "Many services let you turn off training on your chats, or use temporary chats.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Don't share secrets",
+"say": "Avoid passwords, ID numbers, health or financial details, and company confidential data.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Read the policy",
+"say": "The privacy policy explains retention and use.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Sent to servers. Stored. Training. Settings. Don't share secrets.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Stored and possibly used for training: check settings",
+"say": "Stored and possibly used for training: check settings",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Have you checked your chatbot's data settings?",
+"say": "Comment your answer! Have you checked your chatbot's data settings?",
+"step": 2
+}
+],
+"answer": "Stored and possibly used for training: check settings",
+"words": 107,
+"yt": {
+"title": "What happens to what you type into an AI chatbot? #shorts",
+"description": "What happens to what you type into an AI chatbot?\n\n• Sent to servers\n• Stored\n• Training\n• Settings\n• Don't share secrets\n• Read the policy\n\nAnswer: Stored and possibly used for training: check settings\n\nHave you checked your chatbot's data settings?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"ai privacy",
 "cybersecurity",
 "network security",
 "cryptography",
@@ -73268,6 +79599,394 @@
 "cryptography",
 "ethical hacking",
 "gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "e_email_tracking_pixel",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "story",
+"actors": {
+"S": {
+"label": "Sender",
+"icon": "server",
+"x": 150,
+"y": 600,
+"color": "violet"
+},
+"Y": {
+"label": "Your inbox",
+"icon": "laptop",
+"x": 850,
+"y": 600,
+"color": "blue"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "S",
+"to": "Y",
+"msg": "email with 1x1 invisible image"
+}
+],
+[
+{
+"a": "send",
+"from": "Y",
+"to": "S",
+"msg": "loads image: opened at 9:14, IP",
+"back": true,
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "Y",
+"text": "block remote images",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "How does a sender know you opened their email?",
+"say": "How does a sender know you opened their email?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "An invisible image",
+"say": "Many marketing emails include a tiny invisible image, one pixel in size, with a unique address for you.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Loading it reports back",
+"say": "When your email app loads it, the sender's server logs that you opened it, when, and roughly where from your IP.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Used in phishing too",
+"say": "Attackers use it to see who reads their messages, and plan follow ups.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Protection",
+"say": "Many apps can block remote images until you allow them. Apple Mail and Gmail proxy images to hide your IP.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Links are tracked too",
+"say": "Links often go through tracking redirects as well.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The name",
+"say": "This is a tracking pixel, or web beacon.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. An invisible image. Loading it reports back. Used in phishing too. Protection.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "A tracking pixel (web beacon)",
+"say": "A tracking pixel (web beacon)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Does your email app block remote images?",
+"say": "Comment your answer! Does your email app block remote images?",
+"step": 2
+}
+],
+"answer": "A tracking pixel (web beacon)",
+"words": 112,
+"yt": {
+"title": "How does a sender know you opened their email? #shorts",
+"description": "How does a sender know you opened their email?\n\n• An invisible image\n• Loading it reports back\n• Used in phishing too\n• Protection\n• Links are tracked too\n• The name\n\nAnswer: A tracking pixel (web beacon)\n\nDoes your email app block remote images?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"tracking pixel",
+"email privacy",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "w_event_cleared",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.907,
+"visual": {
+"kind": "story",
+"actors": {
+"X": {
+"label": "Attacker",
+"icon": "hacker",
+"x": 150,
+"y": 600,
+"color": "red"
+},
+"L": {
+"label": "Security log",
+"icon": "db",
+"x": 500,
+"y": 600,
+"color": "violet"
+},
+"S": {
+"label": "SIEM",
+"icon": "server",
+"x": 850,
+"y": 600,
+"color": "green"
+}
+},
+"acts": [
+[
+{
+"a": "send",
+"from": "X",
+"to": "L",
+"msg": "wevtutil cl Security",
+"c": "red"
+}
+],
+[
+{
+"a": "send",
+"from": "L",
+"to": "S",
+"msg": "event 1102: log cleared",
+"c": "red"
+}
+],
+[
+{
+"a": "mark",
+"who": "S",
+"text": "copies already stored",
+"c": "green"
+}
+]
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A Windows security log was suddenly empty. Why is that itself an alarm?",
+"say": "A Windows security log was suddenly empty. Why is that itself an alarm?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Covering tracks",
+"say": "Attackers often clear event logs to hide what they did.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "It leaves a mark",
+"say": "Clearing the security log creates its own event, ID 1102, recording who cleared it.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Rarely legitimate",
+"say": "Normal admins almost never clear security logs.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Already copied",
+"say": "If logs are forwarded to a SIEM as they're written, the attacker's earlier actions are safe there.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Alert",
+"say": "So event 1102 should trigger an immediate high priority alert.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Other tricks",
+"say": "Attackers may also stop the logging service or change audit settings, which create their own events to watch.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Linux too",
+"say": "On Linux, the same applies to deleted or truncated log files and a stopped logging daemon.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "The lesson",
+"say": "Centralise logs, and alert on log tampering.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Covering tracks. It leaves a mark. Rarely legitimate. Already copied. Alert.",
+"step": 2
+},
+{
+"role": "answer",
+"show": "Log clearing (event 1102)",
+"say": "Log clearing (event 1102)",
+"step": 2
+},
+{
+"role": "cta",
+"show": "Why forward logs in real time?",
+"say": "Comment your answer! Why forward logs in real time?",
+"step": 2
+}
+],
+"answer": "Log clearing (event 1102)",
+"words": 91,
+"yt": {
+"title": "A Windows security log was suddenly empty. Why is that itself an alarm? #shorts",
+"description": "A Windows security log was suddenly empty. Why is that itself an alarm?\n\n• Covering tracks\n• It leaves a mark\n• Rarely legitimate\n• Already copied\n• Alert\n• The lesson\n\nAnswer: Log clearing (event 1102)\n\nWhy forward logs in real time?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"windows event log",
+"anti-forensics",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
+"gate cse",
+"information security",
+"shorts"
+]
+}
+},
+{
+"id": "g_vlsm",
+"engine": "kokoro",
+"kokoro_voice": "af_heart",
+"speed": 0.82,
+"visual": {
+"kind": "math",
+"title": "variable-length subnetting",
+"lines": [
+{
+"t": "need 2^h - 2 ≥ 50",
+"at": 1
+},
+{
+"t": "2^6 - 2 = 62 ✔, 2^5 - 2 = 30 ✗",
+"at": 2,
+"c": "gold"
+},
+{
+"t": "h = 6 → /26",
+"at": 3,
+"c": "green"
+}
+]
+},
+"beats": [
+{
+"role": "hook",
+"show": "A department needs 50 hosts. Smallest subnet prefix?",
+"say": "A department needs 50 hosts. Smallest subnet prefix?",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Right-sizing subnets",
+"say": "Instead of giving every department the same size, networks can be split into subnets that fit each need.",
+"step": 0
+},
+{
+"role": "explain",
+"show": "Hosts formula",
+"say": "A subnet with h host bits has 2 to the h minus 2 usable addresses. We need at least 50.",
+"step": 1
+},
+{
+"role": "explain",
+"show": "Try sizes",
+"say": "2 to the 5 minus 2 is 30, too small. 2 to the 6 minus 2 is 62, enough.",
+"step": 2
+},
+{
+"role": "explain",
+"show": "Prefix",
+"say": "So 6 host bits, leaving a slash 26 prefix.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Allocate biggest first",
+"say": "In variable length subnet masking, allocate the largest subnets first to avoid overlaps.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Security",
+"say": "Smaller, right sized subnets also limit how far an attacker can roam.",
+"step": 3
+},
+{
+"role": "explain",
+"show": "Recap",
+"say": "Quick recap. Right-sizing subnets. Hosts formula. Try sizes. Prefix. Allocate biggest first.",
+"step": 3
+},
+{
+"role": "answer",
+"show": "/26 (62 hosts)",
+"say": "Slash 26, giving 62 usable hosts.",
+"step": 3
+},
+{
+"role": "cta",
+"show": "Smallest prefix for 120 hosts?",
+"say": "Comment your answer! Smallest prefix for 120 hosts?",
+"step": 3
+}
+],
+"answer": "/26 (62 hosts)",
+"words": 113,
+"yt": {
+"title": "A department needs 50 hosts. Smallest subnet prefix? #shorts",
+"description": "A department needs 50 hosts. Smallest subnet prefix?\n\n• Right-sizing subnets\n• Hosts formula\n• Try sizes\n• Prefix\n• Allocate biggest first\n• Security\n\nAnswer: /26 (62 hosts)\n\nSmallest prefix for 120 hosts?\nComment your answer! New cybersecurity Shorts every day.\n\n#shorts #cybersecurity #networksecurity #cryptography #GATE",
+"tags": [
+"vlsm",
+"subnetting",
+"gate cse",
+"cybersecurity",
+"network security",
+"cryptography",
+"ethical hacking",
 "information security",
 "shorts"
 ]
