@@ -64,7 +64,10 @@ def reels() -> None:
     if not social._enabled():
         print("No Instagram secrets - skipping Reels"); return
     state = load(); now = dt.datetime.now(IST); q = {x["id"]: x for x in queue()}
+    posted, limit = 0, int(os.getenv("REELS_PER_RUN", "2"))  # don't flood Instagram with the backlog
     for key, rec in state["done"].items():
+        if posted >= limit:
+            break
         if rec.get("ig") or dt.datetime.fromisoformat(rec["publish"]) > now + dt.timedelta(minutes=5):
             continue
         f = Path("".join(c if c.isalnum() or c in "_-" else "_" for c in key) + ".mp4")
@@ -73,7 +76,15 @@ def reels() -> None:
             meta = q[key]["yt"]; title = meta["title"].replace(" #shorts", "")
             caption = f"{title}\n\nComment your answer! 👇\nFull Shorts on YouTube: GetYr_CYBERSEC\n\n#cybersecurity #ethicalhacking #networksecurity #cryptography #kalilinux #gate #reels"
             ready = social._ig_ready(f)
-            rec["ig"] = social._instagram_upload(ready, caption) if os.getenv("IG_ACCESS_TOKEN") else social._instagram(social._release(ready, f"reel-{f.stem}"[:60]), caption)
+            try:  # direct upload first; Instagram often rejects it (ProcessingFailedError)
+                if not os.getenv("IG_ACCESS_TOKEN"):
+                    raise RuntimeError("no Instagram Login token")
+                rec["ig"] = social._instagram_upload(ready, caption)
+            except Exception as exc:  # noqa: BLE001 - backup: Instagram fetches a temporary public link
+                print(f"direct upload failed ({exc}) - trying the public-link method")
+                with social._PublicLink(ready) as url:
+                    rec["ig"] = social._instagram(url, caption)
+            posted += 1
             print(f"Instagram Reel posted: {key}")
         except Exception as exc:  # noqa: BLE001 - retried next run
             print(f"::warning::Instagram Reel failed for {key}: {exc}")
