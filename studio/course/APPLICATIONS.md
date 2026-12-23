@@ -23,6 +23,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 18 pipes, both run at once, 64 KB buffer, pipefail, xargs | list of attackers and fail2ban; backup through a pipe that says 0 with a 45-byte file; a server that detects curl into bash | own tests; published detection research; McIlroy memo 1964, Thompson 1973 |
 | 19 grep and patterns | search for Log4Shell (jndi) in logs, and its hidden forms; 23.8 million new secrets in public code in 2024; tail -f with grep as a live alarm | Neo23x0, Qualys; GitGuardian 2025; own test |
 | 20 sort, uniq, wc, cut, comm | 15,841 lost test results in England 2020; password spraying seen by another column; comm shows a new account | PHE reports (The Register, ICAEW); MITRE T1110.003; own test |
+| 21 sed and awk | hide the last part of IP addresses in a log, as Google Analytics did; bytes for every computer show who carries data out (example); the same change on 100 servers with -i.bak and diff | Google Analytics help; own tests; gawk manual (history) |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -41,3 +42,4 @@ Facts of lesson 17: all redirections and noclobber tested on this machine; GitLa
 Facts of lesson 18: sleep, buffer, pipefail and xargs tested on this machine
 Facts of lesson 19: one million lines, options, patterns and exit codes tested on this machine
 Facts of lesson 20: all outputs tested on this machine
+Facts of lesson 21: all commands and the quote trap tested on this machine
