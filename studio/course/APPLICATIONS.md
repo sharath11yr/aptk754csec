@@ -6,5 +6,6 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 1 What is Linux? | web server and its log, Android app users (a game can't read the bank app), password attack in the log | see the lesson |
 | 2 Type a command | shop scanner that is a keyboard; Amazon S3, 28 February 2017: one wrong input; a web server that runs whoami raises an alarm | Zebra scanner manuals; aws.amazon.com/message/41926; Elastic rule "Suspicious Child Execution via Web Server" |
 | 3 Terminal, shell, prompt | text screen of a travel agent (AN20DECDELBOM); GitLab, 31 January 2017: the wrong database machine; the web server's account has no shell (nologin) | Amadeus command guides; GitLab postmortem; CIS benchmark (Tenable) |
+| 4 Virtual machine | Linux Mint website, February 2016: download link to a changed ISO; renting a cloud server; opening a strange file in a VM without network | news reports quoting the Linux Mint blog; AWS EC2 documentation; Zeltser / SANS lab guides |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.

@@ -1,0 +1,2375 @@
+{
+ "id": "lx04",
+ "title": "Install Linux in a virtual machine",
+ "yt": {
+  "title": "Install Linux Safely in a Virtual Machine (Step by Step) | Linux for Cyber Security 04",
+  "playlist": "Linux for Cyber Security",
+  "description": "Your own Linux, inside your own computer, without touching Windows. First we see what a virtual machine really is, in 3D. Then we install Ubuntu step by step, check the download, and take a snapshot, so you can break everything and get it back in seconds.\n\nIn this lesson:\n- What a virtual machine is, and what the hypervisor does\n- How much memory and disk to give\n- Download, and check the file before you trust it\n- Create, install, start\n- Snapshots: the way back\n- Real applications: the day a Linux website gave out a bad file, how cloud servers are rented, and how experts open dangerous files\n- Four common doubts, and three practice questions\n\nPrograms in this lesson: VirtualBox (virtualbox.org) and Ubuntu (ubuntu.com). Always download from the official pages.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "A COMPUTER IN",
+    "A COMPUTER"
+   ],
+   "size": 160,
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -3.4,
+      0
+     ],
+     "s": 1.5,
+     "at": "0",
+     "title": "Windows",
+     "fs": 60,
+     "lines": []
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "sub": "safe inside",
+     "pos": [
+      0,
+      0.1,
+      1.2
+     ],
+     "size": [
+      5.4,
+      2.5,
+      0.5
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "install linux",
+   "virtual machine",
+   "virtualbox ubuntu",
+   "ubuntu install",
+   "linux for beginners",
+   "hypervisor",
+   "vm snapshot",
+   "cyber security lab",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "What is a virtual machine?",
+  "how": "How does it work inside?",
+  "need": "Step 1: does my laptop have enough?",
+  "get": "Step 2: download, and check the file",
+  "make": "Step 3: build the machine",
+  "install": "Step 4: start, and install",
+  "snap": "Step 5: the snapshot, your way back",
+  "app1": "Real application 1: the day of the bad file",
+  "app2": "Real application 2: renting a flat in the cloud",
+  "app3": "Real application 3: opening a dangerous file",
+  "d1": "Common doubt: Can the VM damage my Windows?",
+  "d2": "Common doubt: What if virtualization is disabled?",
+  "d3": "Common doubt: Is WSL not the same?",
+  "d4": "Common doubt: My laptop is a Mac. What now?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -2.1,
+      0
+     ],
+     "s": 1.22,
+     "at": "0",
+     "title": "Windows",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "your photos, your games",
+       "at": "0",
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a whole computer",
+     "pos": [
+      0,
+      0.75,
+      1.0
+     ],
+     "size": [
+      5.6,
+      2.1,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "inside a window",
+     "hot": [
+      "0.1",
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "broken?",
+     "pos": [
+      -7.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "back in seconds",
+     "pos": [
+      6.5,
+      2.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Linux in a Virtual Machine",
+   "n": 4,
+   "at": "0.1",
+   "size": 0.84
+  },
+  "idea": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "one building",
+     "pos": [
+      0,
+      -2.35,
+      0
+     ],
+     "size": [
+      14.6,
+      0.9,
+      1.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "hot": [
+      "0.1"
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "your real computer",
+     "pos": [
+      0,
+      -2.35,
+      0
+     ],
+     "size": [
+      14.6,
+      0.9,
+      1.6
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "building manager",
+     "pos": [
+      0,
+      -1.05,
+      0
+     ],
+     "size": [
+      14.6,
+      1.1,
+      1.5
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "hot": [
+      "0.3",
+      "1.2"
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "hypervisor, for example VirtualBox",
+     "pos": [
+      0,
+      -1.05,
+      0
+     ],
+     "size": [
+      14.6,
+      1.1,
+      1.5
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "flat 1",
+     "pos": [
+      -5.2,
+      1.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 0,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "flat 2",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      1.4
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 9,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "flat 3",
+     "pos": [
+      5.2,
+      1.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 18,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "Windows",
+     "pos": [
+      -5.2,
+      1.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      1.4
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "sub": "your own system",
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      1.4
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "virtual machine 1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Kali",
+     "pos": [
+      5.2,
+      1.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      1.4
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "sub": "virtual machine 2",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "own door, own lock",
+     "pos": [
+      0,
+      2.85,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.4",
+     "until": "1.0"
+    }
+   ]
+  },
+  "how": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Linux in the VM",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "0.1",
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "hypervisor",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 8,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Windows",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 16
+    },
+    {
+     "k": "disk",
+     "pos": [
+      6.4,
+      -1.3,
+      0
+     ],
+     "s": 1.15,
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "write to the disk",
+     "pos": [
+      -2.0,
+      4.1,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "green",
+     "s": 0.8,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        -5.6,
+        0.9,
+        1.0
+       ]
+      },
+      {
+       "at": "0.3",
+       "pos": [
+        -5.6,
+        -1.3,
+        1.0
+       ]
+      },
+      {
+       "at": "0.3",
+       "d": 36,
+       "pos": [
+        6.4,
+        0.2,
+        1.0
+       ],
+       "len": 30
+      }
+     ],
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "ubuntu.vdi",
+     "pos": [
+      6.4,
+      0.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Linux disk = one file",
+     "pos": [
+      6.4,
+      1.75,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "delete the file, and it is gone",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "need": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "ram",
+     "pos": [
+      -5.6,
+      1.9,
+      0
+     ],
+     "s": 1.3,
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "memory",
+     "pos": [
+      -5.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "disk",
+     "pos": [
+      -5.6,
+      -1.2,
+      0
+     ],
+     "s": 1.2,
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "25 GB free",
+     "pos": [
+      -5.6,
+      -2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.9,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 0,
+     "fill": "#2b5f9e"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.22000000000000008,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "fill": "#2b5f9e"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.3400000000000003,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 10,
+     "fill": "#2b5f9e"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.4600000000000004,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 15,
+     "fill": "#2b5f9e"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.5800000000000005,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 0,
+     "fill": "#2f8f6e"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.7,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "fill": "#2f8f6e"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.82,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 10,
+     "fill": "#2f8f6e"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.94,
+      2.2,
+      0
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 15,
+     "fill": "#2f8f6e"
+    },
+    {
+     "k": "text",
+     "t": "Windows 4 GB",
+     "pos": [
+      0.8,
+      0.95,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Linux 4 GB",
+     "pos": [
+      5.3,
+      0.95,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "8 GB laptop: possible, a bit slow",
+     "pos": [
+      2.9,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "Virtualization: Enabled",
+     "pos": [
+      2.9,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.6,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Task Manager, Performance, CPU",
+     "pos": [
+      2.9,
+      -2.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1"
+    }
+   ]
+  },
+  "get": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "virtualbox.org",
+     "pos": [
+      -4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the hypervisor"
+    },
+    {
+     "k": "block",
+     "t": "ubuntu.com",
+     "pos": [
+      4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "Ubuntu Desktop LTS"
+    },
+    {
+     "k": "tag",
+     "t": "ubuntu.iso",
+     "pos": [
+      4.6,
+      1.6,
+      1.0
+     ],
+     "at": "0.3",
+     "color": "green",
+     "s": 1.05
+    },
+    {
+     "k": "block",
+     "t": "fingerprint of your file",
+     "pos": [
+      -4.6,
+      0.1,
+      0
+     ],
+     "size": [
+      7.4,
+      1.7,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "sub": "9f3a 77c1 ... 08be",
+     "hot": [
+      "1.1",
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "fingerprint on ubuntu.com",
+     "pos": [
+      4.6,
+      0.1,
+      0
+     ],
+     "size": [
+      7.4,
+      1.7,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.2",
+     "sub": "9f3a 77c1 ... 08be",
+     "hot": [
+      "1.2",
+      "1.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the same: safe to use",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.3",
+     "until": "1.4"
+    },
+    {
+     "k": "text",
+     "t": "different: delete it",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.4"
+    },
+    {
+     "k": "text",
+     "t": "certutil -hashfile ubuntu.iso SHA256",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "make": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "new machine",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      5.2,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "cpu",
+     "pos": [
+      -6.2,
+      0.9,
+      0
+     ],
+     "s": 1.15,
+     "at": "0.1"
+    },
+    {
+     "k": "ram",
+     "pos": [
+      -2.0,
+      0.9,
+      0
+     ],
+     "s": 1.15,
+     "at": "0.2"
+    },
+    {
+     "k": "disk",
+     "pos": [
+      2.2,
+      0.9,
+      0
+     ],
+     "s": 1.15,
+     "at": "0.3"
+    },
+    {
+     "k": "tag",
+     "t": "ubuntu.iso",
+     "pos": [
+      6.4,
+      1.1,
+      1.0
+     ],
+     "at": "0.4",
+     "color": "green",
+     "s": 1.0
+    },
+    {
+     "k": "text",
+     "t": "2 cores",
+     "pos": [
+      -6.2,
+      -0.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "4 GB or more",
+     "pos": [
+      -2.0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "25 GB or more",
+     "pos": [
+      2.2,
+      -0.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "in the drive",
+     "pos": [
+      6.4,
+      -0.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "like buying parts, but free",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "install": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.14,
+     "at": "0",
+     "title": "Ubuntu in the VM",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "Try or Install Ubuntu",
+       "at": "0.1",
+       "color": "green"
+      },
+      {
+       "t": "Language, keyboard",
+       "at": "0.2"
+      },
+      {
+       "t": "Erase disk and install Ubuntu",
+       "at": "1.0",
+       "color": "amber",
+       "hl": "1.1"
+      },
+      {
+       "t": "Name:      asha",
+       "at": "2.1"
+      },
+      {
+       "t": "Computer:  lab",
+       "at": "2.2"
+      },
+      {
+       "t": "Password:  ********",
+       "at": "2.3"
+      }
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      5.6,
+      2.0,
+      0
+     ],
+     "s": 0.9,
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "virtual disk: erased",
+     "pos": [
+      5.6,
+      0.95,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "disk",
+     "pos": [
+      5.6,
+      -0.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "your real disk: not touched",
+     "pos": [
+      5.4,
+      -2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "asha@lab:~$",
+     "pos": [
+      5.6,
+      3.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "2.4",
+     "mono": true
+    }
+   ]
+  },
+  "snap": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "clean Linux",
+     "pos": [
+      -6.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.9,
+      1.0
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "0.1",
+      "1.3"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "snapshot",
+     "pos": [
+      -6.0,
+      0.6,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "s": 1.0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       2.4,
+       0
+      ],
+      [
+       -2.8,
+       2.4,
+       0.1
+      ],
+      [
+       -1.9,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "you try things",
+     "pos": [
+      0.2,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.9,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.4,
+       2.4,
+       0
+      ],
+      [
+       3.2,
+       2.4,
+       0.1
+      ],
+      [
+       4.0,
+       2.4,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "broken",
+     "pos": [
+      6.2,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.9,
+      1.0
+     ],
+     "color": "red",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.2,
+       1.2,
+       0
+      ],
+      [
+       0.2,
+       -2.0,
+       1.0
+      ],
+      [
+       -4.6,
+       0.2,
+       0.4
+      ]
+     ],
+     "at": "1.2",
+     "color": "amber",
+     "r": 0.1,
+     "len": 40
+    },
+    {
+     "k": "text",
+     "t": "restore",
+     "pos": [
+      0.2,
+      -0.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "linuxmint.com",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.6,
+       2.6,
+       0
+      ],
+      [
+       0,
+       2.6,
+       0.1
+      ],
+      [
+       2.6,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "real ISO",
+     "pos": [
+      5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "fingerprint 1"
+    },
+    {
+     "k": "block",
+     "t": "changed ISO",
+     "pos": [
+      5.4,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.3",
+     "sub": "fingerprint 2",
+     "hot": [
+      "0.3",
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       1.7,
+       0
+      ],
+      [
+       -1.6,
+       0.2,
+       0.2
+      ],
+      [
+       2.7,
+       -0.2,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "February 2016",
+     "pos": [
+      -5.4,
+      4.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "not equal: caught",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -6.0,
+      0.4,
+      0
+     ],
+     "rot": [
+      0,
+      0.2,
+      0
+     ],
+     "s": 1.15,
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "one real server",
+     "pos": [
+      -6.0,
+      -2.65,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "hypervisor",
+     "pos": [
+      2.6,
+      -1.8,
+      0
+     ],
+     "size": [
+      9.6,
+      1.1,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      -0.8,
+      0.1,
+      0
+     ],
+     "size": [
+      3.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "school",
+     "pos": [
+      2.5999999999999996,
+      0.1,
+      0
+     ],
+     "size": [
+      3.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "game",
+     "pos": [
+      6.0,
+      0.1,
+      0
+     ],
+     "size": [
+      3.0,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "bank",
+     "pos": [
+      -0.8,
+      2.0,
+      0
+     ],
+     "size": [
+      3.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "news",
+     "pos": [
+      2.5999999999999996,
+      2.0,
+      0
+     ],
+     "size": [
+      3.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "yours",
+     "pos": [
+      6.0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.0,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "ready in about a minute",
+     "pos": [
+      2.6,
+      3.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      0.7,
+      -0.6
+     ],
+     "size": [
+      8.6,
+      5.0,
+      2.4
+     ],
+     "color": "violet",
+     "glass": true,
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "virtual machine, no network",
+     "pos": [
+      0,
+      3.75,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "tag",
+     "t": "strange file",
+     "pos": [
+      -6.7,
+      1.9,
+      1.0
+     ],
+     "at": "0",
+     "color": "red",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        1.2
+       ],
+       "len": 30
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "what does it do?",
+     "pos": [
+      0,
+      -0.3,
+      0.9
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      7.0,
+      0.4,
+      0
+     ],
+     "color": "blue",
+     "at": "0",
+     "s": 1.1
+    },
+    {
+     "k": "text",
+     "t": "analyst",
+     "pos": [
+      7.0,
+      -1.35,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "restore, and all is clean",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "Windows",
+     "pos": [
+      -5.4,
+      1.4,
+      0
+     ],
+     "size": [
+      4.6,
+      2.4,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      0.3,
+      4.4,
+      2.6
+     ],
+     "color": "amber",
+     "glass": true,
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      5.4,
+      1.4,
+      0
+     ],
+     "size": [
+      4.6,
+      2.4,
+      1.0
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "tag",
+     "t": "shared folder",
+     "pos": [
+      5.0,
+      -1.4,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "red",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "0.2",
+       "d": 14,
+       "pos": [
+        -4.6,
+        -1.4,
+        1.0
+       ],
+       "len": 36
+      }
+     ]
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -4.6,
+      -1.8,
+      0
+     ],
+     "s": 0.92,
+     "at": "0",
+     "title": "error",
+     "fs": 66,
+     "lines": [
+      {
+       "t": "VT-x is disabled",
+       "at": "0",
+       "color": "amber",
+       "hl": "0"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "restart, open BIOS / UEFI",
+     "pos": [
+      4.4,
+      2.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "Virtualization: Enabled",
+     "pos": [
+      4.4,
+      1.1,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Intel VT-x, or AMD SVM",
+     "pos": [
+      4.4,
+      -0.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "WSL",
+     "pos": [
+      -4.8,
+      2.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "Linux commands in Windows"
+    },
+    {
+     "k": "block",
+     "t": "virtual machine",
+     "pos": [
+      4.8,
+      2.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "a full computer",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "fast, small",
+     "pos": [
+      -4.8,
+      0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "own screen, own network",
+     "pos": [
+      4.8,
+      0.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "snapshots",
+     "pos": [
+      4.8,
+      -0.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "Mac with Intel",
+     "pos": [
+      -4.8,
+      1.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.7,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "the normal ISO"
+    },
+    {
+     "k": "block",
+     "t": "Mac with Apple chip",
+     "pos": [
+      4.8,
+      1.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "the ARM64 ISO",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "same Linux, other processor language",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "which chip?",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      -4.6,
+      1.2,
+      0
+     ],
+     "s": 1.3,
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Linux writes. where does it go?",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "one file on Windows",
+     "pos": [
+      3.6,
+      1.2,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "9f3a ... 08be",
+     "pos": [
+      -4.2,
+      1.6,
+      0
+     ],
+     "size": [
+      6.2,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "9f3a ... 08bf",
+     "pos": [
+      4.2,
+      1.6,
+      0
+     ],
+     "size": [
+      6.2,
+      1.5,
+      0.8
+     ],
+     "color": "red",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "delete, download again",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "before the experiment",
+     "pos": [
+      -4.0,
+      1.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.8
+     ],
+     "color": "steel",
+     "at": "2"
+    },
+    {
+     "k": "tag",
+     "t": "snapshot",
+     "pos": [
+      3.4,
+      1.6,
+      1.0
+     ],
+     "at": "2.1",
+     "color": "amber",
+     "s": 1.5
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "VM",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "a computer made",
+      "by software"
+     ]
+    },
+    {
+     "big": "Hypervisor",
+     "size": 0.4,
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "the manager,",
+      "shares the real",
+      "hardware"
+     ]
+    },
+    {
+     "big": "Check",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "same fingerprint,",
+      "or delete it"
+     ]
+    },
+    {
+     "big": "Snapshot",
+     "size": 0.46,
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "a photo,",
+      "your way back"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "How Linux starts: from power button to login"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What if you had a second computer, that you can break, infect, or delete, and |ten seconds later, it's like new? And it costs nothing, and it lives inside the laptop you already have?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "It exists. It's called a virtual machine. |Every student of cyber security works in one. Today you'll understand what it really is, and then we install Linux in it. Your Windows stays exactly as it is.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson four. |Install Linux, safely.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "Think of |one big building. In it, there are |many flats. Each flat has its own door, its own kitchen, its own people. They share the walls and the water, but they don't walk into each other's rooms. And |a manager takes care that everybody gets a share. |Own door, own lock.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "A computer can do the same. The building is your real hardware. |A virtual machine is one flat. It thinks that it's a full computer, with its own processor, memory, disk and screen. And the manager is a program called |the hypervisor. It gives each flat a piece of |your real computer.",
+   "cap": "Virtual machine = a computer made by software"
+  },
+  {
+   "scene": "how",
+   "say": "What happens inside? Linux in the machine says, |write this to my disk. It thinks the disk is real. But the hypervisor |catches the request, and writes it into |a normal file on your Windows disk. Linux gets the answer, done, and |never notices.",
+   "cap": ""
+  },
+  {
+   "scene": "how",
+   "say": "So the whole disk of your Linux is only |one big file on Windows. That's why it's so safe. Copy the file, and you've copied a computer. |Delete it, and the computer is gone. Windows doesn't care.",
+   "cap": ""
+  },
+  {
+   "scene": "need",
+   "say": "Step one. Is your laptop strong enough? The memory is shared. Ubuntu wants about six gigabytes to be comfortable. If you have |eight, you can give |four to Linux, and keep four for Windows. It works, but a bit slowly. With sixteen, it's easy. And you need about |twenty five gigabytes free on the disk.",
+   "cap": ""
+  },
+  {
+   "scene": "need",
+   "say": "One more thing. Open the task manager in Windows, performance, C P U. Look for the word virtualization. |It must say, enabled. It means, your processor helps the hypervisor. If it says disabled, wait for the common doubts at the end.",
+   "cap": ""
+  },
+  {
+   "scene": "get",
+   "say": "Step two. You need two things, only from the official pages. |VirtualBox, that's the hypervisor. And |Ubuntu Desktop, the version with the letters L T S. It means, long support. You get |one big file. An I S O. It's like a D V D in one file.",
+   "cap": ""
+  },
+  {
+   "scene": "get",
+   "say": "Now a habit that makes you different from other beginners. Check the file. Every file has a fingerprint, a long number called S H A two fifty six. This command shows |the fingerprint of your file. The page of Ubuntu shows |the right one. Compare them. |The same? Good. |Only one letter different? Delete it.",
+   "cap": "Same fingerprint = the same file, bit for bit"
+  },
+  {
+   "scene": "make",
+   "say": "Step three. Press new, and build your machine. It's like buying parts in a shop. |Two processor cores. |Four gigabytes of memory, or more. |A disk of twenty five gigabytes. And then you put |the I S O file into the drive.",
+   "cap": ""
+  },
+  {
+   "scene": "make",
+   "say": "And if you choose a wrong number? No problem. Switch the machine off, change the number, switch it on. |With a real computer, you need a screwdriver.",
+   "cap": ""
+  },
+  {
+   "scene": "install",
+   "say": "Step four. Press start. The machine wakes up, and |finds the I S O, like an old computer finds a D V D. Choose install, |your language, and your keyboard.",
+   "cap": ""
+  },
+  {
+   "scene": "install",
+   "say": "And now comes the sentence that scares everybody. |Erase disk, and install Ubuntu. Don't be afraid. Which disk does it mean? Only |the virtual one, the empty file that we made. It can't even see |your real disk.",
+   "cap": "It erases only the virtual disk"
+  },
+  {
+   "scene": "install",
+   "say": "Then give |your name, |a name for the computer, and |a good password. Do you see what these two names will become? |The prompt. Asha, at lab. Wait a few minutes, start it again, and Linux is yours.",
+   "cap": ""
+  },
+  {
+   "scene": "snap",
+   "say": "Step five, and most people forget it. As soon as Linux is clean and ready, take |a snapshot. It's a photo of the whole machine. The disk, and if you like, even the memory. |Then try whatever you want.",
+   "cap": ""
+  },
+  {
+   "scene": "snap",
+   "say": "One day, you delete the wrong folder, and |nothing starts any more. On a real laptop, that's a bad evening. Here, you press |restore. And in a few seconds, |you're back at the photo. That's why we learn here without fear.",
+   "cap": "Snapshot first, then experiment"
+  },
+  {
+   "scene": "app1",
+   "say": "Is the fingerprint really important? Application one. |February twenty sixteen. The website of Linux Mint, a famous distribution. The download link led to |the real file. Then attackers broke into the website, and changed the link. For some hours, people got |another file, a Linux with a back door inside.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "The page looked the same. The file name looked good. But |the fingerprint was different. Whoever checked it against the right number, saw it at once. It takes one minute. Now you know why we did it.",
+   "cap": "Change the file, and the fingerprint changes"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. When a company says, our server is in the cloud, what is it? Somewhere there is a real server, very strong. On it runs |a hypervisor, and above it live |many virtual machines, of different customers.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "You press a button on a website, and |about a minute later, your own Linux server is running. Nobody carried a computer. Somebody only gave you a flat in the building. The same idea that's now on your laptop.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. An expert gets a strange file from a mail. Is it dangerous? He never opens it on his own laptop. He puts it into |a virtual machine without network, |opens it there, and |watches what it does. Which files does it touch? Whom does it want to call?",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "And when he's finished, he presses |restore. The machine forgets everything. This is real work, done every day by people who defend companies. One warning. The wall is strong, but it's not magic. So they keep the hypervisor updated, and share no folders with that machine.",
+   "cap": "Open the danger behind glass, then restore"
+  },
+  {
+   "scene": "d1",
+   "say": "Can the virtual machine damage my Windows? In normal use, no. |There's a wall between them. But a shared folder is |a door in that wall. If Linux deletes a file in the shared folder, it's gone in Windows too. So share only one folder, and only if you need it.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What if virtualization is disabled, and VirtualBox shows an error? The helper in your processor is only switched off. |Restart, open the settings of the board, called BIOS or U E F I, and look for virtualization, V T x, or S V M. |Switch it on, save, done. Nothing is broken.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Windows has W S L, Linux inside Windows. Isn't that enough? For learning commands, |it's good and fast. But we want to see how Linux starts, change its network, break it and repair it. For that, |you want a full machine, with |snapshots.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I have a Mac. What now? Look which chip it has. |With an Intel chip, take the normal file. |With an Apple chip, M one or newer, take the file for A R M. It's the same Linux, only |written for another processor. All the commands of this course stay the same.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Linux in the machine saves a photo to its disk. Where is this photo really? |Inside one big file, on your Windows disk.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The two fingerprints are the same, only the last letter is different. Can you use the file? |No. One letter is enough. Delete it, and download it again from the official page.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You want to try something risky. What do you do first? |Take a snapshot. Always the photo first, then the experiment.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A virtual machine is a computer made by software. |The hypervisor gives it a part of the real hardware. |Check the fingerprint before you use a file. And |the snapshot is your way back.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now it's your turn to do it. Install it today, take the snapshot, and call it, clean. In all the next lessons, we work together in this machine.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Did you see all those lines that run over the screen when Linux starts? In the next video, we stop the film, and look at every step, from the power button to the login. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

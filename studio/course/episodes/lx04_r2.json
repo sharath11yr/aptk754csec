@@ -1,0 +1,261 @@
+{
+ "id": "lx04_r2",
+ "title": "Is this Linux file safe?",
+ "yt": {
+  "title": "The official website gave out a bad file #shorts",
+  "description": "In February 2016 the website of Linux Mint pointed to a changed file. The SHA256 fingerprint shows a changed download.\n\nFull lesson: Linux for Cyber Security, lesson 4, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "virtual machine"
+  ]
+ },
+ "chapters": {
+  "a": "February 2016",
+  "b": "How do you see it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "linuxmint.com",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      7.0,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.5,
+       0
+      ],
+      [
+       -0.9,
+       1.7,
+       0.3
+      ],
+      [
+       -1.6,
+       1.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.09,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "real file",
+     "pos": [
+      -2.3,
+      0.1,
+      0
+     ],
+     "size": [
+      3.9,
+      1.6,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.5,
+       0
+      ],
+      [
+       0.9,
+       1.7,
+       0.3
+      ],
+      [
+       1.6,
+       1.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "changed",
+     "pos": [
+      2.3,
+      0.1,
+      0
+     ],
+     "size": [
+      3.9,
+      1.6,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "back door inside",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "b": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "9f3a ... 08be",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.7,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the right fingerprint"
+    },
+    {
+     "k": "block",
+     "t": "41c7 ... e92d",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.7,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "your file",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not the same: delete it",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Check the fingerprint,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then trust the file",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Can you trust a file from the official website? Normally, yes. The download link of Linux Mint led to |the real file. But one day in twenty sixteen, attackers changed the link. It led to |another file, with |a back door inside.",
+   "cap": ""
+  },
+  {
+   "scene": "b",
+   "say": "How do you see it? Every file has a fingerprint, called S H A two fifty six. |This is the right one. |And this is your file. Change one bit, and the whole number changes. |Not the same? Delete it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One minute of checking, before you trust a download.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

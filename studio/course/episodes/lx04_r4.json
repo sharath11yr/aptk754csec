@@ -1,0 +1,206 @@
+{
+ "id": "lx04_r4",
+ "title": "Erase disk?!",
+ "yt": {
+  "title": "Erase disk. Will it delete my Windows? #shorts",
+  "description": "The Ubuntu installer says: erase disk. In a virtual machine this means only the virtual disk, one file on your computer.\n\nFull lesson: Linux for Cyber Security, lesson 4, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "virtual machine"
+  ]
+ },
+ "chapters": {
+  "a": "Will it delete my Windows?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "Erase disk and",
+       "at": "0",
+       "color": "amber"
+      },
+      {
+       "t": "install Ubuntu",
+       "at": "0",
+       "color": "amber"
+      }
+     ],
+     "fs": 74,
+     "until": "0.2",
+     "title": "Ubuntu installer"
+    },
+    {
+     "k": "text",
+     "t": "press it, or not?",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1",
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "ubuntu.vdi",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "the virtual disk: one file",
+     "hot": [
+      "0.2",
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.2,
+      0.24,
+      2.6
+     ],
+     "color": "amber",
+     "glass": true,
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "s": 1.5,
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "your real disk",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "not touched",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "In a VM: safe.",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "On a real PC: careful!",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You install Linux in a virtual machine, and it says, erase disk. |Will your Windows be gone? No. Linux sees only |this one. A virtual disk. In reality it's a single file.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|That file is erased, and it was empty anyway. Your real disk is |on the other side of the wall. Linux in the machine |doesn't even know that it exists.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "But on a real computer, without a virtual machine, the same button is real.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

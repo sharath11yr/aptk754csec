@@ -1,0 +1,236 @@
+{
+ "id": "lx04_r5",
+ "title": "What is a cloud server?",
+ "yt": {
+  "title": "Where is the cloud, really? #shorts",
+  "description": "The cloud is not in the sky. One strong server, a hypervisor, and many rented virtual machines.\n\nFull lesson: Linux for Cyber Security, lesson 4, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "virtual machine"
+  ]
+ },
+ "chapters": {
+  "a": "Where is the cloud?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "s": 1.7,
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a real, strong server",
+     "pos": [
+      0,
+      -4.5,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "soft",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "one real server",
+     "pos": [
+      0,
+      -3.2,
+      0
+     ],
+     "size": [
+      8.2,
+      1.1,
+      1.4
+     ],
+     "color": "steel",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "hypervisor",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      8.2,
+      1.1,
+      1.3
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      -2.15,
+      0.1,
+      0
+     ],
+     "size": [
+      3.9,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "school",
+     "pos": [
+      2.15,
+      0.1,
+      0
+     ],
+     "size": [
+      3.9,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.2",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "game",
+     "pos": [
+      -2.15,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      3.9,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.2",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "yours",
+     "pos": [
+      2.15,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      3.9,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.2",
+     "d": 21
+    },
+    {
+     "k": "text",
+     "t": "ready in about a minute",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.3"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The cloud =",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "a rented flat",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "People say, our server is in the cloud. Where is it? Not in the sky. In a building, on |a real, very strong server.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "But you don't get the whole server. |A hypervisor cuts it into |many virtual machines, for many customers. You press a button, and in |about a minute, one of them is yours.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The cloud is somebody's building, and you rent a flat.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

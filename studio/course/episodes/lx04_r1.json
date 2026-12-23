@@ -1,0 +1,273 @@
+{
+ "id": "lx04_r1",
+ "title": "What is a virtual machine?",
+ "yt": {
+  "title": "A computer inside your computer: how? #shorts",
+  "description": "One building, many flats. That is a virtual machine, explained with one picture.\n\nFull lesson: Linux for Cyber Security, lesson 4, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "virtual machine"
+  ]
+ },
+ "chapters": {
+  "a": "A computer in a computer?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "one building",
+     "pos": [
+      0,
+      -3.3,
+      0
+     ],
+     "size": [
+      8.0,
+      1.1,
+      1.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "your real computer",
+     "pos": [
+      0,
+      -3.3,
+      0
+     ],
+     "size": [
+      8.0,
+      1.1,
+      1.6
+     ],
+     "color": "steel",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "flat 1",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      1.2
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "flat 2",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      1.2
+     ],
+     "color": "green",
+     "at": "0.1",
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "flat 3",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      1.2
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "manager",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      1.1,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "Windows",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      1.2
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      1.2
+     ],
+     "color": "green",
+     "at": "1.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Kali",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      1.2
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "hypervisor",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      1.1,
+      1.4
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "hot": [
+      "1.2"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "One building,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "many flats",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "How can a computer live inside another computer? Think of one building. In it are |many flats. Each has its own door. And |a manager gives everybody a share of water and power.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Now look again. |The building is your real computer. Each flat is |a virtual machine. It thinks it's alone. And the manager is a program, |the hypervisor.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One real computer, many computers inside. Each one behind its own door.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

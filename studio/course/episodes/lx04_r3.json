@@ -1,0 +1,228 @@
+{
+ "id": "lx04_r3",
+ "title": "Break everything, get it back",
+ "yt": {
+  "title": "He broke his whole Linux. Ten seconds later it was fine #shorts",
+  "description": "A snapshot is a photo of the whole virtual machine. Restore it and the damage is gone.\n\nFull lesson: Linux for Cyber Security, lesson 4, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "virtual machine"
+  ]
+ },
+ "chapters": {
+  "a": "How do you undo everything?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "clean Linux",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      1.0
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "snapshot",
+     "pos": [
+      0,
+      2.1,
+      1.2
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "s": 1.1
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       2.7,
+       0
+      ],
+      [
+       -2.8,
+       1.4,
+       0.2
+      ],
+      [
+       -2.4,
+       0.3,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "experiment",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       -1.4,
+       0
+      ],
+      [
+       -2.8,
+       -2.0,
+       0.2
+      ],
+      [
+       -2.4,
+       -2.6,
+       0
+      ]
+     ],
+     "at": "1.0",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "broken",
+     "pos": [
+      0,
+      -3.4,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      1.0
+     ],
+     "color": "red",
+     "at": "1.0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.3,
+       -3.4,
+       0.2
+      ],
+      [
+       4.3,
+       0,
+       0.8
+      ],
+      [
+       3.3,
+       3.6,
+       0.2
+      ]
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "r": 0.1,
+     "len": 40
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Snapshot first,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then experiment",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "How can you break a whole computer, and not be afraid? First, take |a snapshot. It's a photo of the complete virtual machine. |Then try whatever you want.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|You deleted the wrong folder, and nothing starts? Press |restore. A few seconds later, |you're back at the photo, as if nothing had happened.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Before every experiment, take the photo first.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
