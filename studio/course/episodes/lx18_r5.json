@@ -1,0 +1,182 @@
+{
+ "id": "lx18_r5",
+ "title": "| or > ? One sign, big difference",
+ "yt": {
+  "title": "One wrong sign, and you get a strange file #shorts",
+  "description": "> writes into a file, | starts a program.\n\nFull lesson: Linux for Cyber Security, lesson 18, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux pipes"
+  ]
+ },
+ "chapters": {
+  "a": "What is the difference?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls > wc",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "into a file with the name wc",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ls | wc",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "into the program wc",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": ">  file",
+     "pos": [
+      -2.2,
+      -1.0,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "|  program",
+     "pos": [
+      2.2,
+      -1.0,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "channel 1 of the left",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "= channel 0 of the right",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": ">  file",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "|  program",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Two lines that look nearly the same. What's the difference? |With the arrow, you get a new file with the name W C. |With the bar, the program W C starts, and counts.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Arrow, to a file. |Bar, to a program. |The bar connects the output of the left one with the input of the right one. And no file is needed in between.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Arrow to a file, bar to a program.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

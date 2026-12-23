@@ -1,0 +1,200 @@
+{
+ "id": "lx18_r1",
+ "title": "Who attacked this server last night?",
+ "yt": {
+  "title": "412 break-in attempts. Find them in one line #shorts",
+  "description": "grep, sort, uniq: count the failed logins for every address.\n\nFull lesson: Linux for Cyber Security, lesson 18, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux pipes"
+  ]
+ },
+ "chapters": {
+  "a": "Who was it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "auth.log",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "sub": "516 lines"
+    },
+    {
+     "k": "block",
+     "t": "grep \"Failed\"",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      7.8,
+      1.05,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "| sort | uniq -c",
+     "pos": [
+      0,
+      1.0499999999999998,
+      0
+     ],
+     "size": [
+      7.8,
+      1.05,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "| sort -nr",
+     "pos": [
+      0,
+      -0.30000000000000027,
+      0
+     ],
+     "size": [
+      7.8,
+      1.05,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "412  203.0.113.7",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "96  198.51.100.23",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "d": 8
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Small tools,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "big answer",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "More than five hundred lines in the login diary of a server. Who tried to get in? |First, keep only the failed logins, and cut out the address. |Then sort them, and count the same ones. |And put the biggest number first.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|One address tried it four hundred and twelve times. Now you know whom to block. No special program, only small tools in a row.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Small tools in a row give big answers.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

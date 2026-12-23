@@ -1,0 +1,216 @@
+{
+ "id": "lx18_r2",
+ "title": "2 seconds + 2 seconds = ?",
+ "yt": {
+  "title": "2 + 2 seconds = 2 seconds?! #shorts",
+  "description": "Programs in a pipe run at the same time.\n\nFull lesson: Linux for Cyber Security, lesson 18, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux pipes"
+  ]
+ },
+ "chapters": {
+  "a": "How long does it take?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "sleep 2 | sleep 2",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "4 seconds?",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "soft",
+     "at": "0",
+     "until": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "2.0 seconds",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "wash",
+     "pos": [
+      -2.3,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.4,
+       -0.4,
+       0.2
+      ],
+      [
+       0,
+       -0.3,
+       0.3
+      ],
+      [
+       0.4,
+       -0.4,
+       0.2
+      ]
+     ],
+     "at": "1.0",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "cut",
+     "pos": [
+      2.3,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "side by side, like a kitchen",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the first results come at once",
+     "pos": [
+      0,
+      -3.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Not one by one,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "side by side",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Two programs in a pipe, and each one waits two seconds. How long does it take? Four? |No, two! Why?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Because both start at the same time. |Like in a kitchen. One washes the vegetables, the other one already cuts. |So you see the first results while the left program is still reading.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In a pipe, everybody works at the same time.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

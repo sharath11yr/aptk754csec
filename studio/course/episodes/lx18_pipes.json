@@ -1,0 +1,2303 @@
+{
+ "id": "lx18",
+ "title": "Pipes",
+ "yt": {
+  "title": "Linux Pipes: How Small Tools Beat Big Programs | Linux for Cyber Security 18",
+  "playlist": "Linux for Cyber Security",
+  "description": "Who tried to break into this server last night, and how often? No special program is needed. Five tiny tools, connected with one small sign, give the answer in a moment.\n\nIn this lesson:\n- What the bar | really does: channel 1 of the left, channel 0 of the right\n- Both programs run at the same time\n- The pipe is a small piece of memory: what happens when it is full, or empty\n- Build a long line step by step\n- Why errors don't go through the pipe\n- When a program doesn't listen: xargs\n- Real applications: the list of attackers, a backup that says \"all right\" and is empty, and a server that notices when you pipe it into bash\n- Four common doubts, and three practice questions\n\nCommands in this lesson: |, xargs, set -o pipefail\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "SMALL TOOLS",
+    "BIG ANSWER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "grep",
+     "pos": [
+      -5.6,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "|",
+     "pos": [
+      -2.8,
+      -0.9,
+      0
+     ],
+     "size": [
+      1.0,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    },
+    {
+     "k": "block",
+     "t": "sort",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "|",
+     "pos": [
+      2.8,
+      -0.9,
+      0
+     ],
+     "size": [
+      1.0,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    },
+    {
+     "k": "block",
+     "t": "uniq",
+     "pos": [
+      5.6,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.8,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux pipes",
+   "pipe command",
+   "xargs",
+   "pipefail",
+   "log analysis",
+   "linux commands",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "The idea: a garden hose",
+  "what": "What the bar really does",
+  "same": "Both run at the same time",
+  "full": "When the pipe is full, or empty",
+  "build": "Build it step by step",
+  "app1": "Real application 1: the list of attackers",
+  "app2": "Real application 2: the backup that says: all right",
+  "app3": "Real application 3: the server that notices",
+  "d1": "Common doubt: Do errors go through the pipe, too?",
+  "d2": "Common doubt: Pipe or arrow: what is the difference?",
+  "d3": "Common doubt: I pipe names into rm, and nothing happens",
+  "d4": "Common doubt: cat file | grep: is this wrong?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "auth.log",
+     "pos": [
+      -5.6,
+      2.9,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "sub": "516 lines from last night"
+    },
+    {
+     "k": "text",
+     "t": "who tried to get in?  how often?",
+     "pos": [
+      3.4,
+      2.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "grep",
+     "pos": [
+      -6.4,
+      0.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "grep",
+     "pos": [
+      -3.2,
+      0.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "sort",
+     "pos": [
+      0.0,
+      0.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "uniq",
+     "pos": [
+      3.200000000000001,
+      0.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "sort",
+     "pos": [
+      6.4,
+      0.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 24
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.0,
+       0.9,
+       0
+      ],
+      [
+       -4.9,
+       1.02,
+       0.1
+      ],
+      [
+       -4.8,
+       0.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.1,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.7999999999999998,
+       0.9,
+       0
+      ],
+      [
+       -1.6999999999999997,
+       1.02,
+       0.1
+      ],
+      [
+       -1.5999999999999996,
+       0.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.1,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.4000000000000004,
+       0.9,
+       0
+      ],
+      [
+       1.5000000000000004,
+       1.02,
+       0.1
+      ],
+      [
+       1.6000000000000005,
+       0.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.1,
+     "d": 18
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.600000000000001,
+       0.9,
+       0
+      ],
+      [
+       4.700000000000001,
+       1.02,
+       0.1
+      ],
+      [
+       4.800000000000002,
+       0.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.1,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "412  203.0.113.7",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": " 96  198.51.100.23",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "d": 10
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Pipes",
+   "n": 18,
+   "at": "0.1"
+  },
+  "idea": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "1964",
+     "pos": [
+      -6.2,
+      3.3,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "programs like a garden hose",
+     "pos": [
+      1.6,
+      3.3,
+      0
+     ],
+     "size": [
+      10.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1973",
+     "pos": [
+      -6.2,
+      1.5,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "pipes in Unix",
+     "pos": [
+      1.6,
+      1.5,
+      0
+     ],
+     "size": [
+      10.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "one tool",
+     "pos": [
+      -5.2,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "one job",
+     "pos": [
+      0.0,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "do it well",
+     "pos": [
+      5.2,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "and let them work together",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "what": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ls | wc -l",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      7.4,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -5.4,
+      1.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.8,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "wc -l",
+     "pos": [
+      5.4,
+      1.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.8,
+      1.0
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "counts lines"
+    },
+    {
+     "k": "text",
+     "t": "channel 1",
+     "pos": [
+      -2.4,
+      2.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "channel 0",
+     "pos": [
+      2.4,
+      2.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.5,
+       1.4,
+       0
+      ],
+      [
+       0.0,
+       1.52,
+       0.1
+      ],
+      [
+       3.5,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.1,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no file, no disk: only memory",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "neither of them knows it",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "same": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "sleep 2",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.5,
+       3.0,
+       0
+      ],
+      [
+       0.0,
+       3.12,
+       0.1
+      ],
+      [
+       2.5,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.1
+    },
+    {
+     "k": "block",
+     "t": "sleep 2",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "4 seconds?",
+     "pos": [
+      -4.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.1",
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "2.0 seconds",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "pos": [
+      -6.5,
+      -0.4,
+      0
+     ],
+     "at": "1.0",
+     "d": 0,
+     "color": "amber",
+     "to": [
+      {
+       "at": "1.0",
+       "d": 6,
+       "pos": [
+        6.5,
+        -0.4,
+        0
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "pos": [
+      -6.5,
+      -0.4,
+      0
+     ],
+     "at": "1.0",
+     "d": 14,
+     "color": "amber",
+     "to": [
+      {
+       "at": "1.0",
+       "d": 20,
+       "pos": [
+        5.5,
+        -0.4,
+        0
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "pos": [
+      -6.5,
+      -0.4,
+      0
+     ],
+     "at": "1.0",
+     "d": 28,
+     "color": "amber",
+     "to": [
+      {
+       "at": "1.0",
+       "d": 34,
+       "pos": [
+        4.5,
+        -0.4,
+        0
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "pos": [
+      -6.5,
+      -0.4,
+      0
+     ],
+     "at": "1.0",
+     "d": 42,
+     "color": "amber",
+     "to": [
+      {
+       "at": "1.0",
+       "d": 48,
+       "pos": [
+        3.5,
+        -0.4,
+        0
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "pos": [
+      -6.5,
+      -0.4,
+      0
+     ],
+     "at": "1.0",
+     "d": 56,
+     "color": "amber",
+     "to": [
+      {
+       "at": "1.0",
+       "d": 62,
+       "pos": [
+        2.5,
+        -0.4,
+        0
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the first line arrives while the left one still works",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "full": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "fast",
+     "pos": [
+      -6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      3.6,
+      1.7,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "slow",
+     "pos": [
+      6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      3.6,
+      1.7,
+      1.0
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.6
+     ],
+     "color": "amber",
+     "glass": true,
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "65,536 bytes",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "full: the left one waits",
+     "pos": [
+      -3.8,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "empty: the right one waits",
+     "pos": [
+      3.8,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "$ yes | head -n 1",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "head leaves: yes is stopped",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "build": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "grep \"Failed\" auth.log",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "...Failed password... 203.0.113.7",
+       "at": "0.1",
+       "d": 16
+      },
+      {
+       "t": "... | grep -o \"from [0-9.]*\"",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "from 203.0.113.7",
+       "at": "0.2",
+       "d": 16,
+       "color": "amber"
+      },
+      {
+       "t": "... | sort | uniq -c",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "412 from 203.0.113.7",
+       "at": "0.3",
+       "d": 16,
+       "color": "green"
+      },
+      {
+       "t": "... | sort -nr | head -3",
+       "p": "$",
+       "at": "0.4",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only the failed ones",
+     "pos": [
+      6.3,
+      3.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "only the address",
+     "pos": [
+      6.3,
+      2.1999999999999997,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "count the same ones",
+     "pos": [
+      6.3,
+      1.0999999999999996,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "biggest first",
+     "pos": [
+      6.3,
+      -4.440892098500626e-16,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "violet",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "arrow up, and add one piece",
+     "pos": [
+      5.9,
+      -1.4,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      -6.2,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.1,
+       2.6,
+       0
+      ],
+      [
+       -3.3,
+       2.72,
+       0.1
+      ],
+      [
+       -2.5,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.1
+    },
+    {
+     "k": "block",
+     "t": "count",
+     "pos": [
+      -0.6,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.5,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "failed logins"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.4,
+       2.6,
+       0
+      ],
+      [
+       2.2,
+       2.72,
+       0.1
+      ],
+      [
+       3.0,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.1
+    },
+    {
+     "k": "block",
+     "t": "block",
+     "pos": [
+      5.2,
+      2.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      1.0
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "this address",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "412 tries in one night",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "fail2ban",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "sub": "the same idea, day and night",
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "tar",
+     "pos": [
+      -5.6,
+      2.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "error: folder missing",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.4,
+       2.8,
+       0
+      ],
+      [
+       -2.5,
+       2.92,
+       0.1
+      ],
+      [
+       -1.6,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "amber",
+     "r": 0.1
+    },
+    {
+     "k": "block",
+     "t": "gzip",
+     "pos": [
+      0.6,
+      2.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "fine"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       2.8,
+       0
+      ],
+      [
+       3.5,
+       2.9,
+       0.1
+      ],
+      [
+       4.2,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "bad.tgz",
+     "pos": [
+      6.2,
+      2.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "sub": "45 bytes"
+    },
+    {
+     "k": "text",
+     "t": "result: 0 = all right",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "set -o pipefail",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one fails: the whole line fails",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1",
+     "d": 14
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ curl ... | bash",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      -5.6,
+      1.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.1,
+       1.4,
+       0
+      ],
+      [
+       -0.10000000000000009,
+       1.52,
+       0.1
+      ],
+      [
+       2.9,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.1
+    },
+    {
+     "k": "block",
+     "t": "bash",
+     "pos": [
+      5.4,
+      1.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "runs line 1, waits"
+    },
+    {
+     "k": "text",
+     "t": "full pipe: the reading stops",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "\"ah, nobody is looking\"",
+     "pos": [
+      -4.4,
+      -0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "save it   >   read it   >   run it",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      11.6,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "a",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      3.4,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       2.8,
+       0
+      ],
+      [
+       0.0,
+       2.92,
+       0.1
+      ],
+      [
+       3.8,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.1
+    },
+    {
+     "k": "block",
+     "t": "b",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      3.4,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       2.0,
+       0
+      ],
+      [
+       -2.6,
+       1.0,
+       0.1
+      ],
+      [
+       -1.4,
+       0.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "errors: on the screen",
+     "pos": [
+      1.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a 2>&1 | b    both",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls > wc",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "makes a FILE with the name wc",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ls | wc",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "starts the PROGRAM wc",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": ">  into a file       |  into a program",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "echo a.txt | rm",
+     "pos": [
+      -4.4,
+      2.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "rm doesn't read channel 0",
+     "pos": [
+      -4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "... | xargs ls -l",
+     "pos": [
+      4.4,
+      2.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "puts the names behind the command",
+     "pos": [
+      4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "find ... -print0 | xargs -0",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "cat a.txt | grep hi",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "grep hi a.txt",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      9.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the same answer, one program less",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "not wrong, only longer",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "how many files are in /etc ?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ ls /etc | wc -l",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a very long list: read it page by page",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ ls -l /usr/bin | less",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "false | true",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "result: all right?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "yes. pipefail would say no",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "a | b",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "output of a =",
+      "input of b"
+     ]
+    },
+    {
+     "big": "both",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "run at",
+      "the same time"
+     ]
+    },
+    {
+     "big": "64 KB",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "full or empty:",
+      "one waits"
+     ]
+    },
+    {
+     "big": "pipefail",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "ask all,",
+      "not the last"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "grep: find one line in a million"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is the diary of all logins on a server. More than five hundred lines, only from last night. |Who tried to get in, and how often? |Five tiny programs in a row, connected with one little sign.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|And there's the answer. One address tried it four hundred and twelve times. Nobody has written a program for this question. We've just built it, in one line.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson eighteen. |Pipes. How small programs become one machine.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "The idea is older than Unix. |In nineteen sixty four, Doug McIlroy wrote that programs should be connected like a garden hose. Need another piece? Screw it on. |Nine years later, Ken Thompson built it into Unix.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "And it changed how people think about programs. |One tool does one job, and does it well. |And then you connect them. You don't need a program for every question. You need a few good pieces.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "What does the little bar do? You know the channels now. It takes |channel one of the left program, the output, and connects it with |channel zero of the right one, the input. L S writes names, and W C counts lines. So you know how many files are here.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "|There's no file in between, and no disk. The text runs through a piece of memory. |And neither of the two knows about it. L S writes as always, W C reads as always. The shell has connected them.",
+   "cap": "a | b :  output of a = input of b"
+  },
+  {
+   "scene": "same",
+   "say": "And now something that surprises many people. Two programs, each one waits two seconds. |So together it's four seconds, right? No. |Two. Both start at the same time, and run side by side.",
+   "cap": ""
+  },
+  {
+   "scene": "same",
+   "say": "It's like |a kitchen. The first person washes the vegetables, the second one cuts them. The second doesn't wait until all of them are clean. |So the first results are there, while the left program is still reading a huge file.",
+   "cap": "Not one after the other. Side by side"
+  },
+  {
+   "scene": "full",
+   "say": "But what if the left one is much faster? The pipe is a small piece of memory. |On Linux, normally sixty four kilobytes. |Is it full? Then the kernel lets the left program sleep. |Is it empty? Then the right one sleeps. So a file of a hundred gigabytes can run through, and needs nearly no memory.",
+   "cap": ""
+  },
+  {
+   "scene": "full",
+   "say": "And what if the right one doesn't want any more? |Yes writes the letter Y without an end. Head takes one line, and leaves. |At the next word, the kernel stops the left program, too. Nobody writes into a pipe without a reader.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "Nobody writes a long line in one go. Watch how it's built. |First, only the lines with a failed login. Look at it. Good. |Then cut out only the address. |Then sort, so that the same ones stand together, and count them. |Then the biggest first, and only the top three.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "|Arrow up, add one piece, look again. If something's wrong, you see at once which piece it was. We'll learn grep, sort and uniq in the next two lessons.",
+   "cap": "One piece, one look, next piece"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, our example, but for real. Every server on the internet gets such visits, day and night. |You count the failed logins for every address. |And whoever tries hundreds of times gets a closed door.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|A program called fail to ban does the same, all the time. It reads the diary, counts, and blocks an address for a while. And now you understand its heart. It reads lines, counts, and decides.",
+   "cap": "Read, count, decide"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A backup script packs a folder, and sends it through a pipe into a program that makes it smaller. I tested what happens |if the folder is missing. The left program fails. But the right one is happy, and |writes a file with forty five bytes. And the result of the whole line is? |Zero, all right!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Because the shell only asks the last program in the row. This is a very common mistake in backup scripts. |One line at the top of a bash script repairs it. Now the whole line fails, as soon as one piece fails.",
+   "cap": "Only the last one is asked. pipefail asks all"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is a really clever trick. Some guides say, get this script from the internet, and pipe it into bash. |Bash works on the first line, while the rest is still coming. If it's slow, the pipe gets full, |and the reading stops for a moment. |A bad server can measure this, and it knows, this isn't a person who reads, it's a shell. Then it sends other lines.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "So you look at the page in your browser, and it's harmless. But your shell gets something else. Researchers have shown it. |So save the script in a file, read this file, and only then run it.",
+   "cap": "What you read must be what you run"
+  },
+  {
+   "scene": "d1",
+   "say": "Do errors go through the pipe? No. |Only channel one. Channel two goes to the screen, past the pipe. |If you need both, write two, arrow, and one, before the bar.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What's the difference between the pipe and the arrow? |With the arrow, you get a file with the name W C. |With the pipe, the program W C is started. |So, arrow to a file, bar to a program.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I pipe names into a command, and it doesn't care! |Some programs never read channel zero. They want the names behind the command. |X args does that. It takes the lines, and puts them there. |If names can have a space, use this pair with a zero.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "People laugh about cat with a pipe and grep. Is it wrong? |Grep can open the file itself. So you save one program. |But it's not wrong. For building step by step, it's even handy.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. How many things are in the folder E T C? |L S, bar, W C, minus L.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A list is too long for your screen. |Send it into less. Now you can scroll and search.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The left program fails, the right one works. What does the shell say? |All right! Unless pipe fail is switched on.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The bar connects the output of one program with the input of the next. |Both run at the same time. |The pipe is small, so the faster one waits. |And pipe fail tells you when one of them failed.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now build your own line. Start with one piece, look at it, and add the next one.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You've seen the first piece of our machine a few times today. It reads a million lines, and gives you the one that you need. It's the most used tool in security work. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

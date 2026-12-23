@@ -1,0 +1,210 @@
+{
+ "id": "lx18_r3",
+ "title": "The backup says 'all right' and is empty",
+ "yt": {
+  "title": "Backup: OK. The file: 45 bytes #shorts",
+  "description": "A pipe only reports the last program. Use set -o pipefail.\n\nFull lesson: Linux for Cyber Security, lesson 18, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux pipes"
+  ]
+ },
+ "chapters": {
+  "a": "Why does nobody notice?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "tar",
+     "pos": [
+      -2.4,
+      3.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "error!",
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.5,
+       3.6,
+       0.2
+      ],
+      [
+       0,
+       3.7,
+       0.3
+      ],
+      [
+       0.5,
+       3.6,
+       0.2
+      ]
+     ],
+     "at": "0",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "gzip",
+     "pos": [
+      2.4,
+      3.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "fine"
+    },
+    {
+     "k": "text",
+     "t": "result: 0 = all right",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "file: 45 bytes",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "only the last one is asked",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "set -o pipefail",
+     "pos": [
+      0,
+      -2.7,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Ask them all:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "pipefail",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A backup script packs a folder, and pipes it into G zip. The folder is missing, so the first program fails. But the line says, |all right! |And the file has forty five bytes. Why does nobody notice?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Because the shell only asks the last program in the row. And that one was happy. |This line in your bash script repairs it. Now everybody is asked.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One fails, the whole line fails. That's what you want.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

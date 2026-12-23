@@ -1,0 +1,168 @@
+{
+ "id": "lx18_r6",
+ "title": "Why does this pipe do nothing?",
+ "yt": {
+  "title": "You pipe names into it, and it ignores you #shorts",
+  "description": "Some programs never read their input. xargs puts the lines behind the command.\n\nFull lesson: Linux for Cyber Security, lesson 18, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux pipes"
+  ]
+ },
+ "chapters": {
+  "a": "Why does it not listen?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "echo a.txt | ls -l",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "ls never reads channel 0",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "it wants the name behind it",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "echo a.txt | xargs ls -l",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      8.8,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "= ls -l a.txt",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.3",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Wants names?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "xargs",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You pipe the name of a file into L S, and it doesn't care. It just shows the whole folder. Why does it not listen?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Many programs |never read channel zero. |They want the name behind the command. |X args is the helper. It takes what comes through the pipe, |and writes it behind the command. Done.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "It wants names, not input? Take X args.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
