@@ -2,8 +2,11 @@
 import json, pathlib, subprocess, sys
 ep = sys.argv[1]; v = pathlib.Path("v") / ep; bs = json.load(open(v / "props.json"))["ep"]["beats"]; want = sum(b["frames"] for b in bs) / 30
 root = pathlib.Path("parts"); got = {}
-for p in root.rglob("part[0-3].mp4"): got[(int(p.parent.name.rsplit("-", 1)[1]) if p.parent != root else 0, int(p.stem[-1]))] = p  # one artifact alone is unpacked without its folder
+def number(d):  # part-<ep>-<i>; one artifact alone is unpacked without its folder, then part.txt knows the number
+    return int(d.name.rsplit("-", 1)[1]) if d.name.startswith("part-") else int((d / "part.txt").read_text()) if (d / "part.txt").exists() else 0
+for p in sorted(root.rglob("part[0-3].mp4")): got[(number(p.parent), int(p.stem[-1]))] = p  # a_old first, then b_new: a part made again replaces the old one
 n = max(k[0] for k in got) + 1; assert sorted(got) == [(i, j) for i in range(n) for j in range(4)], f"missing parts: {sorted(got)}"
+if n > 1 and (t := got[(0, 0)].parent / "thumb.jpg").exists(): pathlib.Path("thumb.jpg").write_bytes(t.read_bytes())  # long videos only
 pathlib.Path("list.txt").write_text("".join(f"file '{got[k]}'\n" for k in sorted(got)))
 ins, fl = [], []
 for n, b in enumerate(bs):

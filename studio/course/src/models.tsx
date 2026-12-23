@@ -1,6 +1,7 @@
 // Real objects for the Cyber lessons, built from solids: laptop with a live terminal, phone, server rack, old computers, Mars helicopter.
-import React, { useMemo } from "react";
+import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { BIN, Ball, Box, DEC, Lbl, V3, WHITE, mix, pop } from "./engine";
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 export const Cyl: React.FC<{ pos?: V3; r: number; h: number; color?: string; rot?: V3; metal?: number; rough?: number; glow?: number; r2?: number; seg?: number }> = ({ pos, r, r2, h, color = "#8b95a3", rot, metal = 0.6, rough = 0.35, glow = 0, seg = 40 }) =>
@@ -47,10 +48,21 @@ export const Phone: React.FC<{ pos?: V3; rot?: V3; s?: number; app?: string; on?
   return s <= 0.001 ? null : <group position={pos} rotation={rot} scale={s}><Box size={[2.3, 4.5, 0.24]} color="#222a34" metal={0.8} rough={0.28} r={0.11} /><mesh position={[0, 0, 0.126]} material={mat}><planeGeometry args={[2.1, 4.2]} /></mesh><Box size={[0.5, 0.09, 0.02]} pos={[0, 1.97, 0.135]} color="#05070a" r={0.009} />{app && on < 0.5 && <Lbl t={app} pos={[0, -2.75, 0.2]} h={0.5} />}</group>;
 };
 
-export const Rack: React.FC<{ pos?: V3; rot?: V3; s?: number; f: number; n?: number }> = ({ pos, rot, s = 1, f, n = 7 }) => s <= 0.001 ? null : <group position={pos} rotation={rot} scale={s}>
-  <Box size={[2.9, n * 0.62 + 0.4, 2.2]} pos={[0, 0, -0.25]} color="#3a4654" metal={0.55} rough={0.45} r={0.06} />
-  {range(n).map((i) => { const y = (i - (n - 1) / 2) * 0.62; return <group key={i} position={[0, y, 0.87]}><Box size={[2.62, 0.52, 0.12]} color="#566474" metal={0.55} rough={0.42} r={0.03} />{range(6).map((k) => <Box key={k} size={[0.23, 0.36, 0.05]} pos={[-1.05 + k * 0.27, 0, 0.07]} color="#0d1218" r={0.02} />)}{[0, 1, 2].map((k) => <Ball key={k} r={0.045} pos={[0.75 + k * 0.17, 0, 0.09]} color={(Math.floor(f / (7 + ((i * 3 + k) % 5))) + i + k) % 3 ? BIN : "#1d5a49"} glow={(Math.floor(f / (7 + ((i * 3 + k) % 5))) + i + k) % 3 ? 1.1 : 0} />)}</group>; })}
-</group>;
+// many equal small parts drawn in one step. A rack has 42 slots and 21 lights: drawn one by one, a room of eight racks stopped the render machines.
+const Many: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; at: V3[]; colors?: string[] }> = ({ geo, mat, at, colors }) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => { const m = ref.current; if (!m) return; const M = new THREE.Matrix4(), C = new THREE.Color(); at.forEach((p, i) => { m.setMatrixAt(i, M.makeTranslation(p[0], p[1], p[2])); if (colors) m.setColorAt(i, C.set(colors[i]).multiplyScalar(1.5)); }); m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; });
+  return <instancedMesh ref={ref} args={[geo, mat, at.length]} castShadow receiveShadow frustumCulled={false} />;
+};
+const RACK = { tray: new RoundedBoxGeometry(2.62, 0.52, 0.12, 3, 0.03), slot: new RoundedBoxGeometry(0.23, 0.36, 0.05, 2, 0.02), led: new THREE.SphereGeometry(0.045, 12, 8),
+  trayM: new THREE.MeshStandardMaterial({ color: "#566474", metalness: 0.55, roughness: 0.42 }), slotM: new THREE.MeshStandardMaterial({ color: "#0d1218", metalness: 0.1, roughness: 0.4 }), ledM: new THREE.MeshBasicMaterial({ toneMapped: false }) };
+export const Rack: React.FC<{ pos?: V3; rot?: V3; s?: number; f: number; n?: number }> = ({ pos, rot, s = 1, f, n = 7 }) => {
+  if (s <= 0.001) return null; const ys = range(n).map((i) => (i - (n - 1) / 2) * 0.62), on = (i: number, k: number) => (Math.floor(f / (7 + ((i * 3 + k) % 5))) + i + k) % 3;
+  return <group position={pos} rotation={rot} scale={s}><Box size={[2.9, n * 0.62 + 0.4, 2.2]} pos={[0, 0, -0.25]} color="#3a4654" metal={0.55} rough={0.45} r={0.06} />
+    <Many geo={RACK.tray} mat={RACK.trayM} at={ys.map((y) => [0, y, 0.87] as V3)} />
+    <Many geo={RACK.slot} mat={RACK.slotM} at={ys.flatMap((y) => range(6).map((k) => [-1.05 + k * 0.27, y, 0.94] as V3))} />
+    <Many geo={RACK.led} mat={RACK.ledM} at={ys.flatMap((y) => [0, 1, 2].map((k) => [0.75 + k * 0.17, y, 0.96] as V3))} colors={ys.flatMap((_, i) => [0, 1, 2].map((k) => (on(i, k) ? BIN : "#0e2c24")))} /></group>;
+};
 
 export const Heli: React.FC<{ pos?: V3; rot?: V3; s?: number; f: number }> = ({ pos, rot, s = 1, f }) => s <= 0.001 ? null : <group position={pos} rotation={rot} scale={s}>
   <Box size={[0.95, 0.85, 0.95]} color="#c9a24e" metal={0.75} rough={0.35} r={0.06} /><Ball r={0.13} pos={[0.2, -0.12, 0.48]} color="#0a0d12" /><Ball r={0.08} pos={[-0.2, 0.1, 0.48]} color="#0a0d12" />
