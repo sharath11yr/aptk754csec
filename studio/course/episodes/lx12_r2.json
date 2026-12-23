@@ -1,0 +1,219 @@
+{
+ "id": "lx12_r2",
+ "title": "Stuck in less? Press this key",
+ "yt": {
+  "title": "Stuck in this screen? Press ONE key #shorts",
+  "description": "less: space for the next page, b for back, / to search, q to quit.\n\nFull lesson: Linux for Cyber Security, lesson 12, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "tail command"
+  ]
+ },
+ "chapters": {
+  "a": "How do you get out?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "s": 0.95,
+     "at": "0",
+     "lines": [
+      {
+       "t": "LS(1)     User Commands",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "NAME  ls - list",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": ":",
+       "at": "0.1",
+       "color": "#f2b24a"
+      }
+     ],
+     "fs": 60,
+     "title": "less"
+    },
+    {
+     "k": "block",
+     "t": "q",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "size": [
+      2.8,
+      2.0,
+      1.0
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 1.2,
+     "until": "1.1",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "space",
+     "pos": [
+      -2.9,
+      -1.9,
+      0
+     ],
+     "size": [
+      3.0,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "sub": "next page",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "b",
+     "pos": [
+      2.1,
+      -1.9,
+      0
+     ],
+     "size": [
+      3.0,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "sub": "back",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "/word",
+     "pos": [
+      -2.9,
+      -3.4,
+      0
+     ],
+     "size": [
+      3.0,
+      1.1,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "mono": true,
+     "sub": "search",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "q",
+     "pos": [
+      2.1,
+      -3.4,
+      0
+     ],
+     "size": [
+      3.0,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "sub": "quit",
+     "d": 36
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Stuck?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Press q",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You open a manual page, and suddenly nothing works. No prompt, only |two dots at the bottom. Control C doesn't help. How do you get out?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Press Q. Quit. You were in a program called less. It shows a long text page by page. |Space, the next page. B, back. A slash and a word, search.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Four keys, and you're never trapped again.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

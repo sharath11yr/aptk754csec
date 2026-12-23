@@ -1,0 +1,150 @@
+{
+ "id": "lx12_r5",
+ "title": "Watch a server live",
+ "yt": {
+  "title": "Watch a server work, live #shorts",
+  "description": "tail -f follows a file and shows every new line at once.\n\nFull lesson: Linux for Cyber Security, lesson 12, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "tail command"
+  ]
+ },
+ "chapters": {
+  "a": "How do you see it live?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "tail -f access.log",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "GET /index    200",
+       "at": "0.2",
+       "color": "#4fd6a8"
+      },
+      {
+       "t": "GET /cart     200",
+       "at": "0.3",
+       "color": "#4fd6a8"
+      },
+      {
+       "t": "GET /pay      500",
+       "at": "1.0",
+       "color": "#ff6b6b"
+      }
+     ],
+     "fs": 58
+    },
+    {
+     "k": "text",
+     "t": "f = follow",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "500: the payment fails!",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Live log:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "tail -f",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "People are buying in your shop right now. Do you want to see it? |Tail, minus F. F means follow. |Somebody opens the page. |Somebody looks at the cart. Every new line appears at once.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And there, number five hundred. |The payment fails. You see it in the same second, and not in the evening, from angry customers.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Follow the log, and you see problems first.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

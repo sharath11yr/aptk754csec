@@ -1,0 +1,161 @@
+{
+ "id": "lx12_r4",
+ "title": "This log lies to you",
+ "yt": {
+  "title": "This log file is lying to you #shorts",
+  "description": "Some bytes are orders for the terminal and can hide a line. cat -v and less make them visible.\n\nFull lesson: Linux for Cyber Security, lesson 12, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "tail command"
+  ]
+ },
+ "chapters": {
+  "a": "How can a text lie?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "cat app.log",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "all is fine",
+       "at": "0.1",
+       "color": "#4fd6a8"
+      },
+      {
+       "t": "",
+       "at": "1.0",
+       "color": "soft"
+      },
+      {
+       "t": "cat -v app.log",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "login failed^[[2K^M",
+       "at": "1.1",
+       "color": "#ff6b6b"
+      },
+      {
+       "t": "all is fine",
+       "at": "1.1",
+       "color": "#ff6b6b"
+      }
+     ],
+     "fs": 58
+    },
+    {
+     "k": "text",
+     "t": "hidden order: clear this line",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "-v = visible",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Unknown file:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "less or cat -v",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You read a log file, and it says, |all is fine. But it isn't. Some bytes in it aren't letters. |They're orders for your terminal, like, clear this line. So the bad line disappears before you see it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Type cat, minus V. V for visible. |Now the hidden orders are normal signs, and there's the truth. A login has failed. The program less shows them, too.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "An unknown file? Look at it with less.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

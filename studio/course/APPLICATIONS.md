@@ -14,6 +14,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 9 mkdir, touch, rmdir | WordPress makes a folder for every year and month, programs may not start in it; /run/reboot-required on Ubuntu; changed file times (timestomping) and the change time of the kernel | WordPress media settings and hardening guides; Ubuntu Livepatch documentation; MITRE T1070.006, tested with stat |
 | 10 cp, mv | Chrome writes .crdownload and renames it when the last byte is there; a website is switched with one rename; 100 new file endings in one second by one program is the alarm for ransomware | Chromium code review; Deployer (mv -T); Elastic detection rule |
 | 11 rm | Toy Story 2 at Pixar about 1998: about 90 % of the files gone, the backup had stopped working, a copy at home saved it; 159 used disks, 42 % with private data; a deleted log that is still open keeps the disk full (lsof +L1) | Pixar's own retelling (Oren Jacob, Galyn Susman); Blancco and Ontrack study 2018-19, Apple Platform Security; Red Hat knowledge base |
+| 12 cat, less, head, tail | docker logs --follow in the first minutes of a sale; an uploaded picture that is really a program (first bytes, file); escape sequences that hide log lines | Docker docs; Black Hat 2023 (STÖK); own tests with cat -v and less |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -23,3 +24,4 @@ Facts of lesson 8: getdents64 once, one question for each name with -l (strace);
 Facts of lesson 9: mkdir, touch (open with create, then utimensat), rmdir and a file with 0 blocks seen with strace and stat on a real machine.
 Facts of lesson 10: cp writes new bytes and a new inode, mv in the same file system only calls rename, to another disk it copies and deletes; seen with strace and ls -i on a real machine.
 Facts of lesson 11: rm calls unlink, the link count goes down, the blocks are free when no name and no open program is left; tested with small files in a scratch folder.
+Facts of lesson 12: less shows -v style codes; tail reads only the end (size from the inode); own tests

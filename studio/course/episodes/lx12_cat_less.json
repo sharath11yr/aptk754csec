@@ -1,0 +1,2999 @@
+{
+ "id": "lx12",
+ "title": "cat, less, head, tail",
+ "yt": {
+  "title": "cat, less, head, tail: Read Any File in the Terminal | Linux for Cyber Security 12",
+  "playlist": "Linux for Cyber Security",
+  "description": "A log file with a million lines, and you need only the last two. One command reads everything. Another one jumps to the end, and is done at once. In this lesson you learn four ways to look into a file, and what each of them really does on the disk.\n\nIn this lesson:\n- cat: pour out the whole file, and why it has this name\n- less: read page by page, search, and leave with q\n- head and tail: only the beginning, only the end\n- How tail finds the end without reading the rest\n- tail -f: watch a file while it grows\n- Real applications: a log that you watch live, a picture that is a program, and a log that lies to your screen\n- Four common doubts, and three practice questions\n\nCommands in this lesson: cat, cat -n, cat -v, less, head -n, tail -n, tail -f, file\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "1,000,000",
+    "LINES?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "$ cat",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$ tail",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "cat command",
+   "less command",
+   "head and tail",
+   "tail -f",
+   "linux commands",
+   "linux for beginners",
+   "read log files",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "cat": "cat: pour it all out",
+  "flood": "When cat is the wrong tool",
+  "less": "less: page by page",
+  "ht": "head and tail",
+  "jump": "How tail finds the end so fast",
+  "follow": "tail -f: watch it live",
+  "app1": "Real application 1: the first minutes of a sale",
+  "app2": "Real application 2: the picture that is a program",
+  "app3": "Real application 3: a log that lies",
+  "d1": "Common doubt: I'm stuck in less. How do I get out?",
+  "d2": "Common doubt: My screen is full of strange signs",
+  "d3": "Common doubt: Does cat change the file?",
+  "d4": "Common doubt: cat or less: which one, when?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      -5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      5.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "stopped at 2 in the night"
+    },
+    {
+     "k": "block",
+     "t": "access.log",
+     "pos": [
+      3.8,
+      2.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "1,000,000 lines"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      0.98,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      0.45999999999999996,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      -0.06000000000000005,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      -0.5800000000000001,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      -1.1,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      -1.75,
+      0
+     ],
+     "size": [
+      6.0,
+      0.5,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the answer",
+     "pos": [
+      -1.9,
+      -1.75,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "how do you get there?",
+     "pos": [
+      -5.0,
+      0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "cat, less, head, tail",
+   "n": 12,
+   "at": "0.1"
+  },
+  "cat": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.15,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 60,
+     "lines": [
+      {
+       "t": "cat notes.txt",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "buy milk",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "call Ravi",
+       "at": "0.2",
+       "d": 8,
+       "color": "green"
+      },
+      {
+       "t": "learn Linux",
+       "at": "0.2",
+       "d": 16,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a",
+     "pos": [
+      3.8,
+      2.8,
+      0
+     ],
+     "size": [
+      2.6,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "b",
+     "pos": [
+      7.0,
+      2.8,
+      0
+     ],
+     "size": [
+      2.6,
+      1.3,
+      0.8
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.8,
+       2.0,
+       0.1
+      ],
+      [
+       4.2,
+       1.3,
+       0.1
+      ],
+      [
+       5.0,
+       0.9,
+       0.1
+      ]
+     ],
+     "at": "1.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       7.0,
+       2.0,
+       0.1
+      ],
+      [
+       6.6,
+       1.3,
+       0.1
+      ],
+      [
+       5.8,
+       0.9,
+       0.1
+      ]
+     ],
+     "at": "1.1",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "a then b",
+     "pos": [
+      5.4,
+      0.2,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "concatenate",
+     "pos": [
+      5.4,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "flood": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "cat big.log",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "line 999995",
+       "at": "0.1",
+       "d": 6,
+       "color": "soft"
+      },
+      {
+       "t": "line 999996",
+       "at": "0.1",
+       "d": 10,
+       "color": "soft"
+      },
+      {
+       "t": "line 999997",
+       "at": "0.1",
+       "d": 14,
+       "color": "soft"
+      },
+      {
+       "t": "line 999998",
+       "at": "0.1",
+       "d": 18,
+       "color": "soft"
+      },
+      {
+       "t": "line 999999",
+       "at": "0.1",
+       "d": 22,
+       "color": "soft"
+      },
+      {
+       "t": "line 1000000",
+       "at": "0.1",
+       "d": 26,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1,000,000 lines",
+     "pos": [
+      5.8,
+      2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Ctrl + C  stops it",
+     "pos": [
+      5.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "cat reads all of it",
+     "pos": [
+      5.8,
+      -0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "less": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      3.6,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      3.15,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      2.7,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      2.25,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      1.8,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      1.35,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      0.8999999999999999,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      0.4500000000000002,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      0.0,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      -0.44999999999999973,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      -0.8999999999999999,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      -1.35,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      -1.8000000000000003,
+      0
+     ],
+     "size": [
+      6.0,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      2.8,
+      0.5
+     ],
+     "size": [
+      6.8,
+      2.0,
+      0.3
+     ],
+     "color": "green",
+     "glass": true,
+     "at": "0.1",
+     "to": [
+      {
+       "at": "1.1",
+       "pos": [
+        -4.6,
+        0.6,
+        0.5
+       ],
+       "len": 20
+      },
+      {
+       "at": "1.3",
+       "pos": [
+        -4.6,
+        -1.0,
+        0.5
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only this part is on the screen",
+     "pos": [
+      -4.6,
+      -2.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "space",
+     "pos": [
+      3.0,
+      3.0,
+      0
+     ],
+     "size": [
+      2.8,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "b",
+     "pos": [
+      3.0,
+      1.6,
+      0
+     ],
+     "size": [
+      2.8,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.2",
+     "mono": true,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/error",
+     "pos": [
+      3.0,
+      0.20000000000000018,
+      0
+     ],
+     "size": [
+      2.8,
+      1.1,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.3",
+     "mono": true,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "q",
+     "pos": [
+      3.0,
+      -1.1999999999999993,
+      0
+     ],
+     "size": [
+      2.8,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.4",
+     "mono": true,
+     "hot": [
+      "1.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "next page",
+     "pos": [
+      6.6,
+      3.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "back",
+     "pos": [
+      6.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "search",
+     "pos": [
+      6.6,
+      0.20000000000000018,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "quit",
+     "pos": [
+      6.6,
+      -1.1999999999999993,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "1.4"
+    }
+   ]
+  },
+  "ht": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.98,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.98,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.46,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      1.94,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      1.42,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      0.8999999999999999,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      0.3799999999999999,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      -0.14000000000000012,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      -0.6600000000000001,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      -1.1800000000000002,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      -2.2199999999999998,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      -2.2199999999999998,
+      0
+     ],
+     "size": [
+      6.4,
+      0.36,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "head",
+     "pos": [
+      -6.2,
+      3.2,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "tail",
+     "pos": [
+      6.2,
+      -1.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "10 lines,",
+     "pos": [
+      6.2,
+      2.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "if you say nothing",
+     "pos": [
+      6.2,
+      2.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "head -n 2",
+     "pos": [
+      -6.2,
+      1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "tail -n 2",
+     "pos": [
+      6.2,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "jump": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 0,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 7,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 14,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 21,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 28,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 35,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 42,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 49,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 56,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 63,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 70,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 77,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 84,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 91,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.72
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 98,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "cat: 12 MB, every byte",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.0,
+       3.3,
+       0.2
+      ],
+      [
+       0,
+       4.0,
+       0.5
+      ],
+      [
+       6.8,
+       3.3,
+       0.2
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07,
+     "len": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.88,
+      1.6,
+      0.74
+     ],
+     "color": "green",
+     "at": "1.2",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "tail: jump to the end, read 2 KB",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the size is on the card",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.3"
+    }
+   ]
+  },
+  "follow": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "tail -f access.log",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "GET /index.html  200",
+       "at": "0.1",
+       "d": 16,
+       "color": "green"
+      },
+      {
+       "t": "GET /cart        200",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "GET /pay         500",
+       "at": "0.3",
+       "color": "red",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "f = follow",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "sleeps until something is new",
+     "pos": [
+      5.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "Ctrl + C  to leave",
+     "pos": [
+      6.0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "new version",
+     "pos": [
+      -5.6,
+      3.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "container: shop",
+     "pos": [
+      0.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.0,
+       3.0,
+       0
+      ],
+      [
+       -2.6,
+       3.1,
+       0.1
+      ],
+      [
+       -2.3,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "$ docker logs --follow shop",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      12.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "order 1041  ok",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "order 1042  ok",
+     "pos": [
+      0,
+      -0.85,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "order 1043  payment error",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "back to the old version",
+     "pos": [
+      6.0,
+      3.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "photo.jpg",
+     "pos": [
+      -5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      5.8,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "uploaded by a visitor"
+    },
+    {
+     "k": "block",
+     "t": "the first bytes",
+     "pos": [
+      3.4,
+      3.4,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "FF D8 FF",
+     "pos": [
+      1.0,
+      2.1,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "%PDF",
+     "pos": [
+      1.0,
+      0.8500000000000001,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "7F E L F",
+     "pos": [
+      1.0,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a real photo",
+     "pos": [
+      5.8,
+      2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a PDF",
+     "pos": [
+      5.8,
+      0.8500000000000001,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a Linux program!",
+     "pos": [
+      5.8,
+      -0.3999999999999999,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "block",
+     "t": "$ file photo.jpg",
+     "pos": [
+      -4.0,
+      -1.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ELF ... executable",
+     "pos": [
+      4.0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "d": 14
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "cat app.log",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "all is fine",
+       "at": "0.1",
+       "d": 14,
+       "color": "green"
+      },
+      {
+       "t": "",
+       "at": "1.0"
+      },
+      {
+       "t": "cat -v app.log",
+       "p": "$",
+       "at": "1.1",
+       "type": true
+      },
+      {
+       "t": "login failed ...^[[2K^Mall is",
+       "at": "1.2",
+       "color": "red"
+      },
+      {
+       "t": "fine",
+       "at": "1.2",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "cat sends every byte",
+     "pos": [
+      6.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "some bytes are orders:",
+     "pos": [
+      6.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "clear this line",
+     "pos": [
+      6.0,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "-v = visible",
+     "pos": [
+      6.0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "q",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.0,
+      2.4,
+      1.1
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 1.4,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "quit",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "man pages open in less, too",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ cat photo.jpg",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "bytes that are not text",
+     "pos": [
+      -4.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ reset",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "type it blind, then Enter",
+     "pos": [
+      4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "cat",
+     "pos": [
+      -5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      3.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.1,
+       2.2,
+       0
+      ],
+      [
+       -1.6,
+       2.5,
+       0.1
+      ],
+      [
+       0.0,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "notes.txt",
+     "pos": [
+      3.0,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "only reading",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "cat a > b   writes!",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "cat",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "fits on one screen",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "less",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "long, or unknown",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "tail",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "sub": "logs",
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the last 5 lines of app.log",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ tail -n 5 app.log",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      10.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a text with 300 pages: find  password",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "less,  then  /password",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "2",
+     "title": "Terminal",
+     "fs": 58,
+     "lines": [
+      {
+       "t": "head -n 1 a",
+       "p": "$",
+       "at": "2",
+       "type": true
+      },
+      {
+       "t": "one",
+       "at": "2",
+       "d": 16,
+       "color": "blue"
+      },
+      {
+       "t": "cat a b",
+       "p": "$",
+       "at": "2.1",
+       "type": true
+      },
+      {
+       "t": "one",
+       "at": "2.1",
+       "d": 12,
+       "color": "green"
+      },
+      {
+       "t": "two",
+       "at": "2.1",
+       "d": 16,
+       "color": "green"
+      },
+      {
+       "t": "four",
+       "at": "2.1",
+       "d": 20,
+       "color": "violet"
+      }
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "cat",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "everything",
+      "at once"
+     ]
+    },
+    {
+     "big": "less",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "page by page,",
+      "q to quit"
+     ]
+    },
+    {
+     "big": "head",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "the beginning"
+     ]
+    },
+    {
+     "big": "tail",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "the end,",
+      "-f: live"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "nano and vim: write in the terminal"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "It's two in the night, and a web server has stopped. The reason is written in |a log file. A file with one million lines. And you need only |the last two.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Do you scroll? No. Somebody who knows Linux has the answer in one second. Today you learn four small commands, and you'll see that they do very different things inside.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twelve. |Look into a file.",
+   "cap": ""
+  },
+  {
+   "scene": "cat",
+   "say": "The first one is called cat. You type |cat, and a name. And the |whole text is on your screen. Cat opens the file, reads it from the first to the last byte, and writes it out. Nothing else.",
+   "cap": ""
+  },
+  {
+   "scene": "cat",
+   "say": "Why cat? It has nothing to do with animals. It comes from |concatenate, to chain together. Give it two files, and |it writes one after the other. Looking at one file is only the simplest case.",
+   "cap": "cat = everything, at once"
+  },
+  {
+   "scene": "flood",
+   "say": "But try it with a big file, and |the lines rush past you, like a film that's much too fast. |Control C stops it.",
+   "cap": ""
+  },
+  {
+   "scene": "flood",
+   "say": "Cat isn't stupid. |It does exactly what you said. Everything. So for a long file, you need somebody who shows you one page, and waits.",
+   "cap": ""
+  },
+  {
+   "scene": "less",
+   "say": "Its name is less. A strange name, and a joke. There was an older program called more. It showed the text page by page, but in the beginning, you couldn't go back. The new one could do more, so it's called less. Less |opens a window on the file. It doesn't have to read the whole file first, so it opens a giant file at once.",
+   "cap": ""
+  },
+  {
+   "scene": "less",
+   "say": "You need only four keys. |Space, the next page. |B, back. |A slash and a word, search. And |Q, quit. Many beginners are trapped in there, because they don't know the Q. Now you do.",
+   "cap": "less: space, b, / and q"
+  },
+  {
+   "scene": "ht",
+   "say": "And if you need only a small part? A file has a |head, that's the beginning. And it has a |tail, that's the end. The commands have exactly these names.",
+   "cap": ""
+  },
+  {
+   "scene": "ht",
+   "say": "|Without a number, you get ten lines. |With minus N and a number, as many as you want. For a log, the end is the interesting part. There, the newest things are written.",
+   "cap": "head = the first lines,   tail = the last lines"
+  },
+  {
+   "scene": "jump",
+   "say": "Look at how they work inside. I tested it with a log of twelve megabytes. Cat |reads every single byte, from the first to the last.",
+   "cap": ""
+  },
+  {
+   "scene": "jump",
+   "say": "And tail? It asks the kernel, |put me at the end. Then it goes |a small step back, reads two kilobytes, and counts the lines from behind. How does it know where the end is? |The size is written on the card of the file. You saw it in lesson eight.",
+   "cap": "tail does not read the million lines before"
+  },
+  {
+   "scene": "follow",
+   "say": "And now my favourite. |Tail, minus f. It shows the last lines, and then it doesn't stop. |A new line in the file, and it's on your screen. |And another one. You see what the server is doing, at this moment.",
+   "cap": ""
+  },
+  {
+   "scene": "follow",
+   "say": "|F means follow. It doesn't cost much, because |it only wakes up when something new is written. |With control C, you leave.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. A shop brings out a new version, just before a big sale. Today, many programs run |in containers. You'll learn about them later. And what do the engineers open first? |This. Docker logs, with follow. The same idea as tail minus f, and even the same letter. They sit there and |watch the orders come in.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|One error in red, and then many. After thirty seconds they decide, |back to the old version. Without the live log, they'd have heard it from angry customers.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A visitor uploads a picture to a website. The name says, photo, dot J P G. But a name can be anything. The truth is in |the head of the file, in its first bytes. |A photo in this format begins with these three. |A P D F begins with, percent, P D F. And |a Linux program begins with, E L F.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "So a security engineer, or a good upload page, doesn't trust the name. |The command file reads the first bytes, and tells you what it really is.",
+   "cap": "Don't trust the name. Read the head"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You look into a log with cat, and |you read, all is fine. But it's not true. Cat sends |every byte to the terminal, and some bytes aren't letters. They're orders for the terminal. Like, |clear this line. An attacker can write such bytes into a log, to hide what happened.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "At the security conference Black Hat, in twenty twenty three, a researcher showed how far this trick goes. How do you see the truth? |Cat, minus V. V for visible. |Now the hidden orders are shown as normal signs. Less does the same by default.",
+   "cap": "Unknown file? Use less, or cat -v"
+  },
+  {
+   "scene": "d1",
+   "say": "I'm stuck, and nothing works! |Press Q. |You'll see less very often, because the manual pages use it, too. The same four keys work there.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "My screen is full of strange signs, and even my typing looks wrong. |You've used cat on something that isn't text. Your computer isn't broken. |Type reset, even if you can't read it, and press enter.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can cat change my file? |No, it only reads. But be careful with this sign, |the arrow to the right. It writes into a file. That's the topic of lesson seventeen.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Which one should I take? |Short text, cat. |Long, or you don't know it, less. |A log, tail. That's all.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You want the last five lines of a log. |Tail, minus N, five.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A very long text, and you look for one word. |Open it with less, then a slash, and the word.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. File a has two lines, file b has one. What does cat a, b, show? |Three lines. First all of a, then all of b. Chained together.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Cat pours out everything. |Less shows you a page, and waits. |Head shows the beginning. |And tail shows the end, or follows it live.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open a log on your own machine with less. Search for a word, and leave with Q.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now you can read every file. But how do you change one, on a server without a window and without a mouse? There are two famous programs, and one of them has trapped millions of people. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
