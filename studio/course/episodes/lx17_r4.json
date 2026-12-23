@@ -1,0 +1,218 @@
+{
+ "id": "lx17_r4",
+ "title": "The backup that failed in silence",
+ "yt": {
+  "title": "The backup failed every day. Nobody knew #shorts",
+  "description": "GitLab 2017: the backup failed, and the error mails were rejected.\n\nFull lesson: Linux for Cyber Security, lesson 17, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "stdout stderr"
+  ]
+ },
+ "chapters": {
+  "a": "How could that happen?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "backup",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "stops with an error"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.1,
+       0.1
+      ],
+      [
+       0,
+       2.8,
+       0.1
+      ],
+      [
+       0,
+       2.5,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "e-mail with the error",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.1,
+       0.1
+      ],
+      [
+       0,
+       0.8,
+       0.1
+      ],
+      [
+       0,
+       0.5,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "rejected",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "sub": "by the mail server",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "silence is not success",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "test: can you restore it?",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Silence is",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not success",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Twenty seventeen. GitLab, a big platform for programmers, needs its backup. But there is none. The program had stopped with an error. |It even sent an e-mail. |But the mail server rejected it. So nobody knew.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|No message doesn't mean that everything is fine. Send the errors to a place where you really look. |And test it. Can you restore the backup?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "An error that nobody sees is the worst error.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,235 @@
+{
+ "id": "lx17_r2",
+ "title": "Why do errors ignore the arrow?",
+ "yt": {
+  "title": "You save the output, but errors still show? #shorts",
+  "description": "Results and errors use two different channels.\n\nFull lesson: Linux for Cyber Security, lesson 17, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "stdout stderr"
+  ]
+ },
+ "chapters": {
+  "a": "Why is it still there?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls nothing > out.txt",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "cannot access 'nothing'",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.8,
+       0.1,
+       0.2
+      ],
+      [
+       -1.6,
+       -0.5,
+       0.4
+      ],
+      [
+       -2.1,
+       -1.1,
+       0.2
+      ]
+     ],
+     "at": "1.0",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.8,
+       0.1,
+       0.2
+      ],
+      [
+       1.6,
+       -0.5,
+       0.4
+      ],
+      [
+       2.1,
+       -1.1,
+       0.2
+      ]
+     ],
+     "at": "1.1",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "1: results",
+     "pos": [
+      -2.2,
+      -1.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "2: errors",
+     "pos": [
+      2.2,
+      -1.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.1",
+     "h": 0.5,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "add  2>&1  : both in the file",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "1 = results",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "2 = errors",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You send the output of a command into a file. But |the error is still on the screen. Why is it still there?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Every program has two exits. |Channel one for results, |and channel two for errors. The arrow only turned channel one. |Write two, arrow, and one behind it, and both go into the file.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Two exits. One arrow turns only one of them.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,172 @@
+{
+ "id": "lx17_r5",
+ "title": "A file that can only grow",
+ "yt": {
+  "title": "A Linux file that nobody can empty #shorts",
+  "description": "chattr +a makes a log append only.\n\nFull lesson: Linux for Cyber Security, lesson 17, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "stdout stderr"
+  ]
+ },
+ "chapters": {
+  "a": "How do you protect a log?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "> auth.log",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "all traces gone",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sudo chattr +a auth.log",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      8.6,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": ">>   works",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": ">    not permitted",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "and send a copy to another machine",
+     "pos": [
+      0,
+      -3.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "1.3"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Add: yes",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Empty: no",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "After a break-in, many attackers want to remove their traces. |One arrow, and the diary of all logins is empty. How do you protect it?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With this switch, the file can only grow. |A new line at the end, yes. |Emptying it, operation not permitted. |Root could take the switch away, so also send a copy to another machine. Do this only on your own systems.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A good log can only grow.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

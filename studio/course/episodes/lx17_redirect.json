@@ -1,0 +1,2105 @@
+{
+ "id": "lx17",
+ "title": "The arrows > >> 2>",
+ "yt": {
+  "title": "> >> 2> : Input, Output and Error in Linux | Linux for Cyber Security 17",
+  "playlist": "Linux for Cyber Security",
+  "description": "A company made a backup of its database every day. In fact, the program failed every day, and it even said so. But the error message went to a place where nobody saw it. Every program has three channels, and in this lesson you learn to turn them.\n\nIn this lesson:\n- The three channels: 0 input, 1 output, 2 error\n- > writes into a file, >> adds at the end\n- Why > empties the file before the command even starts\n- 2> sends the errors somewhere else\n- 2>&1, and why the order matters\n- /dev/null: the hole that swallows everything\n- Real applications: containers that write their diary into two channels, the backup that failed in silence, and a log that nobody can empty\n- Four common doubts, and three practice questions\n\nCommands in this lesson: >, >>, <, 2>, 2>&1, /dev/null, set -o noclobber\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "ONE ARROW",
+    "FILE GONE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": ">",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.1
+    },
+    {
+     "k": "block",
+     "t": ">>",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.1
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "redirection",
+   "stdout stderr",
+   "2>&1",
+   "dev null",
+   "linux commands",
+   "linux for beginners",
+   "append only log",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "three": "Three channels",
+  "one": "One arrow: into a file",
+  "danger": "The arrow that empties a file",
+  "err": "2> : turn the errors",
+  "both": "2>&1, and why the order matters",
+  "null": "The hole: /dev/null",
+  "app1": "Real application 1: the diary of a container",
+  "app2": "Real application 2: the backup that failed in silence",
+  "app3": "Real application 3: a log that can only grow",
+  "d1": "Common doubt: I used > and my file is empty!",
+  "d2": "Common doubt: Why do I still see errors with > ?",
+  "d3": "Common doubt: Can I see it AND save it?",
+  "d4": "Common doubt: sudo and > : Permission denied. Why?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Mon",
+     "pos": [
+      -6.6,
+      3.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "sub": "backup"
+    },
+    {
+     "k": "block",
+     "t": "Tue",
+     "pos": [
+      -3.3,
+      3.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 6,
+     "sub": "backup"
+    },
+    {
+     "k": "block",
+     "t": "Wed",
+     "pos": [
+      0.0,
+      3.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 12,
+     "sub": "backup"
+    },
+    {
+     "k": "block",
+     "t": "Thu",
+     "pos": [
+      3.299999999999999,
+      3.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 18,
+     "sub": "backup"
+    },
+    {
+     "k": "block",
+     "t": "Fri",
+     "pos": [
+      6.6,
+      3.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 24,
+     "sub": "backup"
+    },
+    {
+     "k": "text",
+     "t": "failed",
+     "pos": [
+      -6.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "failed",
+     "pos": [
+      -3.3,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "failed",
+     "pos": [
+      0.0,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "failed",
+     "pos": [
+      3.299999999999999,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "failed",
+     "pos": [
+      6.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "error message",
+     "pos": [
+      -3.6,
+      0.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.3,
+       0.0,
+       0
+      ],
+      [
+       0.8,
+       0.2,
+       0.1
+      ],
+      [
+       2.0,
+       0.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "nobody",
+     "pos": [
+      4.0,
+      0.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "where do messages go?",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Input, output, error",
+   "n": 17,
+   "at": "0.1"
+  },
+  "three": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "program",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      4.4,
+      2.6,
+      1.2
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "keys",
+     "pos": [
+      -6.4,
+      1.9,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.52
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.7,
+       2.0,
+       0
+      ],
+      [
+       -3.5,
+       2.2,
+       0.1
+      ],
+      [
+       -2.3,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "white",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "0  input",
+     "pos": [
+      -6.6,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.3,
+       2.5,
+       0
+      ],
+      [
+       3.4,
+       2.8,
+       0.1
+      ],
+      [
+       4.4,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "1  output",
+     "pos": [
+      6.6,
+      2.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.3,
+       1.5,
+       0
+      ],
+      [
+       3.4,
+       1.1,
+       0.1
+      ],
+      [
+       4.4,
+       1.1,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "2  error",
+     "pos": [
+      6.6,
+      1.1,
+      0
+     ],
+     "size": [
+      4.2,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "both end on your screen",
+     "pos": [
+      4.4,
+      -0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so they look the same",
+     "pos": [
+      4.4,
+      -1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "one": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ls > list.txt",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -5.6,
+      1.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.8,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.0,
+       0
+      ],
+      [
+       -1.0,
+       1.6,
+       0.1
+      ],
+      [
+       2.4,
+       1.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "list.txt",
+     "pos": [
+      5.0,
+      1.0,
+      0
+     ],
+     "size": [
+      4.8,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the result is in here",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the screen stays empty",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "ls doesn't know it. The shell turned the channel",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "danger": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sort names.txt > names.txt",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      12.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "names.txt",
+     "pos": [
+      -4.8,
+      1.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "200 names",
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "names.txt",
+     "pos": [
+      -4.8,
+      1.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "0 bytes",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1  shell opens the file: empty",
+     "pos": [
+      3.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "2  sort starts, and reads nothing",
+     "pos": [
+      3.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": ">",
+     "pos": [
+      -4.8,
+      -1.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "sub": "empty, then write",
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": ">>",
+     "pos": [
+      0.4,
+      -1.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "sub": "add at the end",
+     "hot": [
+      "1.1"
+     ],
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "set -o noclobber",
+     "pos": [
+      6.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "1.2",
+     "mono": true
+    }
+   ]
+  },
+  "err": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ls a.txt nothing > out.txt 2> err.txt",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      15.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -5.8,
+      1.0,
+      0
+     ],
+     "size": [
+      3.4,
+      2.2,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       1.5,
+       0
+      ],
+      [
+       -1.4,
+       2.0,
+       0.1
+      ],
+      [
+       1.0,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "out.txt",
+     "pos": [
+      4.6,
+      1.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "a.txt"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       0.5,
+       0
+      ],
+      [
+       -1.4,
+       0.0,
+       0.1
+      ],
+      [
+       1.0,
+       0.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "err.txt",
+     "pos": [
+      4.6,
+      0.2,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "cannot access 'nothing'",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1>  and  >  are the same",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "both": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "> all.txt  2>&1",
+     "pos": [
+      -4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "1 -> file",
+     "pos": [
+      -4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "2 -> where 1 goes: file",
+     "pos": [
+      -4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "both in the file",
+     "pos": [
+      -4.6,
+      -0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "2>&1  > all.txt",
+     "pos": [
+      4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "2 -> where 1 goes: screen",
+     "pos": [
+      4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "1 -> file",
+     "pos": [
+      4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "errors on the screen",
+     "pos": [
+      4.6,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "&1 = the place where channel 1 goes now",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "null": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ find / -name a.txt 2> /dev/null",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      13.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "find",
+     "pos": [
+      -5.8,
+      1.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.4,
+       0
+      ],
+      [
+       -1.6,
+       1.9,
+       0.1
+      ],
+      [
+       0.8,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "the result: on the screen",
+     "pos": [
+      4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       0.6,
+       0
+      ],
+      [
+       -1.6,
+       0.1,
+       0.1
+      ],
+      [
+       1.4,
+       0.2,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "/dev/null",
+     "pos": [
+      4.4,
+      0.1,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "sub": "nothing comes back"
+    },
+    {
+     "k": "block",
+     "t": "$ sort < names.txt",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "nginx",
+     "pos": [
+      -6.0,
+      1.9,
+      0
+     ],
+     "size": [
+      4.0,
+      2.2,
+      1.1
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "in a container"
+    },
+    {
+     "k": "block",
+     "t": "access.log",
+     "pos": [
+      -0.6,
+      2.8,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "-> /dev/stdout",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "error.log",
+     "pos": [
+      -0.6,
+      1.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "-> /dev/stderr",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       2.8,
+       0
+      ],
+      [
+       2.8,
+       2.7,
+       0.1
+      ],
+      [
+       3.8,
+       2.3,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       1.0,
+       0
+      ],
+      [
+       2.8,
+       1.1,
+       0.1
+      ],
+      [
+       3.8,
+       1.5,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "docker logs",
+     "pos": [
+      6.2,
+      1.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the container can go, the diary stays outside",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "GitLab, 2017",
+     "pos": [
+      -5.6,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "pg_dump",
+     "pos": [
+      -5.6,
+      1.3,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "wrong version: stops",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.2,
+       1.3,
+       0
+      ],
+      [
+       -2.4,
+       1.5,
+       0.1
+      ],
+      [
+       -1.6,
+       1.3,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "e-mail",
+     "pos": [
+      0.2,
+      1.3,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "with the error"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.0,
+       1.3,
+       0
+      ],
+      [
+       2.8,
+       1.5,
+       0.1
+      ],
+      [
+       3.6,
+       1.3,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "rejected",
+     "pos": [
+      5.8,
+      1.3,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "sub": "by the mail server",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no message  is not  all is well",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "backup.sh >> backup.log 2>&1",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ > auth.log",
+     "pos": [
+      -5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the traces are gone",
+     "pos": [
+      -5.2,
+      1.8,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "$ sudo chattr +a auth.log",
+     "pos": [
+      3.4,
+      3.0,
+      0
+     ],
+     "size": [
+      9.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": ">>  works",
+     "pos": [
+      0.6,
+      1.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": ">  Operation not permitted",
+     "pos": [
+      3.4,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "root could take it away: so also send logs to another machine",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.3"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "report.txt",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.8,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "0 bytes"
+    },
+    {
+     "k": "text",
+     "t": "no undo",
+     "pos": [
+      -4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "take the backup",
+     "pos": [
+      4.4,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "set -o noclobber",
+     "pos": [
+      4.4,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.3",
+     "mono": true
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ls nothing > out.txt",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      10.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "cannot access 'nothing'",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the arrow turned only channel 1",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "add  2>&1",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ls | tee list.txt",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "screen",
+     "pos": [
+      -3.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "file",
+     "pos": [
+      3.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "tee -a  adds at the end",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo echo hi > /etc/x",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      11.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "sudo: only for echo",
+     "pos": [
+      -4.6,
+      1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the arrow: your shell, without rights",
+     "pos": [
+      4.2,
+      1.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ echo hi | sudo tee /etc/x",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      12.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "add one line to notes.txt",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ echo \"milk\" >> notes.txt",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$ cat a.txt b.txt > a.txt",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      11.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a.txt is emptied first",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "results in one file, errors in another",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "$ command > ok.txt 2> bad.txt",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "0 1 2",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "input, output,",
+      "error"
+     ]
+    },
+    {
+     "big": ">",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "empty first,",
+      "then write"
+     ]
+    },
+    {
+     "big": ">>",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "add at",
+      "the end"
+     ]
+    },
+    {
+     "big": "2>&1",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "errors to the",
+      "same place"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Pipes: why small tools beat big programs"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "In twenty seventeen, a well known company lost data of its customers. They wanted to take the daily backup. |But it had failed, again and again. The program had even complained. |Only, the message never reached anybody.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|So where does a program send its words? And who decides about that? You do, with one small arrow. But the same arrow can also empty your best file in a moment.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson seventeen. |The three channels of every program.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "When a program starts, it gets three open channels from the shell. |Zero is the input, normally your keyboard. |One is the output, the results. |And two is the error channel, for complaints.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "Normally, |one and two both end on your screen. That's why you've never noticed that there are two. But they're two different pipes. And we can turn every one of them alone.",
+   "cap": "0 = input    1 = output    2 = error"
+  },
+  {
+   "scene": "one",
+   "say": "We start with the output. L S, arrow, and a file name. |The arrow shows the way. The result doesn't go to the screen, it goes into the file. |And the screen stays empty.",
+   "cap": ""
+  },
+  {
+   "scene": "one",
+   "say": "Who does this? Not L S. It knows nothing about it, and writes into channel one, as always. |The shell has turned the channel, before L S started. Keep this in mind. It explains everything that comes now.",
+   "cap": ""
+  },
+  {
+   "scene": "danger",
+   "say": "Look at this line. It should sort the names, and write them back. A very natural idea. But |the first thing that happens is, the shell opens the file for writing, and makes it empty. |Only then does sort start, and there's nothing left to read. Two hundred names are gone.",
+   "cap": ""
+  },
+  {
+   "scene": "danger",
+   "say": "So remember. |One arrow makes the file empty first. |Two arrows add at the end, and what's there stays. |And this setting tells the shell, never write over an existing file with one arrow.",
+   "cap": ">  new      >>  add"
+  },
+  {
+   "scene": "err",
+   "say": "Now both channels. We ask for one file that exists, and one that doesn't. |The good answer goes through channel one, into the first file. |The complaint goes through channel two, into the second one. That's the two in front of the arrow.",
+   "cap": ""
+  },
+  {
+   "scene": "err",
+   "say": "And what about a normal arrow? There's a hidden one in front. |One arrow, and arrow without a number, are the same.",
+   "cap": ""
+  },
+  {
+   "scene": "both",
+   "say": "You'll see this strange thing everywhere. Two, arrow, and one. It's easy, if you read from left to right. |First, channel one goes to the file. |Then, two goes to the same place as one. |So both are in the file.",
+   "cap": ""
+  },
+  {
+   "scene": "both",
+   "say": "And now the other way round. |Two goes where one goes. At this moment, that's still the screen. |Then one is turned to the file. Two doesn't follow. It got the place, not the friend. So first the file, then the two.",
+   "cap": "Read it from left to right"
+  },
+  {
+   "scene": "null",
+   "say": "Do you remember find, with its hundreds of permission errors? Send channel two into dev null. It's a file that forgets everything that you write into it. |Only the real answer is left.",
+   "cap": ""
+  },
+  {
+   "scene": "null",
+   "say": "And there's an arrow in the other direction, too. |With this one, the program reads its input from a file, and not from the keyboard. So channel zero can be turned as well.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. A web server writes a diary. In a container, that's a problem, because its files can disappear with it. So the makers of the N G I N X image did something clever. |The diary for visits is only a soft link to channel one. |The diary for errors is a link to channel two. |And Docker catches both channels.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "The web server still thinks that it writes into two files. But every line comes out at the front, |where one tool collects it for hundreds of containers. You know both ideas already, the link and the channel.",
+   "cap": "Channel 1: visits.   Channel 2: errors"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two, the story from the beginning. It's GitLab, a big platform for programmers. They told everything openly, and everybody could learn from it. |The backup program had the wrong version, and stopped with an error. |The error was sent by e-mail. |But the mail server rejected these mails. So nobody knew.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "What do we learn? |No message doesn't mean that everything's fine. So |write both channels into a log, check that the backup file is really there, and big enough, and try to restore it. And never send the errors of a backup to dev null.",
+   "cap": "An error that nobody sees is the worst error"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, for defenders. After a break-in, many attackers want to remove their traces. |One arrow, and the diary of all logins is empty. It's a well known trick.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "But Linux has an answer. |This switch, a for append, makes a file that can only grow. I tested it. |Two arrows, a new line at the end, that works. |One arrow, operation not permitted. Even deleting it's refused. |Root could take the switch away again. So good teams also send every line to another machine at once.",
+   "cap": "+a: add yes, empty no"
+  },
+  {
+   "scene": "d1",
+   "say": "I took one arrow, and my file is empty! |There's no undo. |Only a backup helps. |And this setting protects you the next time. Then the shell says, can't overwrite existing file.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Why do I still see the errors, although I've written the arrow? |Because it only turned channel one. |If you want both in the file, add two, arrow, and one.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can I see the result, and save it, too? Yes, |with tee. It's named after the letter T, like a pipe with two exits. |One to the screen, one to the file. |And with minus A, it adds at the end. The line in front of it's our next lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I write sudo, and still get permission denied. Why? |Sudo is only for the command. |The file is opened by your own shell, and that has no special rights. |So let tee open the file, and give the rights to tee.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You want to add one line to your notes. How many arrows? |Two. With one, all the other notes would be gone.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. What's wrong with this line? |The shell empties the first file before cat can read it. Write into a new file.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Results in one file, errors in another one? |A normal arrow for the results. And for the errors, an arrow with a number two in front.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Every program has three channels, input, output, and error. |One arrow makes the file empty, and then writes. |Two arrows add. |And two, arrow, and one, sends the errors to the same place.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now try it. Send a list into a file, and an error into another. And look with cat, what's in them.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "We've sent the output of a program into a file. But what if we send it straight into another program? Then something wonderful happens. Small tools become a machine. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

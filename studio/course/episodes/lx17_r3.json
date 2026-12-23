@@ -1,0 +1,179 @@
+{
+ "id": "lx17_r3",
+ "title": "2>&1 explained",
+ "yt": {
+  "title": "2>&1 finally makes sense #shorts",
+  "description": "Read redirections from left to right.\n\nFull lesson: Linux for Cyber Security, lesson 17, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "stdout stderr"
+  ]
+ },
+ "chapters": {
+  "a": "What does this mean?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "> all.txt  2>&1",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.68
+    },
+    {
+     "k": "text",
+     "t": "1 goes to the file",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "2 goes where 1 goes: file",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "2>&1  > all.txt",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "2 goes where 1 goes: screen",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "then 1 goes to the file",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Read it from",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "left to right",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You see this in every script. What does it mean? Read it from left to right. |Channel one, the results, goes into the file. |Channel two, the errors, goes to the same place. So both are in the file.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Now turn it around. |The errors go where one goes, and that's still the screen. |Then one is turned to the file, but two stays behind. So the order decides.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First the file. Then two, to the same place.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

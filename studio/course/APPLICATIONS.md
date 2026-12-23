@@ -19,6 +19,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 14 inodes, hard links, soft links | backups that share files with hard links; no space left although the disk has space (inodes used up); the symlink trap in /tmp and fs.protected_symlinks | rsync docs, Ubuntu security docs, own tests |
 | 15 find by name, size and time; locate | Debian and Ubuntu clean PHP sessions every 30 minutes; list of all SUID programs with find; changed files after a break-in, web shells | Debian php-defaults source; CIS items at Tenable, Elastic rule; NSA/ASD web shell guide 2020 |
 | 16 man pages, --help, sections, man -k | killall means something else on Solaris; fake robot checks that ask you to paste a command (ClickFix); cp -n warning in new coreutils | killall(1); Microsoft security blog Aug 2025; own test |
+| 17 three channels, > >> 2> and 2>&1, /dev/null | nginx container logs linked to stdout and stderr; GitLab 2017, backup errors nobody saw; append-only log with chattr +a | Docker docs; GitLab postmortem; MITRE T1070.002, own test |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -33,3 +34,4 @@ Facts of lesson 13: vi 1976 by Bill Joy, ADM-3A keys; Ctrl+S / Ctrl+Q flow contr
 Facts of lesson 14: inode numbers and link counts, ln, ln -s, df -i tested on this machine; rsync --link-dest from its documentation
 Facts of lesson 15: find tests, -exec, -delete order, timing over 8,000 folders on this machine; locate from its manual
 Facts of lesson 16: usage line signs, sections 1, 5 and 8, man -k and the cp -n warning tested on this machine
+Facts of lesson 17: all redirections and noclobber tested on this machine; GitLab facts from its postmortem
