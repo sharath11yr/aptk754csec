@@ -1,0 +1,3291 @@
+{
+ "id": "lx05",
+ "title": "How Linux starts",
+ "yt": {
+  "title": "How Linux Starts: From Power Button to Login | Linux for Cyber Security 05",
+  "playlist": "Linux for Cyber Security",
+  "description": "You press the power button, and a few seconds later there is a login. What happened in between? In this lesson we stop the film at every step: firmware, GRUB, kernel, initramfs, systemd and login. One relay race, six runners, and you will understand every line that runs over the screen.\n\nIn this lesson:\n- Why the processor knows nothing when the power comes on\n- What GRUB really does\n- The puzzle of the kernel: the driver for the disk is on the disk\n- systemd, the first program, number 1\n- How to see what makes your start slow\n- Real applications: the rear camera of a car, how a phone checks itself while it starts, and the day 8.5 million computers could not start\n- Four common doubts, and three practice questions\n\nCommands in this lesson: systemd-analyze, systemd-analyze blame.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "6 RUNNERS",
+    "1 START"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "chip",
+     "pos": [
+      -6.4,
+      -0.6,
+      0
+     ],
+     "size": [
+      2.35,
+      2.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -3.8400000000000003,
+      -0.6,
+      0
+     ],
+     "size": [
+      2.35,
+      2.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.2800000000000002,
+      -0.6,
+      0
+     ],
+     "size": [
+      2.35,
+      2.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "initrd",
+     "pos": [
+      1.2799999999999994,
+      -0.6,
+      0
+     ],
+     "size": [
+      2.35,
+      2.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      3.84,
+      -0.6,
+      0
+     ],
+     "size": [
+      2.35,
+      2.2,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      6.4,
+      -0.6,
+      0
+     ],
+     "size": [
+      2.35,
+      2.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "tag",
+     "t": "power on",
+     "pos": [
+      -6.4,
+      1.2,
+      1
+     ],
+     "at": "0",
+     "color": "amber",
+     "s": 1.0
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux boot process",
+   "grub",
+   "systemd",
+   "initramfs",
+   "linux kernel",
+   "how linux starts",
+   "linux for beginners",
+   "boot process",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "race": "One picture: a relay race",
+  "fw": "Runner 1: the firmware",
+  "grub": "Runner 2: GRUB, the boot loader",
+  "kern": "Runner 3: the kernel wakes up",
+  "init": "Runner 4: the initramfs, a small suitcase",
+  "sysd": "Runner 5: systemd, program number 1",
+  "login": "Runner 6: the login",
+  "measure": "What makes my start slow?",
+  "app1": "Real application 1: the rear camera of a car",
+  "app2": "Real application 2: a phone that checks itself",
+  "app3": "Real application 3: the day they couldn't start",
+  "d1": "Common doubt: Are all these lines errors?",
+  "d2": "Common doubt: An update broke the start. Is all lost?",
+  "d3": "Common doubt: Can a thief simply start his own Linux?",
+  "d4": "Common doubt: Why not just pull the plug?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "[  OK  ] Mounted  /boot",
+       "at": "0.1"
+      },
+      {
+       "t": "[  OK  ] Started  Network",
+       "at": "0.1",
+       "d": 6
+      },
+      {
+       "t": "[  OK  ] Started  Login service",
+       "at": "0.1",
+       "d": 12
+      },
+      {
+       "t": "[  OK  ] Reached  Graphical",
+       "at": "0.1",
+       "d": 18
+      },
+      {
+       "t": "lab login: _",
+       "at": "1.1",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "power on",
+     "pos": [
+      6.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "... ? ...",
+     "pos": [
+      6.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "login",
+     "pos": [
+      6.0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "How Linux Starts",
+   "n": 5,
+   "at": "0.1"
+  },
+  "race": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      -7.25,
+      1.4,
+      0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 0,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -4.35,
+      1.4,
+      0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.4500000000000002,
+      1.4,
+      0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 0,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "initramfs",
+     "pos": [
+      1.4499999999999993,
+      1.4,
+      0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 14,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      4.35,
+      1.4,
+      0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "d": 0,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      7.25,
+      1.4,
+      0
+     ],
+     "size": [
+      2.6,
+      1.7,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 14,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -8.4,
+       -0.4,
+       0
+      ],
+      [
+       0,
+       -0.4,
+       0
+      ],
+      [
+       8.4,
+       -0.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "tag",
+     "t": "baton",
+     "pos": [
+      -7.25,
+      -1.1,
+      1.0
+     ],
+     "at": "0.4",
+     "color": "amber",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 22,
+       "pos": [
+        -4.35,
+        -1.1,
+        1
+       ]
+      },
+      {
+       "at": "1.2",
+       "pos": [
+        -1.4500000000000002,
+        -1.1,
+        1
+       ]
+      },
+      {
+       "at": "1.2",
+       "d": 26,
+       "pos": [
+        1.4499999999999993,
+        -1.1,
+        1
+       ]
+      },
+      {
+       "at": "1.3",
+       "pos": [
+        4.35,
+        -1.1,
+        1
+       ]
+      },
+      {
+       "at": "1.3",
+       "d": 22,
+       "pos": [
+        7.25,
+        -1.1,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "fw": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      -7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.4500000000000002,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "initramfs",
+     "pos": [
+      1.4499999999999993,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "ram",
+     "pos": [
+      -6.0,
+      0.3,
+      0
+     ],
+     "s": 1.3,
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "memory: empty",
+     "pos": [
+      -6.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "cpu",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "s": 1.35,
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "knows one address",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "UEFI chip",
+     "pos": [
+      6.0,
+      0.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.6,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ],
+     "sub": "on the board"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       0.3,
+       0
+      ],
+      [
+       2.9,
+       0.7,
+       0.2
+      ],
+      [
+       4.0,
+       0.4,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "memory ok?  keyboard ok?  disk ok?",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "tag",
+     "t": "start file on the disk",
+     "pos": [
+      0,
+      -2.5,
+      1.0
+     ],
+     "at": "1.2",
+     "color": "amber",
+     "s": 0.95
+    }
+   ]
+  },
+  "grub": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      -7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "hold": 9999,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.4500000000000002,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "initramfs",
+     "pos": [
+      1.4499999999999993,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -4.1,
+      -1.8,
+      0
+     ],
+     "s": 0.93,
+     "at": "0",
+     "title": "GRUB",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "GNU GRUB",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "*Ubuntu",
+       "at": "0.1",
+       "color": "green",
+       "hl": "0.1"
+      },
+      {
+       "t": " Advanced options for Ubuntu",
+       "at": "0.2"
+      },
+      {
+       "t": " UEFI Firmware Settings",
+       "at": "0.2",
+       "d": 8
+      }
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      2.6,
+      0.8,
+      0
+     ],
+     "s": 1.0,
+     "at": "1"
+    },
+    {
+     "k": "ram",
+     "pos": [
+      7.0,
+      0.6,
+      0
+     ],
+     "s": 1.0,
+     "at": "1"
+    },
+    {
+     "k": "tag",
+     "t": "vmlinuz",
+     "pos": [
+      2.6,
+      -0.8,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "green",
+     "s": 0.85,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 26,
+       "pos": [
+        7.0,
+        -0.8,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "initrd.img",
+     "pos": [
+      2.6,
+      -1.9,
+      1.0
+     ],
+     "at": "1.2",
+     "color": "blue",
+     "s": 0.85,
+     "to": [
+      {
+       "at": "1.2",
+       "d": 22,
+       "pos": [
+        7.0,
+        -1.9,
+        1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "kern": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      -7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.4500000000000002,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "green",
+     "at": "0",
+     "hold": 9999,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "initramfs",
+     "pos": [
+      1.4499999999999993,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      5.4,
+      1.7,
+      1.0
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "0.1",
+      "0.3"
+     ]
+    },
+    {
+     "k": "cpu",
+     "pos": [
+      -5.4,
+      -1.2,
+      0
+     ],
+     "s": 0.95,
+     "at": "0.1"
+    },
+    {
+     "k": "ram",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "s": 0.95,
+     "at": "0.2"
+    },
+    {
+     "k": "disk",
+     "pos": [
+      5.4,
+      -1.2,
+      0
+     ],
+     "s": 0.95,
+     "at": "0.3"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.89,
+       0,
+       0.3
+      ],
+      [
+       -4.32,
+       -0.3,
+       0.4
+      ],
+      [
+       -5.4,
+       -0.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.0034999999999999996,
+       0,
+       0.3
+      ],
+      [
+       0.008,
+       -0.3,
+       0.4
+      ],
+      [
+       0.01,
+       -0.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.89,
+       0,
+       0.3
+      ],
+      [
+       4.32,
+       -0.3,
+       0.4
+      ],
+      [
+       5.4,
+       -0.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "driver?",
+     "pos": [
+      5.4,
+      0.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the driver is on this disk",
+     "pos": [
+      5.2,
+      -2.45,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "init": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      -7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.4500000000000002,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "initramfs",
+     "pos": [
+      1.4499999999999993,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "hold": 9999,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6,
+      0.0,
+      0
+     ],
+     "size": [
+      6.6,
+      3.4,
+      1.4
+     ],
+     "color": "blue",
+     "glass": true,
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "initramfs, in the memory",
+     "pos": [
+      -4.6,
+      2.05,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "tag",
+     "t": "disk driver",
+     "pos": [
+      -4.6,
+      0.9,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "s": 0.72,
+     "d": 0,
+     "to": [
+      {
+       "at": "1.1",
+       "pos": [
+        4.6,
+        0.55,
+        1.0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "small tools",
+     "pos": [
+      -4.6,
+      -0.1,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "green",
+     "s": 0.72,
+     "d": 8
+    },
+    {
+     "k": "tag",
+     "t": "password question",
+     "pos": [
+      -4.6,
+      -1.1,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "s": 0.72,
+     "d": 16
+    },
+    {
+     "k": "disk",
+     "pos": [
+      4.8,
+      -0.6,
+      0
+     ],
+     "s": 1.7,
+     "at": "0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the real system",
+     "pos": [
+      4.8,
+      -2.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "sysd": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      -7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.4500000000000002,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "initramfs",
+     "pos": [
+      1.4499999999999993,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "hold": 9999,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      -6.0,
+      0.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.7,
+      1.0
+     ],
+     "color": "violet",
+     "at": "0",
+     "sub": "PID 1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "network",
+     "pos": [
+      0.9,
+      1.7,
+      0
+     ],
+     "size": [
+      4.6,
+      0.95,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 0,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "time",
+     "pos": [
+      0.9,
+      0.44999999999999996,
+      0
+     ],
+     "size": [
+      4.6,
+      0.95,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 5,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "log",
+     "pos": [
+      0.9,
+      -0.8,
+      0
+     ],
+     "size": [
+      4.6,
+      0.95,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 10,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ssh",
+     "pos": [
+      0.9,
+      -2.05,
+      0
+     ],
+     "size": [
+      4.6,
+      0.95,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 15,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       0.4,
+       0.2
+      ],
+      [
+       -2.7,
+       1.05,
+       0.3
+      ],
+      [
+       -1.5,
+       1.7,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.045,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       0.4,
+       0.2
+      ],
+      [
+       -2.7,
+       0.42500000000000004,
+       0.3
+      ],
+      [
+       -1.5,
+       0.44999999999999996,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.045,
+     "d": 5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       0.4,
+       0.2
+      ],
+      [
+       -2.7,
+       -0.19999999999999996,
+       0.3
+      ],
+      [
+       -1.5,
+       -0.8,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.045,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       0.4,
+       0.2
+      ],
+      [
+       -2.7,
+       -0.8250000000000001,
+       0.3
+      ],
+      [
+       -1.5,
+       -2.05,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.045,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "graphical",
+     "pos": [
+      6.4,
+      1.1,
+      0
+     ],
+     "size": [
+      4.6,
+      1.1,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true,
+     "sub": "with a desktop",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "multi-user",
+     "pos": [
+      6.4,
+      -0.8,
+      0
+     ],
+     "size": [
+      4.6,
+      1.1,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.3",
+     "mono": true,
+     "sub": "a server",
+     "hot": [
+      "1.3"
+     ]
+    }
+   ]
+  },
+  "login": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      -7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -1.4500000000000002,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "initramfs",
+     "pos": [
+      1.4499999999999993,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      4.35,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0",
+     "hold": 9999,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      7.25,
+      3.3,
+      0
+     ],
+     "size": [
+      2.6,
+      0.8,
+      0.4
+     ],
+     "color": "green",
+     "at": "0",
+     "hold": 9999,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.6,
+      -2.1,
+      0
+     ],
+     "s": 0.96,
+     "at": "0",
+     "title": "tty1",
+     "fs": 60,
+     "lines": [
+      {
+       "t": "lab login: asha",
+       "at": "0.1",
+       "color": "white"
+      },
+      {
+       "t": "Password:",
+       "at": "0.2"
+      },
+      {
+       "t": "asha@lab:~$",
+       "at": "0.3",
+       "color": "green",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      4.6,
+      0.6,
+      0
+     ],
+     "color": "blue",
+     "at": "0",
+     "s": 1.1
+    },
+    {
+     "k": "text",
+     "t": "asha",
+     "pos": [
+      4.6,
+      -1.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "lock",
+     "pos": [
+      7.4,
+      0.8,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.1,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "finish",
+     "pos": [
+      6.0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "measure": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.24,
+     "at": "0",
+     "title": "example",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "systemd-analyze",
+       "p": "asha@lab:~$",
+       "at": "0.1",
+       "type": true,
+       "until": "1.0"
+      },
+      {
+       "t": "2.1s (kernel)",
+       "at": "0.2",
+       "color": "green",
+       "until": "1.0"
+      },
+      {
+       "t": "+ 9.4s (userspace)",
+       "at": "0.2",
+       "d": 8,
+       "color": "amber",
+       "until": "1.0"
+      },
+      {
+       "t": "= 11.5s",
+       "at": "0.2",
+       "d": 16,
+       "color": "white",
+       "until": "1.0"
+      },
+      {
+       "t": "systemd-analyze blame",
+       "p": "asha@lab:~$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "4.2s NetworkManager-wait...",
+       "at": "1.1",
+       "color": "red",
+       "hl": "1.1"
+      },
+      {
+       "t": "1.6s snapd.service",
+       "at": "1.1",
+       "d": 10
+      },
+      {
+       "t": "0.7s ssh.service",
+       "at": "1.1",
+       "d": 18
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      6.4,
+      0.6,
+      0
+     ],
+     "size": [
+      3.6,
+      2.6,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 8,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "who took so long?",
+     "pos": [
+      6.3,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "car",
+     "pos": [
+      -3.6,
+      -1.2,
+      0
+     ],
+     "rot": [
+      0,
+      0.28,
+      0
+     ],
+     "s": 1.35,
+     "at": "0",
+     "on": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "reverse gear",
+     "pos": [
+      -5.6,
+      3.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "2 seconds",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "US safety rule",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "camera first",
+     "pos": [
+      5.8,
+      0.5,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "music, maps later",
+     "pos": [
+      5.8,
+      -1.1,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.4,
+      0.5,
+      0
+     ],
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "s": 1.15,
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "key in the chip",
+     "pos": [
+      1.6,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 0,
+     "sub": "nobody can change it"
+    },
+    {
+     "k": "block",
+     "t": "boot loader",
+     "pos": [
+      1.6,
+      1.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.15,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      1.6,
+      -0.20000000000000018,
+      0
+     ],
+     "size": [
+      5.6,
+      1.15,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "Android system",
+     "pos": [
+      1.6,
+      -1.8000000000000007,
+      0
+     ],
+     "size": [
+      5.6,
+      1.15,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "checked",
+     "pos": [
+      6.3,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "checked",
+     "pos": [
+      6.3,
+      -0.20000000000000018,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3",
+     "d": 9,
+     "until": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "checked",
+     "pos": [
+      6.3,
+      -1.8000000000000003,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3",
+     "d": 18,
+     "until": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "changed!",
+     "pos": [
+      6.4,
+      -0.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "stop",
+     "pos": [
+      6.4,
+      -1.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -7.0,
+      1.5,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 0,
+     "off": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -4.3,
+      1.5,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 4,
+     "off": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -1.5999999999999996,
+      1.5,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 8,
+     "off": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      1.1000000000000014,
+      1.5,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 12,
+     "off": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -7.0,
+      -0.7999999999999998,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 16,
+     "off": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -4.3,
+      -0.7999999999999998,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 20,
+     "off": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -1.5999999999999996,
+      -0.7999999999999998,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 24,
+     "off": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      1.1000000000000014,
+      -0.7999999999999998,
+      0
+     ],
+     "s": 1.0,
+     "at": "0.1",
+     "d": 28,
+     "off": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "19 July 2024",
+     "pos": [
+      -3.0,
+      3.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "start",
+     "pos": [
+      6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "load bad file",
+     "pos": [
+      6.0,
+      0.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 10,
+     "hot": [
+      "0.2",
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "crash",
+     "pos": [
+      6.0,
+      -1.4,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.0,
+       2.0,
+       0.2
+      ],
+      [
+       6.0,
+       1.6,
+       0.3
+      ],
+      [
+       6.0,
+       1.2,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.0,
+       0.0,
+       0.2
+      ],
+      [
+       6.0,
+       -0.4,
+       0.3
+      ],
+      [
+       6.0,
+       -0.8,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.2,
+       -1.4,
+       0.2
+      ],
+      [
+       3.5,
+       0.6,
+       0.5
+      ],
+      [
+       4.2,
+       2.6,
+       0.2
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "start with less, remove the file",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.6,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "[  OK  ] Started  Network",
+       "at": "0",
+       "color": "green"
+      },
+      {
+       "t": "[  OK  ] Started  Log",
+       "at": "0",
+       "color": "green"
+      },
+      {
+       "t": "[FAILED] Failed to start Printer",
+       "at": "0.2",
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "[  OK  ] Reached  Graphical",
+       "at": "0",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "OK = good",
+     "pos": [
+      6.2,
+      2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "FAILED = read this",
+     "pos": [
+      6.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "GRUB",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "*Ubuntu",
+       "at": "0",
+       "color": "red"
+      },
+      {
+       "t": " Advanced options for Ubuntu",
+       "at": "0",
+       "hl": "0.1"
+      },
+      {
+       "t": "   Linux 7.0.0-14",
+       "at": "0.2",
+       "color": "red"
+      },
+      {
+       "t": "   Linux 7.0.0-12",
+       "at": "0.2",
+       "d": 8,
+       "color": "green",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "new: broken",
+     "pos": [
+      6.2,
+      1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "old: still there",
+     "pos": [
+      6.2,
+      0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -7.0,
+      0.8,
+      0
+     ],
+     "color": "red",
+     "at": "0",
+     "s": 1.15
+    },
+    {
+     "k": "tag",
+     "t": "USB Linux",
+     "pos": [
+      -4.0,
+      0.8,
+      1.0
+     ],
+     "at": "0",
+     "color": "red",
+     "s": 0.95,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        -1.0,
+        0.8,
+        1
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      2.8,
+      0.3,
+      0
+     ],
+     "s": 1.6,
+     "at": "0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "reads your files",
+     "pos": [
+      2.8,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1",
+     "until": "0.2"
+    },
+    {
+     "k": "lock",
+     "pos": [
+      6.8,
+      0.8,
+      0
+     ],
+     "s": 1.5,
+     "at": "0.2",
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "encrypted: only noise",
+     "pos": [
+      2.8,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "ram",
+     "pos": [
+      -5.2,
+      1.4,
+      0
+     ],
+     "s": 1.4,
+     "at": "0"
+    },
+    {
+     "k": "tag",
+     "t": "homework.txt",
+     "pos": [
+      -5.2,
+      -0.2,
+      1.0
+     ],
+     "at": "0",
+     "color": "amber",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        4.6,
+        -0.6,
+        1.0
+       ],
+       "len": 30
+      }
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      4.8,
+      1.0,
+      0
+     ],
+     "s": 1.5,
+     "at": "0",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "still only in the memory",
+     "pos": [
+      -5.0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "poweroff: written, then off",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      -6,
+      2.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "GRUB",
+     "pos": [
+      -2,
+      2.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "firmware",
+     "pos": [
+      2,
+      2.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      6,
+      2.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "1",
+     "pos": [
+      2,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "d": 0,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "2",
+     "pos": [
+      -2,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "d": 10,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "3",
+     "pos": [
+      6,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "d": 20,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "4",
+     "pos": [
+      -6,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "d": 30,
+     "until": "1.0"
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.6,
+      -1.9,
+      0
+     ],
+     "s": 1.0,
+     "at": "1",
+     "title": "screen",
+     "fs": 60,
+     "lines": [
+      {
+       "t": "GNU GRUB",
+       "at": "1"
+      },
+      {
+       "t": "(nothing after this)",
+       "at": "1.0",
+       "d": 10,
+       "color": "red",
+       "until": "2.0"
+      }
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "firmware: ok",
+     "pos": [
+      5.0,
+      2.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "GRUB: ok",
+     "pos": [
+      5.0,
+      0.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1",
+     "d": 8,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "look at the kernel",
+     "pos": [
+      5.0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.2",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "driver for the disk",
+     "pos": [
+      -4.4,
+      1.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.8
+     ],
+     "color": "amber",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "in the initramfs",
+     "pos": [
+      4.4,
+      1.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.8
+     ],
+     "color": "blue",
+     "at": "2.1",
+     "sub": "the suitcase in the memory",
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "Firmware",
+     "size": 0.46,
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "the chip wakes",
+      "the machine"
+     ]
+    },
+    {
+     "big": "GRUB",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "puts the kernel",
+      "into the memory"
+     ]
+    },
+    {
+     "big": "Kernel",
+     "size": 0.6,
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "finds the hardware,",
+      "with a suitcase"
+     ]
+    },
+    {
+     "big": "systemd",
+     "size": 0.5,
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "program 1, starts",
+      "all services,",
+      "then login"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "The Linux folder tree: why everything starts from /"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You press the power button. Lines run over the screen, so fast that nobody can read them. |Mounted, started, okay, okay. And then, a login.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Most people never ask what happened there. But if one day your computer stops in the middle, |only somebody who knows the steps can repair it. Let's stop the film, and look at every step.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson five. |How Linux starts, from the power button to the login.",
+   "cap": ""
+  },
+  {
+   "scene": "race",
+   "say": "Think of a relay race. There are |six runners. Nobody runs the whole way. |Each one does one part, and then |gives the baton to the next. If one falls, |the race stops exactly there.",
+   "cap": ""
+  },
+  {
+   "scene": "race",
+   "say": "These are our runners. |The firmware wakes the machine, and calls GRUB. |GRUB brings the kernel, and the kernel gets help from the init ram F S. |System D starts all the services, and at the end stands the login.",
+   "cap": "Every step starts only the next one"
+  },
+  {
+   "scene": "fw",
+   "say": "The power comes on. And now the processor has a problem. |The memory is empty. There is no Linux, no program, nothing. So where does it begin? |It knows only one fixed address. And there sits |a small chip on the board, with a small program. That's the firmware. On new computers it's called U E F I, on old ones, BIOS.",
+   "cap": ""
+  },
+  {
+   "scene": "fw",
+   "say": "The firmware wakes up the parts. |Is the memory there? The keyboard? The disk? Then it looks on the disk for |one small start file, loads it, and gives the baton away.",
+   "cap": ""
+  },
+  {
+   "scene": "grub",
+   "say": "Runner two is GRUB, the boot loader. Sometimes you see it as a menu. |Which system do you want to start? This line. |And here you find older kernels. Remember this place, it can save you one day.",
+   "cap": ""
+  },
+  {
+   "scene": "grub",
+   "say": "Then GRUB does its real job. It takes two files from the disk, and puts them into the memory. |The kernel. Its file is called V M linuz. And |a second file, the init R D. Why a second one? You'll see in a moment. GRUB starts the kernel, and its work is finished.",
+   "cap": ""
+  },
+  {
+   "scene": "kern",
+   "say": "Now the kernel runs, the boss from lesson one. It looks around. |How many cores has the processor? |How much memory is there? Which devices? |And every device needs a driver. That's a small piece of code that knows how to talk to it.",
+   "cap": ""
+  },
+  {
+   "scene": "kern",
+   "say": "And here comes a funny puzzle. To read the disk, the kernel needs the driver for the disk. But |the driver is a file, on the disk. It's like a key that's locked inside the car. How would you solve it?",
+   "cap": ""
+  },
+  {
+   "scene": "init",
+   "say": "The answer is a small suitcase. |GRUB has already put it into the memory, together with the kernel. That was the second file, the init ram F S. In it's |what you need for the trip. The driver for the disk, some small tools. And if your disk is encrypted, also the program that asks for the password.",
+   "cap": ""
+  },
+  {
+   "scene": "init",
+   "say": "The kernel opens the suitcase, |takes the driver, and now it can read the big disk. |The real system is found. The suitcase isn't needed any more, and the baton goes on.",
+   "cap": ""
+  },
+  {
+   "scene": "sysd",
+   "say": "Now the kernel starts one single program. On most systems it's called |system D. It gets the number one, and it's the mother of all others. It |starts the services, the helpers in the background. Network, time, log, S S H.",
+   "cap": ""
+  },
+  {
+   "scene": "sysd",
+   "say": "It doesn't wait for one after the other. |What doesn't depend on something else, starts at the same time. That's why the lines run so fast. And how does it know when it's finished? It has a target. |With a desktop, it's the graphical one. |On a server without screen, it's this one.",
+   "cap": "[ OK ] = one more service is ready"
+  },
+  {
+   "scene": "login",
+   "say": "The last runner is the login. |Who are you? |What's your password? If both are right, Linux starts one program for you. |Your shell. And what do you see? The prompt, from lesson three. The race is over.",
+   "cap": ""
+  },
+  {
+   "scene": "measure",
+   "say": "And you can look at the times of your own race. Type |system D, analyze. |So much for the kernel, so much for the services, together so much.",
+   "cap": ""
+  },
+  {
+   "scene": "measure",
+   "say": "Now add the word blame. It means, who is guilty? |The slowest one stands on top. In this example, something waits for the network. Now you don't guess any more, why a computer starts slowly. You look.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Where is the order of the start important? Application one. Many cars have a computer with Linux or Android. You start the car, and |go into reverse. The camera has to show who is behind you. In the United States, a safety rule says, |the picture must be there within two seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "The start of a whole system can take longer. So the engineers change the order of the race. |The camera starts very early, |music and maps come later. What's important for safety, runs first.",
+   "cap": "Same runners, better order"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. In a relay race, could somebody give you a false baton? Your phone thinks about that. It begins with |a key inside the chip, that nobody can change. Then |each step checks the next one, |before it gives the baton. Is this really the original?",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Imagine that somebody has changed |the kernel, to hide in the phone. The boot loader sees, this isn't the original. |It warns you, or it doesn't start at all. This is called verified boot. On a P C, the same idea is called secure boot.",
+   "cap": "Each step checks the next one"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. July twenty twenty four. In one morning, |about eight and a half million Windows computers crashed. Airports, hospitals, shops. A security program had received a bad file. And it's loaded |very early in the start. So the computer started, loaded the file, crashed, |started again, and crashed again. A circle without an end.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "How did they get out? They |started in safe mode, with as few parts as possible, removed the one bad file, and started again. Linux has the same way out. In the GRUB menu, you find a recovery mode, and the older kernels.",
+   "cap": "Can't start? Start with less."
+  },
+  {
+   "scene": "d1",
+   "say": "Are all these lines errors? No. |Okay means, this service is ready. |Only this one is interesting. Failed. The computer often starts anyway, only this one helper is missing. Write down its name. How to repair a service, we learn in lesson thirty two.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "An update broke the start. Is everything lost? No. When GRUB appears, choose |advanced options. |Ubuntu keeps the older kernel for you. |Start the old one, and repair the new one in peace. If you don't see the menu, press escape at the start.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "My laptop has a password. Can a thief simply start his own Linux from a stick? Yes, he can. Then |he reads your disk, without your password. The login was only the last runner, and he never meets him. The answer is |disk encryption. Then he sees only noise. Switch it on when you install.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Why can't I simply pull the plug? Because Linux writes to the disk a little later. |Your last change may still be only in the memory, and without power, it's gone. |Power off means, all runners stop in order, and everything is written first.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Bring them into the right order. |Firmware, GRUB, kernel, system D.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You see the GRUB menu, you choose Ubuntu, and then the screen stays black. Which runners were fine? |Firmware and GRUB. So we look |at the kernel, and try an older one. You see, knowing the order is already half of the repair.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The kernel can't read the disk yet. Where does it find the driver? |In the init ram F S, the small suitcase in the memory.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The firmware wakes the machine. |GRUB puts the kernel into the memory. |The kernel finds the hardware, with the help of its suitcase. |And system D starts everything else, up to the login.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Start your virtual machine now, press escape, and watch. This time, you know every runner by name.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Linux is running, and you are logged in. But where are you now? In Windows there's a C drive. In Linux there's only one slash. Where did all the drives go? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

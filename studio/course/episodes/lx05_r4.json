@@ -1,0 +1,231 @@
+{
+ "id": "lx05_r4",
+ "title": "How does a phone check itself?",
+ "yt": {
+  "title": "Your phone checks itself at every start #shorts",
+  "description": "Verified boot: every step of the start checks the next one before it runs.\n\nFull lesson: Linux for Cyber Security, lesson 5, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux boot"
+  ]
+ },
+ "chapters": {
+  "a": "Is my system still real?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "key in the chip",
+     "pos": [
+      -0.6,
+      3.6,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "boot loader",
+     "pos": [
+      -0.6,
+      1.6,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 9,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -0.6,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 18,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Android",
+     "pos": [
+      -0.6,
+      -2.4,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 27,
+     "hot": []
+    },
+    {
+     "k": "text",
+     "t": "ok",
+     "pos": [
+      3.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "ok",
+     "pos": [
+      3.6,
+      -0.3999999999999999,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3",
+     "d": 9,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ok",
+     "pos": [
+      3.6,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3",
+     "d": 18,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no!",
+     "pos": [
+      3.6,
+      -0.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "changed: stop",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Check first,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then start",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "How does your phone know, that nobody has changed its system? In the chip is |a key that nobody can change. Then |every step checks the next one, |before it lets it run.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Somebody has changed the kernel? Then the check fails. The phone |warns you, or doesn't start at all.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "It's called verified boot. Trust begins in the chip, and is checked step by step.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

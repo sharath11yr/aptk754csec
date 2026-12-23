@@ -1,0 +1,173 @@
+{
+ "id": "lx05_r3",
+ "title": "The rear camera has 2 seconds",
+ "yt": {
+  "title": "Why your car's camera must be faster than its music #shorts",
+  "description": "In the US the picture of the rear camera must appear within two seconds after reverse is selected. So the start order matters.\n\nFull lesson: Linux for Cyber Security, lesson 5, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux boot"
+  ]
+ },
+ "chapters": {
+  "a": "Who must be first?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "car",
+     "pos": [
+      -0.7,
+      1.6,
+      0
+     ],
+     "rot": [
+      0,
+      0.35,
+      0
+     ],
+     "s": 1.1,
+     "at": "0",
+     "on": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "2 seconds",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "red",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "1  camera",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  music",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "3  maps",
+     "pos": [
+      0,
+      -3.9,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1.1",
+     "d": 10
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Safety first,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "music later",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You start your car, and go straight into reverse. |The camera must show if a child is behind you. In the United States, the rule says, the picture must be there |within two seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "But the car's computer has to start first. So the engineers change the order. The camera starts very early. |Music and maps have to wait.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "What's important for safety, starts first.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

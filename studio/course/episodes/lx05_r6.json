@@ -1,0 +1,180 @@
+{
+ "id": "lx05_r6",
+ "title": "Your password doesn't protect the disk",
+ "yt": {
+  "title": "Your laptop password doesn't protect your files #shorts",
+  "description": "Somebody can start another system from a USB stick and read an unencrypted disk. Disk encryption stops this.\n\nFull lesson: Linux for Cyber Security, lesson 5, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux boot"
+  ]
+ },
+ "chapters": {
+  "a": "Is the password enough?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "USB Linux",
+     "pos": [
+      -2.6,
+      1.6,
+      1.2
+     ],
+     "at": "0.1",
+     "color": "red",
+     "s": 0.95,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        -0.2,
+        1.2
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "s": 1.7,
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "reads everything",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "lock",
+     "pos": [
+      2.9,
+      0.2,
+      0.6
+     ],
+     "s": 1.3,
+     "at": "1.0",
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "encrypted: only noise",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Encrypt the disk,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not only the door",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your laptop has a password. But is your disk safe, if somebody steals it? He doesn't need your login. He starts |his own Linux from a stick, and |reads your disk directly.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "The answer is disk encryption. Then the disk is only noise, without your key. |Switch it on when you install the system.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The login protects the door. Encryption protects the room.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

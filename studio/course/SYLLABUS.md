@@ -14,7 +14,7 @@
 
 # Playlist 1: Linux for Cyber Security (one topic, one video; 5 or more reels each)
 **How Linux works**
-1. What is Linux? (made: lx01) 2. What really happens when you type a command (made: lx02) 3. Terminal, shell and prompt: what each part means (made: lx03) 4. Install Linux safely in a virtual machine 5. How Linux starts: from power button to login
+1. What is Linux? (made: lx01) 2. What really happens when you type a command (made: lx02) 3. Terminal, shell and prompt: what each part means (made: lx03) 4. Install Linux safely in a virtual machine (made: lx04) 5. How Linux starts: from power button to login (made: lx05)
 **Files and folders**
 6. The Linux folder tree: why everything starts from / 7. pwd and cd: how the shell knows where you are 8. ls: how Linux lists a folder 9. mkdir, touch, rmdir 10. cp and mv: what really moves on the disk 11. rm: where does a deleted file go? 12. cat, less, head, tail 13. nano and vim 14. Inodes, hard links and soft links 15. find and locate 16. man and --help
 **Text, the power of the shell**

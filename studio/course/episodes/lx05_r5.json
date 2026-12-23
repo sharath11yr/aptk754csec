@@ -1,0 +1,245 @@
+{
+ "id": "lx05_r5",
+ "title": "8.5 million computers in a circle",
+ "yt": {
+  "title": "8.5 million computers crashed at the start. Why? #shorts",
+  "description": "19 July 2024: a bad file of a security program was loaded early in the start. Crash, restart, crash.\n\nFull lesson: Linux for Cyber Security, lesson 5, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux boot"
+  ]
+ },
+ "chapters": {
+  "a": "19 July 2024",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "start",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "load bad file",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 9,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "crash",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 18,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.6,
+       0.2
+      ],
+      [
+       0.3,
+       2.2,
+       0.4
+      ],
+      [
+       0,
+       1.8,
+       0.2
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.2,
+       0.2
+      ],
+      [
+       0.3,
+       -0.2,
+       0.4
+      ],
+      [
+       0,
+       -0.6,
+       0.2
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.09,
+     "d": 9
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.1,
+       -1.4,
+       0.2
+      ],
+      [
+       -4.3,
+       1.0,
+       0.6
+      ],
+      [
+       -3.1,
+       3.4,
+       0.2
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.09,
+     "len": 30
+    },
+    {
+     "k": "text",
+     "t": "safe mode: start with less",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "remove the bad file",
+     "pos": [
+      0,
+      -4.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Can't start?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Start with less",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "In one day, about eight and a half million Windows computers crashed. Why? A security program |got a bad file, and loads it at every start. So, start, load, crash. |Start, load, crash. A circle.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "How do you get out? Start with less. In safe mode, only the most important parts run. So people could |remove the bad file, and start again. On Linux, the same place is the GRUB menu.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "If a computer can't start, don't try harder. Start with less.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

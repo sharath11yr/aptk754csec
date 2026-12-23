@@ -1,0 +1,211 @@
+{
+ "id": "lx05_r2",
+ "title": "The key inside the locked car",
+ "yt": {
+  "title": "Linux has a problem at every start: the key is inside the car #shorts",
+  "description": "The kernel needs a driver to read the disk, but the driver is on the disk. The initramfs is the answer.\n\nFull lesson: Linux for Cyber Security, lesson 5, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux boot"
+  ]
+ },
+ "chapters": {
+  "a": "How does Linux read its disk?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "s": 1.7,
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "needs a driver",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the driver is in here!",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2",
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      7.0,
+      2.2,
+      1.2
+     ],
+     "color": "blue",
+     "glass": true,
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "suitcase in the memory",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "1.1"
+    },
+    {
+     "k": "tag",
+     "t": "disk driver",
+     "pos": [
+      0,
+      0.4,
+      1.2
+     ],
+     "at": "1.0",
+     "color": "amber",
+     "s": 1.0,
+     "to": [
+      {
+       "at": "1.2",
+       "pos": [
+        0,
+        -1.4,
+        1.2
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "open",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First the suitcase,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then the system",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Every time Linux starts, it has a funny problem. To read the disk, the kernel needs |a driver. And where is the driver? |On the disk. Like a key that's locked inside the car.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "The answer is a small suitcase. It's called |the init ram F S. The boot loader puts it into the memory, before Linux starts. The kernel opens it, |takes the driver, and the disk is open.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First the small suitcase, then the big system.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

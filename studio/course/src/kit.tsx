@@ -47,11 +47,11 @@ const Obj: React.FC<{ T: Clock; o: S }> = ({ T, o }) => { const p = at(T), en = 
   if (k === "oldpc") return <OldPC pos={pos} rot={o.rot} s={sc} lines={tl(T, o.lines)} f={f} fs={o.fs} />;
   if (k === "phone") return <Phone pos={pos} rot={o.rot} s={sc} app={o.app} on={o.open ? p(o.open, 10) : 0} />;
   if (k === "keys") { let pr = -1; (o.press || []).forEach((r: string, i: number) => { const u = p(r, 5) * (1 - p(r, 6, o.keep || 12)); if (u > 0) pr = i + (1 - u) * 0.4; }); return <Keys pos={pos} rot={o.rot || [0.75, 0, 0]} s={sc} names={o.names} press={pr} />; }
-  if (k === "scanner") { const M = MODELS[k]; return <M pos={pos} rot={o.rot} s={sc} on={o.on ? p(o.on, 6) * (o.off ? 1 - p(o.off, 8) : 1) : 0} />; }
+  if (k === "scanner" || k === "car") { const M = MODELS[k]; return <M pos={pos} rot={o.rot} s={sc} on={o.on ? p(o.on, 6) * (o.off ? 1 - p(o.off, 8) : 1) : 0} />; }
   const M = MODELS[k]; if (M) return <M pos={pos} rot={o.rot} s={sc} f={f} {...(o.n ? { n: o.n } : {})} />;
   return <group position={pos} rotation={o.rot} scale={sc}>
     {k === "block" && <Block o={o} hot={hot} />}{k === "tag" && <><Box size={[Math.max(0.7, o.t.length * 0.29 + 0.5), 0.72, 0.3]} color={col(o.color || "amber")} glow={0.35} r={0.12} rough={0.4} /><Lbl t={o.t} pos={[0, 0.02, 0.18]} h={0.6} color="#10151c" mono={o.mono} /></>}
-    {k === "cpu" && <Cpu hot={hot} />}{k === "ram" && <Ram />}{k === "disk" && <Disk f={f} hot={hot} />}{k === "mon" && <Mon on={o.on ? p(o.on) : 1} />}{k === "tile" && <Tile t={o.t} pos={[0, 0, 0]} w={o.w || 1.1} color={col(o.color)} />}
+    {k === "cpu" && <Cpu hot={hot} />}{k === "ram" && <Ram />}{k === "disk" && <Disk f={f} hot={hot} />}{k === "mon" && <Mon on={(o.on ? p(o.on) : 1) * (o.off ? 1 - p(o.off) : 1)} />}{k === "tile" && <Tile t={o.t} pos={[0, 0, 0]} w={o.w || 1.1} color={col(o.color)} />}
     {k === "share" && <Share o={o} f={f - when(T, o.at)} />}{k === "rooms" && <Rooms o={o} f={f} bad={o.bad ? Math.max(0, Math.min(1, (f - when(T, o.bad)) / 50)) : 0} />}{k === "distro" && <Distro o={o} f={f} />}{k === "lock" && <Lock c={col(o.color || "amber")} open={o.open ? p(o.open) : 0} />}{k === "person" && <Person c={col(o.color || "blue")} />}
     {o.label && <Lbl t={o.label} pos={o.lp || [0, -1.5, 0.3]} h={o.lh || 0.6} color="#dfe6ee" weight={600} />}</group>; };
 const Stage: React.FC<P> = ({ T, s }) => <>{(s.items as any[]).map((o, i) => <Obj key={i} T={T} o={o} />)}</>;
