@@ -46,7 +46,7 @@ jobs:
   render:
     needs: voice
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       max-parallel: 12
@@ -65,13 +65,15 @@ jobs:
           # and four renders fetching it at the same moment crashed ("spawn ETXTBSY")
           try 120 curl -fsSL -o /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
           unzip -qo /tmp/c.zip -d /tmp/chrome; B=/tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell; "$B" --version
-          npx remotion bundle src/index.ts --out-dir=build --log=error
+          try 300 npx remotion bundle src/index.ts --out-dir=build --log=error
           # one browser uses only one processor core, so four browsers render four slices side by side (3 times faster)
           A=${{ matrix.p.a }}; N=$(( ${{ matrix.p.b }} - A + 1 )); mkdir -p out; pids=()
-          for j in 0 1 2 3; do
-            npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=angle-egl --timeout=180000 --log=error --browser-executable="$B" > "out$j.log" 2>&1 & pids+=($!)
-          done
-          # stop at once if any slice fails, so a broken part never wastes hours
+          # a slice normally needs 5 to 20 minutes; one that hangs is stopped and only this slice is drawn again
+          slice() { local j=$1 t; for t in 1 2 3; do
+            timeout -k 20 1500 npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=angle-egl --timeout=180000 --log=error --browser-executable="$B" > "out$j.log" 2>&1 && return 0
+            echo "::warning::slice $j, try $t failed or took more than 25 minutes"; done; return 1; }
+          for j in 0 1 2 3; do slice $j & pids+=($!); done
+          # stop if any slice fails three times, so a broken part never wastes hours
           for _ in 0 1 2 3; do wait -n || { tail -c 1500 out?.log; kill "${pids[@]}" 2>/dev/null; exit 1; }; done
           if [ "${{ matrix.p.i }}" = 0 ]; then BROWSER="$B" GL=angle-egl timeout 600 node course_thumb.mjs "v/${{ matrix.p.ep }}/props.json" out/thumb.jpg || echo "::warning::no thumbnail"; fi
           ls -la out
