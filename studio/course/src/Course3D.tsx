@@ -17,7 +17,7 @@ const openAtOnce = (ep: any, id: string, beats: any[]) => {
 export const courseTotal = (ep: any) => ep.beats.reduce((s: number, b: any) => s + (b.frames || 90), 0);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
+export const Course3D: React.FC<{ ep: any; bare?: boolean }> = ({ ep, bare }) => {
   const f = useCurrentFrame(); const { width, height } = useVideoConfig(); const P = height > width;
   const [ready, setReady] = useState(false); const [h] = useState(() => delayRender("fonts"));
   useEffect(() => { Promise.all([...[500, 600, 700].map((w) => `${w} 96px Inter`), '500 96px "JetBrains Mono"'].map((x) => document.fonts.load(x))).then(() => { setReady(true); continueRender(h); }); }, [h]);
@@ -38,12 +38,22 @@ export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
     </ThreeCanvas>}
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(3,5,8,.5) 100%)" }} />
     <AbsoluteFill style={{ background: BG, opacity: cut }} />
+    {!bare && <>
     {sc.title && <div style={P ? { position: "absolute", left: 90, right: 90, top: 210, textAlign: "center", color: "#eef2f7", fontSize: 58, fontWeight: 700, lineHeight: 1.18 } : { position: "absolute", left: 64, top: 46, display: "flex", alignItems: "center", gap: 16, color: "#dfe9f8", fontSize: 28, fontWeight: 500 }}>
       {!P && <span style={{ width: 8, height: 34, borderRadius: 4, background: Set.acc }} />}{sc.title}</div>}
     <div style={P ? { position: "absolute", left: 0, right: 0, top: 130, textAlign: "center", color: "#a9bbd6", fontSize: 30, fontWeight: 700, letterSpacing: 4 } : { position: "absolute", right: 64, top: 50, color: "#a9bbd6", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>GETYR CYBERSEC</div>
     {beat.cap && <div style={{ position: "absolute", left: 0, right: 0, bottom: P ? 340 : 58, display: "flex", justifyContent: "center", opacity: cp * (1 - cut), transform: `translateY(${(1 - cp) * 16}px)` }}>
       <div style={{ background: "rgba(16,21,29,.92)", color: "#eef2f7", borderRadius: 8, padding: P ? "20px 34px" : "16px 34px", fontSize: P ? 44 : 36, lineHeight: 1.25, fontWeight: 500, border: "1px solid rgba(255,255,255,.10)", borderLeft: `4px solid ${Set.acc}`, maxWidth: "84%", textAlign: "center" }}>{beat.cap}</div></div>}
     <div style={{ position: "absolute", left: 0, bottom: 0, height: P ? 8 : 4, width: `${(100 * f) / Math.max(1, total)}%`, background: Set.acc }} />
+    </>}
     {ep.beats.map((b: any, i: number) => b.audio && <Sequence key={i} from={starts[i]} durationInFrames={b.frames}><Audio src={staticFile(`audio/${b.audio}`)} /></Sequence>)}
   </AbsoluteFill>;
 };
+
+// thumbnail: one moment of the lesson with two strong lines on top. t = {lines, n}
+export const CourseThumb: React.FC<{ ep: any; t: any }> = ({ ep, t }) => <AbsoluteFill style={{ background: BG }}>
+  <AbsoluteFill style={{ transform: "translateY(150px) scale(1.04)" }}><Course3D ep={ep} bare /></AbsoluteFill>
+  <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,11,16,.97) 0%, rgba(8,11,16,.9) 34%, rgba(8,11,16,0) 56%)" }} />
+  <div style={{ position: "absolute", left: 80, right: 80, top: 56, fontFamily: SANS, fontWeight: 700, fontSize: t.size || 178, lineHeight: 1.04, letterSpacing: -4, textAlign: "center" }}><div style={{ color: "#f4f7fb" }}>{t.lines[0]}</div><div style={{ color: "#f2b24a" }}>{t.lines[1]}</div></div>
+  <div style={{ position: "absolute", left: 44, top: 44, fontFamily: SANS, fontWeight: 700, fontSize: 46, color: "#0b0f15", background: "#4fd6a8", borderRadius: 12, padding: "8px 28px" }}>LINUX {t.n}</div>
+</AbsoluteFill>;

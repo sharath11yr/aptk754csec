@@ -4,7 +4,16 @@
  "yt": {
   "title": "What Is Linux? How It Started and How It Works Inside | Linux for Cyber Security 01",
   "playlist": "Linux for Cyber Security",
-  "description": "What is Linux, why was it made, and what does it do inside a computer? Everything is shown step by step in 3D.\n\nIn this lesson:\n- What an operating system does, and what goes wrong without one\n- From Unix (1969) to GNU (1983) to Linux (1991)\n- Kernel, shell and apps: who does what\n- The four jobs of the kernel\n- Ubuntu, Red Hat, Kali and Android: what is a distribution?\n- Real applications: how a web server works, how Android protects your bank app, how an attack on a server is stopped\n- Questions students feel shy to ask\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "description": "What is Linux, why was it made, and what does it do inside a computer? Everything is shown step by step in 3D.\n\nIn this lesson:\n- What an operating system does, and what goes wrong without one\n- From Unix (1969) to GNU (1983) to Linux (1991)\n- Kernel, shell and apps: who does what\n- The four jobs of the kernel\n- Ubuntu, Red Hat, Kali and Android: what is a distribution?\n- Real applications: how a web server works, how Android protects your bank app, how an attack on a server is stopped\n- Five common doubts, and three practice questions\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "scene": "hook",
+   "beat": 0,
+   "at": 0.97,
+   "lines": [
+    "ONE SYSTEM",
+    "RUNS THEM ALL"
+   ]
+  },
   "tags": [
    "linux",
    "what is linux",
@@ -37,7 +46,12 @@
   "ex1": "Real application 1: how a web server works",
   "ex2": "Real application 2: how Android protects your bank app",
   "ex3": "Real application 3: stopping an attack on a server",
-  "faq": "Questions you feel shy to ask",
+  "d1": "Common doubt: Is Linux a kernel, or an operating system?",
+  "d2": "Common doubt: Is Kali Linux illegal?",
+  "d3": "Common doubt: Must I delete Windows to learn Linux?",
+  "d4": "Common doubt: If Linux is free, who pays the programmers?",
+  "d5": "Common doubt: Is Linux safe from every virus?",
+  "practice": "Try it yourself: three questions",
   "recap": "Recap",
   "end": ""
  },
@@ -231,6 +245,32 @@
    "type": "stage",
    "acc": "amber",
    "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.0,
+     "at": "0",
+     "until": "0.1",
+     "title": "your computer",
+     "fs": 70,
+     "lines": [
+      {
+       "t": "operating system:",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "running",
+       "at": "0",
+       "d": 20,
+       "color": "green"
+      }
+     ]
+    },
     {
      "k": "cpu",
      "pos": [
@@ -1199,6 +1239,37 @@
     ]
    ],
    "items": [
+    {
+     "k": "block",
+     "t": "KERNEL",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      5.2,
+      1.8,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0",
+     "until": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who made it?",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0",
+     "d": 20,
+     "until": "0.1"
+    },
     {
      "k": "wire",
      "pts": [
@@ -3356,6 +3427,35 @@
    "acc": "blue",
    "items": [
     {
+     "k": "phone",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "you open a website",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "until": "0.2"
+    },
+    {
      "k": "laptop",
      "pos": [
       -4.3,
@@ -3548,7 +3648,7 @@
      "k": "tag",
      "t": "request",
      "pos": [
-      2.4,
+      0.45,
       3.7,
       1.0
      ],
@@ -3559,7 +3659,7 @@
       {
        "at": "1.2",
        "pos": [
-        2.4,
+        0.45,
         2.08,
         1.0
        ]
@@ -3567,7 +3667,7 @@
       {
        "at": "1.3",
        "pos": [
-        2.4,
+        0.45,
         0.46,
         1.0
        ]
@@ -3579,7 +3679,7 @@
      "k": "tag",
      "t": "page",
      "pos": [
-      2.4,
+      0.45,
       -1.16,
       1.0
      ],
@@ -3591,7 +3691,7 @@
       {
        "at": "1.5",
        "pos": [
-        2.4,
+        0.45,
         0.46,
         1.0
        ]
@@ -3599,7 +3699,7 @@
       {
        "at": "1.6",
        "pos": [
-        2.4,
+        0.45,
         3.7,
         1.0
        ],
@@ -4103,54 +4203,789 @@
     }
    ]
   },
-  "faq": {
-   "type": "ask",
+  "d1": {
+   "type": "stage",
    "acc": "amber",
    "items": [
     {
-     "q": "Is Linux a kernel, or an operating system?",
-     "a": "Kernel",
+     "k": "block",
+     "t": "Linux kernel",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      4.6,
+      1.8,
+      1.0
+     ],
      "color": "amber",
-     "lines": [
-      "With tools around it, it becomes a full operating system",
-      "People use one word for both"
+     "at": "0",
+     "hot": [
+      "0.1"
      ]
     },
     {
-     "q": "Is Kali Linux illegal?",
-     "a": "No",
-     "color": "green",
-     "lines": [
-      "Kali is only a box of tools",
-      "Testing a system without permission is illegal"
-     ]
+     "k": "text",
+     "t": "exactly speaking: Linux",
+     "pos": [
+      0,
+      -0.75,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1"
     },
     {
-     "q": "Must I delete Windows to learn Linux?",
-     "a": "No",
-     "color": "green",
-     "lines": [
-      "Run Linux inside Windows, in a virtual machine",
-      "We will set it up together in this playlist"
-     ]
-    },
-    {
-     "q": "If it is free, who pays the programmers?",
-     "a": "Companies",
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
      "color": "blue",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "tools",
+     "pos": [
+      5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "desktop",
+     "pos": [
+      -5.4,
+      -0.8,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "installer",
+     "pos": [
+      5.4,
+      -0.8,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "all together: the full system",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "distro",
+     "t": "Kali",
+     "color": "blue",
+     "items": [
+      "security tools",
+      "for testers"
+     ],
+     "pos": [
+      -5.6,
+      0.6,
+      0
+     ],
+     "at": "0",
+     "s": 1.05
+    },
+    {
+     "k": "text",
+     "t": "No",
+     "pos": [
+      -0.6,
+      3.5,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "0.1",
+     "flat": false
+    },
+    {
+     "k": "person",
+     "pos": [
+      0.4,
+      0.6,
+      0
+     ],
+     "color": "green",
+     "at": "0.2",
+     "s": 1.05
+    },
+    {
+     "k": "lock",
+     "pos": [
+      2.9,
+      1.0,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.1,
+     "open": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "your own lock",
+     "pos": [
+      1.7,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "person",
+     "pos": [
+      5.2,
+      0.6,
+      0
+     ],
+     "color": "red",
+     "at": "0.3",
+     "s": 1.05
+    },
+    {
+     "k": "lock",
+     "pos": [
+      7.6,
+      1.0,
+      0
+     ],
+     "at": "0.3",
+     "s": 1.1
+    },
+    {
+     "k": "text",
+     "t": "without permission",
+     "pos": [
+      6.4,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.12,
+     "at": "0",
+     "title": "Windows",
+     "fs": 54,
      "lines": [
-      "Google, Intel, Red Hat and many others need Linux",
-      "So they pay engineers to improve it"
+      {
+       "t": "your files, your games",
+       "at": "0",
+       "color": "soft"
+      }
      ]
     },
     {
-     "q": "Is Linux safe from all viruses?",
-     "a": "No",
-     "color": "red",
-     "lines": [
-      "Linux servers are attacked every day",
-      "Updates and strong passwords still matter"
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      0,
+      0.9,
+      0.9
+     ],
+     "size": [
+      5.2,
+      2.3,
+      0.35
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "a computer inside a window",
+     "hot": [
+      "0.2"
      ]
+    },
+    {
+     "k": "text",
+     "t": "No",
+     "pos": [
+      6.2,
+      2.6,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "0.1",
+     "flat": false
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Linux kernel",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -5.2,
+      1.9,
+      -1.0
+     ],
+     "s": 0.5,
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.9,
+      -1.0
+     ],
+     "s": 0.5,
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "rack",
+     "pos": [
+      5.2,
+      1.9,
+      -1.0
+     ],
+     "s": 0.5,
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "web companies",
+     "pos": [
+      -5.2,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "phone makers",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "chip makers",
+     "pos": [
+      5.2,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.2,
+       0.5,
+       0
+      ],
+      [
+       -3.6399999999999997,
+       0.0,
+       0.2
+      ],
+      [
+       -1.8199999999999998,
+       -0.45,
+       0.3
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.5,
+       0
+      ],
+      [
+       0.0,
+       0.0,
+       0.2
+      ],
+      [
+       0.0,
+       -0.45,
+       0.3
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.2,
+       0.5,
+       0
+      ],
+      [
+       3.6399999999999997,
+       0.0,
+       0.2
+      ],
+      [
+       1.8199999999999998,
+       -0.45,
+       0.3
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    }
+   ]
+  },
+  "d5": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      5.6,
+      0.3,
+      0
+     ],
+     "rot": [
+      0,
+      -0.2,
+      0
+     ],
+     "s": 0.95,
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "a Linux server",
+     "pos": [
+      5.6,
+      -2.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No",
+     "pos": [
+      -7.2,
+      3.4,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.1",
+     "flat": false
+    },
+    {
+     "k": "tag",
+     "t": "old bug",
+     "pos": [
+      -6.4,
+      1.6,
+      0.6
+     ],
+     "at": "0.2",
+     "d": 0,
+     "color": "red",
+     "s": 0.85,
+     "to": [
+      {
+       "at": "0.2",
+       "d": 10,
+       "pos": [
+        2.6,
+        1.6,
+        0.9
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "password?",
+     "pos": [
+      -6.4,
+      0.20000000000000018,
+      0.6
+     ],
+     "at": "0.2",
+     "d": 16,
+     "color": "red",
+     "s": 0.85,
+     "to": [
+      {
+       "at": "0.2",
+       "d": 26,
+       "pos": [
+        2.6,
+        0.20000000000000018,
+        0.9
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "bad file",
+     "pos": [
+      -6.4,
+      -1.1999999999999997,
+      0.6
+     ],
+     "at": "0.2",
+     "d": 32,
+     "color": "red",
+     "s": 0.85,
+     "to": [
+      {
+       "at": "0.2",
+       "d": 42,
+       "pos": [
+        2.6,
+        -1.1999999999999997,
+        0.9
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "updates + strong passwords",
+     "pos": [
+      -0.6,
+      3.45,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "App",
+     "pos": [
+      -5.6,
+      0.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 8,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "Kernel",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "file on the disk",
+     "pos": [
+      5.6,
+      0.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 16,
+     "until": "1.0"
+    },
+    {
+     "k": "distro",
+     "t": "Ubuntu",
+     "color": "red",
+     "items": [
+      "daily use"
+     ],
+     "pos": [
+      -4.2,
+      0.4,
+      0
+     ],
+     "at": "1",
+     "s": 1.0,
+     "until": "2.0"
+    },
+    {
+     "k": "distro",
+     "t": "Kali",
+     "color": "blue",
+     "items": [
+      "security tools"
+     ],
+     "pos": [
+      4.2,
+      0.4,
+      0
+     ],
+     "at": "1",
+     "s": 1.0,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "same kernel",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "Game",
+     "pos": [
+      -5.0,
+      0.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.6,
+      0.7
+     ],
+     "color": "red",
+     "at": "2",
+     "sub": "user 10162"
+    },
+    {
+     "k": "block",
+     "t": "bank file",
+     "pos": [
+      5.0,
+      0.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.6,
+      0.7
+     ],
+     "color": "green",
+     "at": "2",
+     "sub": "owner: 10145"
+    },
+    {
+     "k": "tag",
+     "t": "open",
+     "pos": [
+      -2.2,
+      0.9,
+      1.0
+     ],
+     "at": "2",
+     "d": 20,
+     "color": "red",
+     "to": [
+      {
+       "at": "2",
+       "d": 34,
+       "pos": [
+        1.8,
+        0.9,
+        1.0
+       ],
+       "len": 30
+      },
+      {
+       "at": "2.1",
+       "pos": [
+        -2.2,
+        0.9,
+        1.0
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "permission denied",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.1"
     }
    ]
   },
@@ -4459,28 +5294,43 @@
    "cap": "One command, and the kernel blocks the attacker"
   },
   {
-   "scene": "faq",
-   "say": "Now the questions that students feel shy to ask. First. |Is Linux a kernel, or an operating system? Exactly speaking, |a kernel. But when people say, I use Linux, they mean the full system with all the tools.",
+   "scene": "d1",
+   "say": "Now, a few doubts that every beginner has. Is Linux a kernel, or an operating system? Exactly speaking, |only this piece in the middle, the kernel, is Linux. But alone, you can't use it. Put |the shell, the tools and a desktop around it, and you have a full system. People call |all of it Linux. So both answers are fine.",
    "cap": ""
   },
   {
-   "scene": "faq",
-   "say": "Second. |Is Kali Linux illegal? |No. It's only a box of tools. What is illegal is to test somebody's system without their permission.",
+   "scene": "d2",
+   "say": "Is Kali Linux illegal? |No. It's only a box of tools, like the tools of a locksmith. Opening |your own lock is fine. Opening |somebody else's lock without permission is a crime. The tool is the same. The permission makes the difference.",
    "cap": ""
   },
   {
-   "scene": "faq",
-   "say": "Third. |Do I need to delete Windows? |No. You can run Linux in a window, inside Windows. It's called a virtual machine. We'll set it up together.",
+   "scene": "d3",
+   "say": "Must I delete Windows to learn Linux? |No. You can run |Linux inside a window, on top of Windows. It's called a virtual machine. A computer inside your computer. If you break it, you close it, and your real files are safe. We'll set it up together.",
    "cap": ""
   },
   {
-   "scene": "faq",
-   "say": "Fourth. |If Linux is free, who pays the people who write it? Mostly, |companies. Their own servers and phones run on it. So they pay engineers to make it better.",
+   "scene": "d4",
+   "say": "If Linux is free, who pays the programmers? Mostly, |companies. Their servers, their phones and their chips depend on it. So they pay |engineers to improve it, and |everybody gets the better kernel. Also you.",
    "cap": ""
   },
   {
-   "scene": "faq",
-   "say": "Fifth. |Is Linux safe from every virus? |No. No system is. Linux servers are attacked every day. That's why the world needs you.",
+   "scene": "d5",
+   "say": "Is Linux safe from every virus? |No. No system is. Linux servers |are attacked every day. What protects them is |quick updates, strong passwords, and people who watch. That's why the world needs you.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Now it's your turn. Say the answer before I do. Question one. An app wants to read a file from the disk. Who must it ask? Think for a moment. It asks |the kernel. No app touches the disk by itself.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Ubuntu and Kali look different. What is the same inside both? It's |the kernel. Only the package around it changes.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A game tries to open the file of your bank app. What does the kernel say? |Permission denied. The game is a different Linux user, and the file isn't its own.",
    "cap": ""
   },
   {
@@ -4498,5 +5348,11 @@
    "say": "In the next video, we type one single command, and follow it inside the machine, step by step. From the key under your finger, to the disk, and back to the screen. See you there.",
    "cap": ""
   }
+ ],
+ "early": [
+  "history.1",
+  "history.2",
+  "history.3",
+  "mail.2"
  ]
 }

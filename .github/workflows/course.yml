@@ -10,6 +10,8 @@ on:
     inputs:
       eps: {description: "episode ids, comma separated", default: "lx01_what_is_linux"}
       upload: {description: "yes = upload PRIVATE to YouTube", default: "yes"}
+      force: {description: "yes = a corrected version of a video that is already uploaded (the old copy stays)", default: "no"}
+run-name: "course ${{ inputs.eps }}"
 permissions: {contents: write}
 defaults: {run: {working-directory: studio/course}}
 jobs:
@@ -23,10 +25,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: |
-          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq espeak-ng ffmpeg > /dev/null' && break; [ $t = 4 ] && exit 1; sleep 5; done
-          pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
-          python -m spacy download en_core_web_sm -q || true
+          source ci.sh; apt espeak-ng ffmpeg
+          try 300 pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
+          try 300 pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
+          try 120 python -m spacy download en_core_web_sm -q || true
           IFS=',' read -ra L <<< "$EPS"; python episodes/check_voice.py "${L[@]}" || true
           for e in "${L[@]}"; do mkdir -p "v/$e"; python -u voice_course.py "episodes/$e.json" "v/$e" "v/$e/props.json"; done
       - id: plan
@@ -57,12 +59,12 @@ jobs:
         with: {name: voice, path: studio/course/v}
       - run: |
           # Mesa draws the 3D: many times faster on these machines than the browser's own drawing library, with matching pictures
-          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq libegl1 libgl1-mesa-dri libgles2 > /dev/null' && break; [ $t = 4 ] && exit 1; sleep 5; done; export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
-          npm ci
+          source ci.sh; apt libegl1 libgl1-mesa-dri libgles2; export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
+          try 240 npm ci --no-audit --no-fund
           # one new browser, fetched once before the four renders start: the old one that Remotion fetches is 2.7 times slower,
           # and four renders fetching it at the same moment crashed ("spawn ETXTBSY")
-          curl -fsSL --retry 5 -o /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
-          unzip -q /tmp/c.zip -d /tmp/chrome; B=/tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell; "$B" --version
+          try 120 curl -fsSL -o /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
+          unzip -qo /tmp/c.zip -d /tmp/chrome; B=/tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell; "$B" --version
           npx remotion bundle src/index.ts --out-dir=build --log=error
           # one browser uses only one processor core, so four browsers render four slices side by side (3 times faster)
           A=${{ matrix.p.a }}; N=$(( ${{ matrix.p.b }} - A + 1 )); mkdir -p out; pids=()
@@ -70,7 +72,9 @@ jobs:
             npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=angle-egl --timeout=180000 --log=error --browser-executable="$B" > "out$j.log" 2>&1 & pids+=($!)
           done
           # stop at once if any slice fails, so a broken part never wastes hours
-          for _ in 0 1 2 3; do wait -n || { tail -c 1500 out?.log; kill "${pids[@]}" 2>/dev/null; exit 1; }; done; ls -la out
+          for _ in 0 1 2 3; do wait -n || { tail -c 1500 out?.log; kill "${pids[@]}" 2>/dev/null; exit 1; }; done
+          if [ "${{ matrix.p.i }}" = 0 ]; then BROWSER="$B" GL=angle-egl timeout 600 node course_thumb.mjs "v/${{ matrix.p.ep }}/props.json" out/thumb.jpg || echo "::warning::no thumbnail"; fi
+          ls -la out
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.p.ep }}-${{ matrix.p.i }}", path: studio/course/out, retention-days: 5}
   finish:
@@ -93,19 +97,20 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "part-${{ matrix.ep }}-*", path: studio/course/parts}
       - run: |
-          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg > /dev/null' && break; [ $t = 4 ] && exit 1; sleep 5; done
-          python3 join.py "$EP"
+          source ci.sh; apt ffmpeg; try 120 pip install -q numpy
+          python3 join.py "$EP"; python3 course_empty.py "$EP.mp4"
       - uses: actions/upload-artifact@v4
-        with: {name: "video-${{ matrix.ep }}", path: "studio/course/${{ matrix.ep }}.mp4", retention-days: 14}
+        with: {name: "video-${{ matrix.ep }}", path: "studio/course/${{ matrix.ep }}.mp4", retention-days: 90}
       - if: inputs.upload == 'yes'
         working-directory: .
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          FORCE: "${{ inputs.force == 'yes' && '1' || '' }}"
         run: |
-          pip install -q google-api-python-client google-auth
-          python -m pipeline.course_upload "$EP" "studio/course/$EP.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          source studio/course/ci.sh; try 120 pip install -q google-api-python-client google-auth
+          python -m pipeline.course_upload "$EP" "studio/course/$EP.mp4" "studio/course/parts/part-$EP-0/thumb.jpg" "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/course_uploads.json && git commit -qm "Course: $EP uploaded private [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done; exit 1

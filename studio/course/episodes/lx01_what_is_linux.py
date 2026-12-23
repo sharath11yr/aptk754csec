@@ -12,11 +12,12 @@ In this lesson:
 - The four jobs of the kernel
 - Ubuntu, Red Hat, Kali and Android: what is a distribution?
 - Real applications: how a web server works, how Android protects your bank app, how an attack on a server is stopped
-- Questions students feel shy to ask
+- Five common doubts, and three practice questions
 
 Watch the playlist in order. Every video builds on the last one.
 
 #linux #cybersecurity #linuxforbeginners""",
+  thumb=dict(scene="hook", beat=0, at=0.97, lines=["ONE SYSTEM", "RUNS THEM ALL"]),
   tags=["linux", "what is linux", "linux for beginners", "linux kernel", "linux history", "linux shell", "operating system", "cyber security course", "kali linux", "linus torvalds"]))
 T = lambda t, x, y, at, h=0.6, color="white", **k: dict(k="text", t=t, pos=[x, y, k.pop("z", 0.3)], h=h, color=color, at=at, **k)
 B = lambda t, x, y, at, size=(3, 1.2, 0.5), color="steel", **k: dict(k="block", t=t, pos=[x, y, k.pop("z", 0)], size=list(size), color=color, at=at, **k)
@@ -39,6 +40,7 @@ L.scene("title", "", dict(type="title", text="What is Linux?", n=1),
 hw = [("cpu", -6.0), ("ram", -2.0), ("disk", 2.0), ("mon", 6.0)]; apps = [("Music", -5), ("Browser", 0), ("Game", 5)]
 messy = [W([[ax, 2.2, 0], [(ax + hx) / 2 + 0.3, 0.7, 0.5 * (i - 1)], [hx, -1.1, 0]], "1.2", ["green", "blue", "violet"][i], until="3.1", d=0) for i, (_, ax) in enumerate(apps) for _, hx in hw]
 L.scene("problem", "Why do we need an operating system?", dict(type="stage", acc="amber", items=[
+    dict(k="laptop", pos=[0, -1.7, 0], s=1.0, at="0", until="0.1", title="your computer", fs=70, lines=[dict(t="operating system:", at="0", color="soft"), dict(t="running", at="0", d=20, color="green")]),
     dict(k="cpu", pos=[-6.0, -1.9, 0], s=0.95, at="0.2", label="processor", lp=[0, -0.75, 1.4], lh=0.55), dict(k="ram", pos=[-2.0, -1.9, 0], s=0.95, at="0.3", label="memory", lp=[0, -0.75, 1.4], lh=0.55),
     dict(k="disk", pos=[2.0, -1.9, 0], s=1.0, at="0.4", label="disk", lp=[0, -0.72, 1.4], lh=0.55, hot=["2.1", "3.3"]), dict(k="mon", pos=[6.0, -1.95, 0], s=0.95, at="0.5", label="screen", lp=[0, -0.75, 1.4], lh=0.55),
     *[B(n, x, 2.8, "1.1", (3.2, 1.2, 0.5), c, d=i * 8, hot=["3.2"] if i == 0 else []) for i, ((n, x), c) in enumerate(zip(apps, ["green", "blue", "violet"]))], *messy,
@@ -66,7 +68,8 @@ X = [0, 18, 36, 54]
 year = lambda y, x, at: dict(k="text", flat=False, t=y, pos=[x - 5.6, 3.6, -1.2], h=1.25, color="amber", at=at)
 L.scene("history", "Where did Linux come from?", dict(type="stage", acc="amber",
   cam=[["0.0", 1.5, 1.6, 17, 0, 0.6, 0], ["0.2", 0.6, 1.0, 13.6, -0.4, 0.5, 0], ["0.4", 0, 1.2, 15.6, 0, 0.6, 0], ["1.0", 18, 1.2, 15.6, 18, 0.6, 0], ["2.0", 36, 1.2, 15.6, 36, 0.6, 0], ["3.0", 54, 1.2, 15.6, 54, 0.6, 0], ["3.3", 54.4, 1.0, 14.4, 54.0, 0.6, 0]],
-  items=[W([[-9, -3.1, 2.6], [27, -3.1, 2.6], [63, -3.1, 2.6]], "0", "amber", len=30, r=0.045),
+  items=[
+    B("KERNEL", 0, 1.2, "0", (5.2, 1.8, 1.0), "amber", until="0.1"), T("who made it?", 0, -0.6, "0", 0.7, "soft", d=20, until="0.1"),W([[-9, -3.1, 2.6], [27, -3.1, 2.6], [63, -3.1, 2.6]], "0", "amber", len=30, r=0.045),
     year("1969", X[0], "0.1"), dict(k="pdp", pos=[-1.4, -0.7, 0], s=1.0, at="0.2"), dict(k="tty", pos=[3.6, -1.1, 0.8], rot=[0, -0.35, 0], s=0.95, at="0.2", d=8),
     T("PDP-7", -1.4, 2.0, "0.3", 0.6, "soft"), T("Unix", 5.4, 1.9, "0.4", 1.2, "green", flat=False), T("Ken Thompson, Bell Labs", 1.6, 3.65, "0.2", 0.6),
     year("1973", X[1], "1.1"), T("Dennis Ritchie, Bell Labs", 19.8, 3.65, "1.2", 0.6), B("Unix in C", 18, 1.6, "1.2", (4.4, 1.5, 0.6), "green", hot=["1.3"]),
@@ -156,11 +159,12 @@ L.scene("distro", "Ubuntu, Kali, Red Hat: what is a distribution?", dict(type="s
 ST = lambda t, sub, i, at, c, hot, x=4.6: B(t, x, 3.7 - i * 1.62, at, (6.2, 1.25, 0.7), c, sub=sub, hot=hot)
 DOWN = lambda i, at, c="amber", x=6.6: W([[x, 3.05 - i * 1.62, 0.2], [x, 2.9 - i * 1.62, 0.2], [x, 2.7 - i * 1.62, 0.2]], at, c, r=0.08)
 L.scene("ex1", "Real application 1: how a web server works", dict(type="stage", acc="blue", items=[
+    dict(k="phone", pos=[0, 0.7, 0], rot=[0, 0.25, 0], s=1.25, at="0", until="0.2"), T("you open a website", 0, -2.5, "0.1", 0.6, "soft", until="0.2"),
     dict(k="laptop", pos=[-4.3, -1.6, 0], rot=[0, 0.16, 0], s=0.98, at="0.2", title="web server: access.log", fs=60, lines=[dict(t="tail -f access.log", p="$", at="0.3", type=True), dict(t="198.51.100.7", at="2.1", color="soft"), dict(t="GET /index.html  200", at="2.1", d=8, hl="2.2")]),
     ST("Network card", "bytes arrive from you", 0, "1.1", "steel", ["1.1", "1.6"]), ST("Kernel", "port 443: this is for nginx", 1, "1.2", "amber", ["1.2", "1.4", "1.6"]), ST("nginx", "the web server program", 2, "1.3", "green", ["1.3", "1.5"]), ST("Disk", "/var/www/html/index.html", 3, "1.4", "blue", ["1.4"]),
     DOWN(0, "1.2"), DOWN(1, "1.3"), DOWN(2, "1.4"),
-    dict(k="tag", t="request", pos=[2.4, 3.7, 1.0], at="1.1", color="blue", s=0.85, to=[dict(at="1.2", pos=[2.4, 2.08, 1.0]), dict(at="1.3", pos=[2.4, 0.46, 1.0])], until="1.4"),
-    dict(k="tag", t="page", pos=[2.4, -1.16, 1.0], at="1.4", d=22, color="green", s=0.85, to=[dict(at="1.5", pos=[2.4, 0.46, 1.0]), dict(at="1.6", pos=[2.4, 3.7, 1.0], len=36)], until="2.1")]),
+    dict(k="tag", t="request", pos=[0.45, 3.7, 1.0], at="1.1", color="blue", s=0.85, to=[dict(at="1.2", pos=[0.45, 2.08, 1.0]), dict(at="1.3", pos=[0.45, 0.46, 1.0])], until="1.4"),
+    dict(k="tag", t="page", pos=[0.45, -1.16, 1.0], at="1.4", d=22, color="green", s=0.85, to=[dict(at="1.5", pos=[0.45, 0.46, 1.0]), dict(at="1.6", pos=[0.45, 3.7, 1.0], len=36)], until="2.1")]),
   "Now, enough theory. Let us see how real systems use this, step by step. |Application one. You open a website. Somewhere, there is |a Linux server, with a program called nginx running on it. The engineer is |watching its log.",
   "Your request reaches |the network card. The kernel looks at it. Port four four three? |That belongs to nginx. So the kernel wakes up |nginx, and gives it your request. Nginx needs the page. But it cannot touch the disk. So it asks the kernel, |please open this file. The kernel reads it, and |nginx gets the page. Then the kernel |sends it out, back to you.",
   ("And nginx writes |one line in the log. Your address, the page you asked for, and |two hundred, which means, everything went well. Every website you open leaves a line like this.", "Request → kernel → nginx → kernel → disk, and back"))
@@ -184,21 +188,32 @@ L.scene("ex3", "Real application 3: stopping an attack on a server", dict(type="
   "And look. |Failed password. Failed password. Again and again, from the same address. Somebody is |guessing the password, thousands of times.",
   ("So the engineer types |one command. Block this address. And who does the real work? |The kernel. Every packet from that address is now |dropped, before it even reaches the login program. So you see? You cannot do this job, without knowing Linux. That is why we start here.", "One command, and the kernel blocks the attacker"))
 
-L.scene("faq", "Questions you feel shy to ask", dict(type="ask", acc="amber", items=[
-    dict(q="Is Linux a kernel, or an operating system?", a="Kernel", color="amber", lines=["With tools around it, it becomes a full operating system", "People use one word for both"]),
-    dict(q="Is Kali Linux illegal?", a="No", color="green", lines=["Kali is only a box of tools", "Testing a system without permission is illegal"]),
-    dict(q="Must I delete Windows to learn Linux?", a="No", color="green", lines=["Run Linux inside Windows, in a virtual machine", "We will set it up together in this playlist"]),
-    dict(q="If it is free, who pays the programmers?", a="Companies", color="blue", lines=["Google, Intel, Red Hat and many others need Linux", "So they pay engineers to improve it"]),
-    dict(q="Is Linux safe from all viruses?", a="No", color="red", lines=["Linux servers are attacked every day", "Updates and strong passwords still matter"])]),
-  "Now the questions that students feel shy to ask. First. |Is Linux a kernel, or an operating system? Exactly speaking, |a kernel. But when people say, I use Linux, they mean the full system with all the tools.",
-  "Second. |Is Kali Linux illegal? |No. It is only a box of tools. What is illegal is to test somebody's system without their permission.",
-  "Third. |Do I need to delete Windows? |No. You can run Linux in a window, inside Windows. It is called a virtual machine. We will set it up together.",
-  "Fourth. |If Linux is free, who pays the people who write it? Mostly, |companies. Their own servers and phones run on it. So they pay engineers to make it better.",
-  "Fifth. |Is Linux safe from every virus? |No. No system is. Linux servers are attacked every day. That is why the world needs you.")
+L.doubts(
+  ("Is Linux a kernel, or an operating system?", [B("Linux kernel", 0, 0.8, "0", (4.6, 1.8, 1.0), "amber", hot=["0.1"]), T("exactly speaking: Linux", 0, -0.75, "0.1", 0.55, "amber"),
+      *[B(t, x, y, "0.2", (3.6, 1.2, 0.7), "blue", d=i * 8) for i, (t, x, y) in enumerate([("shell", -5.4, 2.6), ("tools", 5.4, 2.6), ("desktop", -5.4, -0.8), ("installer", 5.4, -0.8)])], T("all together: the full system", 0, -2.2, "0.3", 0.62, "green")], "amber",
+    ("Now, a few doubts that every beginner has. Is Linux a kernel, or an operating system? Exactly speaking, |only this piece in the middle, the kernel, is Linux. But alone, you can't use it. Put |the shell, the tools and a desktop around it, and you have a full system. People call |all of it Linux. So both answers are fine.", "")),
+  ("Is Kali Linux illegal?", [dict(k="distro", t="Kali", color="blue", items=["security tools", "for testers"], pos=[-5.6, 0.6, 0], at="0", s=1.05), T("No", -0.6, 3.5, "0.1", 1.1, "green", flat=False),
+      dict(k="person", pos=[0.4, 0.6, 0], color="green", at="0.2", s=1.05), dict(k="lock", pos=[2.9, 1.0, 0], at="0.2", s=1.1, open="0.2"), T("your own lock", 1.7, -1.5, "0.2", 0.5, "green"), dict(k="person", pos=[5.2, 0.6, 0], color="red", at="0.3", s=1.05), dict(k="lock", pos=[7.6, 1.0, 0], at="0.3", s=1.1), T("without permission", 6.4, -1.5, "0.3", 0.5, "red")], "blue",
+    ("Is Kali Linux illegal? |No. It is only a box of tools, like the tools of a locksmith. Opening |your own lock is fine. Opening |somebody else's lock without permission is a crime. The tool is the same. The permission makes the difference.", "")),
+  ("Must I delete Windows to learn Linux?", [dict(k="laptop", pos=[0, -1.7, 0], s=1.12, at="0", title="Windows", fs=54, lines=[dict(t="your files, your games", at="0", color="soft")]), B("Linux", 0, 0.9, "0.2", (5.2, 2.3, 0.35), "green", z=0.9, sub="a computer inside a window", hot=["0.2"]), T("No", 6.2, 2.6, "0.1", 1.1, "green", flat=False)], "green",
+    ("Must I delete Windows to learn Linux? |No. You can run |Linux inside a window, on top of Windows. It is called a virtual machine. A computer inside your computer. If you break it, you close it, and your real files are safe. We will set it up together.", "")),
+  ("If Linux is free, who pays the programmers?", [B("Linux kernel", 0, -1.2, "0", (5.4, 1.5, 1.0), "amber", hot=["0.3"]), *[dict(k="rack", pos=[x, 1.9, -1.0], s=0.5, at="0.1", d=i * 8) for i, x in enumerate([-5.2, 0, 5.2])], *[T(t, x, 3.9, "0.1", 0.55, "soft", d=i * 8) for i, (t, x) in enumerate([("web companies", -5.2), ("phone makers", 0), ("chip makers", 5.2)])],
+      *[W([[x, 0.5, 0], [x * 0.7, 0.0, 0.2], [x * 0.35, -0.45, 0.3]], "0.2", "green", r=0.07) for x in (-5.2, 0, 5.2)]], "blue",
+    ("If Linux is free, who pays the programmers? Mostly, |companies. Their servers, their phones and their chips depend on it. So they pay |engineers to improve it, and |everybody gets the better kernel. Also you.", "")),
+  ("Is Linux safe from every virus?", [dict(k="rack", pos=[5.6, 0.3, 0], rot=[0, -0.2, 0], s=0.95, at="0"), T("a Linux server", 5.6, -2.7, "0", 0.52, "soft"), T("No", -7.2, 3.4, "0.1", 1.1, "red", flat=False), *[dict(k="tag", t=t, pos=[-6.4, 1.6 - i * 1.4, 0.6], at="0.2", d=i * 16, color="red", s=0.85, to=[dict(at="0.2", d=i * 16 + 10, pos=[2.6, 1.6 - i * 1.4, 0.9], len=34)]) for i, t in enumerate(["old bug", "password?", "bad file"])], B("updates + strong passwords", -0.6, 3.45, "0.3", (8.4, 1.2, 0.6), "green", hot=["0.3"])], "red",
+    ("Is Linux safe from every virus? |No. No system is. Linux servers |are attacked every day. What protects them is |quick updates, strong passwords, and people who watch. That is why the world needs you.", "")))
+L.scene("practice", "Try it yourself: three questions", dict(type="stage", acc="violet", items=[
+    B("App", -5.6, 0.8, "0", (3.4, 1.5, 0.7), "blue", until="1.0"), B("?", 0, 0.8, "0", (3.4, 1.5, 0.7), "amber", d=8, until="0.1"), B("Kernel", 0, 0.8, "0.1", (3.4, 1.5, 0.7), "amber", hot=["0.1"], until="1.0"), B("file on the disk", 5.6, 0.8, "0", (4.2, 1.5, 0.7), "steel", d=16, until="1.0"),
+    dict(k="distro", t="Ubuntu", color="red", items=["daily use"], pos=[-4.2, 0.4, 0], at="1", s=1.0, until="2.0"), dict(k="distro", t="Kali", color="blue", items=["security tools"], pos=[4.2, 0.4, 0], at="1", s=1.0, until="2.0"), T("same kernel", 0, 0.9, "1.1", 0.75, "amber", until="2.0"),
+    B("Game", -5.0, 0.8, "2", (4.0, 1.6, 0.7), "red", sub="user 10162"), B("bank file", 5.0, 0.8, "2", (4.0, 1.6, 0.7), "green", sub="owner: 10145"), dict(k="tag", t="open", pos=[-2.2, 0.9, 1.0], at="2", d=20, color="red", to=[dict(at="2", d=34, pos=[1.8, 0.9, 1.0], len=30), dict(at="2.1", pos=[-2.2, 0.9, 1.0], len=20)]), T("permission denied", 0, -1.4, "2.1", 0.75, "red")]),
+  "Now it is your turn. Say the answer before I do. Question one. An app wants to read a file from the disk. Who must it ask? Think for a moment. It asks |the kernel. No app touches the disk by itself.",
+  "Question two. Ubuntu and Kali look different. What is the same inside both? It is |the kernel. Only the package around it changes.",
+  "Question three. A game tries to open the file of your bank app. What does the kernel say? |Permission denied. The game is a different Linux user, and the file is not its own.")
 L.scene("recap", "Recap", dict(type="cards", acc="green", items=[
     dict(big="1991", color="amber", at="0.1", lines=["Linus Torvalds", "a hobby kernel", "+ GNU tools"]), dict(big="Kernel", color="amber", at="0.2", lines=["the only one who", "touches", "the hardware"]), dict(big="Shell", color="green", at="0.3", lines=["reads the", "commands", "you type"]), dict(big="Distro", color="blue", at="0.4", lines=["same kernel,", "different", "package"])]),
   "Let us put it together. Linux began in |nineteen ninety one, as a hobby kernel, and joined with the GNU tools. |The kernel is the only one that touches the hardware. |The shell reads the commands you type. And |a distribution is the same kernel in a different package.",
   "Now you try. Take your phone, open settings, and look for the kernel version. If it is an Android phone, you will find a Linux number there. That is the kernel running in your hand, right now.")
 L.scene("end", "", dict(type="end", next="What really happens when you type a command"),
   "In the next video, we type one single command, and follow it inside the machine, step by step. From the key under your finger, to the disk, and back to the screen. See you there.")
+L.early("history.1", "history.2", "history.3", "mail.2")
 L.save()

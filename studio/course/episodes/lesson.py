@@ -16,7 +16,7 @@ def natural(t):
     return t
 class Lesson:
     def __init__(s, file, id, title, yt, portrait=False, speed=0.95):
-        s.p = pathlib.Path(file).with_suffix(".json"); s.ep = dict(id=id, title=title, yt=yt, chapters={}, sets={}, kokoro_voice="af_heart", speed=speed, beats=[])
+        s.p = pathlib.Path(file).with_suffix(".json"); s.ep = dict(id=id, title=title, yt=yt, chapters={}, sets={}, kokoro_voice="af_heart", speed=speed, beats=[], early=[])
         if portrait: s.ep["portrait"] = True; s.p = s.p.parent / f"{id}.json"
     def scene(s, name, chapter, set, *beats):
         s.ep["chapters"][name] = chapter; s.ep["sets"][name] = set; B = [b if isinstance(b, tuple) else (b, "") for b in beats]
@@ -25,5 +25,12 @@ class Lesson:
         for r in refs(set):
             assert CUE.match(str(r)), f"{s.ep['id']} {name}: bad cue {r!r}"
             b, c = (str(r).split(".") + ["0"])[:2]; assert int(b) < len(n) and int(c) <= n[int(b)], f"{s.ep['id']} {name}: no cue {r} (beats have {n})"
+    def doubts(s, *items):
+        """Common doubts, each one a small 3D scene with its own picture and example: (question, items, colour, beat, beat ...)."""
+        for i, (q, it, acc, *beats) in enumerate(items): s.scene(f"d{i + 1}", f"Common doubt: {q}", dict(type="stage", acc=acc, items=it), *beats)
+    def early(s, *names):
+        """"scene.2": the first picture of sentence 2 (counted from 0) comes at once, so nobody listens to an empty screen."""
+        for n in names: a, b = n.split("."); assert int(b) < sum(x["scene"] == a for x in s.ep["beats"]), f"no sentence {n}"
+        s.ep["early"] += names
     def save(s):
         s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); w = sum(len(b["say"].split()) for b in s.ep["beats"]); print(s.ep["id"], len(s.ep["beats"]), "beats", w, "words, about", round(w / 145, 1), "min")
