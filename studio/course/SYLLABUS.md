@@ -1,0 +1,29 @@
+# Cyber security: the playlists that are really required, in order
+1. **Linux for Cyber Security** (started): the system almost every server runs on
+2. Networking: IP, ports, TCP, DNS, HTTP, packets, Wireshark
+3. Security Basics: threats, risk, passwords, access, common attacks and how to stop them
+4. Cryptography: hashing, encryption, certificates, HTTPS
+5. Web Security: how websites work, then the OWASP Top 10 and the fix for each one
+6. Windows and Active Directory Security
+7. Python for Security
+8. Ethical Hacking in a legal lab: scan, find, test, report
+9. Defence and SOC work: logs, alerts, SIEM, incident response
+10. Malware and Digital Forensics
+11. Cloud Security
+12. Jobs, certificates and interview questions
+
+# Playlist 1: Linux for Cyber Security (one topic, one video; 5 or more reels each)
+**How Linux works**
+1. What is Linux? (made: lx01) 2. What really happens when you type a command 3. Terminal, shell and prompt: what each part means 4. Install Linux safely in a virtual machine 5. How Linux starts: from power button to login
+**Files and folders**
+6. The Linux folder tree: why everything starts from / 7. pwd and cd: how the shell knows where you are 8. ls: how Linux lists a folder 9. mkdir, touch, rmdir 10. cp and mv: what really moves on the disk 11. rm: where does a deleted file go? 12. cat, less, head, tail 13. nano and vim 14. Inodes, hard links and soft links 15. find and locate 16. man and --help
+**Text, the power of the shell**
+17. Input, output and error: > >> 2> 18. Pipes: how two programs talk 19. grep 20. sort, uniq, wc, cut 21. sed and awk 22. Variables, PATH and environment
+**Users and permissions**
+23. Users, groups and /etc/passwd 24. Passwords and /etc/shadow 25. Reading rwx 26. chmod 27. chown and umask 28. root, su and sudo 29. SUID, SGID and the sticky bit
+**Programs and the system**
+30. What is a process? ps and top 31. Signals: kill, Ctrl C, Ctrl Z 32. Services and systemd 33. Installing software: apt and packages 34. cron: jobs at a fixed time 35. Disks, mount and df 36. Logs and journalctl
+**Network**
+37. ip, ping and what they send 38. Ports and ss 39. SSH and keys 40. curl and wget 41. The firewall: ufw and nftables
+**Scripts and security**
+42. Your first bash script 43. If, loops and functions 44. Reading a login attack from logs 45. Hardening a Linux server step by step 46. Linux project: build, protect and monitor one server

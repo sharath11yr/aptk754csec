@@ -1,0 +1,41 @@
+// One lesson (1920x1080) or one reel (1080x1920 when ep.portrait). Beats are grouped by scene; each scene is a 3D set from kit.tsx.
+import React, { useEffect, useMemo, useState } from "react";
+import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import * as THREE from "three";
+import { SANS } from "./theme";
+import { BG, Rig, Studio, makeClock } from "./engine";
+import { kitSet } from "./kit";
+
+export const courseTotal = (ep: any) => ep.beats.reduce((s: number, b: any) => s + (b.frames || 90), 0);
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
+  const f = useCurrentFrame(); const { width, height } = useVideoConfig(); const P = height > width;
+  const [ready, setReady] = useState(false); const [h] = useState(() => delayRender("fonts"));
+  useEffect(() => { Promise.all([...[500, 600, 700].map((w) => `${w} 96px Inter`), '500 96px "JetBrains Mono"'].map((x) => document.fonts.load(x))).then(() => { setReady(true); continueRender(h); }); }, [h]);
+  const { scenes, starts, total } = useMemo(() => {
+    const scenes: { id: string; title: string; beats: any[]; from: number; dur: number }[] = []; let at = 0; const starts: number[] = [];
+    for (const b of ep.beats) { starts.push(at); let s = scenes[scenes.length - 1]; if (!s || s.id !== b.scene) { s = { id: b.scene, title: ep.chapters?.[b.scene] || "", beats: [], from: at, dur: 0 }; scenes.push(s); } s.beats.push(b); s.dur += b.frames; at += b.frames; }
+    return { scenes, starts, total: at };
+  }, [ep]);
+  const si = Math.max(0, scenes.findIndex((s) => f < s.from + s.dur)), sc = scenes[si], sf = f - sc.from;
+  const Set = useMemo(() => kitSet(ep.sets[sc.id], P), [sc.id]);
+  const T = makeClock(sc.beats, sf), beat = sc.beats[T.b];
+  const cut = Math.max(interpolate(sf, [0, 9], [si === 0 ? 0 : 1, 0], clamp), interpolate(sf, [sc.dur - 9, sc.dur - 1], [0, 1], clamp));
+  const cp = interpolate(T.bf, [8, 20], [0, 1], clamp);
+  return <AbsoluteFill style={{ background: BG, fontFamily: SANS }}>
+    {ready && <ThreeCanvas key={sc.id} width={width} height={height} shadows={{ type: THREE.PCFSoftShadowMap } as any} camera={{ fov: 38, near: 0.1, far: 160 }} gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.15 } as any}>
+      <Studio far={P} floor={Set.floor} acc={Set.acc} /><Rig keys={Set.cam} T={T} /><Set.C T={T} />
+    </ThreeCanvas>}
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(3,5,8,.5) 100%)" }} />
+    <AbsoluteFill style={{ background: BG, opacity: cut }} />
+    {sc.title && <div style={P ? { position: "absolute", left: 90, right: 90, top: 210, textAlign: "center", color: "#eef2f7", fontSize: 58, fontWeight: 700, lineHeight: 1.18 } : { position: "absolute", left: 64, top: 46, display: "flex", alignItems: "center", gap: 16, color: "#dfe9f8", fontSize: 28, fontWeight: 500 }}>
+      {!P && <span style={{ width: 8, height: 34, borderRadius: 4, background: Set.acc }} />}{sc.title}</div>}
+    <div style={P ? { position: "absolute", left: 0, right: 0, top: 130, textAlign: "center", color: "#a9bbd6", fontSize: 30, fontWeight: 700, letterSpacing: 4 } : { position: "absolute", right: 64, top: 50, color: "#a9bbd6", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>GETYR CYBERSEC</div>
+    {beat.cap && <div style={{ position: "absolute", left: 0, right: 0, bottom: P ? 340 : 58, display: "flex", justifyContent: "center", opacity: cp * (1 - cut), transform: `translateY(${(1 - cp) * 16}px)` }}>
+      <div style={{ background: "rgba(16,21,29,.92)", color: "#eef2f7", borderRadius: 8, padding: P ? "20px 34px" : "16px 34px", fontSize: P ? 44 : 36, lineHeight: 1.25, fontWeight: 500, border: "1px solid rgba(255,255,255,.10)", borderLeft: `4px solid ${Set.acc}`, maxWidth: "84%", textAlign: "center" }}>{beat.cap}</div></div>}
+    <div style={{ position: "absolute", left: 0, bottom: 0, height: P ? 8 : 4, width: `${(100 * f) / Math.max(1, total)}%`, background: Set.acc }} />
+    {ep.beats.map((b: any, i: number) => b.audio && <Sequence key={i} from={starts[i]} durationInFrames={b.frames}><Audio src={staticFile(`audio/${b.audio}`)} /></Sequence>)}
+  </AbsoluteFill>;
+};

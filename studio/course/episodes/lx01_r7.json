@@ -1,0 +1,240 @@
+{
+ "id": "lx01_r7",
+ "title": "Why can't a game read your bank app?",
+ "yt": {
+  "title": "Why can't a game read your bank app? #shorts",
+  "description": "Every Android app is a separate Linux user. The Linux kernel keeps them apart.\n\nFull lesson: Linux for Cyber Security, lesson 1, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux"
+  ]
+ },
+ "chapters": {
+  "a": "Same phone, two apps",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Bank app",
+     "pos": [
+      -2.4,
+      4.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "user 10145"
+    },
+    {
+     "k": "block",
+     "t": "Game",
+     "pos": [
+      2.4,
+      4.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "user 10162",
+     "hot": [
+      "2.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Linux kernel",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.6,
+      1.6,
+      1.0
+     ],
+     "color": "amber",
+     "at": "1.2",
+     "sub": "same user?",
+     "hot": [
+      "1.2",
+      "2.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bank file",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.6,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "sub": "owner: 10145",
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "open",
+     "pos": [
+      -2.4,
+      2.8,
+      1.2
+     ],
+     "at": "1.2",
+     "color": "green",
+     "to": [
+      {
+       "at": "1.3",
+       "pos": [
+        -1.6,
+        -1.2,
+        1.2
+       ],
+       "len": 30
+      }
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "tag",
+     "t": "open",
+     "pos": [
+      2.4,
+      2.8,
+      1.2
+     ],
+     "at": "2.1",
+     "color": "red",
+     "to": [
+      {
+       "at": "2.1",
+       "d": 12,
+       "pos": [
+        2.4,
+        1.9,
+        1.2
+       ],
+       "len": 16
+      },
+      {
+       "at": "2.2",
+       "pos": [
+        2.4,
+        3.0,
+        1.2
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "permission denied",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "2.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "GetYr",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 2.0,
+     "color": "white",
+     "at": "0",
+     "flat": false
+    },
+    {
+     "k": "text",
+     "t": "Get Your Roots",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Linux for Cyber Security",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You have |a bank app and |a game on the same phone. Why can't the game read your bank details?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Because Android makes a separate Linux user for every app. The bank file |belongs to user one zero one four five. The bank app asks. |The kernel checks. Same user. |Allowed.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Now |the game asks for the same file. Different user. |Permission denied. The game never sees it.",
+   "cap": "Every app is a separate Linux user"
+  },
+  {
+   "scene": "end",
+   "say": "This happens on your phone, all day, and you never notice. That's the Linux kernel, protecting you. Follow Get Your Roots.",
+   "cap": ""
+  }
+ ],
+ "portrait": true
+}

@@ -1,0 +1,103 @@
+name: Cyber course - voice, render, upload private
+
+# Makes lessons and reels from studio/course/episodes. One run can hold many episodes.
+#   voice  : speaks the script and times every animation to the spoken word
+#   render : many machines render parts at the same time (max 12, the render machines are shared with the other channels)
+#   finish : joins the parts, checks the file, and uploads it PRIVATE to YouTube for the owner's review
+# Nothing here ever makes a video public.
+on:
+  workflow_dispatch:
+    inputs:
+      eps: {description: "episode ids, comma separated", default: "lx01_what_is_linux"}
+      upload: {description: "yes = upload PRIVATE to YouTube", default: "yes"}
+permissions: {contents: write}
+defaults: {run: {working-directory: studio/course}}
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs: {parts: "${{ steps.plan.outputs.parts }}", eps: "${{ steps.plan.outputs.eps }}"}
+    env: {EPS: "${{ inputs.eps }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
+          python -m spacy download en_core_web_sm -q || true
+          IFS=',' read -ra L <<< "$EPS"; python episodes/check_voice.py "${L[@]}" || true
+          for e in "${L[@]}"; do mkdir -p "v/$e"; python -u voice_course.py "episodes/$e.json" "v/$e" "v/$e/props.json"; done
+      - id: plan
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, math, os
+          eps = os.environ["EPS"].split(","); out = []
+          for e in eps:
+              n = sum(b["frames"] for b in json.load(open(f"v/{e}/props.json"))["ep"]["beats"]); k = max(1, math.ceil(n / 1150))
+              out += [dict(ep=e, i=i, a=n * i // k, b=n * (i + 1) // k - 1) for i in range(k)]
+          assert len(out) <= 256; print("parts=" + json.dumps(out)); print("eps=" + json.dumps(eps))
+          P
+      - uses: actions/upload-artifact@v4
+        with: {name: voice, path: studio/course/v, retention-days: 5}
+  render:
+    needs: voice
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: {p: "${{ fromJSON(needs.voice.outputs.parts) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: studio/course/v}
+      - run: |
+          npm ci
+          npx remotion bundle src/index.ts --out-dir=build --log=error
+          # one browser uses only one processor core, so four browsers render four slices side by side (3 times faster)
+          A=${{ matrix.p.a }}; N=$(( ${{ matrix.p.b }} - A + 1 )); mkdir -p out; pids=()
+          for j in 0 1 2 3; do
+            npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=swangle --timeout=180000 --log=error & pids+=($!)
+          done
+          for p in "${pids[@]}"; do wait "$p"; done; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.p.ep }}-${{ matrix.p.i }}", path: studio/course/out, retention-days: 5}
+  finish:
+    needs: [voice, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: {ep: "${{ fromJSON(needs.voice.outputs.eps) }}"}
+    env: {EP: "${{ matrix.ep }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: studio/course/v}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-${{ matrix.ep }}-*", path: studio/course/parts}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 join.py "$EP"
+      - uses: actions/upload-artifact@v4
+        with: {name: "video-${{ matrix.ep }}", path: "studio/course/${{ matrix.ep }}.mp4", retention-days: 14}
+      - if: inputs.upload == 'yes'
+        working-directory: .
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python -m pipeline.course_upload "$EP" "studio/course/$EP.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/course_uploads.json && git commit -qm "Course: $EP uploaded private [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done; exit 1

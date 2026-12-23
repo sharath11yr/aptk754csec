@@ -1,0 +1,177 @@
+{
+ "id": "lx01_r8",
+ "title": "How do engineers stop a password attack?",
+ "yt": {
+  "title": "How do engineers stop a password attack? #shorts",
+  "description": "Thousands of failed passwords in the log, and the one command that blocks them.\n\nFull lesson: Linux for Cyber Security, lesson 1, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux"
+  ]
+ },
+ "chapters": {
+  "a": "A real attack in the log",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "s": 1.24,
+     "at": "0",
+     "title": "login log of a server",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "sudo tail -f auth.log",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "Failed password 203.0.113.9",
+       "at": "0.2",
+       "d": 0,
+       "color": "red"
+      },
+      {
+       "t": "Failed password 203.0.113.9",
+       "at": "0.2",
+       "d": 14,
+       "color": "red"
+      },
+      {
+       "t": "Failed password 203.0.113.9",
+       "at": "0.2",
+       "d": 28,
+       "color": "red"
+      },
+      {
+       "t": "Failed password 203.0.113.9",
+       "at": "0.2",
+       "d": 42,
+       "color": "red"
+      },
+      {
+       "t": "sudo ufw insert 1 deny",
+       "p": "$",
+       "at": "1.2",
+       "type": true
+      },
+      {
+       "t": "     from 203.0.113.9",
+       "at": "1.2",
+       "type": true,
+       "d": 56
+      },
+      {
+       "t": "Rule inserted",
+       "at": "1.2",
+       "d": 112,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one address, thousands of guesses",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.1",
+     "until": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "blocked by the kernel",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.3"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "GetYr",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 2.0,
+     "color": "white",
+     "at": "0",
+     "flat": false
+    },
+    {
+     "k": "text",
+     "t": "Get Your Roots",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Linux for Cyber Security",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "This is the login log of |a Linux server. |Failed password. Failed password. Failed password.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Somebody is guessing the password, thousands of times. So the engineer types |one command. Block this address. And from now on, |the Linux kernel drops everything that comes from it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The attacker keeps knocking. But nobody hears it. This is a real job, and it starts with Linux. Follow Get Your Roots.",
+   "cap": ""
+  }
+ ],
+ "portrait": true
+}
