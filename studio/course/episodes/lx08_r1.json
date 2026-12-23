@@ -1,0 +1,152 @@
+{
+ "id": "lx08_r1",
+ "title": "Is this folder empty?",
+ "yt": {
+  "title": "This folder is NOT empty #shorts",
+  "description": "ls does not show names that start with a dot. ls -a shows them all.\n\nFull lesson: Linux for Cyber Security, lesson 8, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ls command"
+  ]
+ },
+ "chapters": {
+  "a": "Is this folder empty?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "",
+       "at": "0.1",
+       "color": "soft"
+      },
+      {
+       "t": "ls -a",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": ".  ..  .secret",
+       "at": "1.1",
+       "color": "#ff6b6b"
+      }
+     ],
+     "fs": 66
+    },
+    {
+     "k": "text",
+     "t": "empty?",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "soft",
+     "at": "0.1",
+     "until": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "a name with a dot",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Empty?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "ls -a",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You type L S, and |nothing comes back. Is this folder empty? Can you delete it?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Look again, with minus a. A means all. |There it is. A name that starts with a dot isn't shown. That's the whole trick.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Before you believe that a folder is empty, ask for all.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

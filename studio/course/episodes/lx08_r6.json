@@ -1,0 +1,174 @@
+{
+ "id": "lx08_r6",
+ "title": "Full of films, but only 4096?",
+ "yt": {
+  "title": "Full of films, but only 4096 bytes? #shorts",
+  "description": "ls -l shows the size of the folder's list, not of the files in it. du -sh shows the whole size.\n\nFull lesson: Linux for Cyber Security, lesson 8, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ls command"
+  ]
+ },
+ "chapters": {
+  "a": "Why only 4096?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "drwxr-xr-x  4096  films",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "4096 bytes?",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "folder = a list",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "4096 = the size of the list",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "$ du -sh films",
+     "pos": [
+      0,
+      -2.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "A folder is",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "a list of names",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "This folder is full of films. But the long list says, |four thousand ninety six bytes. Is Linux wrong?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|No. A folder isn't a box, it's a list of names. And this is the size of the list. For everything inside, |type D U, minus S H. Disk usage.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A folder doesn't hold your files. It holds their names.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,2356 @@
+{
+ "id": "lx08",
+ "title": "ls",
+ "yt": {
+  "title": "ls: How Linux Lists a Folder, and What It Hides | Linux for Cyber Security 08",
+  "playlist": "Linux for Cyber Security",
+  "description": "The folder looks empty, but it is not. ls shows you names, and it keeps some of them quiet. In this lesson you see what a folder really is, what ls asks the kernel, and how to read every part of the long list.\n\nIn this lesson:\n- A folder is a list: names, and a number for every name\n- What happens inside when you type ls\n- ls -l: the identity card of a file, part by part\n- ls -a: hidden files, and the small shortcut that created them\n- ls -h and ls -t: readable sizes, and the newest first\n- Real applications: the photos your gallery does not show, the .git folder on a website, and a defender who looks in /tmp\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ls, ls -l, ls -a, ls -lh, ls -lt\n\nLook only into systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "IS IT REALLY",
+    "EMPTY?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ls",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".secret",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "ls command",
+   "ls -la",
+   "hidden files linux",
+   "linux commands",
+   "linux for beginners",
+   "file permissions",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "folder": "What is a folder, really?",
+  "inside": "What happens when you type ls",
+  "long": "ls -l: the second question",
+  "card": "Read one line, part by part",
+  "kind": "The first sign",
+  "hidden": "Why are some files hidden?",
+  "opts": "Letters you can combine",
+  "app1": "Real application 1: photos your gallery does not show",
+  "app2": "Real application 2: the folder nobody saw",
+  "app3": "Real application 3: a defender looks around",
+  "d1": "Common doubt: Is a hidden file protected?",
+  "d2": "Common doubt: My folder is full of films. Why 4096?",
+  "d3": "Common doubt: Why are the names in colours?",
+  "d4": "Common doubt: Does ls change my files?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.22,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 64,
+     "lines": [
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "",
+       "at": "0.2"
+      },
+      {
+       "t": "ls -a",
+       "p": "$",
+       "at": "1.1",
+       "type": true
+      },
+      {
+       "t": ".  ..  .secret",
+       "at": "1.2",
+       "color": "red",
+       "hl": "1.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nothing here?",
+     "pos": [
+      6.2,
+      2.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "look again",
+     "pos": [
+      6.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "ls",
+   "n": 8,
+   "at": "0.1"
+  },
+  "folder": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "a box?",
+     "pos": [
+      -5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      2.2,
+      1.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      -5.4,
+      0.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "folder  shop",
+     "pos": [
+      2.6,
+      3.3,
+      0
+     ],
+     "size": [
+      8.6,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "notes.txt",
+     "pos": [
+      0.9,
+      1.9,
+      0
+     ],
+     "size": [
+      5.2,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      0.9,
+      0.6499999999999999,
+      0
+     ],
+     "size": [
+      5.2,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      0.9,
+      -0.6000000000000001,
+      0
+     ],
+     "size": [
+      5.2,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "1155",
+     "pos": [
+      5.4,
+      1.9,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "1160",
+     "pos": [
+      5.4,
+      0.6499999999999999,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "1172",
+     "pos": [
+      5.4,
+      -0.6000000000000001,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "the disk",
+     "pos": [
+      -5.4,
+      1.4,
+      0
+     ],
+     "size": [
+      4.4,
+      3.4,
+      1.2
+     ],
+     "color": "steel",
+     "at": "1.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.1,
+       1.4,
+       0.3
+      ],
+      [
+       -2.4,
+       1.6,
+       0.4
+      ],
+      [
+       -1.8,
+       1.9,
+       0.3
+      ]
+     ],
+     "at": "1.2",
+     "color": "green",
+     "r": 0.07
+    }
+   ]
+  },
+  "inside": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1",
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the list",
+     "pos": [
+      6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.2,
+       2.8,
+       0
+      ],
+      [
+       -3.0,
+       3.1,
+       0.1
+      ],
+      [
+       -2.0,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.0,
+       2.8,
+       0
+      ],
+      [
+       3.0,
+       3.1,
+       0.1
+      ],
+      [
+       4.0,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.0,
+       2.2,
+       0
+      ],
+      [
+       0,
+       1.3,
+       0.3
+      ],
+      [
+       -4.2,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.4",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "tag",
+     "t": "notes.txt",
+     "pos": [
+      -5.2,
+      -0.4,
+      1.0
+     ],
+     "at": "0.4",
+     "color": "steel",
+     "s": 1.0,
+     "mono": true,
+     "d": 0,
+     "until": "1.1"
+    },
+    {
+     "k": "tag",
+     "t": "film.mp4",
+     "pos": [
+      0.0,
+      -0.4,
+      1.0
+     ],
+     "at": "0.4",
+     "color": "steel",
+     "s": 1.0,
+     "mono": true,
+     "d": 5,
+     "until": "1.1"
+    },
+    {
+     "k": "tag",
+     "t": "photos",
+     "pos": [
+      5.2,
+      -0.4,
+      1.0
+     ],
+     "at": "0.4",
+     "color": "steel",
+     "s": 1.0,
+     "mono": true,
+     "d": 10,
+     "until": "1.1"
+    },
+    {
+     "k": "tag",
+     "t": "film.mp4",
+     "pos": [
+      -5.2,
+      -0.4,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "green",
+     "s": 1.0,
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "tag",
+     "t": "notes.txt",
+     "pos": [
+      0.0,
+      -0.4,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "green",
+     "s": 1.0,
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "tag",
+     "t": "photos",
+     "pos": [
+      5.2,
+      -0.4,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "green",
+     "s": 1.0,
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "sorted by name",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "long": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "ls -l",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "-rw-r--r--  1572864  film.mp4",
+       "at": "0.3",
+       "color": "green"
+      },
+      {
+       "t": "-rw-r--r--        3  notes.txt",
+       "at": "0.3",
+       "d": 8,
+       "color": "green"
+      },
+      {
+       "t": "drwxr-xr-x     4096  photos",
+       "at": "0.3",
+       "d": 16,
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1160 ?",
+     "pos": [
+      6.2,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 0,
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "1155 ?",
+     "pos": [
+      6.2,
+      1.2999999999999998,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 10,
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "1172 ?",
+     "pos": [
+      6.2,
+      -0.20000000000000018,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 20,
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "text",
+     "t": "one question for every name",
+     "pos": [
+      5.2,
+      -1.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "card": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rw-r--r-- 1 asha asha 1572864 Dec 23 21:53 film.mp4",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      16.4,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -6.4,
+      1.2,
+      0
+     ],
+     "size": [
+      3.4,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "what kind",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "rw-r--r--",
+     "pos": [
+      -1.6,
+      1.2,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "who may do what",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      4.4,
+      1.2,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "sub": "how many names",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "asha  asha",
+     "pos": [
+      -5.6,
+      -0.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "sub": "owner and group",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1572864",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true,
+     "sub": "size in bytes",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Dec 23 21:53",
+     "pos": [
+      5.5,
+      -0.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.3",
+     "mono": true,
+     "sub": "last change",
+     "hot": [
+      "1.3"
+     ]
+    }
+   ]
+  },
+  "kind": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -5.6,
+      2.0,
+      0
+     ],
+     "size": [
+      4.6,
+      2.4,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 1.2,
+     "sub": "a normal file",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "d",
+     "pos": [
+      0.0,
+      2.0,
+      0
+     ],
+     "size": [
+      4.6,
+      2.4,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 1.2,
+     "sub": "a folder",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "l",
+     "pos": [
+      5.6,
+      2.0,
+      0
+     ],
+     "size": [
+      4.6,
+      2.4,
+      1.0
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 1.2,
+     "sub": "a link",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "tools -> /usr/bin",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "violet",
+     "at": "0.4",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the arrow shows where it leads",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.4",
+     "d": 10
+    }
+   ]
+  },
+  "hidden": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": ".",
+     "pos": [
+      -5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      5.0,
+      1.1,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "..",
+     "pos": [
+      -5.4,
+      1.4,
+      0
+     ],
+     "size": [
+      5.0,
+      1.1,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".secret",
+     "pos": [
+      -5.4,
+      0.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.2",
+     "mono": true,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "notes.txt",
+     "pos": [
+      -5.4,
+      -1.3999999999999995,
+      0
+     ],
+     "size": [
+      5.0,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "starts with a dot?",
+     "pos": [
+      1.4,
+      1.4,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "hot": [
+      "0.3",
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       1.4,
+       0
+      ],
+      [
+       -2.2,
+       1.5,
+       0.1
+      ],
+      [
+       -1.8,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "then skip it",
+     "pos": [
+      1.4,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "violet",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "meant: only these two",
+     "pos": [
+      1.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "hidden by accident",
+     "pos": [
+      5.0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "opts": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "-a",
+     "pos": [
+      -6.0,
+      2.4,
+      0
+     ],
+     "size": [
+      3.5,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.95,
+     "sub": "all",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-l",
+     "pos": [
+      -2.0,
+      2.4,
+      0
+     ],
+     "size": [
+      3.5,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.95,
+     "sub": "long",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-h",
+     "pos": [
+      2.0,
+      2.4,
+      0
+     ],
+     "size": [
+      3.5,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.95,
+     "sub": "human",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-t",
+     "pos": [
+      6.0,
+      2.4,
+      0
+     ],
+     "size": [
+      3.5,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.95,
+     "sub": "time, newest first",
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1572864",
+     "pos": [
+      -4.4,
+      0.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       0.1,
+       0.2
+      ],
+      [
+       -1.2,
+       0.2,
+       0.3
+      ],
+      [
+       0.0,
+       0.1,
+       0.2
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "1.5M",
+     "pos": [
+      1.6,
+      0.1,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "$ ls -lah",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "folder: stickers",
+     "pos": [
+      -5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      1.1,
+      0
+     ],
+     "size": [
+      1.6,
+      1.4,
+      0.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      1.1,
+      0
+     ],
+     "size": [
+      1.6,
+      1.4,
+      0.4
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      1.1,
+      0
+     ],
+     "size": [
+      1.6,
+      1.4,
+      0.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": ".nomedia",
+     "pos": [
+      -5.0,
+      -0.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "an empty file",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "media scanner",
+     "pos": [
+      4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.5,
+       2.8,
+       0
+      ],
+      [
+       0,
+       3.0,
+       0.1
+      ],
+      [
+       -1.7,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "I go past this folder",
+     "pos": [
+      4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the pictures are still there",
+     "pos": [
+      4.8,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -5.4,
+      3.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "index.html",
+     "pos": [
+      -5.4,
+      1.9,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "style.css",
+     "pos": [
+      -5.4,
+      0.7,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": ".git",
+     "pos": [
+      -5.4,
+      -0.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.6,
+       0.8,
+       0
+      ],
+      [
+       -0.4,
+       1.4,
+       0.3
+      ],
+      [
+       1.6,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "public website",
+     "pos": [
+      5.0,
+      1.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "every old version of the code",
+     "pos": [
+      4.6,
+      -0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "sometimes with keys",
+     "pos": [
+      4.6,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "the server refuses names with a dot",
+     "pos": [
+      1.0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "ls -lat /tmp",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "-rwxr-xr-x  www-data  .update",
+       "at": "0.3",
+       "color": "red",
+       "hl": "0.3"
+      },
+      {
+       "t": "-rw-r--r--  asha      list.txt",
+       "at": "0.2",
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "hidden name",
+     "pos": [
+      6.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "may be started",
+     "pos": [
+      6.0,
+      1.4999999999999998,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "owner: web server",
+     "pos": [
+      6.0,
+      0.19999999999999973,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "a question, not a proof",
+     "pos": [
+      5.8,
+      -1.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.4"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": ".secret",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "not shown",
+     "pos": [
+      -4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "lock",
+     "pos": [
+      4.6,
+      2.2,
+      0
+     ],
+     "s": 1.1,
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "rights protect",
+     "pos": [
+      4.6,
+      0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      -4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "4096"
+    },
+    {
+     "k": "text",
+     "t": "the size of the list",
+     "pos": [
+      -4.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ du -sh photos",
+     "pos": [
+      4.4,
+      2.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everything inside",
+     "pos": [
+      4.4,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      -5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      4.8,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "folder",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "backup.sh",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.8,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "can be started",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "tools",
+     "pos": [
+      5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      4.8,
+      1.4,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "link",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only paint, to help your eyes",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -5.0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.2,
+       2.0,
+       0
+      ],
+      [
+       -1.6,
+       2.3,
+       0.1
+      ],
+      [
+       0.2,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the list",
+     "pos": [
+      2.4,
+      2.0,
+      0
+     ],
+     "size": [
+      4.2,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only reading",
+     "pos": [
+      2.4,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "type it as often as you like",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "drwxr-xr-x  2  asha  asha  4096  music",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      15.0,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "d",
+     "pos": [
+      -6.2,
+      0.2,
+      0
+     ],
+     "size": [
+      2.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 1.1,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a folder",
+     "pos": [
+      -2.6,
+      0.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "ls -a",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1",
+     "mono": true,
+     "until": "2.0",
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "ls -lt",
+     "pos": [
+      0,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ls -lh",
+     "pos": [
+      0,
+      -0.6000000000000001,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1",
+     "mono": true,
+     "until": "2.0",
+     "hot": []
+    },
+    {
+     "k": "text",
+     "t": "t = time",
+     "pos": [
+      6.3,
+      1.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "2",
+     "title": "Terminal",
+     "fs": 64,
+     "lines": [
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "2",
+       "type": true
+      },
+      {
+       "t": "",
+       "at": "2"
+      },
+      {
+       "t": "ls -a",
+       "p": "$",
+       "at": "2.1",
+       "type": true
+      },
+      {
+       "t": ".  ..  .config",
+       "at": "2.1",
+       "d": 20,
+       "color": "green"
+      }
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "folder",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "a list of names",
+      "and numbers"
+     ]
+    },
+    {
+     "big": "ls",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "reads the list,",
+      "nothing more"
+     ]
+    },
+    {
+     "big": "-l",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "one more question",
+      "for every name"
+     ]
+    },
+    {
+     "big": "-a",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "also names",
+      "with a dot"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "mkdir, touch, rmdir: make and remove"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You open a folder on Linux. |You type L S. And |nothing comes back. Empty. So you could delete it, right?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Wait. Type the same thing again, but |with minus a. And suddenly |there's a file. It was there the whole time. Why did Linux not tell you? And who decided that?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson eight. |L S. It means, list.",
+   "cap": ""
+  },
+  {
+   "scene": "folder",
+   "say": "First, what is a folder? We think of |a box, with files inside. |That's not true. A folder is |a list. Like the list of names at the door of a big apartment house.",
+   "cap": ""
+  },
+  {
+   "scene": "folder",
+   "say": "In every line there's a name, and |a number. The number tells Linux where to find everything else about this file. |The file itself lies somewhere on the disk, not in the folder. Keep this picture. Half of Linux gets easy with it.",
+   "cap": "A folder = a list of names and numbers"
+  },
+  {
+   "scene": "inside",
+   "say": "Now we look inside. You press enter, and |L S starts. It's a small program. It asks |the kernel, please open this folder. The kernel |reads the list, and |gives the names back.",
+   "cap": ""
+  },
+  {
+   "scene": "inside",
+   "say": "In the list, the names have no nice order. So L S |sorts them, A to Z, and writes them on your screen in columns. That's all. It never opened one of your files. It only read the list.",
+   "cap": ""
+  },
+  {
+   "scene": "long",
+   "say": "Names are nice, but how big is it? Who owns it? |Add minus L. L for long. Now L S asks a second question. |For every name it goes to the kernel again, and says, show me the card of this number. |And you get one line for each file.",
+   "cap": ""
+  },
+  {
+   "scene": "long",
+   "say": "That's why L S minus L can feel slow in a folder with a million files. |It's not one question. It's a million questions.",
+   "cap": ""
+  },
+  {
+   "scene": "card",
+   "say": "Let's read one line together, from left to right. The first sign says, |what kind of thing is it? The next nine say, |who may read, write and start it. They get their own lesson. The number after that is, |how many names this file has.",
+   "cap": ""
+  },
+  {
+   "scene": "card",
+   "say": "Then |the owner, and the group. Then |the size, in bytes. And |the time of the last change. At the end, the name. Not so scary any more, is it?",
+   "cap": "Kind, rights, owner, size, time, name"
+  },
+  {
+   "scene": "kind",
+   "say": "You'll see three signs all the time. |A minus is a normal file. |D is a directory, a folder. And |L is a link, a sign that points to another place. L S even |shows you with an arrow, where it leads.",
+   "cap": "- file,  d folder,  l link"
+  },
+  {
+   "scene": "hidden",
+   "say": "And now the secret of the empty folder. Every folder has two special entries. |One dot, that's the folder itself. |Two dots, that's its parent. In the early days of Unix, somebody didn't want to see them in every list. So L S got a small test. |If the name starts with a dot, skip it.",
+   "cap": ""
+  },
+  {
+   "scene": "hidden",
+   "say": "Do you see the mistake? The test should skip only these two. But it |skips every name with a dot in front. |Suddenly, files could be hidden. Rob Pike, one of the people of early Unix, told this story. A small shortcut, and today the whole world lives with it.",
+   "cap": "Hidden = the name starts with a dot"
+  },
+  {
+   "scene": "opts",
+   "say": "These small letters are called options. |A means all, also the hidden ones. |L means long. |H means human. One million, five hundred seventy two thousand bytes? No. One point five megabytes. And |T sorts by time, the newest first.",
+   "cap": ""
+  },
+  {
+   "scene": "opts",
+   "say": "You can write them together. |L S, minus, L A H. All files, long, and readable for humans. People who work with Linux type this many times every day.",
+   "cap": "ls -lah"
+  },
+  {
+   "scene": "app1",
+   "say": "Where do you meet this in real life? Application one is in your pocket. An app stores hundreds of small pictures on an Android phone. |A part of Android scans the folders, and tells the gallery what it found. But you don't want stickers between your holiday photos. So the app puts one file there. |Dot, nomedia.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "The scanner sees this name, and |goes past the folder with everything in it. But be careful. The pictures aren't locked. |They're only not shown. Every file manager that looks into the folder can find them.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A programmer finishes a website, looks with L S, sees two files, and |copies the whole folder to the server. What did he not see? |Dot git. In this folder, a tool called git keeps |every old version of the code. Sometimes with passwords and keys in it.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Does this really happen? The company Truffle Security looked at one million popular websites, and found this folder open on about four thousand five hundred. The repair is easy. Look with minus a before you copy, and |tell the web server never to give out this folder.",
+   "cap": "Before you publish: ls -a"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A security engineer checks a server of her company, with permission. |All files, long, the newest first, in the folder T M P. You know why T M P: |everybody may write there. And |one line at the top looks strange.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "She reads only what you've learned today. |The name starts with a dot. |It may be started like a program. |And the owner is the web server, which shouldn't make programs at all. |That's not a proof. But it's a very good question, and now she looks deeper.",
+   "cap": "One line can start an investigation"
+  },
+  {
+   "scene": "d1",
+   "say": "Is a hidden file safe from other people? No. |Hidden only means, not shown. Everybody can type minus a. |What really protects a file are the rights, these nine signs in the long list.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "My folder is full of films. Why does the long list say only four thousand ninety six? Because |that's the size of the list, not of the films. |For everything inside, there's another command. D U, disk usage.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Why are the names in different colours? They show the kind. On most systems, |blue is a folder, |green can be started, and |light blue is a link. |It's only paint. The file itself has no colour.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can I break something with L S? No. |It only reads the list. |So type it as often as you want. Before every dangerous command, look first.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Look at this line. Is music a file or a folder? |The first sign is a D. It's a folder.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Something was changed on your computer a minute ago. Which command shows it at the top? |Minus L T. T for time.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. L S shows nothing. What do you type before you believe it? |L S, minus a.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A folder is a list of names and numbers. |L S reads this list. |With minus L it asks for the card of every file. |And with minus a, it also shows the names with a dot.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open your machine, go home, and type L S, minus, L A H. You'll be surprised how much is there.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can walk, and you can look around. Now it's time to build something. How do you make a new folder and a new file, and what does Linux write into the list at that moment? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
