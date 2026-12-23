@@ -1,0 +1,191 @@
+{
+ "id": "lx32_r1",
+ "title": "Who restarts the server at 3 am?",
+ "yt": {
+  "title": "3 am. The shop crashes. One second later it runs #shorts",
+  "description": "systemd restarts a crashed service with Restart=on-failure.\n\nFull lesson: Linux for Cyber Security, lesson 32, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "systemd"
+  ]
+ },
+ "chapters": {
+  "a": "Who did that?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "03:00:07",
+     "pos": [
+      0,
+      4.1,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "soft",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "shop: crashed",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "shop: running",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "03:00:08",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "systemd = PID 1",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "watches all services"
+    },
+    {
+     "k": "block",
+     "t": "Restart=on-failure",
+     "pos": [
+      0,
+      -2.7,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a restart is no repair",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Restart=",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "on-failure",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "It's three in the morning. A shop crashes, |and one second later, it's running again. Nobody was there. Who did that? |Process number one, system D. It starts all services, and watches them.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This one line in the file of the service is enough. |But remember, a restart is no repair. In the morning, look into the journal, and find the first mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Number one never sleeps.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

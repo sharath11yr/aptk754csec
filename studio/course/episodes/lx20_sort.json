@@ -1,0 +1,2255 @@
+{
+ "id": "lx20",
+ "title": "sort, uniq, wc, cut",
+ "yt": {
+  "title": "sort, uniq, wc and cut: Turn a Log into an Answer | Linux for Cyber Security 20",
+  "playlist": "Linux for Cyber Security",
+  "description": "In 2020, nearly sixteen thousand positive test results disappeared on their way from one computer to another, and nobody got an error message. One Linux command with two letters shows such a loss in a moment. In this lesson you learn it, and three friends of it.\n\nIn this lesson:\n- wc: count lines, words and bytes\n- cut: take one column out\n- sort: by letters, by numbers, by sizes, and why 100 can come before 9\n- uniq: why it needs sort before it\n- The famous line: sort | uniq -c | sort -nr\n- comm: what is new since yesterday?\n- Real applications: the lost test results, one attacker with a hundred names, and a new account that nobody made\n- Four common doubts, and three practice questions\n\nCommands in this lesson: wc -l, cut -d -f, sort -n -r -h -u -k, uniq -c -d, comm\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHY IS 100",
+    "BEFORE 9?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      -5.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.2,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "100",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.2,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "9",
+     "pos": [
+      5.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.2,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.0
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "sort command",
+   "uniq",
+   "cut command",
+   "wc -l",
+   "log analysis",
+   "password spraying",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "wc": "wc: how many?",
+  "cut": "cut: take one column",
+  "sort": "sort: why is 100 before 9?",
+  "uniq": "uniq: only looks at its neighbour",
+  "famous": "The most famous line of all",
+  "app1": "Real application 1: the lost results",
+  "app2": "Real application 2: one attacker, a hundred names",
+  "app3": "Real application 3: what is new since yesterday?",
+  "d1": "Common doubt: sort -u or sort | uniq?",
+  "d2": "Common doubt: cut gives me an empty column",
+  "d3": "Common doubt: wc says one line less than I see",
+  "d4": "Common doubt: Does sort change my file?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "laboratories",
+     "pos": [
+      -5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "all results"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.0,
+       2.6,
+       0
+      ],
+      [
+       0,
+       2.9,
+       0.1
+      ],
+      [
+       3.0,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "central list",
+     "pos": [
+      5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "England, autumn 2020",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "15,841 missing",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "no error message",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "wc -l",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "sort, uniq, wc, cut",
+   "n": 20,
+   "at": "0.1"
+  },
+  "wc": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "wc auth.log",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "  516  7224  45607 auth.log",
+       "at": "0",
+       "d": 16
+      },
+      {
+       "t": "",
+       "at": "1.0"
+      },
+      {
+       "t": "wc -l auth.log",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "516 auth.log",
+       "at": "1.0",
+       "d": 16,
+       "color": "green",
+       "hl": "1.0"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "516 lines",
+     "pos": [
+      5.8,
+      3.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "7224 words",
+     "pos": [
+      5.8,
+      2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "45607 bytes",
+     "pos": [
+      5.8,
+      1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "l = lines",
+     "pos": [
+      5.8,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cut": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "root:x:0:0:root:/root:/bin/bash",
+     "pos": [
+      -3.6,
+      3.2,
+      0
+     ],
+     "size": [
+      9.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "daemon:x:1:1:...:/usr/sbin/nologin",
+     "pos": [
+      -3.6,
+      2.2,
+      0
+     ],
+     "size": [
+      9.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.42,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "asha:x:1000:1000:...:/bin/bash",
+     "pos": [
+      -3.6,
+      1.2000000000000002,
+      0
+     ],
+     "size": [
+      9.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.42,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "cut -d: -f1",
+     "pos": [
+      -3.6,
+      -0.4,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "d = what is between the columns",
+     "pos": [
+      -3.6,
+      -1.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "f = field, the number of the column",
+     "pos": [
+      -3.6,
+      -2.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       2.2,
+       0
+      ],
+      [
+       2.6,
+       2.3,
+       0.1
+      ],
+      [
+       3.6,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      6.0,
+      3.2,
+      0
+     ],
+     "size": [
+      4.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "daemon",
+     "pos": [
+      6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      6.0,
+      1.2000000000000002,
+      0
+     ],
+     "size": [
+      4.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "d": 12
+    }
+   ]
+  },
+  "sort": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "sort",
+     "pos": [
+      -5.4,
+      3.3,
+      0
+     ],
+     "size": [
+      4.4,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      -5.4,
+      2.1,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "100",
+     "pos": [
+      -5.4,
+      1.1500000000000001,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "9",
+     "pos": [
+      -5.4,
+      0.20000000000000018,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "sort -n",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      4.4,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "9",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      0,
+      1.1500000000000001,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "100",
+     "pos": [
+      0,
+      0.20000000000000018,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "sort -h",
+     "pos": [
+      5.4,
+      3.3,
+      0
+     ],
+     "size": [
+      4.4,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "2K",
+     "pos": [
+      5.4,
+      2.1,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "500M",
+     "pos": [
+      5.4,
+      1.1500000000000001,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "1G",
+     "pos": [
+      5.4,
+      0.20000000000000018,
+      0
+     ],
+     "size": [
+      3.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "1 comes before 9",
+     "pos": [
+      -5.4,
+      -0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "as numbers",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "human sizes",
+     "pos": [
+      5.4,
+      -0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "-r  turn around        -k 3  by the third column",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "uniq": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.0,
+      3.3,
+      0
+     ],
+     "size": [
+      3.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -6.0,
+      2.3499999999999996,
+      0
+     ],
+     "size": [
+      3.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.0,
+      1.4,
+      0
+     ],
+     "size": [
+      3.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.0,
+      0.4500000000000002,
+      0
+     ],
+     "size": [
+      3.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "uniq",
+     "pos": [
+      -2.9,
+      1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1 asha",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "1 ravi",
+     "pos": [
+      0,
+      2.3499999999999996,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "2 asha",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "asha twice!",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "sort | uniq",
+     "pos": [
+      3.2,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "3 asha",
+     "pos": [
+      6.0,
+      3.3,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "1 ravi",
+     "pos": [
+      6.0,
+      2.3499999999999996,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "first the same ones side by side, then count",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "famous": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "sort",
+     "pos": [
+      -6.2,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "same ones together",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.4,
+       3.0,
+       0
+      ],
+      [
+       -4.0,
+       3.1,
+       0.1
+      ],
+      [
+       -3.6,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "uniq -c",
+     "pos": [
+      -1.8,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "count",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       0.4,
+       3.1,
+       0.1
+      ],
+      [
+       0.8,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "sort -nr",
+     "pos": [
+      2.7,
+      3.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "sub": "biggest first",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.6,
+       3.0,
+       0
+      ],
+      [
+       5.0,
+       3.1,
+       0.1
+      ],
+      [
+       5.4,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.4",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "head",
+     "pos": [
+      6.9,
+      3.0,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.4",
+     "mono": true,
+     "sub": "the top"
+    },
+    {
+     "k": "text",
+     "t": "the top list of anything",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "pages     addresses     errors     users",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "sent",
+     "pos": [
+      -5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "long text list"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.8,
+       0
+      ],
+      [
+       -1.6,
+       3.0,
+       0.1
+      ],
+      [
+       -0.4,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "old table format",
+     "pos": [
+      2.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "full: the rest is cut off",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "15,841 cases, late",
+     "pos": [
+      6.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "wc -l",
+     "pos": [
+      -5.4,
+      0.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "=",
+     "pos": [
+      -1.6,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "wc -l",
+     "pos": [
+      2.0,
+      0.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "not the same? stop, and ask",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "by account",
+     "pos": [
+      -4.8,
+      3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "1 asha",
+     "pos": [
+      -4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "1 ravi",
+     "pos": [
+      -4.8,
+      1.45,
+      0
+     ],
+     "size": [
+      4.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "1 meena",
+     "pos": [
+      -4.8,
+      0.5,
+      0
+     ],
+     "size": [
+      4.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "all quiet?",
+     "pos": [
+      -4.8,
+      -0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "by address",
+     "pos": [
+      4.8,
+      3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.7:  100 names",
+     "pos": [
+      4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      7.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "password spraying",
+     "pos": [
+      4.8,
+      1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one password, many accounts",
+     "pos": [
+      4.8,
+      0.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the same log, another column",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "yesterday",
+     "pos": [
+      -5.6,
+      3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -5.6,
+      2.7,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "meena",
+     "pos": [
+      -5.6,
+      1.7500000000000002,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -5.6,
+      0.8000000000000003,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "today",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "eve",
+     "pos": [
+      0,
+      1.7500000000000002,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "meena",
+     "pos": [
+      0,
+      0.8000000000000003,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      0,
+      -0.14999999999999947,
+      0
+     ],
+     "size": [
+      3.8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "comm -13",
+     "pos": [
+      5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "eve",
+     "pos": [
+      5.6,
+      1.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "who made this account?",
+     "pos": [
+      5.0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "sorted lists can be compared",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "sort -u",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.8,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "every line once"
+    },
+    {
+     "k": "block",
+     "t": "sort | uniq -c",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "once, and with a number",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "uniq -d: only the double ones",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "a  b        two spaces",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      9,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.42
+    },
+    {
+     "k": "text",
+     "t": "a",
+     "pos": [
+      -3.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "(empty)",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "b",
+     "pos": [
+      3.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "tr -s ' '   makes one space out of many",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "line 1  \\n",
+     "pos": [
+      -3.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "line 2",
+     "pos": [
+      -3.55,
+      1.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "no line end here",
+     "pos": [
+      2.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "wc -l  =  1",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "sort a.txt",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "only shows it"
+    },
+    {
+     "k": "block",
+     "t": "sort -o a.txt a.txt",
+     "pos": [
+      4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "writes back, safely",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "never:  sort a.txt > a.txt",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3",
+     "mono": true
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "how many accounts does this machine have?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ wc -l /etc/passwd",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      10.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the biggest folders in /usr, last",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ du -sh /usr/* | sort -h",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "which login shell is used most?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "$ cut -d: -f7 /etc/passwd | sort | uniq -c | sort -nr",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      16.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "wc -l",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "how many",
+      "lines?"
+     ]
+    },
+    {
+     "big": "cut",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "one column:",
+      "-d and -f"
+     ]
+    },
+    {
+     "big": "sort -n",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "numbers as",
+      "numbers"
+     ]
+    },
+    {
+     "big": "uniq -c",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "count, but",
+      "sort first"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "sed and awk: change text while it flows"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Autumn twenty twenty, in England. Laboratories send their positive test results to a central list. And on the way, |nearly sixteen thousand cases disappear. |There's no error message. For days, nobody notices.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "How would you notice it? You count. How many lines went out, how many came in? |One command with two letters does that. It's the first of four small tools, and together they turn a huge list into an answer.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty. |Four small tools for big lists.",
+   "cap": ""
+  },
+  {
+   "scene": "wc",
+   "say": "W C, word count. It gives you three numbers. |The lines, |the words, |and the bytes.",
+   "cap": ""
+  },
+  {
+   "scene": "wc",
+   "say": "Most of the time, you only want the lines. |Minus L. And because in Linux nearly everything is one thing per line, this answers a lot of questions. How many files? How many users? How many attacks?",
+   "cap": "wc -l = how many?"
+  },
+  {
+   "scene": "cut",
+   "say": "Here's a file with columns. Between them, there's always a colon. How do you get only the names? With cut. |You say what's between the columns, D for delimiter, |and which column you want, F for field. |And you have a clean list of names.",
+   "cap": ""
+  },
+  {
+   "scene": "cut",
+   "say": "Cut is simple, and very exact. If there are two spaces in a row, it sees an empty column between them. For such lines, there's a better tool in the next lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "sort",
+   "say": "Sort brings lines in order. But look at this. Ten, one hundred, nine. |Is that right? For sort, yes! It reads like a dictionary, letter by letter. |And the letter one comes before the letter nine. |With N, it reads real numbers. Now it's as you'd expect.",
+   "cap": ""
+  },
+  {
+   "scene": "sort",
+   "say": "|And with H, it even understands sizes for humans, kilo, mega, giga. |R turns the order around, and with K you say by which column.",
+   "cap": "Numbers? sort -n"
+  },
+  {
+   "scene": "uniq",
+   "say": "Uniq removes double lines, and with C it counts them. But it has very short eyes. |It compares every line only with the line just before it. So Asha comes, then Ravi, then Asha again. |And uniq thinks, that's somebody new!",
+   "cap": ""
+  },
+  {
+   "scene": "uniq",
+   "say": "That's why you nearly always see |sort in front of it. |Sort puts the same ones side by side, |and then uniq counts right. It isn't a rule to memorize. It follows from how uniq works.",
+   "cap": "sort first, then uniq"
+  },
+  {
+   "scene": "famous",
+   "say": "And now put it together. |Sort, the same ones stand side by side. |Uniq, C, count them. |Sort again, as numbers, the biggest first. |And head, only the top.",
+   "cap": ""
+  },
+  {
+   "scene": "famous",
+   "say": "|With this one line, you make a top list of anything. |Which page is visited most? Which address knocks most often? Which error comes every minute? You only change what goes in at the front.",
+   "cap": "sort | uniq -c | sort -nr | head"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, the story from the beginning. The laboratories sent long lists as text. According to the reports, |they were put into a table of an old file format, and this format can only hold a limited number of lines. What didn't fit was cut off, silently. |So thousands of people were told too late that they'd been near a sick person.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "What would a careful person do? |Count the lines before, and count them after. |If the numbers aren't the same, stop. That's one line in a script. You'll do the same with every log and every backup that you copy.",
+   "cap": "Count before, count after"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Somebody attacks a company. You count the wrong passwords for every account. |Only one for each. All quiet? No! Count again, by another column, the address. |One single address has tried a hundred different names.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "This is called |password spraying. The attacker tries only one common password, but on many accounts. So no account gets locked. You only see it if you |cut another column, and count again. The answer was in the log all the time. It needed another question.",
+   "cap": "Turn the list around, count again"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Every night, a server saves a sorted list of all accounts. |In the morning, there's a new list. |Comm compares two sorted lists, and this option shows only what's new. |Eve.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Who made this account? Perhaps a colleague. Perhaps an attacker who wants to come back later. |You can do that with everything that you can put in a list, users, programs, open doors. Know what's normal, and look at what's new.",
+   "cap": "New in the list = a question to ask"
+  },
+  {
+   "scene": "d1",
+   "say": "Sort U, or sort and uniq? |If you only want every line once, sort U is enough. |If you also want to count, you need uniq with C. |And D shows only the lines that come more than once.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Why does cut give me an empty column? |Because between two spaces, there's nothing, and cut takes this seriously. |This little helper makes one space out of many. Or you take awk, in the next lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I see two lines, but W C says one! |The last line has no line end. |And W C counts the line ends, not the lines. So good text files finish with an enter.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Does sort change my file? No. |It only shows the result. |With O, it writes it back, after it has read everything. |But never with an arrow into the same file. You know why.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. How many accounts does this machine have? |One line in this file is one account. So count the lines.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Which folders in U S R are the biggest? |D U gives you the sizes, and sort with H puts them in order. The biggest is at the end.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The seventh column is the shell of every account. Which one comes most often? |Cut the seventh column, and then the famous line.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |W C counts. |Cut takes one column. |Sort puts in order, with N for numbers. |And uniq counts the same ones, but only if they stand side by side.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now take any list on your machine, and make a top ten. When you've done it once, you'll do it for the rest of your life.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "We can find, count, and sort now. But what if you want to change the text while it flows, or calculate with it? For that, there are two legends of Unix. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

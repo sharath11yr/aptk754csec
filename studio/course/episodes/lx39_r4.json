@@ -1,0 +1,192 @@
+{
+ "id": "lx39_r4",
+ "title": "This SSH warning scared the world",
+ "yt": {
+  "title": "REMOTE HOST IDENTIFICATION HAS CHANGED! #shorts",
+  "description": "GitHub changed its RSA host key in March 2023.\n\nFull lesson: Linux for Cyber Security, lesson 39, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ssh keys"
+  ]
+ },
+ "chapters": {
+  "a": "Attack, or not?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "24 March 2023",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "the fingerprint is different",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "somebody in the middle?",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "or a new key?",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "GitHub: we changed it",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "h": 0.52,
+     "sub": "the old one was public for a short time"
+    },
+    {
+     "k": "text",
+     "t": "1  read the official page",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "2  only then remove the old key",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.1",
+     "d": 16
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First ask why,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then remove it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "One morning, developers all over the world see this warning. Attack, or not? |It says, this isn't the same server as yesterday. |That can be somebody in the middle, or it's really a new key.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This time, it was GitHub itself. Their old private key had been visible in public by mistake, so they changed it at once. |So if you see it, first read the official page, or ask the administrator. Only then, remove the old key.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First ask why, then remove it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,209 @@
+{
+ "id": "lx23_r2",
+ "title": "backup2 is really root",
+ "yt": {
+  "title": "This harmless account is really root #shorts",
+  "description": "Any account with UID 0 has all rights of root.\n\nFull lesson: Linux for Cyber Security, lesson 23, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux users"
+  ]
+ },
+ "chapters": {
+  "a": "How do you see it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "root:x:0:0:...",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "asha:x:1000:1000:...",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "backup2:x:0:0:...",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the third column: 0",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "0 = root, under any name",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "awk -F: '$3 == 0' /etc/passwd",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only root may come out",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The name lies,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the number not",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Three accounts on a server. Root, Asha, and |backup two. It looks harmless. But one of them is a hidden door. How do you see it?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Look at the third column. Zero! For the kernel, the number decides, not the name. And zero is root. |This line shows all accounts with a zero. On a healthy system, only root comes out. Try it on your own machine.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The name can lie. The number can't.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,202 @@
+{
+ "id": "lx42_r3",
+ "title": "The script that deleted a home folder",
+ "yt": {
+  "title": "An empty name, and everything is deleted #shorts",
+  "description": "An empty variable; set -u and tests protect.\n\nFull lesson: Linux for Cyber Security, lesson 42, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash script"
+  ]
+ },
+ "chapters": {
+  "a": "What did the script do?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "a game shop, 2015",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "delete \"$FOLDER/\"*",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      8.2,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "folder not found: name empty",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "delete \"/\"*",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.2,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everything!",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "\"${FOLDER:?is empty}\"",
+     "pos": [
+      0,
+      -2.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "empty? then stop",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Empty name?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Stop!",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "The program of a game shop wanted to clean its own folder. What did its script really do? |It said, delete everything in this folder. |But the folder had been moved, and the name was empty. |So only slash, star was left. Everything that this user may delete, on the whole computer.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|These signs protect you. Colon, question mark. If the name is empty, the script stops at once, and tells you why. Write it wherever you delete something.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Before you delete, ask if the name is empty.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

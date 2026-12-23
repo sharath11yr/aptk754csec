@@ -1,0 +1,209 @@
+{
+ "id": "lx44_r1",
+ "title": "415 wrong passwords. Did they get in?",
+ "yt": {
+  "title": "415 wrong passwords in one night. Did they get in? #shorts",
+  "description": "Search for Accepted after many Failed.\n\nFull lesson: Linux for Cyber Security, lesson 44, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "log analysis"
+  ]
+ },
+ "chapters": {
+  "a": "How do you find out?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "grep -c Failed auth.log",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "415",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "grep Accepted auth.log",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "02:10:35  Failed",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "02:10:44  Accepted",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "d": 14,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "same user, same address",
+     "pos": [
+      0,
+      -3.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.0",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "they are in",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Search for",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Accepted",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Four hundred and fifteen wrong passwords, in one night. Did they get in? |Don't be afraid of the big number. Every server has that. |Search for the other word. Accepted.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Look. A wrong one, and nine seconds later, a right one, for the same user, from the same address. |They're in! Many failed alone is only noise. Many failed, and then accepted, that's an alarm.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Don't count the failed, find the accepted.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

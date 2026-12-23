@@ -1,0 +1,205 @@
+{
+ "id": "lx41_r6",
+ "title": "Only one machine may reach the database",
+ "yt": {
+  "title": "A database is open for the world. Fix it in one line #shorts",
+  "description": "ufw allow from ADDRESS to any port 5432.\n\nFull lesson: Linux for Cyber Security, lesson 41, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux firewall"
+  ]
+ },
+ "chapters": {
+  "a": "Which line is it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "5432   ALLOW   Anywhere",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "the whole world",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "sudo ufw allow",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "from 10.0.0.5",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "to any port 5432",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "only the web server",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "then delete the old line",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Which door?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "And for whom?",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Anywhere. The whole world may knock on your database. You can fix it with one line. Which one? |Allow, |from this one address, that's your web server, |to this door.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then delete the old line. Look at the numbers with, status numbered, and delete it by its number. Now somebody on the street doesn't even see that there's a database.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Not only which door, also for whom.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

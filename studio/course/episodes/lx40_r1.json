@@ -1,0 +1,193 @@
+{
+ "id": "lx40_r1",
+ "title": "404 or 500: whose fault is it?",
+ "yt": {
+  "title": "404. 500. One is your fault, one is not #shorts",
+  "description": "HTTP status codes: 2 ok, 3 moved, 4 you, 5 the server.\n\nFull lesson: Linux for Cyber Security, lesson 40, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "curl"
+  ]
+ },
+ "chapters": {
+  "a": "Which one is it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "2..",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      7.8,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "here you are",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3..",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      7.8,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "sub": "it has moved",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4..",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      7.8,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "sub": "you asked for something wrong",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "5..",
+     "pos": [
+      0,
+      -1.8000000000000003,
+      0
+     ],
+     "size": [
+      7.8,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.0",
+     "sub": "the server is broken",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "curl -I https://site.org",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "4 = you",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "5 = the server",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A website shows you a number. Whose fault is it? You only have to look at the first digit. |Two, everything is fine. |Three, the page has moved. |Four, you've asked for something wrong. Perhaps a typing mistake in the address.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And five, the server has a problem. You can't do anything, only wait. |With curl, and a big I, you see this number for every page, even if the page hides it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Four is you, five is the server.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

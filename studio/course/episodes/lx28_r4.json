@@ -1,0 +1,206 @@
+{
+ "id": "lx28_r4",
+ "title": "Why nobody can guess root on Ubuntu",
+ "yt": {
+  "title": "Attackers try 'root' all day. On Ubuntu, for nothing #shorts",
+  "description": "Ubuntu locks root's password, so there is nothing to guess.\n\nFull lesson: Linux for Cyber Security, lesson 28, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "sudo"
+  ]
+ },
+ "chapters": {
+  "a": "Why for nothing?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "login: root   password: 123",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "login: root   password: qwe",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.48,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "login: root   password: ...",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.48,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "root:!:...",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.75,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "locked: no password fits",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "they need your name, too",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "and you have sudo",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Nothing to",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "guess",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Every Linux has a user called root. So attackers try exactly this name. On Ubuntu, for nothing. Why? |The password of root is locked. This exclamation mark means, no password of this world fits. There's nothing to guess.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So they first have to find out your name, and then your password. |And you lose nothing, because you have sudo. The documentation of Ubuntu gives this as a reason itself.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "No password, nothing to guess.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

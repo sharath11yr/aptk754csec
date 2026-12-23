@@ -1,0 +1,1692 @@
+{
+ "id": "lx22",
+ "title": "Variables and PATH",
+ "yt": {
+  "title": "Variables, PATH and Environment: Which Program Really Starts? | Linux for Cyber Security 22",
+  "playlist": "Linux for Cyber Security",
+  "description": "You type ls. But who says that the real ls starts, and not another program with the same name? One line of text decides it, and it is called PATH. In this lesson you learn to read it, to change it, and to protect it.\n\nIn this lesson:\n- A variable: a name with a value, and why there must be no space\n- export: what a child inherits, and what it doesn't\n- PATH: the list of folders that the shell searches, from left to right\n- command not found: what it really means\n- A fake ls in a test folder: how an attack on PATH works, and how you see it\n- .bashrc: make it stay\n- Real applications: one program for test and real life, the stolen environment of 2021, and why sudo brings its own PATH\n- Four common doubts, and three practice questions\n\nCommands in this lesson: name=value, echo $name, export, env, type -a, PATH, source ~/.bashrc\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHICH ls",
+    "IS REAL?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.1
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.1
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "environment variables",
+   "PATH variable",
+   "path hijacking",
+   "export",
+   "bashrc",
+   "command not found",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "var": "A variable: a name with a value",
+  "export": "export: what a child inherits",
+  "path": "PATH: the list of folders",
+  "fake": "A fake ls, in a test folder",
+  "rc": "Make it stay",
+  "app1": "Real application 1: one program, two worlds",
+  "app2": "Real application 2: the stolen environment",
+  "app3": "Real application 3: sudo doesn't trust you",
+  "d1": "Common doubt: My own script: command not found",
+  "d2": "Common doubt: I have destroyed my PATH!",
+  "d3": "Common doubt: Single or double quotes?",
+  "d4": "Common doubt: Which variables are already there?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ls",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.4,
+       2.6,
+       0
+      ],
+      [
+       -3.0,
+       2.2,
+       0.1
+      ],
+      [
+       -4.4,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.4,
+       2.6,
+       0
+      ],
+      [
+       3.0,
+       2.2,
+       0.1
+      ],
+      [
+       4.4,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -4.8,
+      1.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "shows your files"
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      4.8,
+      1.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "steals your files",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "same name. who decides?",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Variables and PATH",
+   "n": 22,
+   "at": "0.1"
+  },
+  "var": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "name=asha",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "echo $name",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "asha",
+       "at": "0.2",
+       "d": 16,
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "",
+       "at": "1.0"
+      },
+      {
+       "t": "name = asha",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "name: command not found",
+       "at": "1.0",
+       "d": 18,
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "name",
+     "pos": [
+      5.8,
+      2.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      5.8,
+      1.5,
+      0
+     ],
+     "size": [
+      4.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "$ = give me the value",
+     "pos": [
+      5.8,
+      0.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "no spaces around =",
+     "pos": [
+      5.8,
+      -1.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "export": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "name=asha"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.6,
+       2.5,
+       0
+      ],
+      [
+       -3.0,
+       2.0,
+       0.1
+      ],
+      [
+       -4.4,
+       1.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "child program",
+     "pos": [
+      -4.8,
+      0.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "name = (nothing)",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       2.5,
+       0
+      ],
+      [
+       3.0,
+       2.0,
+       0.1
+      ],
+      [
+       4.4,
+       1.6,
+       0
+      ]
+     ],
+     "at": "1.0",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "child program",
+     "pos": [
+      4.8,
+      0.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "name = asha",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "$ export name",
+     "pos": [
+      4.8,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "only from parent to child, never back",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "path": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "PATH=/usr/local/bin:/usr/bin:/bin",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "/usr/local/bin",
+     "pos": [
+      -5.8,
+      1.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "no ls here",
+     "d": 0,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin",
+     "pos": [
+      0.0,
+      1.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "ls is here!",
+     "d": 8,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/bin",
+     "pos": [
+      5.8,
+      1.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "not asked any more",
+     "d": 16,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -8.4,
+      2.9,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "s": 0.42,
+     "to": [
+      {
+       "at": "0.2",
+       "d": 6,
+       "pos": [
+        -5.8,
+        2.45,
+        1.0
+       ],
+       "len": 16
+      },
+      {
+       "at": "0.3",
+       "pos": [
+        0,
+        2.45,
+        1.0
+       ],
+       "len": 18
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the first one wins",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "in no folder?   command not found",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "fake": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "PATH=~/test:$PATH",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "fake ls",
+       "at": "0.2",
+       "d": 14,
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "",
+       "at": "1.0"
+      },
+      {
+       "t": "type -a ls",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "ls is /home/asha/test/ls",
+       "at": "1.0",
+       "d": 16,
+       "color": "red"
+      },
+      {
+       "t": "ls is /usr/bin/ls",
+       "at": "1.0",
+       "d": 22,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a folder in front",
+     "pos": [
+      6.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "wins!",
+     "pos": [
+      6.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "type -a shows all",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a dot in PATH = this folder",
+     "pos": [
+      6.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "rc": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "terminal closed",
+     "pos": [
+      -5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "everything forgotten"
+    },
+    {
+     "k": "block",
+     "t": "~/.bashrc",
+     "pos": [
+      1.6,
+      3.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "sub": "read by every new shell",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "export PATH=\"$PATH:$HOME/bin\"",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the old list first, then your folder at the end",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "source ~/.bashrc",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "sub": "read it now",
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop program",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "sub": "exactly the same"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.6,
+       2.2,
+       0
+      ],
+      [
+       -3.0,
+       1.8,
+       0.1
+      ],
+      [
+       -4.4,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       2.2,
+       0
+      ],
+      [
+       3.0,
+       1.8,
+       0.1
+      ],
+      [
+       4.4,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "test",
+     "pos": [
+      -4.8,
+      0.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "DATABASE=test-db",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "real life",
+     "pos": [
+      4.8,
+      0.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "DATABASE=shop-db",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "docker run -e NAME=value",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Codecov, 2021",
+     "pos": [
+      -5.4,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "script from the internet",
+     "pos": [
+      -4.0,
+      1.5,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "one line secretly added",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.3,
+       1.5,
+       0
+      ],
+      [
+       0.7,
+       1.7,
+       0.1
+      ],
+      [
+       1.7,
+       1.5,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "keys, tokens",
+     "pos": [
+      4.6,
+      1.5,
+      0
+     ],
+     "size": [
+      5.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "from the environment",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Jan 31  to  April 1",
+     "pos": [
+      4.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "one customer compared the checksum",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "keys: only where needed, and easy to change",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your PATH",
+     "pos": [
+      -4.8,
+      2.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "perhaps with a fake folder"
+    },
+    {
+     "k": "block",
+     "t": "sudo",
+     "pos": [
+      1.0,
+      2.9,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      2.6,
+      0.3
+     ],
+     "size": [
+      0.25,
+      2.4,
+      1.8
+     ],
+     "color": "green",
+     "glass": true,
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "secure_path",
+     "pos": [
+      6.0,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "its own fixed list",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the environment: thrown away, start fresh",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "in scripts for root:  /usr/bin/tar, not tar",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ hello.sh",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "command not found"
+    },
+    {
+     "k": "block",
+     "t": "$ ./hello.sh",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "this folder, this file",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "this folder is not in the list. good so!",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "PATH=/my/folder",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "ls: command not found",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "1  open a new terminal",
+     "pos": [
+      -4.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "2  /usr/bin/nano ~/.bashrc",
+     "pos": [
+      4.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "echo \"$name\"",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "asha"
+    },
+    {
+     "k": "block",
+     "t": "echo '$name'",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "$name",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "files:  \"$file\"  because of spaces",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.6,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "env",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "HOME=/home/asha",
+       "at": "0.1",
+       "d": 12,
+       "color": "green"
+      },
+      {
+       "t": "USER=asha",
+       "at": "0.1",
+       "d": 18,
+       "color": "green"
+      },
+      {
+       "t": "SHELL=/bin/bash",
+       "at": "0.1",
+       "d": 24,
+       "color": "green"
+      },
+      {
+       "t": "LANG=en_US.UTF-8",
+       "at": "0.1",
+       "d": 30,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "names in capitals: a habit",
+     "pos": [
+      6.0,
+      1.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "name = asha",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "what is wrong?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "the spaces",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "python in two folders of PATH",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ type -a python3",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "PATH=.:/usr/bin:/bin",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "dangerous: the dot",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "a=1",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "a box with",
+      "a label"
+     ]
+    },
+    {
+     "big": "export",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "children get",
+      "a copy"
+     ]
+    },
+    {
+     "big": "PATH",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "left to right,",
+      "first one wins"
+     ]
+    },
+    {
+     "big": "type -a",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "which one is",
+      "it really?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Users, groups and /etc/passwd"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You type L S, as you've done a hundred times. But imagine, |there are two programs with this name on the computer. One shows your files. The other one steals them.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Which one starts? Who decides that? One single line of text. Everybody can read it, and you can change it. But most people have never looked at it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty two. |Variables, PATH, and the environment.",
+   "cap": ""
+  },
+  {
+   "scene": "var",
+   "say": "A variable is like a box with a label. |On the label is a name, and in the box is a value. Name, equals, Asha. |And with a dollar in front, you say, give me what's in the box.",
+   "cap": ""
+  },
+  {
+   "scene": "var",
+   "say": "One mistake happens to everybody. |With a space around the equals sign, you get an error. Why? The shell cuts the line at the spaces, you know that. |So it thinks that name is a command, and wants to start it.",
+   "cap": "name=value, without a space"
+  },
+  {
+   "scene": "export",
+   "say": "Every program that you start is a child of the shell. |Does the child know your variables? |No. A normal variable stays in the shell. It's like a note on your own desk.",
+   "cap": ""
+  },
+  {
+   "scene": "export",
+   "say": "|With export, you put the note into the child's bag. Now every program that you start gets a copy. All these exported variables together are called the environment. |And it only goes from the parent to the child, never back.",
+   "cap": "export = give it to the children"
+  },
+  {
+   "scene": "path",
+   "say": "And one of these variables is the most important one. PATH. |It holds a list of folders, with a colon between them. When you type L S, the shell goes through this list, from left to right. |Is there an L S in the first folder? No. |In the second one? Yes! It starts this one, and stops looking.",
+   "cap": ""
+  },
+  {
+   "scene": "path",
+   "say": "|So the first one wins. |And if there's no such program in any of these folders, you get the most famous message of Linux. Command not found. It doesn't mean that the program doesn't exist. It only means, not in my list.",
+   "cap": "PATH: from left to right, the first hit wins"
+  },
+  {
+   "scene": "fake",
+   "say": "I tried it on my own test machine. I made a small harmless script with the name L S, and put my folder |at the front of the list. Then I typed L S. |And my fake one started! The real one is still there, but nobody asks it any more.",
+   "cap": ""
+  },
+  {
+   "scene": "fake",
+   "say": "How do you see that? |Type, minus A, shows all programs with this name, in the right order. That's your detective tool. |And never put a dot into PATH. It means, the folder where I am now. Then anybody could leave a fake L S in a shared folder, and wait for you.",
+   "cap": "Something strange? type -a name"
+  },
+  {
+   "scene": "rc",
+   "say": "When you close the terminal, all of this is forgotten. If you want to keep it, |write it into this hidden file in your home. Every new shell reads it when it starts. |And here's the good way to add a folder. The old list first, and yours at the end. So it can't push itself in front of the system.",
+   "cap": ""
+  },
+  {
+   "scene": "rc",
+   "say": "Don't forget the old PATH in this line. Otherwise, no command is found any more. |With source, the shell reads the file again, without closing the window.",
+   "cap": "Your own folder goes to the end"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. A shop has the same program two times. |Once for tests, with invented customers. |And once for real life. How does the program know where it is? It isn't written in the code. It reads it from the environment.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "So nobody has to change the program. It starts with other variables, and works with another database. |In Docker, you give them with minus E. You'll see this in nearly every project.",
+   "cap": "The program stays, the environment changes"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. The environment is handy for passwords and keys, too. And that's why thieves look there. In twenty twenty one, somebody secretly changed |a small script of the company Codecov. Many programmers ran it in their build machines. |The new line sent the whole environment to the attacker, with all the keys in it. |For two months, nobody noticed.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "And how was it found? |One careful customer compared the checksum of the script, and it was wrong. So check what you download. |And give a program only the keys that it really needs. Whatever is in the environment, every child can read.",
+   "cap": "Every child sees the whole environment"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Imagine, an attacker has put a fake folder into your list. Now you type sudo, and a command. Would the fake one start with the rights of root? |Sudo knows this trick. |On systems like Ubuntu, it brings its own fixed list of folders. |And it throws away most of your environment.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "The same idea is important for you. |If you write a script that runs as root, write the full way to every program. Then nobody can put another one in between. Attacks on PATH are old, but they still work where somebody forgets this.",
+   "cap": "Root scripts: always the full path"
+  },
+  {
+   "scene": "d1",
+   "say": "My script is in this folder, but the shell says, command not found! |Write a dot and a slash in front. That means, exactly this file, here. |This folder isn't in the list, and now you know why that's good.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "I've written over my PATH, and nothing works any more! Don't worry. |Open a new terminal. If it was only typed, it's gone. |If it's in the file, start the editor with its full way, and repair it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Single or double quotation marks? |In double ones, the shell puts in the value. |In single ones, everything stays as it is. |And always put double ones around a file name. If there's a space in it, it stays one name.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Which variables are there already? |E N V shows them all. Your home, your name, your shell, your language. |Capital letters are a habit for the ones that are exported. Your own ones in a script can be small.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. What's wrong with this line? |The spaces. The shell thinks that name is a command.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Python is in two folders of your list. Which one starts? |Ask type, minus A. The first line is the winner.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. What's dangerous in this PATH? |The dot at the front. In a strange folder, a fake program could start, before the real one is asked.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A variable is a box with a label. |With export, the children get a copy. |PATH is the list of folders, and the first hit wins. |And type, minus A, tells you which one it really is.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own list. Echo, dollar, PATH. Do you know every folder in it?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Until now, you were alone on your computer. But Linux was made for many people at the same time. Who are they? And why are there thirty users on a machine that only you use? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,219 @@
+{
+ "id": "lx42_r1",
+ "title": "Your first program in 40 seconds",
+ "yt": {
+  "title": "You can write a program today. Really #shorts",
+  "description": "Write commands in a file, chmod +x, start it.\n\nFull lesson: Linux for Cyber Security, lesson 42, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash script"
+  ]
+ },
+ "chapters": {
+  "a": "How does it work?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "#!/bin/bash",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "date",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "df -h /",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "morning.sh",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "chmod +x morning.sh",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "./morning.sh",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "it runs!",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Write it once,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "run it for ever",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You think that programming is only for experts? You can do it today. How does it work? Open a file. |The first line says, bash shall read this. |Below it, you write commands, exactly as you'd type them.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then tell Linux that this file is a program. |And start it. That's all! It goes from top to bottom, and never forgets a line. What do you type every day? Put it in there.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A script is only a list of commands.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

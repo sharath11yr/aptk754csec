@@ -1,0 +1,172 @@
+{
+ "id": "lx24_r5",
+ "title": "The website that sends you your old password",
+ "yt": {
+  "title": "'Here is your old password.' Run! #shorts",
+  "description": "If a site can send your password, it stored it in a wrong way.\n\nFull lesson: Linux for Cyber Security, lesson 24, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "password hash"
+  ]
+ },
+ "chapters": {
+  "a": "What is wrong here?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Forgot password?",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.8,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "your password is: sunflower7",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a hash has no way back",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so they stored the password itself",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "choose a new one",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "size": [
+      7.8,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "sub": "this is how it is done right",
+     "hot": [
+      "1.2"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "They can send it?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Leave",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You've forgotten your password for a website, and they send you an e-mail. |Here it is, your old password. Friendly, isn't it? What's wrong here?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|From a hash, nobody can get the password back. So if they can send it, |they stored the password itself. If somebody robs them, everything is open. |A good website only lets you choose a new one. Leave, and never use this password again.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Whoever can send it has stored it wrong.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,189 @@
+{
+ "id": "lx30_r4",
+ "title": "The file is deleted, the program still runs",
+ "yt": {
+  "title": "The attacker deleted the file. You can still get it back #shorts",
+  "description": "Copy /proc/PID/exe to recover a deleted program before stopping it.\n\nFull lesson: Linux for Cyber Security, lesson 30, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux process"
+  ]
+ },
+ "chapters": {
+  "a": "Where is it now?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "process 3317",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "still running"
+    },
+    {
+     "k": "text",
+     "t": "its file: deleted",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "/proc/3317/exe",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "(deleted), but still there",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "cp /proc/3317/exe evidence",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      8.7,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "first copy, then stop",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First copy,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then stop",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A strange program is running on your server, but its file is gone. The attacker has deleted it. Where is it now? |As long as the process runs, the kernel keeps it. And here's the way to it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A simple copy brings it back. I tried it, and the copy was the same, byte by byte. |But be careful. If you stop the process first, the evidence is gone for ever.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First copy, then stop.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

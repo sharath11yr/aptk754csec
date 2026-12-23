@@ -1,0 +1,240 @@
+{
+ "id": "lx37_r1",
+ "title": "The internet is broken? 4 commands",
+ "yt": {
+  "title": "No internet! Find the broken place in 1 minute #shorts",
+  "description": "ip addr, ping the router, ping a number, ping a name.\n\nFull lesson: Linux for Cyber Security, lesson 37, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ip address"
+  ]
+ },
+ "chapters": {
+  "a": "Where is it broken?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ip addr",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ping 192.168.1.1",
+     "pos": [
+      0,
+      2.05,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ping 1.1.1.1",
+     "pos": [
+      0,
+      0.19999999999999973,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ping example.com",
+     "pos": [
+      0,
+      -1.6500000000000008,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no address? cable or router",
+     "pos": [
+      0,
+      3.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "no answer? your own network",
+     "pos": [
+      0,
+      1.15,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "no? the provider's line",
+     "pos": [
+      0,
+      -0.7000000000000002,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "1.0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "only this fails? DNS",
+     "pos": [
+      0,
+      -2.5500000000000007,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "violet",
+     "at": "1.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "from near to far",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "From near",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "to far",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "No internet! Where's it broken? Go from near to far. |Do you have an address? If not, it's the cable, or the router. |Does your router answer? Perhaps it has another number, I P route shows it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Does a computer outside answer, by its number? If not, it's the line of your provider. |And only the name fails? Then it's D N S, the translation of names. |One minute, and you know whom to call.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Near, router, world, name.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

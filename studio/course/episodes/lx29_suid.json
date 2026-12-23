@@ -1,0 +1,1612 @@
+{
+ "id": "lx29",
+ "title": "SUID, SGID, sticky bit",
+ "yt": {
+  "title": "SUID, SGID and the Sticky Bit: The Strange s in rwsr-xr-x | Linux for Cyber Security 29",
+  "playlist": "Linux for Cyber Security",
+  "description": "A normal user may not even read the file with the passwords. But every normal user can change their own password in it, without sudo. How can that be? The answer is one small letter: an s. And it is one of the first things that attackers and defenders look for on a Linux machine.\n\nIn this lesson:\n- The riddle: who writes into /etc/shadow?\n- SUID: the program runs with the rights of its owner\n- Why this is useful, and why it is dangerous\n- SGID on a folder: a team folder that works\n- The sticky bit: why you can't delete other people's files in /tmp\n- Real applications: twelve years of PwnKit, a repair with one letter, and ping without its s\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ls -l /usr/bin/passwd, find / -perm -4000, chmod u-s, chmod g+s, ls -ld /tmp\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHAT IS THIS",
+    "SMALL s ?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "rwxr-xr-x",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "rwsr-xr-x",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "suid",
+   "sgid",
+   "sticky bit",
+   "pwnkit",
+   "privilege escalation defense",
+   "linux permissions",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "s": "The s instead of the x",
+  "how": "What happens inside",
+  "sgid": "s for the group: a folder for a team",
+  "sticky": "t: the sticky bit",
+  "num": "The fourth number",
+  "app1": "Real application 1: twelve years of PwnKit",
+  "app2": "Real application 2: a repair with one letter",
+  "app3": "Real application 3: ping without its s",
+  "d1": "Common doubt: Can I put an s on my own script?",
+  "d2": "Common doubt: What is a big S?",
+  "d3": "Common doubt: Is every program with an s dangerous?",
+  "d4": "Common doubt: Is chmod 1777 the same as 777?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.2,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "passwd",
+     "pos": [
+      -0.8,
+      2.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.3,
+       2.8,
+       0
+      ],
+      [
+       -3.7,
+       2.92,
+       0.1
+      ],
+      [
+       -3.1,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "-rw-r----- root shadow",
+     "pos": [
+      5.0,
+      1.3,
+      0
+     ],
+     "size": [
+      7.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "/etc/shadow",
+     "pos": [
+      5.6,
+      2.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.5,
+       2.8,
+       0
+      ],
+      [
+       2.25,
+       2.92,
+       0.1
+      ],
+      [
+       3.0,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "may not even read it ...",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "... but the new password gets in?",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "SUID, SGID, sticky bit",
+   "n": 29,
+   "at": "0.1"
+  },
+  "s": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "ls -l /usr/bin/passwd",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "-rwsr-xr-x root root passwd",
+       "at": "0",
+       "d": 16,
+       "color": "amber",
+       "hl": "0.1"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "s",
+     "pos": [
+      6.1,
+      2.8,
+      0.3
+     ],
+     "h": 1.6,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "x + SUID",
+     "pos": [
+      6.1,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "runs as its owner,",
+     "pos": [
+      6.1,
+      0.3,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "not as you",
+     "pos": [
+      6.1,
+      -0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.2",
+     "d": 8
+    }
+   ]
+  },
+  "how": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha = 1000",
+     "pos": [
+      -6.0,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "sub": "starts passwd"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.6,
+       3.0,
+       0
+      ],
+      [
+       -3.0,
+       3.12,
+       0.1
+      ],
+      [
+       -2.4,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "who started me?  1000",
+     "pos": [
+      1.2,
+      3.5,
+      0
+     ],
+     "size": [
+      6.6,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "which rights?  0",
+     "pos": [
+      1.2,
+      2.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.46,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/etc/shadow",
+     "pos": [
+      6.6,
+      0.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.1",
+     "mono": true,
+     "sub": "only line: asha"
+    },
+    {
+     "k": "text",
+     "t": "old password right?",
+     "pos": [
+      -4.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only asha's own line!",
+     "pos": [
+      -4.6,
+      -0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0",
+     "d": 16
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.4,
+       0.2,
+       0
+      ],
+      [
+       1.4000000000000001,
+       0.32,
+       0.1
+      ],
+      [
+       4.2,
+       0.2,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "the program itself must be strict",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "sgid": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "team folder",
+     "pos": [
+      -5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "sub": "group: team"
+    },
+    {
+     "k": "block",
+     "t": "report by asha",
+     "pos": [
+      3.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "group: asha   ravi can't change it"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo chmod g+s project",
+     "pos": [
+      -3.6,
+      0.9,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "drwxrwsr-x",
+     "pos": [
+      5.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "new report",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "group: team, by itself",
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "sticky": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "drwxrwxrwt   /tmp",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "violet",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "everybody may write here",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "asha.tmp",
+     "pos": [
+      -4.6,
+      0.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "ravi: rm asha.tmp",
+     "pos": [
+      3.8,
+      0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "Operation not permitted",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "only the owner may delete it",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "num": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "4",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "SUID    4755",
+     "hot": [
+      "0.1"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "2",
+     "pos": [
+      0.0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "SGID    2775",
+     "hot": [
+      "0.2"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.9,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "sticky    1777",
+     "hot": [
+      "0.3"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "$ find / -xdev -perm -4000 2>/dev/null",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      14.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "my small test machine: 11 programs",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rwsr-xr-x root root pkexec",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.4,
+       1.6,
+       0
+      ],
+      [
+       0.0,
+       1.7200000000000002,
+       0.1
+      ],
+      [
+       6.4,
+       1.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "May 2009",
+     "pos": [
+      -6.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "January 2022",
+     "pos": [
+      5.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "one mistake in one program with an s",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "every user",
+     "pos": [
+      -4.2,
+      -1.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.7,
+       -1.4,
+       0
+      ],
+      [
+       -0.09999999999999998,
+       -1.2799999999999998,
+       0.1
+      ],
+      [
+       1.5,
+       -1.4,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      4.0,
+      -1.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "d": 8
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "the update is not there yet",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "-rwsr-xr-x pkexec",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "$ sudo chmod 0755 /usr/bin/pkexec",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      12.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-rwxr-xr-x pkexec",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "the mistake is still there, but without power",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "ping, for many years",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "SUID root, for one small thing"
+    },
+    {
+     "k": "text",
+     "t": "raw packets",
+     "pos": [
+      4.6,
+      3.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "one single right",
+     "pos": [
+      -4.6,
+      0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "cap_net_raw",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a safe door in the kernel",
+     "pos": [
+      4.6,
+      0.9,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "sub": "today on many systems",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "less power for the same job",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "#!/bin/bash  with s",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "Linux ignores it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "too easy to trick a script",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "rwSr--r--",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "s, but no x under it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it can't be started: mostly a mistake",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "/usr/bin/passwd",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "known, needed"
+    },
+    {
+     "k": "block",
+     "t": "/tmp/.x",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "alarm!",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a known place, a known package",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "777",
+     "pos": [
+      -4.4,
+      2.6,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "all may delete everything",
+     "pos": [
+      -4.4,
+      1.3,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "1777",
+     "pos": [
+      4.4,
+      2.6,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "only delete your own",
+     "pos": [
+      4.4,
+      1.3,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rwsr-xr-x root root mount",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ravi starts it. with whose rights?",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "root",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "new files should belong to the group team",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ chmod g+s project",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "-rwsr-xr-x root root /home/guest/.cache/x",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "found this morning. what now?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "don't start it, don't delete it: report it",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "SUID",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "runs with the",
+      "owner's rights"
+     ]
+    },
+    {
+     "big": "SGID",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "folder gives",
+      "its group"
+     ]
+    },
+    {
+     "big": "t",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "delete only",
+      "your own"
+     ]
+    },
+    {
+     "big": "-4000",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "find them all,",
+      "know your list"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "What is a process? ps and top"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Asha is a normal user, and wants a new password. That's one command, without sudo. |But the password is in the file shadow, and Asha may not even read this file! |And still, the new password gets in. Who wrote it?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "In the rights of this one program, there's a small letter that you haven't seen yet. It's one of the first things that attackers look for on a Linux machine, and defenders, too.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty nine. |S U I D, S G I D, and the sticky bit.",
+   "cap": ""
+  },
+  {
+   "scene": "s",
+   "say": "Let's look at the program. |Do you see it? In the piece for the owner, there's no X, but an S. That's S U I D, set user I D. |It means, this program doesn't run with your rights. It runs with the rights of its owner. And the owner is root.",
+   "cap": ""
+  },
+  {
+   "scene": "s",
+   "say": "Think of a post box in a wall. You can't go into the office, but you can put your letter through the slot, and somebody inside puts it in the right place. This program is the slot.",
+   "cap": "SUID: runs with the rights of the owner"
+  },
+  {
+   "scene": "how",
+   "say": "Inside, it's very clever. |Asha starts the program. |And now it has two numbers. Who started me? One thousand. |With which rights do I work? Zero, root. I made such a program for a test, and Linux showed me exactly these two numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "how",
+   "say": "So the program knows who you are. |It asks for your old password, and it only changes your own line. |Then it writes, as root, and it's finished. |But do you see the point? All the security is now in this program. If it has one mistake, everybody can use the rights of root.",
+   "cap": "Two numbers: who started it, and whose rights"
+  },
+  {
+   "scene": "sgid",
+   "say": "The S can also be at the group. On a folder, it's harmless, and very useful. A team shares a folder. |Asha makes a new report, but it belongs to the group Asha. So Ravi can't work with it. |Now we set S G I D on the folder.",
+   "cap": ""
+  },
+  {
+   "scene": "sgid",
+   "say": "|From now on, every new file in it gets the group of the folder, by itself. I tried it, and even new folders in it take over the S. Together with a mask that lets the group write, the team can work.",
+   "cap": "g+s on a folder: new files get its group"
+  },
+  {
+   "scene": "sticky",
+   "say": "And there's a third letter, a T at the very end. You find it at the folder slash T M P. |Everybody may write here, because programs need a place for small temporary files. But you know, whoever may write into a folder may also delete in it. |So could Ravi delete the files of Asha? |No! Because of the T.",
+   "cap": ""
+  },
+  {
+   "scene": "sticky",
+   "say": "|With the sticky bit, only the owner of a file may delete or rename it, or the owner of the folder, or root. A long time ago, this bit had another job, to keep a program in the memory, so it stuck there. Only the name is left.",
+   "cap": "t: in this folder, only delete what is yours"
+  },
+  {
+   "scene": "num",
+   "say": "Now you understand numbers with four digits. |A four in front is S U I D. |A two is S G I D. |And a one is the sticky bit.",
+   "cap": ""
+  },
+  {
+   "scene": "num",
+   "say": "And with that, you can find all programs with an S. You know this line from the lesson about find. |On my small test machine, there are eleven, and they're all well known. Passwd, S U, sudo, mount, and some more. Write down your list today. If there's one more tomorrow, you want to know why.",
+   "cap": "Know your list"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. There's a program called P K exec. It has an S, and it's on nearly every big Linux system. |In May two thousand nine, a small mistake came into it. |And only in January twenty twenty two, the company Qualys found it. More than twelve years later! |Every normal user could become root with it. They called it Pwn Kit.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Nobody had done something wrong with the rights. The S was right. But the program had a mistake. That's why every S is a risk, and why you want as few of them as possible, and all updates.",
+   "cap": "Every s = a program that must be perfect"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two is about the same evening. Imagine a company with a thousand servers, and the update isn't ready for all of them. What do you do? |Qualys and other security teams gave the same advice. Take the S away. |Now the program runs with the rights of whoever starts it.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The mistake is still in it, but there's no power behind it any more. Some windows that ask for a password don't work for a while, that's the price. Then comes the update, and brings the S back. One letter gave a thousand servers time.",
+   "cap": "No s, no power"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three shows how Linux gets better. Do you know ping? It asks another computer, are you there? For many years, it had an S, all the power of root, |only because it had to build one special kind of packet. Then the power was cut into small pieces, |and ping got only one of them. |And today, on many systems, the kernel has a safe door for exactly this job, and ping needs nothing at all.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|The same work, with less and less power. That's how good security grows. If you find a program with an S, ask the same question. Does it really need all of this?",
+   "cap": "Give one right, not all"
+  },
+  {
+   "scene": "d1",
+   "say": "Can I give an S to my own script, so that it runs as root? |Linux ignores the S on scripts. I tried it. |Scripts are too easy to trick. Use a small rule for sudo instead.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Sometimes it's a capital S. What's that? |It means, S U I D is set, but the X is missing under it. So it can't even be started. It's mostly a mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Is every S an attack? No. |The system needs some of them. |But an S on a file in T M P, or in a home folder, is an alarm. |Ask, which package does it belong to?",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "So is one seven seven seven the same as seven seven seven? |With three sevens, everybody can delete everything. |With the one in front, only their own files. It's made for places like T M P, not for your website.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Ravi starts this program. With whose rights does it run? |With the rights of root.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. In a team folder, all new files should get the group of the folder. |G, plus S.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You find this in the home of a guest. What do you do? |Don't start it, and don't delete it at once. It's a trace. Tell the security team, and look who made it, and when.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |With S U I D, a program runs with the rights of its owner. |S G I D on a folder gives its group to all new files. |With the T, you can only delete your own files. |And with find, you see all programs with an S.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now run this search on your own machine, and write the list into a file. That's a real job of a security team, and you can do it now.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "We've said many times, a program runs as this user, or as that user. But what does it mean, it runs? What does the computer keep for it, and how can hundreds of them run at the same time? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

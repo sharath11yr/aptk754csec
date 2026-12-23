@@ -1,0 +1,194 @@
+{
+ "id": "lx19_r2",
+ "title": "The word that scared the internet",
+ "yt": {
+  "title": "In 2021, everybody searched for this word #shorts",
+  "description": "Log4Shell: defenders searched their logs for jndi.\n\nFull lesson: Linux for Cyber Security, lesson 19, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "grep command"
+  ]
+ },
+ "chapters": {
+  "a": "What did they look for?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Log4Shell",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "December 2021"
+    },
+    {
+     "k": "block",
+     "t": "${jndi:ldap://...}",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "grep -ri jndi /var/log",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "${${lower:j}ndi:",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "the same, but hidden",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "no hit is not a proof",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No hit is",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "no proof",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "December twenty twenty one. A library in countless Java programs has a terrible hole. |One line of text with the letters J N D I is enough. So defenders everywhere ask, |is this word in our logs?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "But attackers wrote it |in pieces, and the simple search didn't see it. |So a hit means, somebody tried. But no hit isn't a proof that you're safe.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Nothing found doesn't mean that nothing happened.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

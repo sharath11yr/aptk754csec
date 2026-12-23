@@ -1,0 +1,190 @@
+{
+ "id": "lx22_r6",
+ "title": "Why sudo ignores your PATH",
+ "yt": {
+  "title": "sudo does not trust you. Good! #shorts",
+  "description": "sudo uses its own secure_path, so a fake program cannot run as root.\n\nFull lesson: Linux for Cyber Security, lesson 22, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "PATH variable"
+  ]
+ },
+ "chapters": {
+  "a": "Why does it do that?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your PATH",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "a fake folder in front?"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.4,
+      0.2
+     ],
+     "size": [
+      7.4,
+      0.2,
+      1.4
+     ],
+     "color": "green",
+     "glass": true,
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "sudo",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "sub": "rights of root"
+    },
+    {
+     "k": "block",
+     "t": "secure_path",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "sub": "its own fixed list",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "your script for root:",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "/usr/bin/tar, not tar",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.2",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "For root:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the full path",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your list of folders, PATH, decides which program starts. What if there's a fake one in front, |and you type sudo? Would the fake program get the rights of root?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "No. |Sudo throws your list away. |On systems like Ubuntu, it brings its own, with only the folders of the system. |Do the same in your scripts for root. Always write the full way to the program.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "For root, always the full path.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

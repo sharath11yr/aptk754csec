@@ -1,0 +1,205 @@
+{
+ "id": "lx44_r2",
+ "title": "Find the attacker's address with one line",
+ "yt": {
+  "title": "400 lines of attack. One command shows who #shorts",
+  "description": "grep -oE, sort, uniq -c, sort -rn.\n\nFull lesson: Linux for Cyber Security, lesson 44, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "log analysis"
+  ]
+ },
+ "chapters": {
+  "a": "Who is it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "grep Failed auth.log |",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "grep -oE 'from [0-9.]+' |",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sort | uniq -c | sort -rn",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "411  203.0.113.9",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "3  198.51.100.7",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "1  192.168.1.5",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "one robot",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "sort | uniq -c",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "| sort -rn",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Hundreds of wrong logins. Who is it? You don't have to read all these lines. |Take the failed ones. |Cut out only the address. |Then sort them, count the same ones, and put the biggest number on top.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|There it is. Four hundred and eleven of them come from one address. |One robot, and not hundreds of attackers. Now you know whom to block, and which address you must search for in all other logs.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Sort, count, sort.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

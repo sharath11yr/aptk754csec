@@ -1,0 +1,215 @@
+{
+ "id": "lx42_r4",
+ "title": "The line every good script starts with",
+ "yt": {
+  "title": "Your script makes a mistake, and just goes on #shorts",
+  "description": "set -euo pipefail.\n\nFull lesson: Linux for Cyber Security, lesson 42, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash script"
+  ]
+ },
+ "chapters": {
+  "a": "How do you stop it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "cd /mnt/usb",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "error: not there",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "rm *.jpg",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "in the wrong folder!",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "set -euo pipefail",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "e: stop at an error",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "u: unknown name = error",
+     "pos": [
+      0,
+      -3.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "pipefail: in a pipe, too",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "set -euo",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "pipefail",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Bash has a strange habit. If a line fails, it prints an error, and goes on with the next one. How do you stop it? Look at this. |The stick isn't there, so C D fails. |And the next line deletes your pictures, in the folder where you are now!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Write this as the second line. |E, stop at the first error. |U, stop at a name that doesn't exist. |And pipe fail, if something breaks in the middle of a pipe. Now it stops, before it does something stupid.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Stop at the first mistake.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

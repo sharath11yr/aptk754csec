@@ -1,0 +1,220 @@
+{
+ "id": "lx43_r1",
+ "title": "Do it for 50 servers with one line",
+ "yt": {
+  "title": "50 servers. 50 times the same command? #shorts",
+  "description": "A for loop with ssh.\n\nFull lesson: Linux for Cyber Security, lesson 43, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash loops"
+  ]
+ },
+ "chapters": {
+  "a": "How do you do it once?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "for s in web1 web2 db1",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "do",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "  ssh \"$s\" \"df -h /\"",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "done",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "web1   40%",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "web2   38%",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "db1    95% !",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "3 or 300: the same script",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Once for one,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then for all",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You've got fifty servers, and you want to know how full their disks are. How do you do it only once? With a loop. |For S, in, and then the list of names. |Everything between do and done runs for each of them. The first time, S is web one, then web two.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And here are the answers. One of them is in danger! |If it's three hundred servers tomorrow, you only change the list. But try it with one first. A loop repeats your mistakes, too.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Write it once, run it for all.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,183 @@
+{
+ "id": "lx39_r2",
+ "title": "You always type yes here. Don't",
+ "yt": {
+  "title": "Are you sure you want to continue? Everybody types yes #shorts",
+  "description": "The SSH fingerprint question on the first connection.\n\nFull lesson: Linux for Cyber Security, lesson 39, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ssh keys"
+  ]
+ },
+ "chapters": {
+  "a": "What does it ask you?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "authenticity of host can't be established",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.41,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "I don't know this server",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "SHA256:mQ4rT8wz...",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "its fingerprint",
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "compare it",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "with your provider's page",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "then it is remembered",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Compare first,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then yes",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "On your first visit to a server, S S H asks you something, and everybody types yes. What does it really ask? |It says, I've never seen this server. |This is its fingerprint. Is it the right one, or is somebody in the middle?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Compare it with the one from your provider, or from the person who built the server. |After your yes, it's remembered. And if it's different one day, you get a loud warning. So only this first time depends on you.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Compare once, then it checks by itself.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

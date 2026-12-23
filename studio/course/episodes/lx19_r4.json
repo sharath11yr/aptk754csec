@@ -1,0 +1,198 @@
+{
+ "id": "lx19_r4",
+ "title": "The pattern for an IP address",
+ "yt": {
+  "title": "This is not a cat on a keyboard #shorts",
+  "description": "Three times digits and a dot, then digits again.\n\nFull lesson: Linux for Cyber Security, lesson 19, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "grep command"
+  ]
+ },
+ "chapters": {
+  "a": "What does it say?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "([0-9]+\\.){3}[0-9]+",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "[0-9]+",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "one digit, or more",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "\\.",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "really a dot",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "{3}",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "all this three times",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "... and digits once more",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "203.0.113.7",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Say what it",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "looks like",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "It looks as if a cat walked over the keyboard. But it says something very clear. |Digits, one or more. |Then a dot, a real one. |And this three times.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then digits once more. What looks like that? |An IP address! With this pattern, grep cuts all addresses out of a log.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A pattern only says what something looks like.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

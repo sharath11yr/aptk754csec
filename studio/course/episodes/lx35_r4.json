@@ -1,0 +1,235 @@
+{
+ "id": "lx35_r4",
+ "title": "Where is my USB stick on Linux?",
+ "yt": {
+  "title": "No D:, no E: . Where is my USB stick? #shorts",
+  "description": "No drive letters: mount gives a disk a folder in the tree.\n\nFull lesson: Linux for Cyber Security, lesson 35, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux disks"
+  ]
+ },
+ "chapters": {
+  "a": "Where is it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      2.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8
+    },
+    {
+     "k": "block",
+     "t": "etc",
+     "pos": [
+      -3.0,
+      2.4,
+      0
+     ],
+     "size": [
+      2.7,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "home",
+     "pos": [
+      0.0,
+      2.4,
+      0
+     ],
+     "size": [
+      2.7,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "mnt",
+     "pos": [
+      3.0,
+      2.4,
+      0
+     ],
+     "size": [
+      2.7,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "/mnt/stick",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      6.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a folder is the door to it",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "sudo mount /dev/sdb1 /mnt/stick",
+     "pos": [
+      0,
+      -2.1,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.42,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "what,  and where",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Mount =",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "a door in the tree",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You plug in a stick, and there's no new letter. Where is it? |Linux has only one tree, and it begins with slash. |The stick becomes a folder in this tree. The folder is the door, and behind it's the other disk.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This is called mount. What, and where. On a desktop, it happens by itself. Programs don't even notice that there's another disk behind the door. That's why a server can get more space, and nobody has to change anything.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One tree, and every disk is a folder.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

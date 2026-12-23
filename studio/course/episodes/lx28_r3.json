@@ -1,0 +1,196 @@
+{
+ "id": "lx28_r3",
+ "title": "sudo echo > file: Permission denied?",
+ "yt": {
+  "title": "You wrote sudo. It is refused anyway! #shorts",
+  "description": "The redirect is done by your shell, not by sudo; use sudo tee.\n\nFull lesson: Linux for Cyber Security, lesson 28, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "sudo"
+  ]
+ },
+ "chapters": {
+  "a": "Why is it refused?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo echo hi > /etc/motd",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "Permission denied",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "sudo echo hi",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      6.8,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "as root"
+    },
+    {
+     "k": "block",
+     "t": "> /etc/motd",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      6.8,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "your shell. as you!",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "echo hi | sudo tee /etc/motd",
+     "pos": [
+      0,
+      -2.5,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.45,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "now tee opens it, as root",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Send it to",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "sudo tee",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "There's sudo in front, and still, it's refused. Why? |Echo runs as root, that's true. |But the arrow doesn't belong to echo. Your shell opens the file, before anything else happens. And your shell is only you.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Send the text through a pipe to T, and run T with sudo. T opens the file itself, as root. Now it works.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The arrow belongs to your shell.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

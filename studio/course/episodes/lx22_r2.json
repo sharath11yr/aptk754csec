@@ -1,0 +1,190 @@
+{
+ "id": "lx22_r2",
+ "title": "The fake ls",
+ "yt": {
+  "title": "This ls is fake. Can you see it? #shorts",
+  "description": "A folder in front of PATH can hide the real program. type -a shows it.\n\nFull lesson: Linux for Cyber Security, lesson 22, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "PATH variable"
+  ]
+ },
+ "chapters": {
+  "a": "How do you see it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "PATH=~/test:$PATH",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "my fake one starts",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "type -a ls",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1  ~/test/ls",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "2  /usr/bin/ls",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "never put a dot in PATH",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Strange?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "type -a",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "On my own test machine, I made a harmless fake L S, and put its folder |at the front of the PATH. I typed L S, and |the fake one started! How do you see something like this?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Type, minus A, and the name. |It shows all programs with this name. The first line is the one that starts. |And never put a dot into your PATH, or a strange folder can do this to you.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A command acts strange? Ask type, minus A.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

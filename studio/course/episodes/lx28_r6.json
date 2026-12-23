@@ -1,0 +1,197 @@
+{
+ "id": "lx28_r6",
+ "title": "This incident will be reported",
+ "yt": {
+  "title": "'This incident will be reported.' To whom? #shorts",
+  "description": "The message only means that it is written into the log.\n\nFull lesson: Linux for Cyber Security, lesson 28, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "sudo"
+  ]
+ },
+ "chapters": {
+  "a": "To the police?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo ls",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "asha is not in the sudoers file.",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "This incident will be reported.",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "no police!",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one line in the log",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "sudo usermod -aG sudo asha",
+     "pos": [
+      0,
+      -2.3,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.47,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "by an admin. then log in again",
+     "pos": [
+      0,
+      -3.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Only a line",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "in the log",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You type sudo for the first time, and Linux says, this incident will be reported. To whom? To the police? |No! It's only one line in the log. The administrator of this computer can read it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Do you need the rights? |Then somebody who already has them puts you into the group sudo, and you log in again. And for a defender, many such lines in one night are a sign that somebody is trying doors.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Reported means, written into the log.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

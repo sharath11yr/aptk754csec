@@ -1,0 +1,179 @@
+{
+ "id": "lx25_r2",
+ "title": "The owner may not, everybody else may",
+ "yt": {
+  "title": "Everybody may read it. Only the owner may not! #shorts",
+  "description": "Only the first piece that fits decides.\n\nFull lesson: Linux for Cyber Security, lesson 25, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux permissions"
+  ]
+ },
+ "chapters": {
+  "a": "How can that be?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "----rwxrwx  asha",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "asha, the owner",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "Permission denied",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ravi, a stranger",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "may read it"
+    },
+    {
+     "k": "text",
+     "t": "are you the owner?",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "yes: only these 3 signs count",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "and then it stops",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The first fit",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "decides",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "This file belongs to Asha. |But when Asha wants to read it, permission denied. |And Ravi, a stranger, may read it! How can that be?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "The kernel asks one question after the other. |Are you the owner? Yes. |Then only the first three signs count, and here they're empty. It doesn't look any further. I tried it, and it really works like this. The owner can repair it, of course, with C H mod.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The first piece that fits decides.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

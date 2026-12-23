@@ -1,0 +1,171 @@
+{
+ "id": "lx30_r6",
+ "title": "What is a zombie process?",
+ "yt": {
+  "title": "There is a zombie on your Linux! #shorts",
+  "description": "A zombie is finished, only its card is left for the parent.\n\nFull lesson: Linux for Cyber Security, lesson 30, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux process"
+  ]
+ },
+ "chapters": {
+  "a": "Is it dangerous?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Z",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 1.7,
+     "color": "violet",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "child: finished",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "memory given back, no core"
+    },
+    {
+     "k": "block",
+     "t": "its card is left",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "how did it end?",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "parent",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "sub": "forgot to read it"
+    },
+    {
+     "k": "text",
+     "t": "1 is harmless, 1000 is a bug",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Already dead,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "only a card",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Top tells you, one zombie. Is it dangerous? |A zombie is a process that's already finished. It needs no memory, and no core. |Only its card is left, with the answer to the question, how did it end?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The parent has to read this card. As long as it doesn't, the zombie stays. You can't kill it, it's dead already. |One of them does no harm. If there are a thousand, the parent has a mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A zombie is only a card that nobody read.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

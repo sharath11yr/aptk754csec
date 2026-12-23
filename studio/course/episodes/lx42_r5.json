@@ -1,0 +1,203 @@
+{
+ "id": "lx42_r5",
+ "title": "Permission denied on your own script?",
+ "yt": {
+  "title": "You wrote the script. Linux says: Permission denied #shorts",
+  "description": "chmod +x and ./\n\nFull lesson: Linux for Cyber Security, lesson 42, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash script"
+  ]
+ },
+ "chapters": {
+  "a": "Why may you not start it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "./morning.sh",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "Permission denied",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "-rw-r--r--  morning.sh",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no x: only a text",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "chmod +x morning.sh",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "now it is a program",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "./ = here, in this folder",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "chmod +x",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then ./name",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "It's your own file, and Linux says, permission denied. Why may you not start it? |Look at the rights. Read, write, but no X. For Linux, this is only a text.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|C H mod, plus X, and now it's a program. You only do it once. |And the point with the slash means, here, in this folder. Bash doesn't look there by itself, and that protects you from a wrong program with a well known name.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A program needs an X.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

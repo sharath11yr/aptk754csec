@@ -1,0 +1,206 @@
+{
+ "id": "lx19_r6",
+ "title": "Build an alarm with two commands",
+ "yt": {
+  "title": "An alarm system from two commands #shorts",
+  "description": "tail -f and grep filter a live log.\n\nFull lesson: Linux for Cyber Security, lesson 19, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "grep command"
+  ]
+ },
+ "chapters": {
+  "a": "How does it work?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "tail -f auth.log",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "every new line"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.1,
+       0.1
+      ],
+      [
+       0,
+       2.8,
+       0.1
+      ],
+      [
+       0,
+       2.5,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "grep \"Accepted\"",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "only logins that worked",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Accepted ... asha   09:01",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "Accepted ... backup 03:12",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "why is backup here at night?",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1",
+     "d": 14
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Live log +",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "pattern = alarm",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Can you build an alarm for your own server with two commands? |Tail with F shows every new line of the login diary. |And grep only lets the logins through that worked.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Asha at nine in the morning, that's normal. |But the account backup, at three in the night? Look at that now! Big security systems work with the same idea.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A live log and a good pattern make an alarm.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

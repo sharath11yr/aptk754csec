@@ -1,0 +1,193 @@
+{
+ "id": "lx32_r4",
+ "title": "The virus that comes back after every reboot",
+ "yt": {
+  "title": "You removed it. After the reboot it is back #shorts",
+  "description": "Attackers create systemd services; list enabled units and new files.\n\nFull lesson: Linux for Cyber Security, lesson 32, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "systemd"
+  ]
+ },
+ "chapters": {
+  "a": "Who starts it again?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "strange program",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "stopped yesterday"
+    },
+    {
+     "k": "block",
+     "t": "systemd",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "starts it at every boot"
+    },
+    {
+     "k": "block",
+     "t": "network-helper.service",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a harmless name",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "ls -lt /etc/systemd/system",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "which file is new?",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Check what",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "starts at boot",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You found a bad program on your server, and stopped it. After the reboot, it's there again. Who starts it? |Your own system! |The attacker has made a service, with a harmless name. Groups that make digital money on other people's servers really do this.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So look into this folder, sorted by time. |Which file is new, and who made it? Good companies have an alarm for every new service.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Look at what starts at every boot.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

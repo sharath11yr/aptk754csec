@@ -1,0 +1,230 @@
+{
+ "id": "lx45_r4",
+ "title": "A printer service on a web server?",
+ "yt": {
+  "title": "Your server has a door for a printer. Why? #shorts",
+  "description": "Disable services you do not need.\n\nFull lesson: Linux for Cyber Security, lesson 45, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux security"
+  ]
+ },
+ "chapters": {
+  "a": "Do you need it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo ss -tulpn",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ":22   sshd",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": ":443  nginx",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": ":631  cupsd",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a printer? here?",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "systemctl disable --now cups",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.45,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "what isn't running",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "has no holes to use",
+     "pos": [
+      0,
+      -4.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1",
+     "d": 8
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No service,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "no hole",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Every open door on your server is a program. Do you need all of them? |Look at the list. |The login, yes. The website, yes. |And this one? It's a printer service, on a server without a printer!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Switch it off, and tell it not to come back after a reboot. |A program that isn't running can't be attacked. So don't put a guard in front of a door that nobody needs. Take the door away.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First remove the door, then place the guard.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

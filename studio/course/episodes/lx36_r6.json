@@ -1,0 +1,195 @@
+{
+ "id": "lx36_r6",
+ "title": "14 days inside. Your logs last 7",
+ "yt": {
+  "title": "The break-in is older than your logs #shorts",
+  "description": "Mandiant: median 14 days until detection in 2025; keep logs longer.\n\nFull lesson: Linux for Cyber Security, lesson 36, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux logs"
+  ]
+ },
+ "chapters": {
+  "a": "What is missing?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "day 1: they come in",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.9,
+       0.1
+      ],
+      [
+       0,
+       2.4,
+       0.1
+      ],
+      [
+       0,
+       1.9,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "day 14: you notice it",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.5,
+     "sub": "the middle value of 2025"
+    },
+    {
+     "k": "block",
+     "t": "your logs: 7 days",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the first page is gone",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "keep them for months",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Keep logs",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "for months",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "How long is an attacker inside, before somebody notices it? |The company Mandiant counted. In twenty twenty five, the middle value was fourteen days. |But many servers keep their logs for only seven days. What's missing? The first page, the one that shows how they came in.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So keep a copy for some months, on another machine. Text can be pressed very well, it costs nearly nothing. And after a break-in, save the logs first, and only then, repair.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Logs must live longer than a break-in.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

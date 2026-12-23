@@ -1,0 +1,207 @@
+{
+ "id": "lx27_r2",
+ "title": "Why you can't give your file away",
+ "yt": {
+  "title": "It is your file. You may not give it away! #shorts",
+  "description": "Only root may change the owner, so owners can be trusted.\n\nFull lesson: Linux for Cyber Security, lesson 27, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "chown"
+  ]
+ },
+ "chapters": {
+  "a": "Why is that forbidden?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ chown ravi virus.sh",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "Operation not permitted",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "I write something bad",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      7.8,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.5,
+       0.1
+      ],
+      [
+       0,
+       0.15,
+       0.1
+      ],
+      [
+       0,
+       -0.2,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "and put ravi's name on it",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.8,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no name could be trusted",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only root may do it",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Only root",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "gives files away",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You want to give your own file to Ravi, and Linux says no. Why is that forbidden? |Imagine, somebody writes a bad program, |and then puts the name of Ravi on it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then you couldn't trust the owner of any file any more. |So only root may change the owner. With sudo, it works, and then there's also a record of who did it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "An owner must be a name you can trust.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

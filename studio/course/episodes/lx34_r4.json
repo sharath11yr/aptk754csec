@@ -1,0 +1,193 @@
+{
+ "id": "lx34_r4",
+ "title": "The virus that returns every 60 seconds",
+ "yt": {
+  "title": "You kill it. 60 seconds later it is back #shorts",
+  "description": "Kinsing writes itself into crontab; remove the line first.\n\nFull lesson: Linux for Cyber Security, lesson 34, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "cron"
+  ]
+ },
+ "chapters": {
+  "a": "Who brings it back?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "kdevtmpfsi",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "stopped, and back again"
+    },
+    {
+     "k": "block",
+     "t": "* * * * *",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.9,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "load it again, every minute",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "sudo crontab -l -u www-data",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "ls /etc/cron.d",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "first the line, then the process",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First the line,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then the virus",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A miner is running on your server. You stop it, and one minute later, it's back. Who brings it back? |Cron! The malware Kinsing writes itself into this list, and loads itself again, every single minute.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So look into the lists, of every user, and of the system. |First remove the line, then stop the process. If you do it the other way round, you play this game all night.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First the line, then the process.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

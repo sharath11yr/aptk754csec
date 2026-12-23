@@ -1,0 +1,193 @@
+{
+ "id": "lx28_r2",
+ "title": "su or sudo?",
+ "yt": {
+  "title": "su and sudo. Only one tells who did it #shorts",
+  "description": "su needs the other user's password and leaves no name, sudo needs yours and writes it down.\n\nFull lesson: Linux for Cyber Security, lesson 28, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "sudo"
+  ]
+ },
+ "chapters": {
+  "a": "What is the difference?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "su",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.9
+    },
+    {
+     "k": "text",
+     "t": "the password of the other user",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "until you type exit",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "sudo",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.9,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "your own password",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "one command, and it's over",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "with a record of your name",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "su: be root",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "sudo: borrow it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "S U and sudo. Both can make you root. What's the difference? |With S U, you become another user, and you need their password. |And you stay it, until you type exit.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With sudo, you need only your own password. |It's for one command, and then it's over. |And there's a record with your name. If five people share the password of root, you never know who did it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "S U changes who you are. Sudo lends you power.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

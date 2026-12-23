@@ -1,0 +1,203 @@
+{
+ "id": "lx41_r3",
+ "title": "The firewall says closed. It is open",
+ "yt": {
+  "title": "ufw says closed. The whole world can enter #shorts",
+  "description": "Docker's published ports bypass ufw rules.\n\nFull lesson: Linux for Cyber Security, lesson 41, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux firewall"
+  ]
+ },
+ "chapters": {
+  "a": "Who opened the door?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "ufw deny 8080",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "docker run -p 8080:80",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Docker's rules act first",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "ufw never sees the packet",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "-p 127.0.0.1:8080:80",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only inside this machine",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "test from outside!",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Test it",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "from outside",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your firewall says that this door is closed. And the whole world can come in. Who opened it? |Docker. If you start a container with a port, Docker writes its own rules. And they act before U F W even sees the packet.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So put one two seven in front. Now the door is only inside the machine. |And never believe only the list. Knock from another computer, and see what really happens.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Don't believe the list, test it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

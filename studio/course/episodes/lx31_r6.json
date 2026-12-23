@@ -1,0 +1,198 @@
+{
+ "id": "lx31_r6",
+ "title": "You close the laptop, your work stops",
+ "yt": {
+  "title": "You closed the laptop. The 3-hour copy is dead #shorts",
+  "description": "The hang-up signal ends your programs; nohup or tmux keep them.\n\nFull lesson: Linux for Cyber Security, lesson 31, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "kill command"
+  ]
+ },
+ "chapters": {
+  "a": "Why did it stop?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "s": 0.6,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 70,
+     "lines": [
+      {
+       "t": "ssh server",
+       "at": "0",
+       "color": "green",
+       "d": 0
+      },
+      {
+       "t": "copy ... 41 %",
+       "at": "0",
+       "color": "amber",
+       "d": 10
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "HUP: the line is dead",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ nohup ./copy.sh &",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ignores this signal",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "$ tmux",
+     "pos": [
+      0,
+      -3.4,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a room that stays open",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.1",
+     "d": 10
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Long work?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "tmux",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A copy on your server needs three hours. You close your laptop, and it's dead. Why did it stop? |When the connection is gone, your programs usually get a signal, hang up. It's from the time of the telephone. And most of them stop.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Write no hup in front, and the program ignores this signal. |Or start tmux first. That's a room on the server that stays open. You go home, you come back tomorrow, and everything is as before.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Long work belongs into tmux.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

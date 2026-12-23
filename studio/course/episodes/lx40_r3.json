@@ -1,0 +1,192 @@
+{
+ "id": "lx40_r3",
+ "title": "Your download is 162 bytes. Why?",
+ "yt": {
+  "title": "A big program, and the file has 162 bytes? #shorts",
+  "description": "Follow redirects with curl -L.\n\nFull lesson: Linux for Cyber Security, lesson 40, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "curl"
+  ]
+ },
+ "chapters": {
+  "a": "What did you save?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "curl -O site.org/tool.zip",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "162 bytes",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "301 Moved",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "it lives somewhere else now",
+     "h": 0.7,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "you saved the sign",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "curl -LO site.org/tool.zip",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "-L = follow the sign",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0",
+     "d": 10
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "-L follows",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the sign",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You download a big program, and the file has only one hundred and sixty two bytes. What did you save? |Look into it. It says, moved. The file lives at another address now. You've saved the sign, and not the goal.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Add a big L. It means, follow the sign, until you're there. A browser does this by itself, so you never notice it. Curl does only what you say.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Small file? Look into it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

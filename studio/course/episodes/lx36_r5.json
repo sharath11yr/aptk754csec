@@ -1,0 +1,243 @@
+{
+ "id": "lx36_r5",
+ "title": "Twitter wrote passwords into a log",
+ "yt": {
+  "title": "330 million people had to change their password #shorts",
+  "description": "2018: a bug logged passwords before hashing; 330 million users told to change.\n\nFull lesson: Linux for Cyber Security, lesson 36, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux logs"
+  ]
+ },
+ "chapters": {
+  "a": "What went wrong?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "your password",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.2,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.2,
+       0.1
+      ],
+      [
+       0,
+       2.8,
+       0.1
+      ],
+      [
+       0,
+       2.4,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "log: readable!",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      7.2,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "one step too early",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.9,
+       0.1
+      ],
+      [
+       0,
+       0.55,
+       0.1
+      ],
+      [
+       0,
+       0.2,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "hash",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      7.2,
+      1.1,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       -1.2,
+       0.1
+      ],
+      [
+       0,
+       -1.5,
+       0.1
+      ],
+      [
+       0,
+       -1.8,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "stored safely",
+     "pos": [
+      0,
+      -2.5,
+      0
+     ],
+     "size": [
+      7.2,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "never log a secret",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No secrets",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "in logs",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Twenty eighteen. Twitter asks all its users to change their password. What went wrong? |The passwords were stored in the right way, as a hash. |But one step before, a program wrote them into an internal log. Readable!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Twitter found it itself, and saw no sign of misuse. But if you write programs, remember it. |Never write a secret into a log. Logs are copied, sent, and read by many people.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A log is read by many eyes.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

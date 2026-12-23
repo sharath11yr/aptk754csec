@@ -1,0 +1,224 @@
+{
+ "id": "lx36_r3",
+ "title": "From a million lines to 20",
+ "yt": {
+  "title": "1,000,000 log lines. You need one #shorts",
+  "description": "journalctl with -u, --since, --until and -p err.\n\nFull lesson: Linux for Cyber Security, lesson 36, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux logs"
+  ]
+ },
+ "chapters": {
+  "a": "How do you find it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "journalctl",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      6.6,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "-u ssh",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      6.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only this service",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "--since \"02:00\"",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      6.6,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only this time",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "-p err",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      6.6,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only errors",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "20 lines left. read them!",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "-u  --since",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "-p err",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "One day, a million lines, and you need only one. How do you find it? Put sieves behind each other. |U, only this service. |Since, only from this time on.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|P err, only errors. |You can write them all in one line. Now there are perhaps twenty lines left, and those, you read with your own eyes.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Service, time, level.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

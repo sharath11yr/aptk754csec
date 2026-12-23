@@ -1,0 +1,211 @@
+{
+ "id": "lx37_r3",
+ "title": "What is ttl=52 in a ping?",
+ "yt": {
+  "title": "ttl=52. What does this number mean? #shorts",
+  "description": "TTL counts down at every router and stops lost packets.\n\nFull lesson: Linux for Cyber Security, lesson 37, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ip address"
+  ]
+ },
+ "chapters": {
+  "a": "What is it counting?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "64   start",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.05,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "63   router 1",
+     "pos": [
+      0,
+      2.4499999999999997,
+      0
+     ],
+     "size": [
+      6.4,
+      1.05,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "62   router 2",
+     "pos": [
+      0,
+      1.0999999999999996,
+      0
+     ],
+     "size": [
+      6.4,
+      1.05,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "...",
+     "pos": [
+      0,
+      -0.2500000000000009,
+      0
+     ],
+     "size": [
+      6.4,
+      1.05,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "52   you",
+     "pos": [
+      0,
+      -1.6000000000000005,
+      0
+     ],
+     "size": [
+      6.4,
+      1.05,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 56
+    },
+    {
+     "k": "text",
+     "t": "64 - 52 = 12 routers",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "0: thrown away",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "TTL =",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "steps left to live",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Every answer to a ping has this small number. What is it counting? |It often starts at sixty four. And every router on the way takes one away.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So with fifty two, there were probably twelve routers between you. |And if it ever gets to zero, the packet is thrown away. Without this, a packet that has lost its way could run in a circle for ever.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "It's the life of a packet.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

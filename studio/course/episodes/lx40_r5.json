@@ -1,0 +1,203 @@
+{
+ "id": "lx40_r5",
+ "title": "Your website is down. Know it first",
+ "yt": {
+  "title": "Your website is down. Your customers know. You don't #shorts",
+  "description": "cron + curl -f as a small monitor.\n\nFull lesson: Linux for Cyber Security, lesson 40, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "curl"
+  ]
+ },
+ "chapters": {
+  "a": "How do you know it first?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "every 5 minutes: cron",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "curl -fsS -m 10 -o /dev/null",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "https://shop.example",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "-f   404 and 500 are errors",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "-m 10   wait 10 seconds at most",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "|| send-alarm",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only if something is wrong",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0",
+     "d": 10
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "curl + cron",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "= your guard",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your website is down, and your customers notice it before you. How do you know it first? |Let cron ask every five minutes. |You only need one line with curl. |F means, an error page counts as an error. And M ten, don't wait longer than ten seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And behind it, two lines. They mean, or else. If curl isn't happy, the alarm is sent. That's a guard that never sleeps, and it costs nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A guard in one line.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

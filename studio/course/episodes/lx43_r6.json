@@ -1,0 +1,193 @@
+{
+ "id": "lx43_r6",
+ "title": "Build a guard against password robots",
+ "yt": {
+  "title": "412 wrong passwords from one address. Do something #shorts",
+  "description": "Count failed logins per IP, compare, block; fail2ban.\n\nFull lesson: Linux for Cyber Security, lesson 43, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash loops"
+  ]
+ },
+ "chapters": {
+  "a": "How does a guard think?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  count",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "wrong passwords per address",
+     "h": 0.65,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  compare",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "more than 20?",
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3  close",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.3",
+     "sub": "ufw deny from ...",
+     "h": 0.65,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "was it only Asha, with a typo?",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so: open again after a while",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "fail2ban",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Count, compare,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "close",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "One address has tried four hundred and twelve passwords on your server. A guard could stop that. How does it think? In three steps. |Count the wrong passwords for every address. |Compare. Is it more than twenty? |Then close the door for this address.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|But perhaps it was only Asha, with a forgotten password. So a good guard opens the door again after some time. |This program exists already. It's called fail to ban. On a real server, take this one. But now you know how it thinks.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Count, compare, close.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,1913 @@
+{
+ "id": "lx44",
+ "title": "Reading a login attack from logs",
+ "yt": {
+  "title": "Read a Real Login Attack from the Logs, Step by Step | Linux for Cyber Security 44",
+  "playlist": "Linux for Cyber Security",
+  "description": "A log file with 419 lines, from one night. Somebody tried to get in, again and again. Did they make it? You are the detective, and you already know every tool that you need. Six questions, six commands, and the whole story is on the table.\n\nIn this lesson:\n- The log, and what a failed login looks like\n- How many? From where? Against whom?\n- The most important question: was there one that worked?\n- What did they do after that?\n- Build a time line that others can understand\n- What you do now, in the right order\n- Real applications: a quiet attack that nobody counted, a trap that attackers love, and the mail \"new sign-in, was it you?\"\n- Four common doubts, and three practice questions\n\nThe log in this lesson is made for practice. The addresses are reserved for examples.\n\nCommands in this lesson: grep -c, grep -oE, sort | uniq -c | sort -rn, grep Accepted, last, sudo passwd -l, ss -tnp\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "DID THEY",
+    "GET IN?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "411 x Failed",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1 x Accepted",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "log analysis",
+   "ssh brute force",
+   "auth.log",
+   "incident response",
+   "grep uniq",
+   "blue team",
+   "soc analyst",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "line": "First: understand one line",
+  "count": "Question 1 and 2: how many, and from where?",
+  "who": "Question 3: against whom?",
+  "in": "Question 4: was there one that worked?",
+  "after": "Question 5: what did they do then?",
+  "timeline": "Question 6: tell the story",
+  "act": "And now? In this order",
+  "app1": "Real application 1: the quiet attack",
+  "app2": "Real application 2: a trap that attackers love",
+  "app3": "Real application 3: new sign-in, was it you?",
+  "d1": "Common doubt: Can I hack the attacker back?",
+  "d2": "Common doubt: My log is full of Failed. Am I hacked?",
+  "d3": "Common doubt: What if the attacker deleted the lines?",
+  "d4": "Common doubt: Is this a job?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Failed password for root",
+     "pos": [
+      -3.4,
+      3.6,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "Failed password for admin",
+     "pos": [
+      -3.4,
+      2.98,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "Failed password for root",
+     "pos": [
+      -3.4,
+      2.3600000000000003,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "Failed password for test",
+     "pos": [
+      -3.4,
+      1.7400000000000002,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "Failed password for root",
+     "pos": [
+      -3.4,
+      1.12,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "Failed password for ubuntu",
+     "pos": [
+      -3.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 25
+    },
+    {
+     "k": "text",
+     "t": "Failed password for asha",
+     "pos": [
+      -3.4,
+      -0.11999999999999966,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "419 lines",
+     "pos": [
+      4.8,
+      3.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one night",
+     "pos": [
+      4.8,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "did they get in?",
+     "pos": [
+      4.8,
+      0.5,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Reading an attack",
+   "n": 44,
+   "at": "0.1"
+  },
+  "line": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ less /var/log/auth.log",
+     "pos": [
+      -3.4,
+      3.4,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "02:10:12",
+     "pos": [
+      -7.0,
+      1.7,
+      0
+     ],
+     "size": [
+      2.8,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "when",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.4
+    },
+    {
+     "k": "block",
+     "t": "Failed password",
+     "pos": [
+      -3.4,
+      1.7,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "what",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.4
+    },
+    {
+     "k": "block",
+     "t": "for asha",
+     "pos": [
+      0.2,
+      1.7,
+      0
+     ],
+     "size": [
+      2.8,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "whom",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.4
+    },
+    {
+     "k": "block",
+     "t": "from 203.0.113.9",
+     "pos": [
+      4.4,
+      1.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "sub": "from where",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.4
+    },
+    {
+     "k": "text",
+     "t": "copy the log first. work only on the copy",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "invalid user = this name doesn't exist here",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "count": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "grep -c 'Failed password' auth.log",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "415",
+       "at": "0.1",
+       "color": "amber",
+       "hl": "0.1"
+      },
+      {
+       "t": "grep 'Failed password' auth.log |",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "  grep -oE 'from [0-9.]+' |",
+       "at": "0.2",
+       "d": 20
+      },
+      {
+       "t": "  sort | uniq -c | sort -rn",
+       "at": "0.2",
+       "d": 30
+      },
+      {
+       "t": "411 from 203.0.113.9",
+       "at": "0.3",
+       "color": "red",
+       "hl": "0.3"
+      },
+      {
+       "t": "  3 from 198.51.100.7",
+       "at": "1.0",
+       "color": "soft"
+      },
+      {
+       "t": "  1 from 192.168.1.5",
+       "at": "1.1",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only the address",
+     "pos": [
+      6.3,
+      2.4,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "then count",
+     "pos": [
+      6.3,
+      1.7,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "amber",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "one robot",
+     "pos": [
+      6.3,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "who": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.14999999999999947,
+      3.2,
+      0
+     ],
+     "size": [
+      8.9,
+      0.6,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.1999999999999997,
+      2.25,
+      0
+     ],
+     "size": [
+      2.8,
+      0.6,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.8,
+      1.3000000000000003,
+      0
+     ],
+     "size": [
+      1.6,
+      0.6,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9599999999999995,
+      0.35000000000000053,
+      0
+     ],
+     "size": [
+      1.28,
+      0.6,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9999999999999996,
+      -0.5999999999999996,
+      0
+     ],
+     "size": [
+      1.2,
+      0.6,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.199999999999999,
+      -1.5499999999999998,
+      0
+     ],
+     "size": [
+      0.8,
+      0.6,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "root",
+     "pos": [
+      -6.2,
+      3.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "admin",
+     "pos": [
+      -6.2,
+      2.25,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "test",
+     "pos": [
+      -6.2,
+      1.3000000000000003,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "asha",
+     "pos": [
+      -6.2,
+      0.35000000000000053,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "ubuntu",
+     "pos": [
+      -6.2,
+      -0.5999999999999996,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "oracle",
+     "pos": [
+      -6.2,
+      -1.5499999999999998,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "223",
+     "pos": [
+      5.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "70",
+     "pos": [
+      -1.0,
+      2.25,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "40",
+     "pos": [
+      -2.2,
+      1.3000000000000003,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "32",
+     "pos": [
+      -2.6,
+      0.35000000000000053,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "30",
+     "pos": [
+      -2.7,
+      -0.5999999999999996,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "20",
+     "pos": [
+      -3.1,
+      -1.5499999999999998,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a real name! how did they know it?",
+     "pos": [
+      3.0,
+      0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "in": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ grep Accepted auth.log",
+     "pos": [
+      -3.4,
+      3.4,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "02:10:35  Failed    asha  203.0.113.9",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "02:10:44  Accepted  asha  203.0.113.9",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "09:01:20  Accepted  asha  192.168.1.5",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "9 seconds after the last wrong one",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "after": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ grep 'T02:1[01]' auth.log | grep -v Failed",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "02:10:44  Accepted password for asha",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "02:11:30  sudo: asha ... COMMAND=/usr/sbin/useradd -m support",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "02:11:31  useradd: new user: name=support, UID=1002",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a second way in, with a harmless name",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "timeline": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.6,
+       2.2,
+       0
+      ],
+      [
+       0.0,
+       2.3200000000000003,
+       0.1
+      ],
+      [
+       7.6,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "01:52",
+     "pos": [
+      -6.4,
+      3.2,
+      0
+     ],
+     "size": [
+      3.7,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "first try",
+     "h": 0.46,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "02:10:44",
+     "pos": [
+      -2.2,
+      1.2,
+      0
+     ],
+     "size": [
+      3.7,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "they are in",
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "02:11:31",
+     "pos": [
+      2.2,
+      3.2,
+      0
+     ],
+     "size": [
+      3.7,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "sub": "user support",
+     "h": 0.46,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "09:01",
+     "pos": [
+      6.4,
+      1.2,
+      0
+     ],
+     "size": [
+      3.7,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "sub": "the real Asha",
+     "h": 0.46,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "time, what, how I know it",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "6 lines. everybody understands it",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "act": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  call for help",
+     "pos": [
+      -4.8,
+      3.2,
+      0
+     ],
+     "size": [
+      8.4,
+      1.35,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "never alone, and not secretly",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "2  cut it off the network",
+     "pos": [
+      4.8,
+      3.2,
+      0
+     ],
+     "size": [
+      8.4,
+      1.35,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "don't switch it off",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "3  save the evidence",
+     "pos": [
+      -4.8,
+      1.4500000000000002,
+      0
+     ],
+     "size": [
+      8.4,
+      1.35,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "sub": "logs, ss, ps",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "4  close both doors",
+     "pos": [
+      4.8,
+      1.4500000000000002,
+      0
+     ],
+     "size": [
+      8.4,
+      1.35,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "sub": "asha, support, keys, cron",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "5  build it new from a clean copy",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "6  why was it possible?  password login was on",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "loud",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "1 user, 400 passwords",
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "quiet",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "400 users, 1 password each",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no account is locked. nobody notices",
+     "pos": [
+      4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "violet",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "Microsoft, found in January 2024",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "an old test account, without a second factor",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "count by user, and by address, and over weeks",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "honeypot",
+     "pos": [
+      -4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      5.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "a server that is only a trap",
+     "h": 0.7,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.7,
+       2.8,
+       0
+      ],
+      [
+       -0.55,
+       2.92,
+       0.1
+      ],
+      [
+       0.6,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "every visitor is an attacker",
+     "pos": [
+      4.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "20,000,000 tries in about 100 days",
+     "pos": [
+      4.2,
+      2.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "root  123456  admin  password",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.4",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "which addresses?  which passwords?  which tools?",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.0,
+      1.7,
+      0
+     ],
+     "at": "0",
+     "s": 0.8
+    },
+    {
+     "k": "text",
+     "t": "New sign-in. Was it you?",
+     "pos": [
+      1.8,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "new device?",
+     "pos": [
+      -1.4,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "other country?",
+     "pos": [
+      2.4,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "3 at night?",
+     "pos": [
+      6.0,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "Mumbai 9:00, Paris 9:20: impossible",
+     "pos": [
+      2.0,
+      0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "your own eye: is this normal for Asha?",
+     "pos": [
+      1.6,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. it is forbidden",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and mostly it is a stolen computer",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "report the address to its provider",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "every server in the internet has this",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "look for Accepted",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a hole in the time",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "last,  the journal,  the firewall,  the log server",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "SOC analyst: blue team",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "exactly these questions, with bigger tools",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "build your own small case, and write it down",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "only the names, counted",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "awk, then  sort | uniq -c | sort -rn",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "200 Failed, 0 Accepted. how bad?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "noise. switch to keys, and sleep well",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "asha gets a new password. finished?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "no: support, keys, cron, sudo",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "count",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "how many, from",
+      "where, whom"
+     ]
+    },
+    {
+     "big": "Accepted",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "did one",
+      "work?"
+     ]
+    },
+    {
+     "big": "after",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "which second",
+      "door?"
+     ]
+    },
+    {
+     "big": "story",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "when, what,",
+      "how I know it"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Hardening a Linux server step by step"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is a log from one night. Failed, failed, failed. |Four hundred and nineteen lines. |Somebody tried to get into this server. And there's only one question that counts. Did they make it?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Today, you're the detective. You don't need a new command. You only need the right questions, in the right order.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty four. |Reading a login attack from the logs.",
+   "cap": ""
+  },
+  {
+   "scene": "line",
+   "say": "Before you count, understand one line. |When. |What happened. |Against which user. |And from which address. All the others have the same form, and that's why we can count them.",
+   "cap": ""
+  },
+  {
+   "scene": "line",
+   "say": "|And before you start, make a copy, and work only on the copy. A detective doesn't touch the evidence. |By the way, sometimes it says, invalid user. Then the robot has guessed a name that doesn't exist here at all.",
+   "cap": "Understand one line, then count them all"
+  },
+  {
+   "scene": "count",
+   "say": "How many? Grep, with C, counts. |Four hundred and fifteen. |From where? Take only the address from every line, and then the pipe that you know. Sort, count, and sort by number. |And there it is. Nearly all of them come from one single address.",
+   "cap": ""
+  },
+  {
+   "scene": "count",
+   "say": "|Three come from another one. That's the normal noise of the internet. |And one comes from your own network. Remember this one, we'll come back to it.",
+   "cap": ""
+  },
+  {
+   "scene": "who",
+   "say": "Against whom? |Root, admin, test, ubuntu, oracle. These names exist on many servers, so every robot tries them. |But look here. Asha! That's a real person on this machine. This isn't blind guessing any more.",
+   "cap": ""
+  },
+  {
+   "scene": "who",
+   "say": "Where could they have the name from? Perhaps from the website of the company, or from an old data leak. So now we look very carefully at this one user.",
+   "cap": ""
+  },
+  {
+   "scene": "in",
+   "say": "And now, the question that counts. Search for the other word, accepted. |There! At ten past two, a login as Asha worked. From the same address! |Nine seconds before, there was still a wrong one. After thirty one tries, the password was right. They're in.",
+   "cap": ""
+  },
+  {
+   "scene": "in",
+   "say": "|There's a second one, at nine in the morning, from your own network. That's the real Asha, at the desk, with one typing mistake before. So a wrong password alone isn't an attack. But many wrong ones, and then a right one, from the same address, that is.",
+   "cap": "Many Failed, then Accepted = they are in"
+  },
+  {
+   "scene": "after",
+   "say": "What did they do in the house? Take the minutes after it, without the failed ones. |The login. |Forty six seconds later, sudo. Asha is an administrator, so now they are, too! |And they made a new user, with the name support.",
+   "cap": ""
+  },
+  {
+   "scene": "after",
+   "say": "|A harmless name, isn't it? Nobody would ask. And tomorrow, if Asha has a new password, they come back as support. So never look only at the first door. Always ask, which second door have they built?",
+   "cap": "Look for the second door"
+  },
+  {
+   "scene": "timeline",
+   "say": "Now write it down as a story, by time. |Eight to two, the first try. |Ten past two, they're in. |Under a minute later, there's a second user. |And at nine, Asha comes to work, and doesn't know anything.",
+   "cap": ""
+  },
+  {
+   "scene": "timeline",
+   "say": "|Write three things for every line. When, what, and how you know it. |With these few lines, your boss understands it, and so does the police, and so do you, in half a year. This is what people in a security team do every day.",
+   "cap": "When. What. How do I know it?"
+  },
+  {
+   "scene": "act",
+   "say": "What do you do now? |First, call somebody. In a company, there's a plan for this. |Take the machine off the network, but don't switch it off, because what's only in the memory would be gone. |Save the logs, the connections, and the processes. |Then lock both users, and look for keys and cron jobs.",
+   "cap": ""
+  },
+  {
+   "scene": "act",
+   "say": "|Somebody was root there, so you can't trust this machine any more. Build it new, from a clean copy. |And ask why it was possible. Here, a password was enough to get in. With keys only, this whole night would've been boring.",
+   "cap": "Help, isolate, save, close, rebuild, learn"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Our robot was loud. |Four hundred passwords, everybody sees that. |But there's a quiet way, too. Take many users, and try only one or two passwords for each. No account is locked, and nothing stands out. |In January, twenty twenty four, Microsoft found out that attackers had come in like this. Through an old test account, without a second factor.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So a good team doesn't count only by address. It also counts by user, and over a longer time. And it looks for old accounts that nobody needs any more. The same log, only another question.",
+   "cap": "The same log, another question"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Researchers build servers that are only a trap. A honeypot, |with nothing real on it. |Nobody has a reason to come, so every visitor is an attacker. |One student counted about twenty million login tries, in about one hundred days, on one trap. |Most of them wanted to be root, with very simple passwords.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|From such logs, they learn which addresses attack, which passwords are tried, and what the visitors do when they think they're in. This knowledge goes into the block lists that protect others.",
+   "cap": "A trap: every line is an attacker"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is in your own pocket. You know this mail. New sign in, was it you? |Behind it, a computer reads the logs, exactly as you did today. Is it a new device? Another country? An unusual time? |In Mumbai at nine, and in Paris at twenty past nine? That's impossible, so somebody else is in your account.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Our login at two in the night, from outside, by somebody who always works at nine from the same desk, that would've been such an alarm. If you know what's normal, the strange thing jumps into your eye.",
+   "cap": "Know the normal, then see the strange"
+  },
+  {
+   "scene": "d1",
+   "say": "May I attack them back? |No. It's forbidden, |and mostly it's the computer of another victim, who doesn't know anything. |Report the address. Every provider has a mailbox for abuse.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "My own log is full of failed logins. Have I been hacked? |No, every server in the internet has this, from its first hour on. |Look for accepted, from addresses that you don't know.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What if they've deleted the lines? |Then look for a hole. An hour without any line on a busy server is strange. |And ask the other witnesses. Last, the journal, the firewall, and best, the copy on another machine.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Is this a real job? |Yes! It's called S O C analyst, the blue team. |They ask exactly these questions, only with bigger tools. |Solve small cases like this one, write them down, and show them when you apply.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You want to know which names were tried, and how often. |Cut out the name, and then the same pipe. Sort, count, sort.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Two hundred failed, and none accepted. How bad is it? |Only noise. But switch to keys, then you'll sleep better.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Asha gets a new password. Is that enough? |No. There's still the user support, and perhaps a key, or a cron job.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Count. How many, from where, against whom? |Then search for accepted. |Look at the minutes after it, for the second door. |And write the story, with times.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Take the log of your own machine, and answer the first four questions. Perhaps it's boring. That's the best result there is.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Everything in this night was possible, because some small things were left open. A password login. An account that may do everything. No guard at the door. In the next video, we close them all, one after the other, on a fresh server. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

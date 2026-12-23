@@ -1,0 +1,1952 @@
+{
+ "id": "lx41",
+ "title": "The firewall: ufw and nftables",
+ "yt": {
+  "title": "Linux Firewall: ufw and nftables, Who May Knock on Your Door? | Linux for Cyber Security 41",
+  "playlist": "Linux for Cyber Security",
+  "description": "You know which doors are open on your computer. Now you put a guard in front of them, with a list: who may come in, and who is ignored? One wrong order of two commands, and you lock yourself out of your own server.\n\nIn this lesson:\n- What a firewall really looks at\n- Default: everything closed, then open single doors\n- ufw in four commands, in the right order\n- deny or reject: silence, or a clear no\n- Why the answers still come in: it remembers\n- nftables: what is really behind it\n- Real applications: a worm that needed one open door, a database that only one machine may reach, and the door that Docker opens behind the guard's back\n- Four common doubts, and three practice questions\n\nCommands in this lesson: sudo ufw allow, sudo ufw enable, ufw status numbered, ufw delete, sudo nft list ruleset\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHO MAY",
+    "COME IN?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "deny incoming",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "allow 22",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "firewall",
+   "ufw",
+   "nftables",
+   "iptables",
+   "ubuntu firewall",
+   "docker ufw",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "look": "What does the guard look at?",
+  "default": "First close all, then open",
+  "ufw": "ufw: four lines, in this order",
+  "status": "Read the list, change the list",
+  "state": "Why do the answers come in?",
+  "nft": "What is really behind it: nftables",
+  "app1": "Real application 1: a worm that needed one open door",
+  "app2": "Real application 2: three rooms in a row",
+  "app3": "Real application 3: a door behind the guard's back",
+  "d1": "Common doubt: deny or reject?",
+  "d2": "Common doubt: I have a router. Do I need one, too?",
+  "d3": "Common doubt: I locked myself out. Is it all over?",
+  "d4": "Common doubt: Should outgoing be closed, too?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": ": 443",
+     "pos": [
+      -6.4,
+      3.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": ": 22",
+     "pos": [
+      -6.4,
+      2.0999999999999996,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": ": 5432",
+     "pos": [
+      -6.4,
+      0.7999999999999998,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 16
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.4,
+       3.4,
+       0
+      ],
+      [
+       -2.5500000000000003,
+       3.52,
+       0.1
+      ],
+      [
+       -0.7,
+       3.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.4,
+       2.0999999999999996,
+       0
+      ],
+      [
+       -2.5500000000000003,
+       2.2199999999999998,
+       0.1
+      ],
+      [
+       -0.7,
+       2.0999999999999996,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07,
+     "d": 8
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.4,
+       0.7999999999999998,
+       0
+      ],
+      [
+       -2.5500000000000003,
+       0.9199999999999998,
+       0.1
+      ],
+      [
+       -0.7,
+       0.7999999999999998,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      0.8,
+      4.0,
+      1.6
+     ],
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the guard",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.7,
+       3.4,
+       0
+      ],
+      [
+       2.15,
+       3.52,
+       0.1
+      ],
+      [
+       3.6,
+       3.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.7,
+       2.1,
+       0
+      ],
+      [
+       2.15,
+       2.22,
+       0.1
+      ],
+      [
+       3.6,
+       2.1,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      2.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "not on the list",
+     "pos": [
+      2.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "The firewall",
+   "n": 41,
+   "at": "0.1"
+  },
+  "look": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "203.0.113.5",
+     "pos": [
+      -6.3,
+      2.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "from whom?",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": ": 443",
+     "pos": [
+      -2.0999999999999996,
+      2.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "which door?",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "tcp",
+     "pos": [
+      2.1000000000000005,
+      2.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "sub": "which way?",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "new?",
+     "pos": [
+      6.300000000000002,
+      2.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "sub": "or an old talk?",
+     "mono": true,
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "it looks at the envelope, not at the letter",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "an attack through an allowed door goes through",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "default": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "allow all, forbid the bad",
+     "pos": [
+      -4.4,
+      3.0,
+      0
+     ],
+     "size": [
+      7.2,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "you must know every danger",
+     "pos": [
+      -4.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "forbid all, allow the good",
+     "pos": [
+      4.4,
+      3.0,
+      0
+     ],
+     "size": [
+      7.2,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "you must know only your own needs",
+     "pos": [
+      4.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "forgot something? you notice it at once",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "default deny",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "ufw": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo ufw default deny incoming",
+     "pos": [
+      -3.4,
+      3.35,
+      0
+     ],
+     "size": [
+      9.4,
+      0.98,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "sudo ufw allow 22/tcp",
+     "pos": [
+      -3.4,
+      2.1500000000000004,
+      0
+     ],
+     "size": [
+      9.4,
+      0.98,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "sudo ufw allow 443/tcp",
+     "pos": [
+      -3.4,
+      0.9500000000000002,
+      0
+     ],
+     "size": [
+      9.4,
+      0.98,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "sudo ufw enable",
+     "pos": [
+      -3.4,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      9.4,
+      0.98,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "close all",
+     "pos": [
+      5.2,
+      3.35,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "your own login!",
+     "pos": [
+      5.2,
+      2.1500000000000004,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "red",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "the website",
+     "pos": [
+      5.2,
+      0.9500000000000002,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "green",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "now it counts",
+     "pos": [
+      5.2,
+      -0.24999999999999956,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "amber",
+     "at": "0.4",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "enable before allow 22 = locked out",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "status": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.7,
+      -1.7,
+      0
+     ],
+     "s": 1.3,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 38,
+     "lines": [
+      {
+       "t": "sudo ufw status numbered",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "     To        Action    From",
+       "at": "0",
+       "d": 8,
+       "color": "soft"
+      },
+      {
+       "t": "[ 1] 22/tcp    ALLOW IN  Anywhere",
+       "at": "0",
+       "d": 14,
+       "hl": "1.0"
+      },
+      {
+       "t": "[ 2] 443/tcp   ALLOW IN  Anywhere",
+       "at": "0",
+       "d": 20,
+       "color": "green"
+      },
+      {
+       "t": "sudo ufw allow from 10.0.0.5 to any port 5432",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "sudo ufw delete 1",
+       "p": "$",
+       "at": "1.1",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only this one",
+     "pos": [
+      6.5,
+      1.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "may talk to",
+     "pos": [
+      6.5,
+      0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the database",
+     "pos": [
+      6.5,
+      -0.2,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.1"
+    }
+   ]
+  },
+  "state": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      0.7,
+      3.0,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "website",
+     "pos": [
+      6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       3.0,
+       0
+      ],
+      [
+       -0.04999999999999982,
+       3.12,
+       0.1
+      ],
+      [
+       4.5,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "note: you called them",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.5,
+       2.2,
+       0
+      ],
+      [
+       -0.04999999999999982,
+       2.3200000000000003,
+       0.1
+      ],
+      [
+       -4.6,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "the answer to a known call: come in",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "established",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "nft": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "ufw",
+     "pos": [
+      -6.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.2,
+       3.2,
+       0
+      ],
+      [
+       -4.4,
+       3.3200000000000003,
+       0.1
+      ],
+      [
+       -3.6,
+       3.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "rules",
+     "pos": [
+      -2.2,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.9,
+       3.2,
+       0
+      ],
+      [
+       -0.10000000000000003,
+       3.3200000000000003,
+       0.1
+      ],
+      [
+       0.7,
+       3.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the kernel decides",
+     "pos": [
+      4.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "chain input { policy drop;",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "  ct state established,related accept",
+     "pos": [
+      0,
+      1.05,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "  iif lo accept",
+     "pos": [
+      0,
+      0.10000000000000009,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "  tcp dport { 22, 443 } accept }",
+     "pos": [
+      0,
+      -0.8499999999999996,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "$ sudo nft list ruleset",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "12 May 2017",
+     "pos": [
+      -5.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "WannaCry",
+     "pos": [
+      -4.8,
+      1.7,
+      0
+     ],
+     "size": [
+      4.8,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.7
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.2,
+       1.7,
+       0
+      ],
+      [
+       -0.6000000000000001,
+       1.8199999999999998,
+       0.1
+      ],
+      [
+       1.0,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": ": 445",
+     "pos": [
+      4.2,
+      1.7,
+      0
+     ],
+     "size": [
+      5.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "shared folders, Windows",
+     "h": 0.8
+    },
+    {
+     "k": "text",
+     "t": "more than 150 countries",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "closed at the edge: this way in is gone",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "the world",
+     "pos": [
+      -6.6,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.7,
+       2.8,
+       0
+      ],
+      [
+       -4.05,
+       2.92,
+       0.1
+      ],
+      [
+       -3.4,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "web",
+     "pos": [
+      -1.8,
+      2.8,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "443 from everybody",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.2,
+       2.8,
+       0
+      ],
+      [
+       0.45000000000000007,
+       2.92,
+       0.1
+      ],
+      [
+       1.1,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "app",
+     "pos": [
+      2.6,
+      2.8,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "only from web",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.2,
+       2.8,
+       0
+      ],
+      [
+       4.7,
+       2.92,
+       0.1
+      ],
+      [
+       5.2,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "db",
+     "pos": [
+      6.8,
+      2.8,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "only from app",
+     "h": 0.6,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "web server broken into? the database is still two doors away",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "sudo ufw allow from 10.0.0.5 to any port 5432 proto tcp",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "ufw: deny 8080",
+     "pos": [
+      -4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "docker run -p 8080:80 shop",
+     "pos": [
+      3.8,
+      3.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "from outside: open!",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Docker's rules act before ufw's",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "docker run -p 127.0.0.1:8080:80 shop",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "deny",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "silence: the visitor waits"
+    },
+    {
+     "k": "block",
+     "t": "reject",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "a clear no, at once"
+    },
+    {
+     "k": "text",
+     "t": "outside: deny.   inside your network: reject",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "the router protects from the street",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "not from the guest in your WLAN",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "and a laptop travels: cafe, hotel",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "the console in your provider's website",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it's like a screen and a keyboard there",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "sudo ufw allow 22/tcp",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "normal: out is allowed",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a server that may only call 3 addresses",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a back door cannot phone home",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a new server, you're in by ssh. first line?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo ufw allow 22/tcp",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only 10.0.0.5 may reach port 5432",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo ufw allow from 10.0.0.5 to any port 5432",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      15.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "443 is open. is the website safe now?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "no: the guard reads only the envelope",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "deny",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "first close",
+      "everything"
+     ]
+    },
+    {
+     "big": "allow 22",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "then your login,",
+      "then enable"
+     ]
+    },
+    {
+     "big": "from",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "not everybody,",
+      "only who needs it"
+     ]
+    },
+    {
+     "big": "test",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "from outside,",
+      "not from the list"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Your first bash script"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Three visitors want to come to your server. |But in front of it, there's a guard with a list. |The first one may go in. The second one, too. |And the third one isn't on the list.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "This guard is on every Linux, it's inside the kernel. But mostly, nobody has given it a list. Today, you write it. And I'll show you how you don't lock yourself out.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty one. |The firewall, U F W, and N F tables.",
+   "cap": ""
+  },
+  {
+   "scene": "look",
+   "say": "For every packet, the guard asks only a few questions. |From whom is it? |To which door? |T C P or U D P? |And is it a new visitor, or does it belong to a talk that's already running?",
+   "cap": ""
+  },
+  {
+   "scene": "look",
+   "say": "|So it reads the envelope, but not the letter inside. |If your website is open for everybody, then an attack on this website goes through, too. A firewall makes your house smaller. It doesn't repair what's inside.",
+   "cap": "It checks the envelope, not the letter"
+  },
+  {
+   "scene": "default",
+   "say": "There are two ways to write such a list. |Allow everything, and forbid what's bad. Then you'd have to know all dangers of the world, also the ones of tomorrow. |Or forbid everything, and allow only what you need. You know this list. It has two or three lines.",
+   "cap": ""
+  },
+  {
+   "scene": "default",
+   "say": "|And if you forget something in the second way, a program doesn't work, and you notice it at once. In the first way, nobody notices, only the attacker. |This idea is called default deny, and you'll meet it everywhere in security.",
+   "cap": "Closed first. Then open what you need"
+  },
+  {
+   "scene": "ufw",
+   "say": "On Ubuntu, there's a simple tool for it, U F W, the uncomplicated firewall. |First, close everything that comes from outside. |Then, open twenty two, your own login. |Then the website. |And only now, switch it on.",
+   "cap": ""
+  },
+  {
+   "scene": "ufw",
+   "say": "|The order is everything. If you switch it on, before twenty two is allowed, your next login stays outside, and the server may be six thousand kilometers away. U F W warns you about it. Read this line, and don't just type yes.",
+   "cap": "First allow 22, then enable"
+  },
+  {
+   "scene": "status",
+   "say": "Now look at your list, with numbers. |And you can be more exact. Only this one address may reach the database. This is the most useful line of all.",
+   "cap": ""
+  },
+  {
+   "scene": "status",
+   "say": "|Anywhere means, the whole world. Ask for every line, does it have to be the whole world? |And you delete a line by its number. Then look again, because the numbers move up.",
+   "cap": "Not only which door. Also: for whom"
+  },
+  {
+   "scene": "state",
+   "say": "But wait. If everything from outside is forbidden, how can a website still answer you? |You ask, and the packet goes out. |The guard makes a note. My owner has called this server. |And when the answer comes, the guard looks at the notes, and lets it in.",
+   "cap": ""
+  },
+  {
+   "scene": "state",
+   "say": "|This is called stateful. The word established in the rules means exactly that. So you never have to open a door only to visit websites. Doors are only for people who call you first.",
+   "cap": "Answers may come in. Strangers may not"
+  },
+  {
+   "scene": "nft",
+   "say": "|U F W is only a friendly face. It writes rules, and the kernel follows them. The modern language for these rules is N F tables. And now, you can read it! |Drop everything that comes in. |Answers to my own calls are fine. |Talks inside the house, too. |And these two doors are open.",
+   "cap": ""
+  },
+  {
+   "scene": "nft",
+   "say": "|With this command, you see what the kernel really has, no matter which tool wrote it. The older tool is I P tables, you'll still find it in many books. Use one tool on a machine, not three.",
+   "cap": "ufw is the face, the kernel is the guard"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. May, twenty seventeen. |A worm, WannaCry, looks for computers with one open door, four hundred and forty five. Behind it are the shared folders of Windows. It jumps from machine to machine, without a single click. |In more than one hundred and fifty countries, computers were encrypted.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|One of the first pieces of advice was, block this door at the edge of your network. Nobody on the street needs your shared folders. There was also a repair, two months old. You need both. The guard at the door, and the repair in the house.",
+   "cap": "Nobody on the street needs this door"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. How does a shop protect its customers? It builds rooms in a row. |The web server talks to the world. |The program behind it talks only to the web server. |And the database talks only to the program. From the street, nobody sees it at all.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|If somebody breaks into the web server, they're still in the first room. That gives you time, and the next door makes noise. |And you already know the line for it. It's the one with from.",
+   "cap": "Rooms in a row, each with its own guard"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three surprises even professionals. The firewall says, eighty eighty is closed. |Then somebody starts a container, with this door. |And from outside, it's open! |Docker writes its own rules, and they act before U F W even sees the packet. It's written in Docker's own handbook.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|The simple solution is to put one two seven in front. Then the door is only inside the house. And the lesson is a bigger one. Don't believe your list. Test it from outside, from another machine, with your own knock.",
+   "cap": "Don't believe the list. Test from outside"
+  },
+  {
+   "scene": "d1",
+   "say": "Deny or reject, what's the difference? |Deny says nothing, and the visitor waits. |Reject says no, at once. |Many people take deny for the world, and reject inside, because there, somebody looks for a mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "My router has a firewall already. Do I need one, too? |The router protects you from the street. |But not from a sick device in your own network. |And your laptop goes to cafes and hotels.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I've locked myself out. Is it all over? |No. Most providers have a console on their website. It works like a screen and a keyboard on the machine. |There, you open twenty two again.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Should I close the way out, too? |Normally it's open. |But an important server often needs only two or three addresses outside. If the rest is closed, a back door can't call its owner. It's more work, but very strong.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A new server, and you're connected with S S H. Which door do you allow first? |Twenty two, your own. Then switch it on.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Only one machine may reach the database. |Allow from this address, to this port.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Everything is closed, except the website. Is the website safe now? |No. The guard only reads the envelope. The program behind it must be good, too.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |First, close everything. |Then allow your own login, and then switch it on. |Say from whom, not only which door. |And test it from outside.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "If you have a small server or a virtual machine, do it now, with these four lines. And keep a second window open.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You've typed many commands by now, often the same ones, one after the other. What if you write them into a file, and the computer types them for you, every morning, without a mistake? That's your first program. It's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

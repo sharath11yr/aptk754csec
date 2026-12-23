@@ -1,0 +1,195 @@
+{
+ "id": "lx26_r4",
+ "title": "Why your download won't start",
+ "yt": {
+  "title": "You downloaded it. Linux won't start it #shorts",
+  "description": "Downloads get no x right on Linux, you give it yourself.\n\nFull lesson: Linux for Cyber Security, lesson 26, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "chmod"
+  ]
+ },
+ "chapters": {
+  "a": "Is it broken?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ./tool.sh",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "Permission denied",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "-rw-r--r--",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "no x",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "$ chmod u+x tool.sh",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "first: where is it from?",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "then: look into it",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No x:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "stop, and think",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You've downloaded a tool, you want to start it, and Linux says permission denied. Is it broken? |No. Look, there's no X. A download never gets the right to start by itself.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|You give it this right with one line. |But stop for one moment. Where does this file come from? Have you looked into it? This little stop has saved many people.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "No X is a stop sign. Use the moment.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,192 @@
+{
+ "id": "lx29_r3",
+ "title": "You can write in /tmp, but not delete",
+ "yt": {
+  "title": "Everybody may write here. Why can't you delete? #shorts",
+  "description": "The sticky bit: only the owner deletes a file.\n\nFull lesson: Linux for Cyber Security, lesson 29, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "suid"
+  ]
+ },
+ "chapters": {
+  "a": "What stops you?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "drwxrwxrwt",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "/tmp",
+     "pos": [
+      0,
+      3.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "asha.tmp",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "ravi$ rm asha.tmp",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "Operation not permitted",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "t",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "violet",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "delete only what is yours",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "t = delete only",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "your own",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "In the folder T M P, everybody has all rights. Normally, this means, everybody can delete everything. |But Ravi can't delete the file of Asha. |What stops them?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Look at the last letter. It's not an X, it's a T. The sticky bit. |In this folder, you may only delete what's yours. So hundreds of programs can share one place, and nobody throws away the files of the others.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "T at the end, only delete your own.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

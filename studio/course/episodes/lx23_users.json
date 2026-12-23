@@ -1,0 +1,2109 @@
+{
+ "id": "lx23",
+ "title": "Users and groups",
+ "yt": {
+  "title": "Users, Groups and /etc/passwd: For Linux You Are a Number | Linux for Cyber Security 23",
+  "playlist": "Linux for Cyber Security",
+  "description": "You are the only person who uses your computer. But the list of users has more than thirty names in it. Who are they? And why does your phone create a new Linux user for every app that you install?\n\nIn this lesson:\n- For the kernel, you are a number: the UID\n- /etc/passwd, column by column\n- Three kinds of users: root, services, people\n- Why a web server has its own user, and no login\n- Groups: rights for a team\n- useradd, usermod and the famous missing letter a\n- Real applications: Android's sandbox, a group that is as strong as root, and a second user with the number zero\n- Four common doubts, and three practice questions\n\nCommands in this lesson: id, whoami, cat /etc/passwd, groups, sudo adduser, sudo usermod -aG\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "YOU ARE",
+    "NUMBER 1000"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "root = 0",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "you = 1000",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux users",
+   "etc passwd",
+   "uid gid",
+   "linux groups",
+   "usermod",
+   "android sandbox",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "uid": "For the kernel, you are a number",
+  "file": "/etc/passwd: seven columns",
+  "three": "Three kinds of users",
+  "groups": "Groups: rights for a team",
+  "make": "Make a new user",
+  "app1": "Real application 1: every app on your phone is a user",
+  "app2": "Real application 2: a group as strong as root",
+  "app3": "Real application 3: a second zero",
+  "d1": "Common doubt: Why is the file called passwd without passwords?",
+  "d2": "Common doubt: su or sudo?",
+  "d3": "Common doubt: A file belongs to a number. Why?",
+  "d4": "Common doubt: Can I rename root?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "your computer",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "only you use it"
+    },
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      -0.6,
+      3.3,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "daemon",
+     "pos": [
+      1.9499999999999997,
+      3.3,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "bin",
+     "pos": [
+      4.5,
+      3.3,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "sys",
+     "pos": [
+      7.05,
+      3.3,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "sync",
+     "pos": [
+      -0.6,
+      2.25,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "mail",
+     "pos": [
+      1.9499999999999997,
+      2.25,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "www-data",
+     "pos": [
+      4.5,
+      2.25,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "pos": [
+      7.05,
+      2.25,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "list",
+     "pos": [
+      -0.6,
+      1.1999999999999997,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "irc",
+     "pos": [
+      1.9499999999999997,
+      1.1999999999999997,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "nobody",
+     "pos": [
+      4.5,
+      1.1999999999999997,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "sshd",
+     "pos": [
+      7.05,
+      1.1999999999999997,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 33
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -0.6,
+      0.14999999999999947,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "syslog",
+     "pos": [
+      1.9499999999999997,
+      0.14999999999999947,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 39
+    },
+    {
+     "k": "block",
+     "t": "tcpdump",
+     "pos": [
+      4.5,
+      0.14999999999999947,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "...",
+     "pos": [
+      7.05,
+      0.14999999999999947,
+      0
+     ],
+     "size": [
+      2.35,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.36,
+     "d": 45
+    },
+    {
+     "k": "text",
+     "t": "who are all these?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Users and groups",
+   "n": 23,
+   "at": "0.1"
+  },
+  "uid": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "whoami",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "asha",
+       "at": "0.1",
+       "d": 12,
+       "color": "green"
+      },
+      {
+       "t": "id",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "uid=1000(asha) gid=1000(asha)",
+       "at": "0.2",
+       "d": 12,
+       "color": "amber",
+       "hl": "0.2"
+      },
+      {
+       "t": "groups=1000(asha),27(sudo)",
+       "at": "0.2",
+       "d": 18,
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "asha",
+     "pos": [
+      6.0,
+      2.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "for people",
+     "pos": [
+      6.0,
+      2.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "1000",
+     "pos": [
+      6.0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "for the kernel",
+     "pos": [
+      6.0,
+      0.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "file": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "asha:x:1000:1000:Asha:/home/asha:/bin/bash",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -7.3,
+      1.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      -5.0,
+      1.8,
+      0
+     ],
+     "size": [
+      1.5,
+      1.0,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1000",
+     "pos": [
+      -3.1,
+      1.8,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1000",
+     "pos": [
+      -0.9,
+      1.8,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Asha",
+     "pos": [
+      1.2,
+      1.8,
+      0
+     ],
+     "size": [
+      1.8,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/home/asha",
+     "pos": [
+      4.0,
+      1.8,
+      0
+     ],
+     "size": [
+      3.0,
+      1.0,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/bin/bash",
+     "pos": [
+      7.2,
+      1.8,
+      0
+     ],
+     "size": [
+      2.7,
+      1.0,
+      0.8
+     ],
+     "color": "violet",
+     "at": "1.2",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "name",
+     "pos": [
+      -7.3,
+      0.85,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "green",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "password: elsewhere",
+     "pos": [
+      -5.0,
+      0.3,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "red",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "UID",
+     "pos": [
+      -3.1,
+      0.85,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "amber",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "GID",
+     "pos": [
+      -0.9,
+      0.3,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "amber",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "comment",
+     "pos": [
+      1.2,
+      0.85,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "steel",
+     "at": "1.0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "home",
+     "pos": [
+      4.0,
+      0.3,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "blue",
+     "at": "1.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "shell",
+     "pos": [
+      7.2,
+      0.85,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "violet",
+     "at": "1.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "everybody may read it. it only maps names to numbers",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.3"
+    }
+   ]
+  },
+  "three": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "0",
+     "pos": [
+      -5.7,
+      2.5,
+      0
+     ],
+     "size": [
+      4.8,
+      2.0,
+      1.0
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "root: may do everything",
+     "hot": [
+      "0.1"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "1 - 999",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      4.8,
+      2.0,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "services",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "block",
+     "t": "1000 +",
+     "pos": [
+      5.7,
+      2.5,
+      0
+     ],
+     "size": [
+      4.8,
+      2.0,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "sub": "people",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "text",
+     "t": "www-data : /usr/sbin/nologin",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "a user that can never log in",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "a break-in ends in this room",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "groups": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -7.0,
+      1.2,
+      0
+     ],
+     "at": "0",
+     "d": 0,
+     "color": "green",
+     "s": 0.85
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.3,
+      1.2,
+      0
+     ],
+     "at": "0",
+     "d": 6,
+     "color": "blue",
+     "s": 0.85
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.6,
+      1.2,
+      0
+     ],
+     "at": "0",
+     "d": 12,
+     "color": "violet",
+     "s": 0.85
+    },
+    {
+     "k": "text",
+     "t": "asha   ravi   meena",
+     "pos": [
+      -5.3,
+      0.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "group: team",
+     "pos": [
+      -0.2,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "number 1200",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.4,
+       2.4,
+       0
+      ],
+      [
+       3.2,
+       2.5,
+       0.1
+      ],
+      [
+       4.0,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "project folder",
+     "pos": [
+      6.2,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo usermod -aG team asha",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      12.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a = add. without it: out of all other groups!",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "make": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo adduser ravi",
+     "pos": [
+      -3.8,
+      3.0,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "a line in /etc/passwd",
+     "pos": [
+      5.4,
+      3.3,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": false,
+     "h": 0.42
+    },
+    {
+     "k": "block",
+     "t": "/home/ravi",
+     "pos": [
+      5.4,
+      2.15,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.42
+    },
+    {
+     "k": "block",
+     "t": "a password",
+     "pos": [
+      5.4,
+      1.0,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": false,
+     "h": 0.42
+    },
+    {
+     "k": "text",
+     "t": "new group? log out, and in again",
+     "pos": [
+      -3.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo passwd -l ravi",
+     "pos": [
+      -3.8,
+      -0.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "somebody leaves: lock first, then think",
+     "pos": [
+      4.8,
+      -0.8,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Android",
+     "pos": [
+      -6.2,
+      3.1,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "Linux inside"
+    },
+    {
+     "k": "block",
+     "t": "chat",
+     "pos": [
+      -1.6,
+      2.4,
+      0
+     ],
+     "size": [
+      3.4,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "UID 10112",
+     "d": 0,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bank",
+     "pos": [
+      2.3,
+      2.4,
+      0
+     ],
+     "size": [
+      3.4,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "UID 10113",
+     "d": 8,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "game",
+     "pos": [
+      6.199999999999999,
+      2.4,
+      0
+     ],
+     "size": [
+      3.4,
+      1.8,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "sub": "UID 10114",
+     "d": 16,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.2,
+       1.3,
+       0
+      ],
+      [
+       4.3,
+       0.6,
+       0.2
+      ],
+      [
+       2.5,
+       1.3,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "game reads bank?   kernel: no",
+     "pos": [
+      2.4,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "one phone, a hundred users",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo usermod -aG docker ravi",
+     "pos": [
+      -2.4,
+      3.2,
+      0
+     ],
+     "size": [
+      12.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "\"only so that it works without sudo\"",
+     "pos": [
+      -2.4,
+      2.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -5.8,
+      0.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       0.6,
+       0
+      ],
+      [
+       -3.0,
+       0.8,
+       0.1
+      ],
+      [
+       -2.0,
+       0.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "docker",
+     "pos": [
+      0.2,
+      0.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "group"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.3,
+       0.6,
+       0
+      ],
+      [
+       3.2,
+       0.8,
+       0.1
+      ],
+      [
+       4.1,
+       0.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      6.2,
+      0.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "\"grants root-level privileges\"  -  Docker documentation",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "root:x:0:0:root:/root:/bin/bash",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "asha:x:1000:1000:...:/bin/bash",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "backup2:x:0:0::/:/bin/bash",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "another name, the same number: root!",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ awk -F: '$3 == 0' /etc/passwd",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      12.6,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only one line may come out",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "1970s: the password was in here",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "everybody could read it",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "today: /etc/shadow",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "su",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "become another user"
+    },
+    {
+     "k": "block",
+     "t": "sudo",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "one command, with a record",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "lesson 28",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rw-r--r-- 1 1003 1003  old.txt",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "the user was deleted",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the number is still on the card",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the next new user could get this number!",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      -4.4,
+      2.4,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "0"
+    },
+    {
+     "k": "block",
+     "t": "boss",
+     "pos": [
+      0.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "0"
+    },
+    {
+     "k": "text",
+     "t": "the same power",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "better: no login as root at all",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "git:x:998:998::/home/git:/usr/sbin/nologin",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      15,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a person, or a service?",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "a service",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo usermod -G docker asha",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      12.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the a is missing",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "which users can log in with bash?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "$ grep \"bash$\" /etc/passwd",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "UID",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "the kernel knows",
+      "only numbers"
+     ]
+    },
+    {
+     "big": "0",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "is root,",
+      "under any name"
+     ]
+    },
+    {
+     "big": "services",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "own user,",
+      "no login"
+     ]
+    },
+    {
+     "big": "-aG",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "add to a group,",
+      "keep the others"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Passwords and /etc/shadow"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This computer belongs to you. Nobody else uses it. But if you look into the list of its users, |there are thirty names, or more. |Who are all these people?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "They aren't people. And that's one of the best ideas in the security of Linux. Your phone uses it, too, for every single app.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty three. |Users, groups, and the file E T C, passwd.",
+   "cap": ""
+  },
+  {
+   "scene": "uid",
+   "say": "Who am I? |Linux gives you your name. And with I D, |you get the truth behind it. U I D, one thousand. That's your user number.",
+   "cap": ""
+  },
+  {
+   "scene": "uid",
+   "say": "|The name is only for people. |The kernel only knows the number. On the card of every file, there's no name of the owner, there's this number. Like the number on your student card. Two people can be called Asha, but the number is unique.",
+   "cap": "UID = your number"
+  },
+  {
+   "scene": "file",
+   "say": "All users are in one file, E T C, passwd. One line, one user, seven columns. |First the name. |Then an X. A long time ago, the password was here. Today, it's in another place, the next lesson shows it. |Then the user number, and the number of the main group.",
+   "cap": ""
+  },
+  {
+   "scene": "file",
+   "say": "|Then a comment, often the full name. |Then the home folder. |And at the end, the shell that starts when you log in. |Everybody may read this file. It has to be like this, because L S needs it to turn a number into a name.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "Now we can answer the question from the beginning. There are three kinds. |Number zero is root. It may do everything. |The small numbers are for services, a web server, a printer, the mail. |And from one thousand on, on most systems, come the people.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "Why does a web server need its own user? |It's called W W W data, and it has no shell. Nobody can log in with it. But the program runs under this number. |So if somebody breaks into the web server, they're only W W W data. They can't read your photos. Every service has its own room, with its own key.",
+   "cap": "One service, one user, one small room"
+  },
+  {
+   "scene": "groups",
+   "say": "Three people work on the same project. Do you give the rights to each of them? No. |You make a group, and |the folder belongs to the group. A new person comes? Put them into the group, done.",
+   "cap": ""
+  },
+  {
+   "scene": "groups",
+   "say": "|This is how. And please look at the small A. It means add. |If you forget it, Asha is only in this group, and thrown out of all the others, also out of sudo! Many administrators have locked themselves out with this one missing letter.",
+   "cap": "usermod -aG : never without the a"
+  },
+  {
+   "scene": "make",
+   "say": "Do you want to make a new user? On Debian and Ubuntu, this friendly command does it. |It writes the line into the file, |makes the home folder, |and asks for a password.",
+   "cap": ""
+  },
+  {
+   "scene": "make",
+   "say": "One hint. |If you put yourself into a new group, log out, and in again. The groups are only read at the login. |And if somebody leaves the team, lock the account first. Don't delete it at once. Perhaps you still need the files.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one is in your pocket. Under Android, there's a Linux kernel. And what happens when you install an app? |Android gives it a user number of its own. A chat, a bank, a game, for the kernel, they're three different users. |So the game can't read the files of the bank. The kernel says no, in the same way as with two people on one computer.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "This is called the application sandbox, and it's in the official documents of Android. |An old idea for many people at one machine now protects one person from many programs.",
+   "cap": "Every app = its own user"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A tutorial says, put yourself into the group docker, then you don't need sudo any more. Many people do it. |What does it mean? Whoever is in this group can start containers, and a container can be started so that it |sees the whole disk, as root.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The documentation of Docker says it openly. This group gives rights like root. So a defender doesn't only ask, who's in the group sudo? They look at docker, and other strong groups, too. On your own laptop, it's all right. On a server, think twice.",
+   "cap": "Check the groups, not only the names"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, for defenders. After a break-in, an attacker wants to come back. One old trick is a new line in this file. |A harmless name, backup two. But look at the third column. |Zero! For the kernel, this is root. The name doesn't matter.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "You know the tool for that already. |Awk shows all lines where column three is zero. On a healthy system, only root comes out. Security checklists ask exactly this question. Run it on your own machine now.",
+   "cap": "UID 0 = root, whatever the name says"
+  },
+  {
+   "scene": "d1",
+   "say": "Why is the file called passwd, if there are no passwords in it? |A long time ago, they were here, scrambled. But everybody can read this file. |So they moved to a hidden file. The name stayed.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What's the difference between S U and sudo? |S U makes you another user, until you leave. |Sudo is for one command, and it's written into a log. We'll have a whole lesson about it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "L S shows a number instead of a name. Why? |The user was deleted, but the file is still there, with the number on its card. |Be careful. A new user could get the same number, and then these files belong to them.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can I give root another name? You could, |but the power is in the number zero, not in the name. And some scripts would break. |It's better to forbid the login as root, and to work with sudo.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Is this a person, or a service? |A service. A small number, and no login.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. What's wrong here? |The A is missing. Asha would be thrown out of all other groups, out of sudo, too.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Which users have bash as their shell? |Grep, bash, and the dollar for the end of the line.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |For the kernel, you are a number. |Zero is root, whatever the name says. |Every service has its own user, so that a break-in stays small. |And you add somebody to a group with A G, never without the A.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now read your own file, line by line. Do you know what every user is for? Ask the internet about the ones that you don't know.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In the second column, there was only an X. So where's the password? Linux never stores it. But how can it know that yours is right? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

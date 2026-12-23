@@ -1,0 +1,217 @@
+{
+ "id": "lx27_r4",
+ "title": "The backup that shows all customers",
+ "yt": {
+  "title": "The database is locked. Its backup is open #shorts",
+  "description": "New backup files are readable for everybody unless the umask is set first.\n\nFull lesson: Linux for Cyber Security, lesson 27, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "chown"
+  ]
+ },
+ "chapters": {
+  "a": "How can that happen?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "database",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "with a password"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.1,
+       0.1
+      ],
+      [
+       0,
+       2.75,
+       0.1
+      ],
+      [
+       0,
+       2.4,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "-rw-r--r-- shop.sql",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everybody here may read it",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "umask 077",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-rw------- shop.sql",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "closed from the first moment",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Lock the copy,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "too",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A shop has a database with a strong password. Every night, a script makes a copy of it. |And the copy is a normal new file, six four four. |So every user on this server can read all the customers. How do you repair it?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|One line at the top of the script, U mask, zero seven seven. |Now the copy is closed from its first moment. Look into your own backup folder. Which rights do you see?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A copy needs the same lock as the original.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

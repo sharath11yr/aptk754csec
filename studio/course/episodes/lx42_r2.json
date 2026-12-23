@@ -1,0 +1,202 @@
+{
+ "id": "lx42_r2",
+ "title": "Two missing quotes erased disks",
+ "yt": {
+  "title": "Two missing quotation marks. A whole disk was gone #shorts",
+  "description": "iTunes 2.0 installer 2001: unquoted variable with a space.\n\nFull lesson: Linux for Cyber Security, lesson 42, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash script"
+  ]
+ },
+ "chapters": {
+  "a": "How can that happen?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "an installer, 2001",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "disk=\"My Disk\"",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "rm $disk",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "two words:  My   and   Disk",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "rm \"$disk\"",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one name:  My Disk",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "always in quotes",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Always",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "\"$name\"",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "In two thousand and one, the installer of iTunes erased whole disks of some people. How can that happen? |Their disk had a space in its name. |Without quotation marks, bash makes two words out of it. And then the command hits something completely different.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With quotation marks, it stays one name. |So a dollar always goes into quotation marks. Not only when you see a space. Always.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A dollar always goes into quotes.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,201 @@
+{
+ "id": "lx39_r1",
+ "title": "Log in without ever sending a password",
+ "yt": {
+  "title": "Prove who you are, and never say your secret #shorts",
+  "description": "SSH keys: sign something for this visit, never send the key.\n\nFull lesson: Linux for Cyber Security, lesson 39, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ssh keys"
+  ]
+ },
+ "chapters": {
+  "a": "How is that possible?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "private key",
+     "pos": [
+      -2.25,
+      3.6,
+      0
+     ],
+     "size": [
+      4.2,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "stays with you",
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "public key",
+     "pos": [
+      2.25,
+      3.6,
+      0
+     ],
+     "size": [
+      4.2,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "on the server",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "this visit, signed",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      7.8,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "h": 0.55,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.8,
+       0.1
+      ],
+      [
+       0,
+       0.35000000000000003,
+       0.1
+      ],
+      [
+       0,
+       -0.1,
+       0.1
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "text",
+     "t": "it fits: come in",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the key was never sent",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Signed,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not sent",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You can log in on a server without sending a password. How is that possible? You've got two files that belong together. |The private one is like a key. It stays on your laptop. |The public one is like a lock. It hangs on the server, and everybody may see it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|At the login, your laptop signs something that's only for this visit. |The server checks the signature with the lock. It fits, come in. |The key itself was never sent. So nobody can steal it on the way.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Signed, not sent.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

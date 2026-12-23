@@ -1,0 +1,1604 @@
+{
+ "id": "lx39",
+ "title": "SSH and keys",
+ "yt": {
+  "title": "SSH Keys Explained: Log In Without Ever Sending a Password | Linux for Cyber Security 39",
+  "playlist": "Linux for Cyber Security",
+  "description": "You work on a computer that is 6,000 km away, as if you were sitting in front of it. Everything goes through networks of strangers. How can that be safe? And how can you prove who you are, without ever sending your secret?\n\nIn this lesson:\n- Why SSH was invented in 1995\n- What happens in the first second: the secret tunnel\n- The fingerprint: is it really your server?\n- The key pair: a lock that everybody may see\n- ssh-keygen, ssh-copy-id, and the login without a password\n- scp: copy files through the same tunnel\n- Real applications: the day when GitHub changed its key, a stranger's line in authorized_keys, and why cloud servers don't want passwords\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ssh asha@server, ssh-keygen -t ed25519, ssh-copy-id, ssh-keygen -R, scp, chmod 600\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "LOG IN WITHOUT",
+    "A PASSWORD"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "private key",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "public key",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "ssh",
+   "ssh keys",
+   "ssh-keygen",
+   "ed25519",
+   "authorized_keys",
+   "known_hosts",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "history": "Why SSH was invented",
+  "tunnel": "The first second: a secret tunnel",
+  "host": "Is it really your server?",
+  "pair": "The key pair",
+  "proof": "Prove it, without saying it",
+  "scp": "Files, through the same tunnel",
+  "app1": "Real application 1: the day GitHub changed its key",
+  "app2": "Real application 2: a stranger's lock on your door",
+  "app3": "Real application 3: servers without passwords",
+  "d1": "Common doubt: Permissions are too open. What does it want?",
+  "d2": "Common doubt: I lost my private key. And now?",
+  "d3": "Common doubt: My connection hangs. How do I get out?",
+  "d4": "Common doubt: One key for everything?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -6.0,
+      1.9,
+      0
+     ],
+     "s": 0.6,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 70,
+     "lines": [
+      {
+       "t": "asha@web1:~$",
+       "at": "0",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      -1.6,
+      2.4,
+      0
+     ],
+     "size": [
+      1.2,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      0.09999999999999987,
+      2.4,
+      0
+     ],
+     "size": [
+      1.2,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      1.7999999999999998,
+      2.4,
+      0
+     ],
+     "size": [
+      1.2,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "networks of strangers",
+     "pos": [
+      0.1,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      6.4,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 0.7
+    },
+    {
+     "k": "text",
+     "t": "prove who you are",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "without sending your secret",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "SSH and keys",
+   "n": 39,
+   "at": "0.1"
+  },
+  "history": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "before: telnet",
+     "pos": [
+      -5.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "password: mango7",
+     "pos": [
+      -4.4,
+      2.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "readable for everybody on the way",
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.2,
+       2.0,
+       0
+      ],
+      [
+       -0.19999999999999996,
+       2.12,
+       0.1
+      ],
+      [
+       0.8,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "a listener",
+     "pos": [
+      3.4,
+      2.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "Finland, 1995",
+     "pos": [
+      -5.0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "passwords stolen at a university, one of them his",
+     "pos": [
+      2.6,
+      0.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "secure shell",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "Tatu Ylonen",
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "tunnel": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.4,
+      2.7,
+      0
+     ],
+     "size": [
+      3.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      6.4,
+      2.7,
+      0
+     ],
+     "size": [
+      3.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      8.8,
+      1.1,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "x9#fK2..q!7",
+     "pos": [
+      0,
+      2.7,
+      0.8
+     ],
+     "h": 0.6,
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "1  a fresh key, only for this visit",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "2  from now on: everything encrypted",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "3  only now: who are you?",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ ssh asha@192.168.1.20",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      9.0,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5
+    }
+   ]
+  },
+  "host": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "ssh asha@web1",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "The authenticity of host 'web1'",
+       "at": "0.1"
+      },
+      {
+       "t": "can't be established.",
+       "at": "0.1",
+       "d": 4
+      },
+      {
+       "t": "ED25519 key fingerprint is",
+       "at": "0.2"
+      },
+      {
+       "t": "SHA256:mQ4rT8wz...",
+       "at": "0.2",
+       "d": 6,
+       "color": "amber",
+       "hl": "0.2"
+      },
+      {
+       "t": "continue (yes/no)?",
+       "at": "0.3",
+       "color": "red",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the server's",
+     "pos": [
+      6.2,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "fingerprint",
+     "pos": [
+      6.2,
+      1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "~/.ssh/known_hosts",
+     "pos": [
+      6.0,
+      0.1,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "remembered for ever",
+     "pos": [
+      6.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0",
+     "d": 10
+    }
+   ]
+  },
+  "pair": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ssh-keygen -t ed25519",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      9.4,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "id_ed25519",
+     "pos": [
+      -4.4,
+      1.7,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "private: the key. never leaves you",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "id_ed25519.pub",
+     "pos": [
+      4.4,
+      1.7,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "sub": "public: the lock. for everybody",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "you may hang your lock on any door",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only your key opens it",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "+ a password on the key itself",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "proof": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ssh-copy-id asha@web1",
+     "pos": [
+      -3.4,
+      3.4,
+      0
+     ],
+     "size": [
+      9.0,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "hangs your lock on the server",
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.4,
+      0.9,
+      0
+     ],
+     "size": [
+      3.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "private key"
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      6.4,
+      0.9,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "authorized_keys"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       1.5,
+       0
+      ],
+      [
+       -0.04999999999999982,
+       1.62,
+       0.1
+      ],
+      [
+       4.5,
+       1.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "this visit, signed",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "signature fits the lock: come in",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the key itself was never sent",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "scp": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ scp report.pdf asha@web1:/home/asha/",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "there",
+     "pos": [
+      3.8,
+      2.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "$ scp asha@web1:/var/log/syslog .",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "and back:  the point = here",
+     "pos": [
+      2.0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ ssh asha@web1 \"df -h\"",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "24 March 2023",
+     "pos": [
+      -5.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      15,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "an attack?  or a new key?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "GitHub's private RSA key was public for a short time",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ ssh-keygen -R github.com",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.52
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ cat ~/.ssh/authorized_keys",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "ssh-ed25519 AAAAC3Nz...  asha@laptop",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "ssh-rsa AAAAB3Nz...  root@kali",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "password changed: they still get in",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "check this file for every user, root too",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "root / 123456 ?",
+     "pos": [
+      -4.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "day and night, on every server",
+     "pos": [
+      -4.6,
+      2.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "PasswordAuthentication no",
+     "pos": [
+      4.0,
+      2.8,
+      0
+     ],
+     "size": [
+      7.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "PermitRootLogin no",
+     "pos": [
+      4.0,
+      1.5,
+      0
+     ],
+     "size": [
+      7.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "/etc/ssh/sshd_config",
+     "pos": [
+      4.0,
+      0.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "nothing left to guess",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "test in a second window before you close the first!",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ chmod 600 ~/.ssh/id_ed25519",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "others could read your key: ssh refuses it",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "make a new pair",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "remove the old lock from every server",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "nobody can restore it, and that is good",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Enter   ~   .",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "violet",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "closes a frozen ssh",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "one key per device",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "laptop, home PC"
+    },
+    {
+     "k": "block",
+     "t": "not one per server",
+     "pos": [
+      4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "sub": "the lock may hang on many"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "which file may you send by mail?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only the one with .pub",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the fingerprint has changed",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "stop. ask: was the server rebuilt?",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "copy a.txt to web1, into /tmp",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "$ scp a.txt asha@web1:/tmp/",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "tunnel",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "first encrypt,",
+      "then log in"
+     ]
+    },
+    {
+     "big": "known",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "is it the same",
+      "server as before?"
+     ]
+    },
+    {
+     "big": "private",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "signs, and",
+      "never leaves you"
+     ]
+    },
+    {
+     "big": "public",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "the lock, on",
+      "every server"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "curl and wget"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your server is six thousand kilometers away. But you type a command, and it's as if you were sitting in front of it. |Every letter goes through networks that belong to strangers. |And you can prove to the server who you are, without ever sending your secret!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "How can you prove that you know something, and never say it? That sounds impossible. In ten minutes, you'll understand it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty nine. |S S H, and keys.",
+   "cap": ""
+  },
+  {
+   "scene": "history",
+   "say": "In earlier times, people used telnet for this. |The password went over the line as normal text. |Whoever listened on the way could read it. |In nineteen ninety five, somebody did this at a university in Finland, and collected the passwords of the people there.",
+   "cap": ""
+  },
+  {
+   "scene": "history",
+   "say": "|A researcher there, Tatu Ylonen, was one of the victims. So he wrote Secure Shell. In the same year, he gave it away for free, and people in dozens of countries used it. Today, it's on nearly every server.",
+   "cap": ""
+  },
+  {
+   "scene": "tunnel",
+   "say": "What happens when you connect? |First, both sides agree on a fresh key, only for this visit. They do it so cleverly that a listener can't calculate it. |From now on, everything is encrypted. A listener sees only noise.",
+   "cap": ""
+  },
+  {
+   "scene": "tunnel",
+   "say": "|And only now, in the safe tunnel, the server asks, who are you? |The command is short. S S H, the user there, at, and the address.",
+   "cap": "First the tunnel, then the login"
+  },
+  {
+   "scene": "host",
+   "say": "On the first visit, you see this, and everybody types yes without reading. |It says, I don't know this server. |This is its fingerprint. |Do you want to trust it? The good way is to compare it with the one from your provider, or from the person who built the server.",
+   "cap": ""
+  },
+  {
+   "scene": "host",
+   "say": "|If you say yes, your computer remembers it. And from then on, it compares by itself, on every visit. If somebody else sits in the middle one day, the fingerprint is different, and you get a loud warning.",
+   "cap": "Known once, checked every time"
+  },
+  {
+   "scene": "pair",
+   "say": "Now to you. |With this command, you make two files that belong together. |The first one is private. It's the key. It never leaves your laptop, not by mail, not in a chat. |The second one ends with pub, public. It's like a lock, and everybody may see it.",
+   "cap": ""
+  },
+  {
+   "scene": "pair",
+   "say": "|You can hang your lock on a hundred servers. Only your key opens it. And nobody can build the key by looking at the lock. |The program also asks for a password for the key. Take one. Then a stolen file alone is worthless.",
+   "cap": ""
+  },
+  {
+   "scene": "proof",
+   "say": "First, you hang your lock on the server, once, with this command. It lands in a file there, authorized keys. |At the login, your laptop signs something that exists only for this one visit. You can only do it with the private key. |The server checks it with your lock. It fits, come in!",
+   "cap": ""
+  },
+  {
+   "scene": "proof",
+   "say": "|And the key itself was never sent. Even a wrong server can't steal it. And tomorrow, this signature is worthless, because tomorrow, it's another visit. That's the big difference to a password.",
+   "cap": "Signed, not sent"
+  },
+  {
+   "scene": "scp",
+   "say": "And how do you bring a file there? S C P. It works like C P, but one side has a server in front, and then a colon. |And the other way round, to get a file from there. The point is, here.",
+   "cap": ""
+  },
+  {
+   "scene": "scp",
+   "say": "|You can also send only one command, get the answer, and you're back at home. With a loop, you can ask fifty servers that way, how full are your disks? That comes in lesson forty three.",
+   "cap": "scp from to.   server:path"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. March, twenty twenty three. Developers all over the world see this warning, in capital letters. |Is somebody in the middle? Or is there a new key? |This time, it was GitHub itself. One of its own private keys had been visible in public by mistake, for a short time. So they changed it at once.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "What did the careful people do? They didn't delete the line at once. They looked at the official page of GitHub, and compared the new fingerprint. |Only then, they removed the old one with this command. So the warning isn't a disturbance. It's the moment for which it was built.",
+   "cap": "First ask why. Then remove the old key"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Somebody has broken into a server. They want to come back tomorrow. What do they do? |They add one line to this file. |Here's your own lock. |And here's another one. Nobody knows it!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Now you change your password, and feel safe. But this visitor doesn't need a password. They have a key that fits. |It's a well known technique of attackers. So after a break-in, look into this file, for every user, and for root. Every line must belong to somebody you know.",
+   "cap": "One line = one more way in"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Robots try passwords on every server in the internet, day and night. |How do big clouds stop this? They give you a new Linux server without any password. |In the settings of the login program, it says, no passwords. |And no login for root.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Now there's nothing left to guess. A robot could try for a thousand years. |But be careful when you do this yourself. First your key must work. Keep this window open, and test the login in a second one. Otherwise, you've locked yourself out, and many have.",
+   "cap": "Keys only. But test before you close"
+  },
+  {
+   "scene": "d1",
+   "say": "S S H says, permissions are too open. What does it want? |Six hundred. Only you may read this file. |Otherwise others could copy your key, and S S H refuses to use it. Good so.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "I've lost my private key. And now? |Make a new pair. |And remove the old lock from every server, before the finder comes. |Nobody can restore a key, and that's good.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "My window is frozen, not even Control C works. |Press enter, then the tilde, then a point. S S H itself hears this, and hangs up.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Do I need a new key for every server? |Better one for every device of yours. If the laptop is stolen, you remove only this one. |The same lock may hang on many servers.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Which of the two files may you send to an administrator? |Only the public one, with pub at the end.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. S S H says, the identification has changed. What do you do? |Stop, and ask. Was the server built new? If nobody knows about it, don't log in.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Copy a file to the server, into T M P. |S C P, the file, the server, colon, and the folder.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |First the tunnel, then the login. |The fingerprint tells you if it's the same server as before. |The private key signs, and never leaves your laptop. |And the public one is the lock on the server.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Make yourself a pair today, with a password on it. You'll need it for your whole life with computers.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now you can reach your own server. But how do you get something from a website, without a browser, only with the terminal? And how do you know that the file you got is really the right one? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

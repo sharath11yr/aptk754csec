@@ -1,0 +1,2605 @@
+{
+ "id": "lx46",
+ "title": "Linux project: one server",
+ "yt": {
+  "title": "Linux Project: Build, Protect and Monitor Your Own Server | Linux for Cyber Security 46",
+  "playlist": "Linux for Cyber Security",
+  "description": "The last lesson of the course. No new command. You take everything that you have learned in 45 lessons, and build one real server: a small website that is protected, watched, and saved. Then we break it on purpose, and see if you notice.\n\nIn this lesson:\n- The plan, before the first command\n- Build: a virtual machine, a user, a web server\n- Protect: keys, doors, rights\n- Watch: a script that is quiet until it counts\n- Save, and bring it back\n- Break it on purpose: four tests\n- Real applications: a film service that switches off its own servers, a runbook at three in the night, and the project that gets you an interview\n- Four common doubts, and your last three questions\n\nDo it on a virtual machine or on a server that is yours.\n\nCommands in this lesson: ssh, apt, systemctl, nginx, ufw, ss, curl, tar, cron, journalctl, bash\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "BUILD YOUR",
+    "OWN SERVER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "build",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "protect",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux project",
+   "nginx setup",
+   "server monitoring",
+   "home lab",
+   "cyber security projects",
+   "resume project",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "plan": "Before the first command: the plan",
+  "build": "Build",
+  "protect": "Protect",
+  "watch": "Watch",
+  "save": "Save, and bring it back",
+  "break": "Now break it, on purpose",
+  "app1": "Real application 1: a film service that breaks itself",
+  "app2": "Real application 2: three in the night, and a sheet of paper",
+  "app3": "Real application 3: the project that opens a door",
+  "d1": "Common doubt: I have no money for a server",
+  "d2": "Common doubt: I had to look up commands again. Is that bad?",
+  "d3": "Common doubt: May I test my friend's server, too?",
+  "d4": "Common doubt: What should I learn now?",
+  "practice": "Your last three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      -7.4,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2",
+     "pos": [
+      -6.34,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "3",
+     "pos": [
+      -5.28,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "4",
+     "pos": [
+      -4.220000000000001,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "5",
+     "pos": [
+      -3.16,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "6",
+     "pos": [
+      -2.0999999999999996,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "7",
+     "pos": [
+      -1.04,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "8",
+     "pos": [
+      0.019999999999999574,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "9",
+     "pos": [
+      1.08,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      2.1400000000000006,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "11",
+     "pos": [
+      3.200000000000001,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "12",
+     "pos": [
+      4.26,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.4,
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "13",
+     "pos": [
+      5.32,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "14",
+     "pos": [
+      6.380000000000001,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "15",
+     "pos": [
+      7.4399999999999995,
+      3.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "16",
+     "pos": [
+      -7.4,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "17",
+     "pos": [
+      -6.34,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "18",
+     "pos": [
+      -5.28,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "19",
+     "pos": [
+      -4.220000000000001,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "20",
+     "pos": [
+      -3.16,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "21",
+     "pos": [
+      -2.0999999999999996,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "22",
+     "pos": [
+      -1.04,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "23",
+     "pos": [
+      0.019999999999999574,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "24",
+     "pos": [
+      1.08,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.4,
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "25",
+     "pos": [
+      2.1400000000000006,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "26",
+     "pos": [
+      3.200000000000001,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "27",
+     "pos": [
+      4.26,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "28",
+     "pos": [
+      5.32,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "29",
+     "pos": [
+      6.380000000000001,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "30",
+     "pos": [
+      7.4399999999999995,
+      2.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 29
+    },
+    {
+     "k": "block",
+     "t": "31",
+     "pos": [
+      -7.4,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      -6.34,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 31
+    },
+    {
+     "k": "block",
+     "t": "33",
+     "pos": [
+      -5.28,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "34",
+     "pos": [
+      -4.220000000000001,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 33
+    },
+    {
+     "k": "block",
+     "t": "35",
+     "pos": [
+      -3.16,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 34
+    },
+    {
+     "k": "block",
+     "t": "36",
+     "pos": [
+      -2.0999999999999996,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.4,
+     "d": 35
+    },
+    {
+     "k": "block",
+     "t": "37",
+     "pos": [
+      -1.04,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "38",
+     "pos": [
+      0.019999999999999574,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 37
+    },
+    {
+     "k": "block",
+     "t": "39",
+     "pos": [
+      1.08,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 38
+    },
+    {
+     "k": "block",
+     "t": "40",
+     "pos": [
+      2.1400000000000006,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 39
+    },
+    {
+     "k": "block",
+     "t": "41",
+     "pos": [
+      3.200000000000001,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "42",
+     "pos": [
+      4.26,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 41
+    },
+    {
+     "k": "block",
+     "t": "43",
+     "pos": [
+      5.32,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "44",
+     "pos": [
+      6.380000000000001,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 43
+    },
+    {
+     "k": "block",
+     "t": "45",
+     "pos": [
+      7.4399999999999995,
+      1.6,
+      0
+     ],
+     "size": [
+      0.9,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.4,
+     "d": 44
+    },
+    {
+     "k": "text",
+     "t": "45 lessons",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0",
+     "d": 40
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.6,
+       -1.4,
+       0
+      ],
+      [
+       -1.1,
+       -1.2799999999999998,
+       0.1
+      ],
+      [
+       0.4,
+       -1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "one server",
+     "pos": [
+      3.2,
+      -1.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Project: one server",
+   "n": 46,
+   "at": "0.1"
+  },
+  "plan": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "visitor",
+     "pos": [
+      -6.6,
+      2.7,
+      0
+     ],
+     "size": [
+      3.2,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.8,
+       2.7,
+       0
+      ],
+      [
+       -4.1,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       -3.4,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.9,
+      2.5,
+      0
+     ],
+     "size": [
+      0.5,
+      2.8,
+      1.3
+     ],
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "22, 443",
+     "pos": [
+      -2.9,
+      0.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       2.7,
+       0
+      ],
+      [
+       -1.7999999999999998,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       -1.2,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "nginx",
+     "pos": [
+      0.8,
+      2.7,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the website"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       3.2,
+       0
+      ],
+      [
+       3.5,
+       3.3200000000000003,
+       0.1
+      ],
+      [
+       4.2,
+       3.2,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "watcher",
+     "pos": [
+      6.2,
+      3.5,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       2.0,
+       0
+      ],
+      [
+       3.5,
+       2.12,
+       0.1
+      ],
+      [
+       4.2,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.4",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "copy",
+     "pos": [
+      6.2,
+      1.7,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "sub": "on another machine",
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "what does it do?  who may in?  what if it breaks?",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "build": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "ssh asha@192.168.56.10",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "sudo apt update && sudo apt upgrade",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "$ sudo apt install nginx",
+       "at": "0.2",
+       "d": 60
+      },
+      {
+       "t": "$ systemctl status nginx",
+       "at": "0.3"
+      },
+      {
+       "t": "  active (running)",
+       "at": "0.3",
+       "d": 14,
+       "color": "green",
+       "hl": "0.3"
+      },
+      {
+       "t": "$ curl -I http://localhost",
+       "at": "1.0"
+      },
+      {
+       "t": "  HTTP/1.1 200 OK",
+       "at": "1.0",
+       "d": 14,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "lesson 4: the VM",
+     "pos": [
+      6.3,
+      3.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "lesson 33",
+     "pos": [
+      6.3,
+      2.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "lesson 32",
+     "pos": [
+      6.3,
+      1.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "lesson 40",
+     "pos": [
+      6.3,
+      0.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "protect": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "only keys, no root",
+     "pos": [
+      -4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      8.2,
+      1.25,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "sshd_config, sshd -t",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "two doors",
+     "pos": [
+      4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      8.2,
+      1.25,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "ufw deny, allow 22, 443, enable",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "nothing else runs",
+     "pos": [
+      -4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.25,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "sub": "ss -tulpn, line by line",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "the page belongs to root",
+     "pos": [
+      4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.25,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "sub": "nginx may read it, not change it",
+     "hot": [
+      "1.0"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "$ ls -l /var/www/html      -rw-r--r-- root root",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "now test it, from another machine",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "watch": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 40,
+     "lines": [
+      {
+       "t": "#!/bin/bash",
+       "at": "0.1",
+       "color": "soft"
+      },
+      {
+       "t": "set -uo pipefail",
+       "at": "0.1",
+       "d": 4,
+       "color": "soft"
+      },
+      {
+       "t": "alarm() { logger -t watch \"$1\"; }",
+       "at": "0.1",
+       "d": 8,
+       "color": "red"
+      },
+      {
+       "t": "curl -fsS -m 10 -o /dev/null \\",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "  https://my.site || alarm \"down\"",
+       "at": "0.2",
+       "d": 6,
+       "color": "green"
+      },
+      {
+       "t": "used=$(df / | awk 'NR==2{print $5+0}')",
+       "at": "0.3",
+       "color": "amber"
+      },
+      {
+       "t": "(( used > 90 )) && alarm \"disk $used\"",
+       "at": "0.3",
+       "d": 6,
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "does it answer?",
+     "pos": [
+      6.3,
+      2.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "disk full soon?",
+     "pos": [
+      6.3,
+      1.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "*/5 * * * *",
+     "pos": [
+      6.3,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "violet",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "better: from another machine",
+     "pos": [
+      5.6,
+      -1.4,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "save": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ tar -czf site-$(date +%F).tgz /var/www /etc/nginx",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "$ scp site-2026-12-24.tgz asha@home:backup/",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "and now the important part",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "fresh machine  ->  unpack  ->  curl: 200?",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "d": 14,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "write down how many minutes it took",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "break": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo systemctl stop nginx",
+     "pos": [
+      -4.7,
+      3.35,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.44,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "fallocate -l 20G /big",
+     "pos": [
+      -4.7,
+      2.1,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.44,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "5 x wrong password",
+     "pos": [
+      -4.7,
+      0.8500000000000001,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.44,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "the machine is gone",
+     "pos": [
+      -4.7,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "h": 0.44,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "alarm after 5 minutes?",
+     "pos": [
+      4.6,
+      3.35,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "alarm at 90 %?",
+     "pos": [
+      4.6,
+      2.1,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "in the log? blocked?",
+     "pos": [
+      4.6,
+      0.8500000000000001,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "back in how many minutes?",
+     "pos": [
+      4.6,
+      -0.3999999999999999,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.0",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "no alarm? then you found it before the attacker",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Chaos Monkey",
+     "pos": [
+      -4.8,
+      2.9,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "Netflix",
+     "h": 0.65,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.2,
+      3.4,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.7,
+      3.4,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.2,
+      3.4,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.7,
+      3.4,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.2,
+      3.4,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.2,
+      2.3,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.7,
+      2.3,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.2,
+      2.3,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 14,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.7,
+      2.3,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.2,
+      2.3,
+      0
+     ],
+     "size": [
+      1.2,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "switches off real servers. during the day",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "so every program must survive it",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "better at 11 in the morning than at 3 in the night",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "runbook",
+     "pos": [
+      -5.4,
+      2.7,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "what to do, step by step",
+     "h": 0.8,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1  site down?  systemctl status nginx",
+     "pos": [
+      3.4,
+      3.5,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "2  journalctl -u nginx -n 50",
+     "pos": [
+      3.4,
+      2.65,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "3  disk?  df -h,  du -sh",
+     "pos": [
+      3.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.2",
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "4  nothing helps: restore, 12 minutes",
+     "pos": [
+      3.4,
+      0.9500000000000002,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.2",
+     "d": 42
+    },
+    {
+     "k": "text",
+     "t": "written on a quiet day, for a tired person",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "after every problem: one new line",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "\"I know Linux\"",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "everybody writes that",
+     "pos": [
+      -4.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "\"I built this server\"",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the plan.  why each step.  what broke",
+     "pos": [
+      4.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "one page, on GitHub, with pictures",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no passwords, no keys, no real addresses in it!",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "a virtual machine: free",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "an old laptop: free",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "everything here works on both",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. professionals do it every day",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "know what you need, and find the how",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "only with a written yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "what, when, how far",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "networks",
+     "pos": [
+      -5.6,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "web security",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "violet",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "Python",
+     "pos": [
+      5.6,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "and keep this server alive",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the site is down. your first three commands",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "curl -I,  systemctl status,  journalctl -u",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "a new line in ss that you can't explain",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "ss -p: which program?  ps: who started it?",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "one thing you will do this week",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "build it",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "plan",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "draw it",
+      "first"
+     ]
+    },
+    {
+     "big": "protect",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "less doors,",
+      "less rights"
+     ]
+    },
+    {
+     "big": "watch",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "quiet, until",
+      "it counts"
+     ]
+    },
+    {
+     "big": "break",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "test it",
+      "yourself"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Networks: how computers talk to each other"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Forty five lessons. You know files, rights, processes, networks, logs, and scripts. |But knowing the parts isn't the same as building something. Today, all of them become one server. Your server.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "There's no new command in this lesson. You'll see that you can already do it. And at the end, we'll try to break it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty six. |The project. Build, protect, and monitor one server.",
+   "cap": ""
+  },
+  {
+   "scene": "plan",
+   "say": "Don't type yet. First, draw it. |A visitor, and a web server with one small page. |In front of it, the guard, with two open doors. |A script that watches. |And a copy, on another machine.",
+   "cap": ""
+  },
+  {
+   "scene": "plan",
+   "say": "|And answer three questions, on paper. What does it do? Who may come in? And what happens if it breaks? If you can't draw it, you can't protect it. That's true for one server, and for a thousand.",
+   "cap": "First draw it, then build it"
+  },
+  {
+   "scene": "build",
+   "say": "Take a virtual machine. You know how. |Go in with S S H. |First the updates, and then the web server. |System C T L says, it's running.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "|But never believe that alone. Ask it like a visitor. Two hundred, okay. Now put your own page into it, with your name. And look at every step, which lesson was it? You're not copying commands any more. You know why each of them is there.",
+   "cap": "Running isn't enough. Ask it"
+  },
+  {
+   "scene": "protect",
+   "say": "Now protect it, with the list from the last lesson. |Only keys. |The guard, with two doors. |And look at every open door. Can you explain each of them?",
+   "cap": ""
+  },
+  {
+   "scene": "protect",
+   "say": "|And here's a fine one. The page belongs to root, and the web server may only read it. So if somebody breaks into the web server, they still can't change your page. |Then go to another machine, and knock. Only what you see from outside is true.",
+   "cap": "The web server reads. It doesn't own"
+  },
+  {
+   "scene": "watch",
+   "say": "Now a guard that never sleeps. |A small script, with a function, alarm. |Does the website answer? If not, alarm. |Is the disk nearly full? Alarm.",
+   "cap": ""
+  },
+  {
+   "scene": "watch",
+   "say": "|Cron starts it every five minutes. As long as everything is fine, it says nothing. |But think. If the whole server is dead, who'll tell you? So the first question should come from another machine. You could also use a free service in the internet for that.",
+   "cap": "Quiet, until it counts"
+  },
+  {
+   "scene": "save",
+   "say": "Then save it. |The pages, and the settings, in one packet, with the date. |And away with it, to another machine.",
+   "cap": ""
+  },
+  {
+   "scene": "save",
+   "say": "|And now, do what nearly nobody does. Take a fresh machine, unpack it, and see if your website is there again. |Write down how long it took. This number is worth more than the backup itself. Because now you know it, you don't only hope it.",
+   "cap": "A backup is only real after a restore"
+  },
+  {
+   "scene": "break",
+   "say": "And now the best part. Break it! Of course, only your own machine. |Stop the web server. Does the alarm come after five minutes? |Make a very big file, so that the disk is nearly full. Does it notice? |Type a wrong password five times. Do you find yourself in the log?",
+   "cap": ""
+  },
+  {
+   "scene": "break",
+   "say": "|And at last, imagine that the whole machine is gone. How fast are you back? |Perhaps one of these tests fails. Very good! You've found the hole before somebody else did.",
+   "cap": "Test it, before somebody else does"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. What you did just now, big companies do, too. |Netflix wrote a program called Chaos Monkey. |It switches off real servers, by chance, during working hours. |So everybody who builds something there knows, a server can be gone at any minute, and my program has to survive that.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|If something breaks at eleven in the morning, all experts are awake. At three in the night, nobody is. So they choose the time themselves. You can publicly read the code of this program.",
+   "cap": "Break it when you are awake"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. It's three in the night, and the phone rings. Nobody can think well now. |So every good team has a run book. |A sheet, step by step. Is the website down? Look here. Then here. And if nothing helps, bring back the copy. It takes twelve minutes.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|You write it on a quiet day, for a tired person. And this tired person is often you. |After every problem, you add one line. In one year, this sheet is the most valuable thing you have. Write one for your own server now. One page is enough.",
+   "cap": "Written calm, used tired"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is about you. In every application for a job, it says, I know Linux. |Everybody writes that. |But you can write, I've built this server. Here's my plan. Here's why I did every step. And here's what broke, and how I found it.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Put it on one page, on Git Hub, with your drawing. Somebody in an interview will ask you about it, and you can talk for half an hour, because you've really done it. |But look through it before. No passwords, no keys, and no real addresses. You know why.",
+   "cap": "Show what you built, and why"
+  },
+  {
+   "scene": "d1",
+   "say": "I have no money for a server. |A virtual machine is enough, and it costs nothing. |Or an old laptop. Everything in this lesson works on both.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "I had to look up many commands again. Is that bad? |No, everybody does it, every day. |You must know what you need. The exact letters are in the manual.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "May I also test the server of a friend? |Only with permission, and best in writing. |What may you test, when, and how far? Without that, it can be a crime, even if you mean well.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What should I learn now? |Networks, then web security, and Python. |And keep this server alive. Every new thing that you learn, you can try there.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your last three questions. One. The website is down. What are your first three commands? |Ask it, look at the service, and read its log.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Two. There's a new open door, and you can't explain it. |Which program is it? And who started it?",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "And three. What will you do this week? |Build it. Not watch it, build it.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together, for the last time. |Draw it first. |Protect it, with less doors and less rights. |Watch it, with a guard that's quiet until it counts. |And break it yourself, before somebody else does.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "In lesson one, you asked what Linux is. Now you can build a server with it, protect it, and explain every step. You did that. Be proud of it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "This was the last lesson of Linux for cyber security. The next course follows a packet through the whole world, and shows how computers really talk to each other. Everything you've learned here, you'll need there. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,203 @@
+{
+ "id": "lx38_r1",
+ "title": "One wrong address opened 20,000 databases",
+ "yt": {
+  "title": "20,000 databases, emptied. No trick needed #shorts",
+  "description": "0.0.0.0 is open to everybody; 127.0.0.1 only inside.\n\nFull lesson: Linux for Cyber Security, lesson 38, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ports"
+  ]
+ },
+ "chapters": {
+  "a": "What was wrong?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "0.0.0.0:27017",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.75,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "open to everybody, no password",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "robots try every address",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "all data gone. pay!",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "127.0.0.1:27017",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only inside this machine",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "sudo ss -tulpn",
+     "pos": [
+      0,
+      -4.0,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.65
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "0.0.0.0 =",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "everybody",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Twenty seventeen. More than twenty thousand databases were emptied. What was wrong? |This. Four zeros mean, open to everybody. And there was no password. |Robots tried every address in the internet, one after the other.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This is the right way. One two seven, and only programs on the same machine can reach it. |And with S S, you see all your doors. Look at the address in front of every one.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Four zeros are open to the world.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

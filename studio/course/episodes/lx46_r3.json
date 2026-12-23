@@ -1,0 +1,207 @@
+{
+ "id": "lx46_r3",
+ "title": "Is your website down? 3 commands",
+ "yt": {
+  "title": "Your website is down. What do you type first? #shorts",
+  "description": "curl -I, systemctl status, journalctl -u.\n\nFull lesson: Linux for Cyber Security, lesson 46, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux project"
+  ]
+ },
+ "chapters": {
+  "a": "In which order?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  curl -I http://localhost",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "does it answer?",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "2  systemctl status nginx",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "is it running?",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "3  journalctl -u nginx -n 50",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "what did it say at the end?",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "then: df -h",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Ask, look,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "read",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your website is down, and everybody is calling you. What do you type, and in which order? |First, ask it, on the server itself. If it answers here, the problem is on the way, or in the firewall. |Second, is the service running?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Third, read its last fifty lines. The reason is nearly always there, in plain words. |And if you find nothing, look at the disk. A full disk stops nearly everything. Four commands, one minute, and no panic.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Ask it, look at it, read it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

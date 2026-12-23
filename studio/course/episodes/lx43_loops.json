@@ -1,0 +1,1671 @@
+{
+ "id": "lx43",
+ "title": "If, loops and functions",
+ "yt": {
+  "title": "If, Loops and Functions: Scripts That Decide by Themselves | Linux for Cyber Security 43",
+  "playlist": "Linux for Cyber Security",
+  "description": "Your script tells you every morning how full the disk is. But it can't decide if that is good or bad. Three small words change that: if, for, and a name for a block of lines. Then your script thinks a little, and works for fifty servers at once.\n\nIn this lesson:\n- if: a question with yes or no, and who really answers it\n- The tests: -f, -d, -z, -gt\n- for: the same for every one\n- while read: line by line through a file\n- Functions: give a block a name\n- Real applications: a guard that only wakes you when it counts, a small alarm against password robots, and the update that stopped 8 million computers\n- Four common doubts, and three practice questions\n\nCommands in this lesson: if, then, else, fi, for, do, done, while read, function, [ -f file ], (( a > b )), exit\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "SCRIPTS THAT",
+    "DECIDE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "if disk > 90",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "wake me up",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "bash if else",
+   "bash for loop",
+   "while read",
+   "bash functions",
+   "shell scripting",
+   "crowdstrike outage",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "if": "if: a question with yes or no",
+  "exit": "Who really answers?",
+  "test": "The most useful questions",
+  "for": "for: the same for every one",
+  "func": "Functions: give a block a name",
+  "app1": "Real application 1: a guard that only wakes you when it counts",
+  "app2": "Real application 2: a small guard against password robots",
+  "app3": "Real application 3: all at once, or one after the other?",
+  "d1": "Common doubt: [ 5 > 3 ] makes a strange file",
+  "d2": "Common doubt: = or == or -eq?",
+  "d3": "Common doubt: My loop never ends",
+  "d4": "Common doubt: When should I take Python?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Mon  Disk: 40%",
+     "pos": [
+      -5.2,
+      3.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "Tue  Disk: 41%",
+     "pos": [
+      -5.2,
+      2.3000000000000003,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "Wed  Disk: 95%",
+     "pos": [
+      -5.2,
+      1.4000000000000001,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "Thu  Disk: 100%",
+     "pos": [
+      -5.2,
+      0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "nobody read it",
+     "pos": [
+      -5.2,
+      -0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.8,
+       1.9,
+       0
+      ],
+      [
+       -0.6000000000000001,
+       2.02,
+       0.1
+      ],
+      [
+       0.6,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "more than 90?",
+     "pos": [
+      4.2,
+      2.9,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "yes: wake me up!",
+     "pos": [
+      4.2,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no: be quiet",
+     "pos": [
+      4.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3",
+     "d": 12
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "If, loops, functions",
+   "n": 43,
+   "at": "0.1"
+  },
+  "if": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "used=95",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "if (( used > 90 )); then",
+       "at": "0.1",
+       "color": "amber",
+       "hl": "0.1"
+      },
+      {
+       "t": "  echo \"ALARM: $used %\"",
+       "at": "0.2",
+       "color": "red"
+      },
+      {
+       "t": "else",
+       "at": "0.3",
+       "color": "soft"
+      },
+      {
+       "t": "  echo \"fine\"",
+       "at": "0.3",
+       "d": 4,
+       "color": "green"
+      },
+      {
+       "t": "fi",
+       "at": "0.4",
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "(( )) for numbers",
+     "pos": [
+      5.9,
+      2.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then: if yes",
+     "pos": [
+      5.9,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "else: if no",
+     "pos": [
+      5.9,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "fi = if, backwards!",
+     "pos": [
+      5.9,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.4"
+    }
+   ]
+  },
+  "exit": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "if grep -q \"asha\" /etc/passwd; then",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "grep",
+     "pos": [
+      -5.4,
+      1.3,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.4,
+       1.3,
+       0
+      ],
+      [
+       -2.6,
+       1.42,
+       0.1
+      ],
+      [
+       -1.8,
+       1.3,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "0",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "= yes",
+     "pos": [
+      2.2,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "1, 2, 3 ...  = no",
+     "pos": [
+      5.8,
+      1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "0 = no mistake. there are many ways to fail, one to win",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so if can ask every command",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "test": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "[ -f \"$file\" ]",
+     "pos": [
+      -5.2,
+      3.1,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "is it a file?",
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "[ -d \"$dir\" ]",
+     "pos": [
+      5.2,
+      3.1,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "is it a folder?",
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "[ -z \"$name\" ]",
+     "pos": [
+      -5.2,
+      1.4000000000000001,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "is it empty?",
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "[ \"$a\" = \"$b\" ]",
+     "pos": [
+      5.2,
+      1.4000000000000001,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "sub": "the same text?",
+     "h": 0.52,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "spaces inside the brackets, always",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "[ -z \"$dir\" ] && exit 1",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "for": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "for s in web1 web2 db1; do",
+     "pos": [
+      -3.0,
+      3.4,
+      0
+     ],
+     "size": [
+      9.2,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "  ssh \"$s\" \"df -h /\"",
+     "pos": [
+      -3.0,
+      2.3,
+      0
+     ],
+     "size": [
+      9.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "done",
+     "pos": [
+      -3.0,
+      1.2,
+      0
+     ],
+     "size": [
+      9.2,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "web1",
+     "pos": [
+      5.8,
+      3.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 0,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "web2",
+     "pos": [
+      5.8,
+      2.15,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 22,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "db1",
+     "pos": [
+      5.8,
+      0.8999999999999999,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 44,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "for f in *.log; do gzip \"$f\"; done",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "while read -r line: through a file, line by line",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "func": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "alarm() {",
+       "at": "0.1",
+       "color": "green",
+       "hl": "0.1"
+      },
+      {
+       "t": "  echo \"$(date +%T) ALARM: $1\"",
+       "at": "0.2",
+       "color": "amber"
+      },
+      {
+       "t": "}",
+       "at": "0.1",
+       "color": "green"
+      },
+      {
+       "t": "alarm \"disk full\"",
+       "at": "0.3",
+       "color": "red",
+       "hl": "0.3"
+      },
+      {
+       "t": "alarm \"web1 is silent\"",
+       "at": "0.3",
+       "d": 14,
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "your own command",
+     "pos": [
+      6.1,
+      2.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "$1 = what you say",
+     "pos": [
+      6.1,
+      1.4,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "change it in one place",
+     "pos": [
+      6.1,
+      0.0,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "for s in web1 web2 db1; do",
+       "at": "0.1",
+       "color": "violet"
+      },
+      {
+       "t": "  used=$(ssh \"$s\" df / | awk",
+       "at": "0.2",
+       "color": "blue"
+      },
+      {
+       "t": "    'NR==2{print $5+0}')",
+       "at": "0.2",
+       "d": 4,
+       "color": "blue"
+      },
+      {
+       "t": "  if (( used > 90 )); then",
+       "at": "0.3",
+       "color": "amber"
+      },
+      {
+       "t": "    alarm \"$s: $used %\"",
+       "at": "0.3",
+       "d": 6,
+       "color": "red"
+      },
+      {
+       "t": "  fi",
+       "at": "0.3",
+       "d": 8,
+       "color": "amber"
+      },
+      {
+       "t": "done",
+       "at": "0.1",
+       "d": 8,
+       "color": "violet"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "web1   40",
+     "pos": [
+      6.2,
+      2.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.4",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "web2   38",
+     "pos": [
+      6.2,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "db1   95 !",
+     "pos": [
+      6.2,
+      1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "silence = fine",
+     "pos": [
+      6.2,
+      -0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "grep 'Failed' | awk | sort | uniq -c",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "while read -r n ip; do",
+     "pos": [
+      -3.0,
+      2.1,
+      0
+     ],
+     "size": [
+      8.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "  if (( n > 20 )); then",
+     "pos": [
+      -3.0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "    sudo ufw deny from \"$ip\"",
+     "pos": [
+      -3.0,
+      -0.1,
+      0
+     ],
+     "size": [
+      8.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "203.0.113.9   412",
+     "pos": [
+      5.4,
+      1.6,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "198.51.100.7   2",
+     "pos": [
+      5.4,
+      0.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "fail2ban does this, and lets them go after some time",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "19 July 2024",
+     "pos": [
+      -5.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "more than 8 million computers",
+     "pos": [
+      2.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one bad update. everywhere at once",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      -5.7,
+      0.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "one test machine",
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      0.0,
+      0.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "sub": "is everything fine?",
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "all",
+     "pos": [
+      5.7,
+      0.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.2",
+     "sub": "only now",
+     "h": 0.7
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.2,
+       0.6,
+       0
+      ],
+      [
+       -2.85,
+       0.72,
+       0.1
+      ],
+      [
+       -2.5,
+       0.6,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.5,
+       0.6,
+       0
+      ],
+      [
+       2.85,
+       0.72,
+       0.1
+      ],
+      [
+       3.2,
+       0.6,
+       0
+      ]
+     ],
+     "at": "1.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "if it fails: break",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.2",
+     "mono": true,
+     "d": 12
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "> means: write into a file!",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "[ 5 -gt 3 ]     or     (( 5 > 3 ))",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      11.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "=",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "sub": "for texts, in [ ]",
+     "h": 0.9
+    },
+    {
+     "k": "block",
+     "t": "==",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "for numbers, in (( ))",
+     "h": 0.9
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Ctrl C",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "does something change in every round?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "i=$((i+1))",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 14
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "starting programs, files: bash",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "calculating, data, more than 100 lines: Python",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "if [$a = \"x\"]; then",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "spaces, and quotes:  [ \"$a\" = \"x\" ]",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "make a copy of every .conf file",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "for f in *.conf; do cp \"$f\" \"$f.bak\"; done",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      14.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "stop, if the folder is not there",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "[ -d \"$dir\" ] || exit 1",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "if",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "runs a command:",
+      "0 means yes"
+     ]
+    },
+    {
+     "big": "for",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "the same,",
+      "for every one"
+     ]
+    },
+    {
+     "big": "name()",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "your own",
+      "command"
+     ]
+    },
+    {
+     "big": "break",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "first one,",
+      "then all"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Reading a login attack from logs"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your script sends you the disk, every morning. Forty percent, forty one. After a week, nobody reads it any more. |On Wednesday, it was ninety five. On Thursday, the server stopped. |A good script would ask itself, is it more than ninety? |If yes, wake me up. If no, be quiet.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "It's the difference between a list and a helper. And you need only three things for it. If, loops, and functions.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty three. |If, loops, and functions.",
+   "cap": ""
+  },
+  {
+   "scene": "if",
+   "say": "Here's how it looks. |If, and then a question. With two round brackets, you can calculate and compare numbers. |Then, that's what happens if the answer is yes. |Else, if it's no. |And at the end, F I. That's if, written backwards. No joke!",
+   "cap": ""
+  },
+  {
+   "scene": "if",
+   "say": "You can read it like a sentence. If the used space is more than ninety, then raise the alarm, else, say fine. The spaces at the beginning of a line are only for your eyes, but please use them.",
+   "cap": ""
+  },
+  {
+   "scene": "exit",
+   "say": "And here's the secret of if. |It doesn't understand questions at all. It only runs a command, |and looks at its number at the end. Zero means yes. |Everything else means no.",
+   "cap": ""
+  },
+  {
+   "scene": "exit",
+   "say": "|Why is zero a yes? Because there's only one way to succeed, but many ways to fail. You know these numbers from kill, and from curl. |So if can ask every command on your system. Is this user there? Does this server answer?",
+   "cap": "if runs a command: 0 = yes"
+  },
+  {
+   "scene": "test",
+   "say": "For files and texts, there are square brackets. |F, is there a file with this name? |D, is it a folder? |Z, is this empty? |And the equals sign, are both texts the same?",
+   "cap": ""
+  },
+  {
+   "scene": "test",
+   "say": "|The bracket is a command by itself, so it needs a space on both sides. That's the most frequent mistake of all beginners. |And here's the test that was missing in the last lesson. Is the name of the folder empty? Then stop at once.",
+   "cap": "Spaces in [ ]. Quotes around $"
+  },
+  {
+   "scene": "for",
+   "say": "And now the loop. |For S, in, and then a list. The first time, S is web one, |and everything between do and done runs. Then S is web two, then D B one. |Three servers, or three hundred, the script stays the same.",
+   "cap": ""
+  },
+  {
+   "scene": "for",
+   "say": "|With a star, the list is made of files. Every log file, one after the other. |And with while, read, you go through a file, line by line, until it's at its end.",
+   "cap": "for each one: do this. done"
+  },
+  {
+   "scene": "func",
+   "say": "If you need the same lines in three places, don't copy them. |Give them a name, two brackets, and the lines between curly ones. That's a function. |Inside, dollar one is what you say behind it. |And now you've got your own command, alarm.",
+   "cap": ""
+  },
+  {
+   "scene": "func",
+   "say": "|If you want to send it to your phone one day, you change it in one place, and not in three. And your script can be read like a text.",
+   "cap": "Used twice? Give it a name"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Now we put it together. |For every server, |ask how full the disk is, and take only the number. |If it's more than ninety, raise the alarm. |Two are fine, and you hear nothing. One is at ninety five, and you get one message.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Real monitoring systems do exactly this, only with nicer pictures. And the limit is the important part. If a guard shouts too often, people stop listening. Then the one real alarm is lost.",
+   "cap": "Only shout when it counts"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Do you remember the pipe that counts failed logins? |For every address, you get a number. |While read takes them, line by line, |and asks, more than twenty? |Then the firewall closes the door for this address.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|That's the idea of a famous program, fail to ban. It does it better. It watches all the time, and it opens the door again after some minutes. Because perhaps it was only Asha, on holiday, with a forgotten password. So on a real server, take the ready program. But now you know what's inside.",
+   "cap": "Count, compare, close: fail2ban"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. July, twenty twenty four. |A security company, CrowdStrike, sends a bad update to all its customers at the same time. More than eight million Windows computers crash. Airports stand still, and hospitals, too. The repair was ready soon, but many machines had to be repaired by hand.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "A loop is powerful. It also makes your mistake a hundred times. So good people do it in rings. |First one machine. |Then ten, and look if everything's fine. |And only then, all. And if one fails, break. This word leaves the loop at once. The company itself now does it this way.",
+   "cap": "A loop repeats your mistakes, too"
+  },
+  {
+   "scene": "d1",
+   "say": "I wrote, five, greater, three, in square brackets. Now there's a file named three! |Because this sign means, write into a file. |Take G T, greater than, or the round brackets.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "One equals sign or two? |In square brackets, one, for texts. |In round ones, two, for numbers. There, only one would mean, set the value!",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "My loop never ends! |First, Control C. |Then look if something changes in every round. Often, the line that counts up is missing.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "When should I take Python instead? |To start programs and move files, bash is perfect. |If you calculate a lot, or your script gets longer than about a hundred lines, take Python. That's a course of its own here.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. What's wrong here? |The spaces in the brackets are missing, and the quotation marks around the dollar.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Make a copy of every conf file. |For F, in star dot conf, copy it, with bak at the end.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Stop, if the folder isn't there. |D, is it a folder? Or else, exit.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |If runs a command, and zero means yes. |For does the same for every one in the list. |A function is your own command. |And do it first for one machine, then for all.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now take your morning report, and teach it to be quiet, as long as everything is fine.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can read logs, count, compare, and decide. Now we use all of it for a real case. A log from a night in which somebody tried to get in, hundreds of times. Did they make it? You're the detective. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

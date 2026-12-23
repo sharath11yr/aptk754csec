@@ -1,0 +1,2735 @@
+{
+ "id": "lx21",
+ "title": "sed and awk",
+ "yt": {
+  "title": "sed and awk: Change and Calculate Text | Linux for Cyber Security 21",
+  "playlist": "Linux for Cyber Security",
+  "description": "You have to give a log file to somebody else, but there are thousands of private addresses in it. One line hides them all. Another line tells you which computer carried the most data out of the building. Two tools from the seventies, and still used every day.\n\nIn this lesson:\n- sed: s, slash, old, slash, new\n- Why the letter g changes everything\n- Print or delete lines with sed\n- Change a file with -i, and keep a copy\n- awk: $1, $2, and what a line looks like to it\n- Conditions, sums and counters\n- grep, sed or awk: which one when?\n- Real applications: hide addresses in a log, who sent the most data out, and the same change on a hundred servers\n- Four common doubts, and three practice questions\n\nCommands in this lesson: sed s///, sed -n, sed -i.bak, awk\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "CHANGE 1,000",
+    "LINES AT ONCE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "sed",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "awk",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.0
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "sed command",
+   "awk command",
+   "text processing",
+   "log analysis",
+   "data exfiltration",
+   "linux for beginners",
+   "linux commands",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "sed": "sed: old, new",
+  "g": "The letter g",
+  "more": "Print, delete, and change the file",
+  "awk": "awk: a line is a row of columns",
+  "calc": "awk can decide, and calculate",
+  "which": "grep, sed or awk?",
+  "app1": "Real application 1: hide the visitors",
+  "app2": "Real application 2: who carried the data out?",
+  "app3": "Real application 3: the same change on 100 servers",
+  "d1": "Common doubt: There are slashes in my text",
+  "d2": "Common doubt: Why single quotes?",
+  "d3": "Common doubt: My columns have commas",
+  "d4": "Common doubt: Must I learn all of awk?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "203.0.113.77  GET /page",
+     "pos": [
+      -4.2,
+      3.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.23  GET /page",
+     "pos": [
+      -4.2,
+      2.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.46,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "192.0.2.145  GET /page",
+     "pos": [
+      -4.2,
+      1.2000000000000002,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.46,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "private!",
+     "pos": [
+      -4.2,
+      -0.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.1,
+       2.2,
+       0
+      ],
+      [
+       0.5,
+       2.3,
+       0.1
+      ],
+      [
+       0.9,
+       2.2,
+       0
+      ]
+     ],
+     "at": "1.0",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.0  GET /page",
+     "pos": [
+      5.0,
+      3.2,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.0  GET /page",
+     "pos": [
+      5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "192.0.2.0  GET /page",
+     "pos": [
+      5.0,
+      1.2000000000000002,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "one line of typing",
+     "pos": [
+      5.0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "sed and awk",
+   "n": 21,
+   "at": "0.1"
+  },
+  "sed": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "s",
+     "pos": [
+      -6.6,
+      3.0,
+      0
+     ],
+     "size": [
+      2.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "substitute",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      -4.7,
+      3.0,
+      0
+     ],
+     "size": [
+      1.0,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "block",
+     "t": "cat",
+     "pos": [
+      -2.4,
+      3.0,
+      0
+     ],
+     "size": [
+      3.2,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "old",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      -0.1,
+      3.0,
+      0
+     ],
+     "size": [
+      1.0,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "sub": "",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "block",
+     "t": "dog",
+     "pos": [
+      2.2,
+      3.0,
+      0
+     ],
+     "size": [
+      3.2,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "sub": "new",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      4.5,
+      3.0,
+      0
+     ],
+     "size": [
+      1.0,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "sub": "",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.85
+    },
+    {
+     "k": "block",
+     "t": "the cat is here",
+     "pos": [
+      -4.6,
+      0.8,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.0,
+       0.8,
+       0
+      ],
+      [
+       0,
+       0.9,
+       0.1
+      ],
+      [
+       1.0,
+       0.8,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the dog is here",
+     "pos": [
+      4.6,
+      0.8,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "sed = stream editor: it changes the text while it flows",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "g": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "a a a",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      5,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "s/a/b/",
+     "pos": [
+      -4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "b a a",
+     "pos": [
+      -4.6,
+      0.3,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "only the first in every line",
+     "pos": [
+      -4.6,
+      -0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "s/a/b/g",
+     "pos": [
+      4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "b b b",
+     "pos": [
+      4.6,
+      0.3,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "g = global, all of them",
+     "pos": [
+      4.6,
+      -0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "more": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "sed -n '2,3p'",
+     "pos": [
+      -5.7,
+      2.8,
+      0
+     ],
+     "size": [
+      5.1,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "show only lines 2 to 3",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "sed '/asha/d'",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      5.1,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "drop lines with asha",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "sed -i.bak ...",
+     "pos": [
+      5.7,
+      2.8,
+      0
+     ],
+     "size": [
+      5.1,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "sub": "change the file itself",
+     "hot": [
+      "1.0"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "config        config.bak",
+     "pos": [
+      5.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "new               old",
+     "pos": [
+      5.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "without -i: only the screen changes",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "awk": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "203.0.113.7",
+     "pos": [
+      -6.0,
+      3.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "d": 0,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "/film.mp4",
+     "pos": [
+      -2.0,
+      3.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "d": 5,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "200",
+     "pos": [
+      2.0,
+      3.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "d": 10,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "5120",
+     "pos": [
+      6.0,
+      3.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "d": 15,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "$1",
+     "pos": [
+      -6.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "$2",
+     "pos": [
+      -2.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "$3",
+     "pos": [
+      2.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "$4",
+     "pos": [
+      6.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "$0 = the whole line        many spaces are no problem",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "awk '{print $1, $4}'",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      10.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "203.0.113.7  5120",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "d": 14
+    }
+   ]
+  },
+  "calc": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$3 == 404",
+     "pos": [
+      -5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "only if this is true",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "{ print $2 }",
+     "pos": [
+      1.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "then do this",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "which pages are missing?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "{ s += $4 }  END { print s }",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      13.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "5120",
+     "pos": [
+      -5.0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "+ 800",
+     "pos": [
+      0.0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "= 5920",
+     "pos": [
+      5.0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1",
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "like a shopping bill",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.1",
+     "d": 30
+    }
+   ]
+  },
+  "which": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "grep",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "find lines",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.95
+    },
+    {
+     "k": "block",
+     "t": "sed",
+     "pos": [
+      0.0,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "change text",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.95
+    },
+    {
+     "k": "block",
+     "t": "awk",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "sub": "columns and sums",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.95
+    },
+    {
+     "k": "text",
+     "t": "they are friends: one after the other in a pipe",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "203.0.113.77  GET /shop",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "sed -E 's/([0-9]+\\.[0-9]+\\.[0-9]+)\\.[0-9]+/\\1.0/g'",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      16.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "( ... )  remember this part",
+     "pos": [
+      -4.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "\\1  and put it back here",
+     "pos": [
+      4.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.0   GET /shop",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "Google Analytics did the same: last part to zero",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "{ sum[$1] += $4 }",
+     "pos": [
+      -4.0,
+      3.1,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "sub": "one counter for every computer",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "... | sort -nr",
+     "pos": [
+      4.4,
+      3.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.2000000000000002,
+      1.2,
+      0
+     ],
+     "size": [
+      12.0,
+      0.75,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "d": 0,
+     "glass": false
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.6000000000000005,
+      0.09999999999999987,
+      0
+     ],
+     "size": [
+      1.2,
+      0.75,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 8,
+     "glass": false
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.8,
+      -1.0000000000000002,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 16,
+     "glass": false
+    },
+    {
+     "k": "text",
+     "t": "printer-pc   48 GB, at night",
+     "pos": [
+      -1.2,
+      1.2,
+      0.8
+     ],
+     "h": 0.45,
+     "color": "white",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "asha   0.9 GB",
+     "pos": [
+      -3.9,
+      0.09999999999999987,
+      0.8
+     ],
+     "h": 0.45,
+     "color": "white",
+     "at": "0.3",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "ravi   0.6 GB",
+     "pos": [
+      -4.3,
+      -1.0000000000000002,
+      0.8
+     ],
+     "h": 0.45,
+     "color": "white",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "a printer computer?",
+     "pos": [
+      4.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "sed -i.bak 's/old-dns/new-dns/' config",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.0,
+      0.75,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 29
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 31
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 33
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 34
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 35
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 37
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 38
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 39
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 41
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 43
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.0,
+      -0.19999999999999996,
+      0
+     ],
+     "size": [
+      0.8,
+      0.75,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 44
+    },
+    {
+     "k": "text",
+     "t": "1. one test server   2. look: diff   3. all others",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "config.bak = the way back",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "s/\\/var\\/log/\\/data/",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      10.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "hard to read",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "s|/var/log|/data|",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      10.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "any sign can be the wall",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "awk \"{print $1}\"",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.8,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the shell takes $1 away"
+    },
+    {
+     "k": "block",
+     "t": "awk '{print $1}'",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "it arrives at awk",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "' '  =  shell, hands off",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha,42,Pune",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "awk -F, '{print $3}'",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      9.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Pune",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "F = field separator",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "{print $1}",
+     "pos": [
+      -5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$3 > 100",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "s += $4",
+     "pos": [
+      5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "these three are most of the daily work",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "change every http: to https:",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ sed 's/http:/https:/g' links.txt",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      14.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only the names from /etc/passwd",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ awk -F: '{print $1}' /etc/passwd",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      14.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "add up column 2",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "$ awk '{s+=$2} END {print s}' bill.txt",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      15.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "s/a/b/g",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "old, new,",
+      "all of them"
+     ]
+    },
+    {
+     "big": "-i.bak",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "change the file,",
+      "keep a copy"
+     ]
+    },
+    {
+     "big": "$1 $2",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "columns",
+      "for awk"
+     ]
+    },
+    {
+     "big": "END",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "at the end,",
+      "the sum"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Variables, PATH and environment"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Another company wants to help you with a problem, and asks for your log. But in every line, there's the address of a visitor. |That's private. You can't just give it away. And there are fifty thousand lines.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Do you change them by hand? |Look. The last part of every address is now a zero. |One line of typing, and it was done in a moment.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty one. |Sed and awk. Change text, and calculate with it.",
+   "cap": ""
+  },
+  {
+   "scene": "sed",
+   "say": "Sed first. Its most important sentence has three parts. |S, for substitute, that means, put something else in its place. |Then the old text. |Then the new one. Between them, there are slashes, like small walls.",
+   "cap": ""
+  },
+  {
+   "scene": "sed",
+   "say": "|The line comes in, |and goes out changed. |Sed means stream editor. It doesn't open a window. It changes the text while it flows past, line by line. The file itself stays as it was.",
+   "cap": "sed 's/old/new/'"
+  },
+  {
+   "scene": "g",
+   "say": "There's one trap. Three times the letter A in one line. |Without anything behind the last slash, sed only changes the first one, and goes to the next line.",
+   "cap": ""
+  },
+  {
+   "scene": "g",
+   "say": "|With a G at the end, for global, it changes all of them. If somebody hides private data, and forgets this letter, half of it's still there. So always look at the result.",
+   "cap": "g = every one in the line"
+  },
+  {
+   "scene": "more",
+   "say": "Sed can do two more useful things. |Show only some lines, here from two to three. That's nice for a long file. |And drop lines that have a word in them.",
+   "cap": ""
+  },
+  {
+   "scene": "more",
+   "say": "And |with I, in place, it changes the file itself. If you write an ending behind it, |sed keeps the old file under this name. |So first try it without I, look at the screen, and then, with a copy, for real.",
+   "cap": "First look, then -i.bak"
+  },
+  {
+   "scene": "awk",
+   "say": "Now awk. The name comes from three people, Aho, Weinberger, and Kernighan. When awk sees a line, it cuts it into columns by itself. |Dollar one, dollar two, dollar three, dollar four. |And it doesn't matter how many spaces are between them.",
+   "cap": ""
+  },
+  {
+   "scene": "awk",
+   "say": "So, |print column one and column four. The curly brackets say, do this with every line. That's easier than cut, isn't it? But awk can do much more.",
+   "cap": "$1 = first column"
+  },
+  {
+   "scene": "calc",
+   "say": "A line for awk has two parts. |First a condition. Only if column three is four hundred and four. |Then, in the brackets, what to do. Print column two. |So you see all pages that weren't found.",
+   "cap": ""
+  },
+  {
+   "scene": "calc",
+   "say": "And it can calculate. |Add column four of every line to S. And at the end, print S. |It works like the bill in a shop. Every line is added, and at the end, there's the sum.",
+   "cap": "condition { what to do }"
+  },
+  {
+   "scene": "which",
+   "say": "So which one do you take? |Grep, if you want to find lines. |Sed, if you want to change text. |Awk, if you work with columns, or calculate.",
+   "cap": ""
+  },
+  {
+   "scene": "which",
+   "say": "|And they're friends. Often, you see all three in one line, one behind the other. Now it doesn't look like magic any more, does it?",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, our log from the beginning. |This is the line. It looks wild, but you know nearly all of it from the last lessons. Three groups of digits with dots. |The round brackets say, remember this part. |And backslash one puts it back. Then comes a dot, and a zero. |So the country and the network can still be seen, but not the one computer.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Google Analytics had an option which did the same, the last part became a zero. It isn't perfect protection, but it's a good first step. And always look at the result, before you send it.",
+   "cap": "Hide what the other side doesn't need"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Thieves don't only break in, they carry data out. The firewall writes down, who sent how many bytes. |Awk makes one counter for every computer, and adds all its lines. |Then sort, the biggest first. |And look at this. The small computer next to the printer has sent forty eight gigabytes, in one night. This is an example, but it's how such a case looks.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Why would it do that? Defenders call this exfiltration. There may be a harmless reason, for example a backup. But now you know which computer you have to ask first.",
+   "cap": "Add it up, and the big one stands out"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A hundred servers, and in every one, the same line of a config file has to be changed. With an editor, that's a day of work, and somewhere you'd make a typing mistake. |With sed, it's one line, |and it's the same on every machine.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "But the same power can also break a hundred servers at once. So professionals do it like this. |First on one test server. Then compare the old and the new file with diff. Then all the others. |And the copy is the way back.",
+   "cap": "Fast tool, slow start"
+  },
+  {
+   "scene": "d1",
+   "say": "What if there are slashes in my text, like in a path? |Then take another wall, for example this bar. |Sed takes the sign after the S as the wall, whatever it is.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Why do I need single quotation marks? |In double ones, the shell reads dollar one first, and replaces it, with nothing. |In single ones, the shell keeps its hands off, and awk gets it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What if there are commas between my columns? |Say it with a big F, and the sign. |F for field separator. For E T C, passwd, you'd take a colon.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Awk is a whole language. Must I learn all of it? No. |Print a column, a condition, a sum. |With these three, you can do most of the daily work. For more, there's man, and later Python.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You want to change every H T T P to H T T P S, also if there are two in one line. |S, old, new, and don't forget the G.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Only the names out of the file of all accounts, this time with awk. |F and a colon, then print column one.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Add up all numbers of column two. |Add them to S, and print it at the end.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Sed puts new text in the place of the old one. |With I, it changes the file, and keeps a copy. |Awk sees columns. |And it can add them up.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now take a small text file, and play with it. As long as you don't write the I, nothing can break.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Dollar one belongs to awk. But the shell also has names with a dollar in front, and one of them decides which program really starts when you type a command. Attackers love it. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

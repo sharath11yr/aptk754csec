@@ -1,0 +1,1625 @@
+{
+ "id": "lx32",
+ "title": "Services and systemd",
+ "yt": {
+  "title": "Services and systemd: What Runs When Nobody Is Logged In | Linux for Cyber Security 32",
+  "playlist": "Linux for Cyber Security",
+  "description": "It is three in the morning, and the shop crashes. One second later, it runs again, and nobody was there. Who did that? In this lesson you meet process number one again, and you write your own first service.\n\nIn this lesson:\n- What a service is, and who takes care of it\n- status, start, stop, restart, and the difference to enable\n- A unit file, line by line\n- Write your own service in six lines\n- What happens when it crashes\n- Read its log with journalctl\n- Real applications: a crash at night, a service in a cage, and an unwanted guest that starts with every boot\n- Four common doubts, and three practice questions\n\nCommands in this lesson: systemctl status, start, stop, restart, reload, enable --now, systemctl list-units, daemon-reload, systemctl edit, journalctl -u\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHO STARTS",
+    "IT AT 3 AM?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "crashed",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "running",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "systemd",
+   "systemctl",
+   "linux services",
+   "unit file",
+   "systemd service",
+   "linux persistence",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "what": "What is a service?",
+  "ctl": "Talk to it: systemctl",
+  "enable": "start is not enable",
+  "unit": "Your own service, line by line",
+  "log": "What did it say?",
+  "app1": "Real application 1: again, but not for ever",
+  "app2": "Real application 2: a service in a cage",
+  "app3": "Real application 3: the guest that starts with every boot",
+  "d1": "Common doubt: I changed the file, and nothing happened",
+  "d2": "Common doubt: Can I change the file of a package?",
+  "d3": "Common doubt: stop, disable, mask?",
+  "d4": "Common doubt: Which services do I need?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "03:00",
+     "pos": [
+      -6.0,
+      2.8,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "soft",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      -1.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "running",
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      -1.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "crashed",
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      -1.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "running again",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one second later",
+     "pos": [
+      5.2,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "nobody was there",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "who did it?",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Services and systemd",
+   "n": 32,
+   "at": "0.1"
+  },
+  "what": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "nano, a browser",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "you start it, you see it"
+    },
+    {
+     "k": "block",
+     "t": "web server, ssh, clock",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "runs in the background, all the time",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "systemd = PID 1",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "starts, watches, starts again"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       1.45,
+       0
+      ],
+      [
+       2.8,
+       1.9,
+       0.1
+      ],
+      [
+       3.8,
+       2.25,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "a d at the end = daemon:  sshd, crond, systemd",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ctl": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "systemctl status ssh",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "* ssh.service - OpenBSD Secure Shell",
+       "at": "0.1",
+       "d": 12,
+       "color": "soft"
+      },
+      {
+       "t": "  Loaded: ... enabled",
+       "at": "0.2",
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": "  Active: active (running)",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "  Main PID: 812 (sshd)",
+       "at": "0.2",
+       "d": 8
+      },
+      {
+       "t": "",
+       "at": "0.2"
+      },
+      {
+       "t": "  sshd: Accepted publickey for asha",
+       "at": "0.4",
+       "color": "blue"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "runs now",
+     "pos": [
+      6.3,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "starts at boot",
+     "pos": [
+      6.3,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "its last lines",
+     "pos": [
+      6.3,
+      -0.3,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "0.4"
+    }
+   ]
+  },
+  "enable": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "start",
+     "pos": [
+      -4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "now, until the next boot"
+    },
+    {
+     "k": "block",
+     "t": "enable",
+     "pos": [
+      4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "at every boot, but not now",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "wants/shop.service -> /etc/systemd/system/shop.service",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.42
+    },
+    {
+     "k": "text",
+     "t": "enable makes a soft link. that's all!",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "$ sudo systemctl enable --now shop",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      12.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "unit": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "[Unit]",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "After=network.target",
+       "at": "0.1",
+       "color": "blue",
+       "hl": "0.1"
+      },
+      {
+       "t": "[Service]",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "User=www-data",
+       "at": "0.2",
+       "color": "amber",
+       "hl": "0.2"
+      },
+      {
+       "t": "ExecStart=/srv/shop/run",
+       "at": "0.3",
+       "color": "green",
+       "hl": "0.3"
+      },
+      {
+       "t": "Restart=on-failure",
+       "at": "1.0",
+       "color": "red",
+       "hl": "1.0"
+      },
+      {
+       "t": "[Install]",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "WantedBy=multi-user.target",
+       "at": "1.1",
+       "color": "violet",
+       "hl": "1.1"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "after the network",
+     "pos": [
+      6.3,
+      3.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "never as root!",
+     "pos": [
+      6.3,
+      2.1,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the program",
+     "pos": [
+      6.3,
+      1.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "crashed? again!",
+     "pos": [
+      6.3,
+      0.1,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "at a normal boot",
+     "pos": [
+      6.3,
+      -0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "violet",
+     "at": "1.1"
+    }
+   ]
+  },
+  "log": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "journalctl -u shop",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "03:00:07 out of memory",
+       "at": "0.2",
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "03:00:07 Main process exited",
+       "at": "0.2",
+       "d": 10,
+       "color": "red"
+      },
+      {
+       "t": "03:00:07 Scheduled restart job",
+       "at": "0.3",
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": "03:00:08 Started shop.service",
+       "at": "0.3",
+       "d": 12,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "-u  one service",
+     "pos": [
+      6.3,
+      2.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "-f  live",
+     "pos": [
+      6.3,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "--since today",
+     "pos": [
+      6.3,
+      0.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "crash",
+     "pos": [
+      -6.6,
+      2.8,
+      0
+     ],
+     "size": [
+      2.2,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "crash",
+     "pos": [
+      -3.8999999999999995,
+      2.8,
+      0
+     ],
+     "size": [
+      2.2,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "crash",
+     "pos": [
+      -1.1999999999999993,
+      2.8,
+      0
+     ],
+     "size": [
+      2.2,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "crash",
+     "pos": [
+      1.5000000000000018,
+      2.8,
+      0
+     ],
+     "size": [
+      2.2,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "crash",
+     "pos": [
+      4.200000000000001,
+      2.8,
+      0
+     ],
+     "size": [
+      2.2,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "stop",
+     "pos": [
+      6.9,
+      2.8,
+      0
+     ],
+     "size": [
+      2.4,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.45,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "5 starts in 10 seconds: it gives up",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "start request repeated too quickly",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "a restart is no repair. find the reason!",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ systemd-analyze security shop.service",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "9.0  UNSAFE",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "ProtectSystem=strict",
+     "pos": [
+      -3.6,
+      0.8,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "ProtectHome=yes",
+     "pos": [
+      -3.6,
+      -0.1499999999999999,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "PrivateTmp=yes",
+     "pos": [
+      -3.6,
+      -1.0999999999999999,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "the system: read only",
+     "pos": [
+      4.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no homes",
+     "pos": [
+      4.6,
+      -0.15,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "its own /tmp",
+     "pos": [
+      4.6,
+      -1.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "attacker",
+     "pos": [
+      -6.0,
+      2.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       2.9,
+       0
+      ],
+      [
+       -3.0,
+       3.02,
+       0.1
+      ],
+      [
+       -2.2,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "/etc/systemd/system/network-helper.service",
+     "pos": [
+      3.0,
+      2.9,
+      0
+     ],
+     "size": [
+      10.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4
+    },
+    {
+     "k": "text",
+     "t": "a harmless name",
+     "pos": [
+      3.0,
+      1.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "restart the server? it starts again!",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ systemctl list-unit-files --state=enabled",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "$ ls -lt /etc/systemd/system | head",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.46
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo systemctl daemon-reload",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      12.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$ sudo systemctl restart shop",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      12.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "/lib/systemd/system",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      7.2,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "from the package: hands off"
+    },
+    {
+     "k": "block",
+     "t": "systemctl edit",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "your lines, in /etc",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "an update can't overwrite it",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "stop",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "now"
+    },
+    {
+     "k": "block",
+     "t": "disable",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "not at boot"
+    },
+    {
+     "k": "block",
+     "t": "mask",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "nobody can start it",
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ systemctl list-units --type=service",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "each one is a door, or a helper",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "don't know it? read about it first",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "after every reboot, the shop is off",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo systemctl enable shop",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Active: failed",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "what do you type next?",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1",
+     "until": "2.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "journalctl -u shop",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "no line with User=",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "then it runs as root",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "service",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "runs without",
+      "anybody"
+     ]
+    },
+    {
+     "big": "enable",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "a link: starts",
+      "at every boot"
+     ]
+    },
+    {
+     "big": "Restart=",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "crashed?",
+      "start again"
+     ]
+    },
+    {
+     "big": "User=",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "never as root,",
+      "in a cage"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Installing software: apt and packages"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "It's three o'clock in the morning. A shop on the internet is running, |and suddenly, it crashes. |One second later, it's running again. |But all people are asleep. Nobody was there.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|So who did it? You already know the name. You met it in the lesson about booting. It's process number one, and today, you'll give it your own job.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty two. |Services, and system D.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "A normal program is started by you, and you see it. |A service is a program that runs in the background, all the time, even if nobody is logged in. A web server, the remote login, the clock. |And number one takes care of them. It starts them, and watches them.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "|You can recognize many of them by a D at the end. It stands for daemon, an old word for a helpful spirit that works in the background. So S S H D is the spirit that waits for a login.",
+   "cap": "Service = a program that runs without you"
+  },
+  {
+   "scene": "ctl",
+   "say": "You talk to it with system C T L. |The most important word is status. |It's running now, and here's its number. |It's enabled, that means, it starts by itself at the next boot. |And here are the last lines that it has said. When something doesn't work, look here first.",
+   "cap": ""
+  },
+  {
+   "scene": "ctl",
+   "say": "Then there are start, stop, and restart. And reload, that's the friendly signal from the last lesson, only read the settings again.",
+   "cap": "systemctl status = always the first step"
+  },
+  {
+   "scene": "enable",
+   "say": "Two words are often mixed up. |Start means, now. After the next boot, it's gone. |Enable means, at every boot. But at this moment, nothing happens.",
+   "cap": ""
+  },
+  {
+   "scene": "enable",
+   "say": "How does enable work? |You'll be surprised. It only makes a soft link into a folder, and at boot, system D starts everything that has a link there. You know links already. |And if you want both, now and always, write now behind it.",
+   "cap": "start = now.   enable = at boot"
+  },
+  {
+   "scene": "unit",
+   "say": "And now you write one yourself. It's a small text file in the folder E T C, system D, system. |First, when should it start? After the network. |Then, as which user? Not as root, you know why. |And which program? With its full path.",
+   "cap": ""
+  },
+  {
+   "scene": "unit",
+   "say": "|And this line is the answer to our night. If it crashes, start it again. |And the last one says, it belongs to a normal boot. Then tell system D to read the file, with daemon reload, and switch it on. That's all.",
+   "cap": "A service is a small text file"
+  },
+  {
+   "scene": "log",
+   "say": "In the morning, you want to know what happened. |Journal C T L, U, and the name of the service. |There it is. Seven seconds after three, the memory was full, and it crashed. |And one second later, number one started it again.",
+   "cap": ""
+  },
+  {
+   "scene": "log",
+   "say": "|With F, you look live, you know that from tail. And with since, you choose the time. This log gets a whole lesson later. For now, remember these two. Status, and then the journal.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Very many servers use this restart. But what if the program is really broken? |It starts, and crashes, and starts, and crashes. |Normally, after five starts in ten seconds, system D gives up. |And in the status, you see this line.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Many people then only make the limit bigger. But that's like a fire alarm which you switch off. |A restart gives you time, it's no repair. The reason is in the journal, some lines above. Always scroll up to the first mistake.",
+   "cap": "Restart saves the night, the journal saves the week"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. If somebody breaks into your shop, how far do they get? System D can tell you. |It looks at the file, and gives a mark, from zero to ten. My little shop from before got nine. Unsafe!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "But you can build a cage, with a few lines. |The whole system can only be read. |The homes aren't there at all. |And it gets a T M P folder of its own. I tried it with these and two more lines. It went from nine to seven point seven. A good start, and every line more makes the room smaller.",
+   "cap": "Small room, small damage"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You find a strange program on a server, stop it, and after the next boot, it's there again. Why? |Because attackers use services, too. Rocke and Team T N T, two groups that make digital money on other people's servers, did exactly this. |A small file with a harmless name, and number one starts it for them, every time.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "So defenders ask two questions. |What's switched on here? |And which files in this folder are new? Good companies have an alarm for every new file in it. You can do it by hand, on your own machine, today.",
+   "cap": "New service that nobody knows? Ask"
+  },
+  {
+   "scene": "d1",
+   "say": "I changed my unit file, but nothing is different. |System D has read it once. Tell it to read it again. |Then restart your service.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can I change the file that came with a package? |Better not. The next update writes over it. |With edit, you write only your own lines into an extra file, and they stay.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What's the difference between stop, disable, and mask? |Stop is for now. |Disable means, not at the next boot. |And mask locks it, so that no other program can start it by accident, either.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How do I know which services I need? |List them. |Every one that you don't need is a possible door less. |But don't switch off what you don't know. Read about it first.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. After every reboot, the shop is off. What's missing? |Enable. Somebody has only started it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The status says, failed. What do you type next? |The journal of this service, and read from the first mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. In a unit file, there's no line for the user. As whom does it run? |As root! So always write this line.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A service is a program that runs without anybody. |Start is now, enable is at every boot. |With one line, it's started again after a crash. |And it should never run as root.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at the status of one service on your own machine, and find its number, its user, and its last line.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Where do all these programs come from? On Linux, you don't search for a download in the internet. One line, and it's there, checked, and later updated with everything else. How does that work, and why can you trust it? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

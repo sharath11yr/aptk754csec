@@ -1,0 +1,1686 @@
+{
+ "id": "lx40",
+ "title": "curl and wget",
+ "yt": {
+  "title": "curl and wget: The Web Without a Browser | Linux for Cyber Security 40",
+  "playlist": "Linux for Cyber Security",
+  "description": "You want a file from the internet. But your server has no browser, no mouse, no screen. One command, and the website speaks to you directly, without colours and pictures. You see what a browser hides from you.\n\nIn this lesson:\n- What a browser really sends: one question in plain words\n- curl, and the first lines of the answer\n- 200, 301, 404, 500: what the numbers tell you\n- -o, -O, -L: save it, and follow it\n- wget: for big files and bad lines\n- sha256sum: is it the right file?\n- Real applications: a Linux with a back door in 2016, a robot that watches your website, and the secret address in every cloud\n- Four common doubts, and three practice questions\n\nCommands in this lesson: curl, curl -I, curl -L, curl -o, curl -fsS, wget, wget -c, sha256sum\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "THE WEB WITHOUT",
+    "A BROWSER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "curl -I",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "200 OK",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "curl command",
+   "wget",
+   "http status codes",
+   "sha256sum",
+   "linux mint hack",
+   "ssrf",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ask": "What does a browser really send?",
+  "codes": "The number at the front",
+  "save": "Save it",
+  "wget": "wget: for big files and bad lines",
+  "sha": "Is it the right file?",
+  "app1": "Real application 1: a Linux with a back door",
+  "app2": "Real application 2: a robot watches your website",
+  "app3": "Real application 3: the secret address in the cloud",
+  "d1": "Common doubt: curl | bash: may I do that?",
+  "d2": "Common doubt: The certificate is wrong. Take -k?",
+  "d3": "Common doubt: The address has a & and it breaks",
+  "d4": "Common doubt: Can a website see that it is curl?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -6.2,
+      1.8,
+      0
+     ],
+     "at": "0",
+     "s": 0.75
+    },
+    {
+     "k": "text",
+     "t": "no browser. no mouse. no screen",
+     "pos": [
+      -5.4,
+      -0.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "$ curl https://example.com",
+     "pos": [
+      2.6,
+      3.0,
+      0
+     ],
+     "size": [
+      10.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "<html>",
+     "pos": [
+      2.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "<h1>Example Domain</h1>",
+     "pos": [
+      2.6,
+      0.8500000000000001,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "<p>This domain is ...</p>",
+     "pos": [
+      2.6,
+      0.10000000000000009,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "the web, without make-up",
+     "pos": [
+      2.6,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "curl and wget",
+   "n": 40,
+   "at": "0.1"
+  },
+  "ask": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.6,
+      2.8,
+      0
+     ],
+     "size": [
+      2.8,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.0,
+       3.2,
+       0
+      ],
+      [
+       -0.20000000000000018,
+       3.3200000000000003,
+       0.1
+      ],
+      [
+       4.6,
+       3.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "GET /news HTTP/1.1",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      6.6,
+      2.8,
+      0
+     ],
+     "size": [
+      3.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.6,
+       2.4,
+       0
+      ],
+      [
+       -0.20000000000000018,
+       2.52,
+       0.1
+      ],
+      [
+       -5.0,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "HTTP/1.1 200 OK",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "$ curl -v    shows both",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": ">  you say",
+     "pos": [
+      -3.0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "<  the server says",
+     "pos": [
+      3.0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "d": 18
+    }
+   ]
+  },
+  "codes": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ curl -I https://example.com/old",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "200",
+     "pos": [
+      -6.3,
+      1.5,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "here you are",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.95
+    },
+    {
+     "k": "block",
+     "t": "301",
+     "pos": [
+      -2.0999999999999996,
+      1.5,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "it lives there now",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.95
+    },
+    {
+     "k": "block",
+     "t": "404",
+     "pos": [
+      2.1000000000000005,
+      1.5,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "sub": "I don't have that",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.95
+    },
+    {
+     "k": "block",
+     "t": "500",
+     "pos": [
+      6.300000000000002,
+      1.5,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "sub": "I made a mistake",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.95
+    },
+    {
+     "k": "text",
+     "t": "4..  you asked wrong.   5..  the server is broken",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "403: I know it, but not for you",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "save": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "curl -O https://site.org/tool.zip",
+     "pos": [
+      -3.4,
+      3.3,
+      0
+     ],
+     "size": [
+      9.6,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "curl -o new.zip https://site.org/...",
+     "pos": [
+      -3.4,
+      2.05,
+      0
+     ],
+     "size": [
+      9.6,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "curl -L https://site.org/latest",
+     "pos": [
+      -3.4,
+      0.7999999999999998,
+      0
+     ],
+     "size": [
+      9.6,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "keep its name",
+     "pos": [
+      5.2,
+      3.3,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "green",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "your own name",
+     "pos": [
+      5.2,
+      2.05,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "blue",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "follow a 301",
+     "pos": [
+      5.2,
+      0.7999999999999998,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "amber",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "a file of 162 bytes? you saved the sign, not the goal",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "-f:  404 = an error, not a file",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "wget": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ wget https://site.org/linux.iso",
+     "pos": [
+      -2.4,
+      3.3,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.6,
+      1.7,
+      0
+     ],
+     "size": [
+      7.8,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.9,
+      1.7,
+      0
+     ],
+     "size": [
+      5.0,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "61 %   connection lost",
+     "pos": [
+      4.0,
+      0.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "$ wget -c https://site.org/linux.iso",
+     "pos": [
+      -2.0,
+      -0.4,
+      0
+     ],
+     "size": [
+      11.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "continue at 61 %",
+     "pos": [
+      5.8,
+      -0.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "curl: talk to a server.   wget: fetch files",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "sha": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sha256sum linux.iso",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "5891b5b522d5 ... f6be03",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "yours",
+     "pos": [
+      6.2,
+      2.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "5891b5b522d5 ... f6be03",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "on their page",
+     "pos": [
+      6.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "one letter changed:",
+     "pos": [
+      -5.2,
+      -0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "622cb3371c1a ... 8c2525",
+     "pos": [
+      2.6,
+      -0.6,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "the fingerprint of a file",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "20 February 2016",
+     "pos": [
+      -5.2,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "linuxmint.com",
+     "pos": [
+      -4.2,
+      1.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "the real website",
+     "h": 0.55
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.8,
+       1.8,
+       0
+      ],
+      [
+       0.09999999999999998,
+       1.92,
+       0.1
+      ],
+      [
+       1.0,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "another ISO",
+     "pos": [
+      4.4,
+      1.8,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "with a back door",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "the link was changed",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "the numbers do not fit!",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "best: a signature, or the number from a second place",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "*/5 * * * *  /usr/local/bin/check.sh",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "curl -fsS -m 10 -o /dev/null https://shop.example",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      15,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "0: fine",
+     "pos": [
+      -3.4,
+      0.3,
+      0
+     ],
+     "size": [
+      5.2,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "22: error 404, 500",
+     "pos": [
+      3.4,
+      0.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "no answer in 10 seconds: alarm, too",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "http://169.254.169.254/",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      10,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only from inside a cloud server: who am I? my keys?",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "attacker",
+     "pos": [
+      -6.2,
+      0.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.2,
+       0.6,
+       0
+      ],
+      [
+       -3.2,
+       0.72,
+       0.1
+      ],
+      [
+       -2.2,
+       0.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "your server",
+     "pos": [
+      0.2,
+      0.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "sub": "please fetch this page"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.6,
+       0.6,
+       0
+      ],
+      [
+       3.4000000000000004,
+       0.72,
+       0.1
+      ],
+      [
+       4.2,
+       0.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the keys",
+     "pos": [
+      6.2,
+      0.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "Capital One 2019: about 100 million people",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "never fetch any address a stranger gives you",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "lesson 18: you run what you haven't read",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "curl -fsSL https://... -o i.sh ;  less i.sh",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "-k = don't check who it is",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "maybe your clock is wrong",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "never in a script",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "curl \"https://site.org/?a=1&b=2\"",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "& means something to the shell",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "User-Agent: curl/8.5.0",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "yes. it says so itself",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "so logs show robots, if they don't lie",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "502",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "white",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a 5: the server's side is broken",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "does the page exist? without loading it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ curl -I https://site.org/page",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "tool.zip has 162 bytes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "a sign, not the file: add -L",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "curl",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "talk to a server,",
+      "see everything"
+     ]
+    },
+    {
+     "big": "200 404",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "the number tells",
+      "whose fault"
+     ]
+    },
+    {
+     "big": "wget -c",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "big files,",
+      "bad lines"
+     ]
+    },
+    {
+     "big": "sha256",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "is it really",
+      "this file?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "The firewall: ufw and nftables"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your server needs a file from the internet. But it has no browser, no mouse, not even a screen. |One command, |and the website is there, as text. |No colours, no pictures. You see the web without make-up.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "And that's more than a trick for servers. You see things that a browser hides from you. That's why everybody who works in security uses this command every day.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty. |Curl, and W get.",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "What does a browser really send? Only some lines of text! |Get me the page, news. |And the server answers, two hundred, okay, and then the page. That's the whole web.",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "|With V, curl shows you both sides. Arrow to the right, that's you. Arrow to the left, that's the server. A browser asks like this for every single picture, often a hundred times for one page.",
+   "cap": "The web = question and answer, in text"
+  },
+  {
+   "scene": "codes",
+   "say": "With a big I, you only get the first lines, without the page. In front, there's a number. |Two hundred. Here you are. |Three hundred and one. It lives at another address now. |Four hundred and four. I don't have that. |And five hundred. I've made a mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "codes",
+   "say": "|So the first digit tells you whose fault it is. Four, you've asked for something wrong. Five, the server is broken. |And four hundred and three means, I know it, but it's not for you. For somebody who tests security, that's an interesting answer.",
+   "cap": "4 = you.   5 = the server"
+  },
+  {
+   "scene": "save",
+   "say": "Without an option, curl prints everything on the screen. To save it, |take a big O. The file keeps its name. |With a small one, you choose the name. |And L means, follow the sign, if it lives somewhere else now.",
+   "cap": ""
+  },
+  {
+   "scene": "save",
+   "say": "|If your download is only some bytes long, look into it. Mostly it's the sign, moved, and not the file. Then you need the L. |And with F, curl says, that's an error, when the page isn't there. Without it, you save the error page, and think that's your program.",
+   "cap": "-L follow.   -f fail.   -O save"
+  },
+  {
+   "scene": "wget",
+   "say": "And W get? It's made for one thing, to fetch files. It saves by itself, and tries again by itself. |Your line breaks at sixty one percent of a big file? |C, continue, and it goes on right there.",
+   "cap": ""
+  },
+  {
+   "scene": "wget",
+   "say": "|So which one? If you want to talk to a server, take curl. If you want a big file, take W get. On many small systems, only one of the two is there, so it's good to know both.",
+   "cap": "curl talks. wget fetches"
+  },
+  {
+   "scene": "sha",
+   "say": "You've got the file. But is it complete, and is it the right one? |This command calculates a fingerprint, from every byte. |The project shows the same number on its page. If both are the same, your file is exactly theirs.",
+   "cap": ""
+  },
+  {
+   "scene": "sha",
+   "say": "|If only one letter in the whole file changes, you get a completely different number. I tried it, hello, and hallo. |You don't have to compare everything by eye. With minus C, and a list, the computer does it for you.",
+   "cap": "Same number = same file"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. February, twenty sixteen. |People download Linux Mint, from the real website, everything looks normal. |But attackers had changed the link there. It led to another file, with a back door inside. |Whoever compared the numbers could see it.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "But think one step further. Whoever can change the link on a page can change the number on the same page, too. |So better is a signature, as you know it from A P T, or the number from a second place. The project found it on the same day, and took its website offline.",
+   "cap": "The number from a second place"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. How do you find out that your shop is down, before your customers do? |Every five minutes, a small script runs, with cron. |In it, there's only one important line. F, tell me about errors. M ten, wait ten seconds at most. And we don't need the page, so away with it. |Zero means, fine. Twenty two means, there was an error. You know these numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And if nothing comes for ten seconds, that's an alarm, too. Big monitoring services do exactly this, only from many countries at the same time.",
+   "cap": "curl + cron = your own guard"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. In many clouds, there's a special address. |Only the server itself can reach it, and there, it gets its own keys for the cloud. That's practical. |But some programs fetch a page for a visitor, for example, to show a preview. And what if the visitor gives them exactly this address? |Then your own server fetches its keys, for a stranger! |In twenty nineteen, a break-in at the bank Capital One went most probably this way.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So a program must never fetch every address that a stranger gives it. And the clouds have changed something, too. In the newer version, you first need a ticket, and a simple question isn't enough any more. This trick has a name, S S R F, and it comes back in our web course.",
+   "cap": "Your server must not be a messenger"
+  },
+  {
+   "scene": "d1",
+   "say": "Many pages say, curl, pipe, bash. May I do that? |You know it from lesson eighteen. You run something that you haven't read. |Save it first, read it, then run it.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Curl says, the certificate is wrong. In a forum, they say, take K. |K means, don't check who it is. Then everybody can be in the middle. |Look for the reason. Often, it's only a wrong clock. |And never put it into a script.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "My address has an and sign, and strange things happen. |The shell takes this sign for itself, you know it from the processes. |So always put an address into quotation marks.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can a website see that I use curl? |Yes, it says so itself, in every question. |So you find many robots in a log. But everybody can write another name there, so don't trust it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The answer is five hundred and two. Whose fault is it? |A five, so something on the side of the server is broken. Not you.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You want to know if a page exists, without loading it. |Curl, with a big I.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your program should be big, but the file has only one hundred and sixty two bytes. What happened? |You've saved the sign, and not the file. Add a big L.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |With curl, you talk to a server, and see everything. |The number in front tells you whose fault it is. |W get brings big files, over bad lines. |And S H A tells you if it's really this file.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now ask three of your favourite websites, only for the first lines. Which one doesn't answer with two hundred, and why?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can ask every server in the world now. But the others can also ask yours, on every door that's open. Who decides who may come in? A guard with a list. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

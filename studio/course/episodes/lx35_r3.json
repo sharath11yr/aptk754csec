@@ -1,0 +1,195 @@
+{
+ "id": "lx35_r3",
+ "title": "Your password does not protect your disk",
+ "yt": {
+  "title": "Your laptop is stolen. Is your password enough? #shorts",
+  "description": "A thief mounts the disk elsewhere; only encryption (LUKS) helps.\n\nFull lesson: Linux for Cyber Security, lesson 35, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux disks"
+  ]
+ },
+ "chapters": {
+  "a": "Is it enough?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "password: very strong",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "no!",
+     "pos": [
+      0,
+      2.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "disk taken out",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "another computer: root",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      7.4,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 12,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "all rights are worthless",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "LUKS",
+     "pos": [
+      0,
+      -2.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "the whole disk is only noise",
+     "h": 0.7,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "lsblk: a line with crypt?",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Encrypt",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the disk",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your laptop is stolen, but the password is very strong. Is it enough? |No! |The thief takes out the disk, and puts it into another computer, where they are root. |And for root, all your rights are worthless.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Only encryption helps. On Linux, it's called LUKS, and you can switch it on when you install the system. Without the password, there's only noise. |Look with L S B L K. Is there a line with crypt?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Rights protect a running system, not a disk.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

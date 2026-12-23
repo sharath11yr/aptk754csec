@@ -1,0 +1,228 @@
+{
+ "id": "lx19_r1",
+ "title": "One line in a million, in 0.09 seconds",
+ "yt": {
+  "title": "1 line in 1,000,000. Found in 0.09 seconds #shorts",
+  "description": "grep reads line by line and prints only what fits.\n\nFull lesson: Linux for Cyber Security, lesson 19, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "grep command"
+  ]
+ },
+ "chapters": {
+  "a": "How does it find it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "GET /page/12  200",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 0,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "GET /page/801 200",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 5,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "needle here",
+     "pos": [
+      0,
+      1.7999999999999998,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 10,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GET /page/77  200",
+     "pos": [
+      0,
+      0.6999999999999997,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5,
+     "d": 15,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "grep needle big.log",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "is the word in this line?",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "yes: print.  no: next one",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "12 days for you, 0.09 s for grep",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "grep  what",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "where",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A log with more than a million lines, and you need only one of them. |Grep finds it in less than a tenth of a second. How?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "It takes one line, |and asks, is the word in it? |Yes, print it. No, forget it, and take the next. |If you read one line every second, you'd need nearly twelve days.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First what, then where. Grep does the rest.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

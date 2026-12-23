@@ -1,0 +1,1745 @@
+{
+ "id": "lx31",
+ "title": "Signals",
+ "yt": {
+  "title": "kill, Ctrl C, Ctrl Z: Signals in Linux | Linux for Cyber Security 31",
+  "playlist": "Linux for Cyber Security",
+  "description": "The command is called kill. But most of the time it doesn't kill anything. It sends a short message, and the program may even say no. In this lesson you learn what really happens when you press Ctrl C, and why kill -9 should be your last idea, not your first.\n\nIn this lesson:\n- A signal: a tap on the shoulder\n- Ctrl C, Ctrl Z, fg, bg and &\n- kill: TERM asks, KILL doesn't ask\n- What a program does in its last second\n- pkill and killall, and how to hit only the right one\n- nohup and tmux: when your work must go on without you\n- Real applications: ten seconds to say goodbye, new settings without a pause, and the kernel that kills on its own\n- Four common doubts, and three practice questions\n\nCommands in this lesson: kill, kill -9, kill -l, Ctrl+C, Ctrl+Z, jobs, fg, bg, pkill, pgrep -a, nohup\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "KILL DOES",
+    "NOT KILL ?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "kill",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "kill -9",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "kill command",
+   "kill -9",
+   "sigterm vs sigkill",
+   "ctrl c ctrl z",
+   "linux signals",
+   "exit code 137",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "tap": "A signal is a tap on the shoulder",
+  "keys": "Ctrl C and Ctrl Z",
+  "two": "TERM asks. KILL doesn't",
+  "name": "Hit the right one",
+  "stay": "When it must go on without you",
+  "app1": "Real application 1: ten seconds to say goodbye",
+  "app2": "Real application 2: new settings without a pause",
+  "app3": "Real application 3: the kernel kills on its own",
+  "d1": "Common doubt: kill -9 doesn't work, either!",
+  "d2": "Common doubt: May I kill the processes of others?",
+  "d3": "Common doubt: How do I stop a program in a loop?",
+  "d4": "Common doubt: Why do attackers care about signals?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "kill 4120",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "ps -p 4120",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": " PID TTY   TIME CMD",
+       "at": "0.1",
+       "d": 12,
+       "color": "soft"
+      },
+      {
+       "t": "4120 pts/0 0:09 convert",
+       "at": "0.1",
+       "d": 16,
+       "color": "red",
+       "hl": "0.1"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "still alive!",
+     "pos": [
+      6.1,
+      2.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "kill does not kill",
+     "pos": [
+      6.1,
+      0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Signals",
+   "n": 31,
+   "at": "0.1"
+  },
+  "tap": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       2.6,
+       0
+      ],
+      [
+       -3.5,
+       2.72,
+       0.1
+      ],
+      [
+       -2.4,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -0.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "may you do this?"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       2.6,
+       0
+      ],
+      [
+       2.7,
+       2.72,
+       0.1
+      ],
+      [
+       3.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "process",
+     "pos": [
+      6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "only a number, no text",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "clean up, then stop",
+     "pos": [
+      -6.0,
+      -0.7,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "the usual way",
+     "hot": [
+      "1.0"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "ignore it",
+     "pos": [
+      0.0,
+      -0.7,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "sub": "allowed",
+     "hot": [
+      "1.1"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "nothing prepared",
+     "pos": [
+      6.0,
+      -0.7,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.2",
+     "sub": "then the kernel stops it",
+     "hot": [
+      "1.2"
+     ],
+     "h": 0.5
+    }
+   ]
+  },
+  "keys": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Ctrl + C",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "INT: please stop"
+    },
+    {
+     "k": "block",
+     "t": "Ctrl + Z",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "TSTP: freeze"
+    },
+    {
+     "k": "text",
+     "t": "frozen: no core, but it keeps its memory",
+     "pos": [
+      4.4,
+      1.6,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "fg",
+     "pos": [
+      -5.6,
+      -0.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "sub": "to the front again"
+    },
+    {
+     "k": "block",
+     "t": "bg",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "sub": "go on in the background"
+    },
+    {
+     "k": "block",
+     "t": "command &",
+     "pos": [
+      5.6,
+      -0.2,
+      0
+     ],
+     "size": [
+      4.8,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.2",
+     "mono": true,
+     "sub": "start it there at once"
+    }
+   ]
+  },
+  "two": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "kill 4120",
+     "pos": [
+      -4.8,
+      3.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "signal 15, TERM"
+    },
+    {
+     "k": "block",
+     "t": "save the open work",
+     "pos": [
+      -4.8,
+      1.7,
+      0
+     ],
+     "size": [
+      6.6,
+      0.85,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "close the files",
+     "pos": [
+      -4.8,
+      0.6499999999999999,
+      0
+     ],
+     "size": [
+      6.6,
+      0.85,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "say goodbye to the others",
+     "pos": [
+      -4.8,
+      -0.40000000000000013,
+      0
+     ],
+     "size": [
+      6.6,
+      0.85,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "kill -9 4120",
+     "pos": [
+      4.8,
+      3.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "sub": "signal 9, KILL",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the program is never asked",
+     "pos": [
+      4.8,
+      1.6,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "half a file. a lock left behind",
+     "pos": [
+      4.8,
+      0.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "name": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "pgrep -a python",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "5201 python3 shop.py",
+       "at": "0.1",
+       "d": 12,
+       "color": "green"
+      },
+      {
+       "t": "5388 python3 test.py",
+       "at": "0.1",
+       "d": 16,
+       "color": "amber",
+       "hl": "0.2"
+      },
+      {
+       "t": "pkill -f test.py",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "look first",
+     "pos": [
+      6.1,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then shoot",
+     "pos": [
+      6.1,
+      1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "pkill python:",
+     "pos": [
+      6.1,
+      0.3,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the shop is gone, too",
+     "pos": [
+      6.1,
+      -0.4,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "1.0",
+     "d": 8
+    }
+   ]
+  },
+  "stay": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "your laptop",
+     "pos": [
+      -6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "the lid closes"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       2.8,
+       0
+      ],
+      [
+       -2.75,
+       2.92,
+       0.1
+      ],
+      [
+       -1.7,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      3.2,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       2.8,
+       0
+      ],
+      [
+       2.7,
+       2.92,
+       0.1
+      ],
+      [
+       3.6,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "long copy",
+     "pos": [
+      6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "HUP: stops!"
+    },
+    {
+     "k": "block",
+     "t": "$ nohup ./copy.sh &",
+     "pos": [
+      -4.2,
+      0.6,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$ tmux",
+     "pos": [
+      4.6,
+      0.6,
+      0
+     ],
+     "size": [
+      6.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ignores the goodbye",
+     "pos": [
+      -4.2,
+      -0.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a room that stays open",
+     "pos": [
+      4.6,
+      -0.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "docker stop shop",
+     "pos": [
+      -5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       2.8,
+       0
+      ],
+      [
+       -1.9,
+       2.92,
+       0.1
+      ],
+      [
+       -1.4,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "TERM",
+     "pos": [
+      0.2,
+      2.8,
+      0
+     ],
+     "size": [
+      3.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.9,
+       2.8,
+       0
+      ],
+      [
+       2.8,
+       2.92,
+       0.1
+      ],
+      [
+       3.7,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "10 s",
+     "pos": [
+      2.8,
+      3.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "KILL",
+     "pos": [
+      5.5,
+      2.8,
+      0
+     ],
+     "size": [
+      3.2,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "finish the orders, close the database",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Kubernetes: 30 seconds, then KILL",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "always 10 seconds? your program ignores TERM",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "nginx, the master",
+     "pos": [
+      -5.2,
+      2.7,
+      0
+     ],
+     "size": [
+      5.8,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "HUP",
+     "pos": [
+      -1.1,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0,
+       2.7,
+       0
+      ],
+      [
+       -1.1,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       -0.2,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "new workers",
+     "pos": [
+      4.0,
+      3.3,
+      0
+     ],
+     "size": [
+      6.4,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "new settings, new visitors",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "old workers",
+     "pos": [
+      4.0,
+      1.5,
+      0
+     ],
+     "size": [
+      6.4,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "sub": "finish their visitors, then go"
+    },
+    {
+     "k": "text",
+     "t": "nobody is thrown out",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "mistake in the settings? the old ones stay",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "ram",
+     "pos": [
+      -6.2,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 1.1
+    },
+    {
+     "k": "text",
+     "t": "memory: full",
+     "pos": [
+      -6.2,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "shop 200 MB",
+     "pos": [
+      -1.0,
+      3.2,
+      0
+     ],
+     "size": [
+      4.6,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "database 6 GB",
+     "pos": [
+      -1.0,
+      1.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.44,
+     "d": 8,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       1.9,
+       0
+      ],
+      [
+       2.7,
+       2.02,
+       0.1
+      ],
+      [
+       3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "signal 9",
+     "pos": [
+      5.8,
+      1.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "Out of memory: Killed process 912 (postgres)",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "exit code 137  =  128 + 9",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "D",
+     "pos": [
+      -4.4,
+      2.8,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "waits deep in the kernel, for a disk",
+     "pos": [
+      -4.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Z",
+     "pos": [
+      4.4,
+      2.8,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "violet",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "is dead already",
+     "pos": [
+      4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "your own: yes",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "others: no",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "only root"
+    },
+    {
+     "k": "text",
+     "t": "the same user number decides",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Ctrl C",
+     "pos": [
+      0,
+      3.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Ctrl \\\\",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a second terminal: pkill",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "security agent",
+     "pos": [
+      -4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.5,
+       2.6,
+       0
+      ],
+      [
+       -0.15000000000000002,
+       2.72,
+       0.1
+      ],
+      [
+       1.2,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "kill",
+     "pos": [
+      3.4,
+      2.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "a silent watchman is an alarm",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "vim is gone: [1]+ Stopped",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "fg",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "a database hangs. what do you type first?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "kill 912, and wait",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "container: exit code 137",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "signal 9: memory full, or somebody did it",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "signal",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "a tap with",
+      "a number"
+     ]
+    },
+    {
+     "big": "Ctrl C, Z",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "stop, or",
+      "freeze"
+     ]
+    },
+    {
+     "big": "TERM 15",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "asks: finish",
+      "your work"
+     ]
+    },
+    {
+     "big": "KILL 9",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "doesn't ask,",
+      "saves nothing"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Services and systemd"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A program hangs. You type kill, and its number. |But look, it's still there! Is the command broken? |No. The command kill doesn't kill at all. It only sends a short message.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "And the program may read it, and think about it, and even ignore it. Why did somebody build it like this? Because in most cases, it saves your data. Let me show you.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty one. |Signals. Kill, control C, control Z.",
+   "cap": ""
+  },
+  {
+   "scene": "tap",
+   "say": "A signal is like a tap on the shoulder. You tell the kernel, please tap this process. |The kernel looks if you may do that. You can only tap your own ones, only root can tap everybody. |Then the process is interrupted. |There's no text in it, only a number, what kind of tap it was.",
+   "cap": ""
+  },
+  {
+   "scene": "tap",
+   "say": "And then, there are three possibilities. |The program has prepared something for this moment, it cleans up, and stops. |Or it ignores it. |Or it has prepared nothing, then the kernel stops it.",
+   "cap": "Signal = a tap with a number"
+  },
+  {
+   "scene": "keys",
+   "say": "Two taps are on your keyboard. |Control C means, please stop. |Control Z means, freeze. The program isn't finished. It stands still in the middle of its work, and waits.",
+   "cap": ""
+  },
+  {
+   "scene": "keys",
+   "say": "|With F G, it comes back to the front, and goes on. |With B G, it goes on in the background, and you can type something else. |And with an ampersand at the end, you start it there from the beginning. Many beginners press control Z to quit a program, and after an hour, they have ten frozen editors.",
+   "cap": "Ctrl C = stop.   Ctrl Z = freeze"
+  },
+  {
+   "scene": "two",
+   "say": "And now, kill. Without a number, it sends TERM, that means, please finish. |A good program now saves its work, closes its files, and says goodbye. That needs a moment, and that's why it was still there.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "|With minus nine, it's different. |This signal doesn't go to the program at all. The kernel just takes the process away. It can't be ignored, but nothing is saved, either. |There may be half a file on the disk, or a lock that nobody opens any more. So first kill, wait some seconds, and only then, minus nine.",
+   "cap": "First kill. Wait. Then, if you must, kill -9"
+  },
+  {
+   "scene": "name",
+   "say": "You don't have to look for the number. |P grep shows all processes with this name, and with A, the whole line. |P kill sends the signal to the ones that fit. Here, only to the test.",
+   "cap": ""
+  },
+  {
+   "scene": "name",
+   "say": "|If you only say python, the shop is gone, too. So always look with P grep first, with exactly the same words. And never as root, if you don't need it. Then the worst thing that can happen is your own.",
+   "cap": "First pgrep, then pkill"
+  },
+  {
+   "scene": "stay",
+   "say": "You're connected to a server, a copy needs three hours, and you close your laptop. |The connection is gone, and your programs usually get the signal H U P, hang up. It comes from the time of the telephone. And the copy stops in the middle.",
+   "cap": ""
+  },
+  {
+   "scene": "stay",
+   "say": "|With no hup in front, the program ignores this tap, and goes on. |Or you use tmux. It's a room on the server which stays open. You leave, you come back tomorrow, and everything is as before.",
+   "cap": "Long work on a server: nohup or tmux"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. A shop runs in a container, and gets a new version. What does docker stop do? Exactly what you've learned. |First TERM, please finish. |Then it waits for some seconds, normally ten on Linux, and only then comes KILL.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|In this time, a good shop finishes the open orders, and closes its database. |Big systems with Kubernetes do the same, with thirty seconds. |And if your container always needs exactly ten seconds to stop, you know the reason now. Your program ignores the polite message.",
+   "cap": "TERM, wait, KILL"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A web server has thousands of visitors, and you change its settings. Must you stop it? No. |You send it the signal H U P. For a server, this old signal has a new meaning, read your settings again. |It starts new workers with the new settings. |And the old ones serve their visitors to the end, and then they go.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Nobody is thrown out, and nobody notices anything. |And if there's a mistake in the new settings, it stays with the old ones. So a signal can also be a friendly message, not only the end.",
+   "cap": "HUP to a server = read your settings again"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A database is suddenly gone, at night, without a word in its own log. Who did it? |The memory was full. In this case, the kernel has to save the machine, and it chooses a process, often the biggest one. |It gets signal nine, and can't even write a last line.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "But the kernel writes it down, |in its own log. Out of memory, killed process. |And if you ever see the code one hundred and thirty seven, you can read it now. One hundred twenty eight, plus nine. Somebody sent signal nine.",
+   "cap": "137 = killed with signal 9"
+  },
+  {
+   "scene": "d1",
+   "say": "Even minus nine doesn't help. How can that be? |If P S shows a D, it's waiting deep in the kernel, mostly for a broken disk or network. |And if it shows a Z, it's a zombie. You can't kill what's already dead.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can I stop the processes of other users? |Only your own. |For the others, you need root. It's the same number again that decides about files, too.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "My program runs in a loop, what do I press? |First, control C. |If it ignores that, control and backslash, that's a stronger one. |And if this doesn't help, a second terminal, and P kill.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What has this got to do with security? |The first thing that many attackers do is to stop the program that watches. |So a good company also gets an alarm when a watchman becomes silent.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You pressed control Z, and vim is gone. How do you get it back? |F G. It was only frozen.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A database hangs. What do you type first? |Kill, without minus nine, and give it time to save.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A container ended with one hundred and thirty seven. What happened? |Signal nine. Mostly the memory was full, or it was too slow to say goodbye.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A signal is a tap on the shoulder. |Control C asks to stop, and control Z freezes. |Kill asks politely, and gives time to save. |And minus nine takes the process away. Keep it for the end.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now start sleep, one thousand, freeze it, bring it back, send it to the background, and stop it with kill. Then you've used everything.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A web server has to run day and night. Who starts it when the machine boots? And who starts it again, if it crashes at three in the morning? That's the job of number one, and that's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

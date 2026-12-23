@@ -1,0 +1,187 @@
+{
+ "id": "lx21_r2",
+ "title": "The letter that was forgotten",
+ "yt": {
+  "title": "One missing letter, and the data is still there #shorts",
+  "description": "Without g, sed changes only the first match in every line.\n\nFull lesson: Linux for Cyber Security, lesson 21, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "sed command"
+  ]
+ },
+ "chapters": {
+  "a": "What went wrong?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha calls asha",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "s/asha/user/",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "user calls asha",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "only the first in every line",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "s/asha/user/g",
+     "pos": [
+      0,
+      -2.1,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "user calls user",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "d": 14
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Don't forget",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the g",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You want to hide a name in a text, and put user in its place. But look at the result. |One name is still there! What went wrong?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Sed only changes the first one in every line, and goes on. |With a G at the end, for global, it changes all of them. One letter decides if private data is really hidden.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "G for global. And always check the result.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

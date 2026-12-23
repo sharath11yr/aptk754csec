@@ -1,0 +1,182 @@
+{
+ "id": "lx34_r3",
+ "title": "You wanted one backup. You got 60",
+ "yt": {
+  "title": "* 2 * * * . One backup at 2 o'clock? #shorts",
+  "description": "* 2 * * * runs every minute from 2:00 to 2:59.\n\nFull lesson: Linux for Cyber Security, lesson 34, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "cron"
+  ]
+ },
+ "chapters": {
+  "a": "How often does it run?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "* 2 * * *",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.95
+    },
+    {
+     "k": "text",
+     "t": "2:00  2:01  2:02  2:03 ...",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "60 times!",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "a star = every minute",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "0 2 * * *",
+     "pos": [
+      0,
+      -2.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.95,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "once, at 2:00",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1",
+     "d": 10
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "* = every",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "0 = on the hour",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Somebody wants one backup at two o'clock, and writes this. How often does it run? |Not once. At two, at one past two, at two past two. Sixty times!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Because a star doesn't mean nothing. It means every one. Here, every minute in this hour. |For two o'clock sharp, you need a zero in front. Then it runs once. This mistake has filled many disks in one night.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A star means every, not nothing.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

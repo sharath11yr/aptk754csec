@@ -1,0 +1,200 @@
+{
+ "id": "lx31_r1",
+ "title": "kill does not kill",
+ "yt": {
+  "title": "You typed kill. It is still alive! #shorts",
+  "description": "kill sends a message; the program may clean up or ignore it.\n\nFull lesson: Linux for Cyber Security, lesson 31, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "kill command"
+  ]
+ },
+ "chapters": {
+  "a": "Why is it still there?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ kill 4120",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "signal 15: please finish",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "save the open work",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      7.4,
+      0.9,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "close the files",
+     "pos": [
+      0,
+      0.09999999999999987,
+      0
+     ],
+     "size": [
+      7.4,
+      0.9,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.46,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "stop",
+     "pos": [
+      0,
+      -1.0000000000000002,
+      0
+     ],
+     "size": [
+      7.4,
+      0.9,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.46,
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "or: ignore it",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "wait 10 seconds",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "kill asks,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "it doesn't kill",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You type kill, and the program is still there. Why? |Because kill only sends a message. Please finish. |A good program now saves its work, closes its files, and then it stops. That needs a moment.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And a program may even ignore the message. |So give it some seconds. Only if nothing happens, there's a stronger way.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Kill is a polite question.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

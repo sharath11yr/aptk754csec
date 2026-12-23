@@ -1,0 +1,234 @@
+{
+ "id": "lx24_r1",
+ "title": "Linux doesn't know your password",
+ "yt": {
+  "title": "Linux doesn't know your password. How can it check it? #shorts",
+  "description": "It stores only a hash and compares hashes.\n\nFull lesson: Linux for Cyber Security, lesson 24, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "password hash"
+  ]
+ },
+ "chapters": {
+  "a": "How can it check it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your password",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.2,
+       0.1
+      ],
+      [
+       0,
+       2.9000000000000004,
+       0.1
+      ],
+      [
+       0,
+       2.6,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "hash",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "like a grinder",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.2,
+       0.1
+      ],
+      [
+       0,
+       0.8999999999999999,
+       0.1
+      ],
+      [
+       0,
+       0.6,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "$y$j9T$...FFcX...",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "=",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "/etc/shadow: ...FFcX...",
+     "pos": [
+      0,
+      -2.3,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "the same? come in",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "It keeps the",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "hash, not you",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your password isn't stored anywhere in Linux. So how can it check it? |It puts it through a hash, a machine that grinds everything. |Strange letters come out, and there's no way back.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "In the file E T C, shadow, there's the hash from the day when you chose your password. |Linux compares the two. |The same? Come in. And your password is forgotten at once.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Linux keeps the flour, not the grain.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

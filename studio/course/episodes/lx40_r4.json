@@ -1,0 +1,193 @@
+{
+ "id": "lx40_r4",
+ "title": "169.254.169.254: the cloud's secret address",
+ "yt": {
+  "title": "One address, and a server gives away its keys #shorts",
+  "description": "Cloud metadata address and SSRF, Capital One 2019.\n\nFull lesson: Linux for Cyber Security, lesson 40, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "curl"
+  ]
+ },
+ "chapters": {
+  "a": "How does a stranger get there?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "169.254.169.254",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "only the server itself can reach it",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "there it gets its keys",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "\"please fetch this page\"",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "a visitor, to your program",
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "your server fetches its own keys",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "... for a stranger",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "only fetch what you know",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Never fetch",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "any address",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "In many clouds, there's a special address. |Only the server itself can reach it, and there, it gets its keys. So how does a stranger get there? |Some programs fetch a page for a visitor, for example, for a preview. And the visitor gives them exactly this address.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Now your own server fetches its keys, and shows them to a stranger. A big bank was most probably robbed this way, in twenty nineteen. |So your program must only fetch addresses that you know, never every one.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Your server must not be a messenger.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

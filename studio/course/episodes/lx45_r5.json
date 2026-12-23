@@ -1,0 +1,203 @@
+{
+ "id": "lx45_r5",
+ "title": "Test your SSH settings before you load them",
+ "yt": {
+  "title": "One typing mistake, and you're locked out #shorts",
+  "description": "sshd -t checks the config; keep the window open.\n\nFull lesson: Linux for Cyber Security, lesson 45, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux security"
+  ]
+ },
+ "chapters": {
+  "a": "How do you do it safely?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "PasswordAuthentication no",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "sudo sshd -t",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "line 57: Bad configuration option",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "silent = everything is right",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "sudo systemctl reload ssh",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "keep this window open",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "log in with a second one",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "sshd -t",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then reload",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You change the settings of your login, on a server that's far away. One typing mistake, and you'll never get in again. How do you do it safely? |First, let it check the file. It tells you the line with the mistake. |If it's silent, everything is right.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then load the new settings. Your open connection stays. |Keep this window open, and log in with a second one. Only if this works, close the first. These thirty seconds have saved many people a long night.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Test it, and keep the window open.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

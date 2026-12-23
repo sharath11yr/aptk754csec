@@ -1,0 +1,208 @@
+{
+ "id": "lx40_r2",
+ "title": "The Linux download that had a back door",
+ "yt": {
+  "title": "The real website. The wrong Linux #shorts",
+  "description": "Linux Mint, February 2016: compare the checksum.\n\nFull lesson: Linux for Cyber Security, lesson 40, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "curl"
+  ]
+ },
+ "chapters": {
+  "a": "How can you notice it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Linux Mint, February 2016",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "the real website",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.55
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.0,
+       0.1
+      ],
+      [
+       0,
+       1.6,
+       0.1
+      ],
+      [
+       0,
+       1.2,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "another file, with a back door",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      8.4,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.46,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "sha256sum linux.iso",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not the same number: stop",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "take the number from a second place",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Compare",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the fingerprint",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "People download Linux from the real website, and get a system with a back door. How can you notice it? |Attackers had changed the link on the page. It led to another file.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So calculate the fingerprint of your file, and compare it with the one from the project. If only one byte is different, the number is a completely different one. |And take the number from a second place. Because whoever can change the link can also change the number next to it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Same number, same file.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

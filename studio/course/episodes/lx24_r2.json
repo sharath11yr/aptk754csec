@@ -1,0 +1,185 @@
+{
+ "id": "lx24_r2",
+ "title": "575,000 guesses or 7?",
+ "yt": {
+  "title": "Why your login is slow on purpose #shorts",
+  "description": "Password hashes are slow on purpose.\n\nFull lesson: Linux for Cyber Security, lesson 24, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "password hash"
+  ]
+ },
+ "chapters": {
+  "a": "Why so slow?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "guesses per second",
+     "pos": [
+      0,
+      4.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "575,000",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      8.6,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "SHA-256, a fast hash",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "about 200",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "sha512crypt, older Linux"
+    },
+    {
+     "k": "block",
+     "t": "about 7",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "sub": "yescrypt, today",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "you: 0.15 seconds",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a thief: years",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Slow for you:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "years for them",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A thief has stolen a password file, and guesses. How many guesses in one second? I tried it with one core of my machine. |Fast hash, more than half a million. |The older method of Linux, about two hundred. |The new one, about seven. Why so slow?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|You don't notice it at the login. |But whoever has to try billions of words needs years. A thief has faster machines, but for them it's also many thousand times slower. So it's slow on purpose.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "For passwords, slow is safe.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

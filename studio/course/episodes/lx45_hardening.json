@@ -1,0 +1,2300 @@
+{
+ "id": "lx45",
+ "title": "Hardening a Linux server",
+ "yt": {
+  "title": "Hardening a Linux Server Step by Step: From Open to Safe | Linux for Cyber Security 45",
+  "playlist": "Linux for Cyber Security",
+  "description": "A fresh server, connected to the internet. After some minutes, the first robots are at the door. In this lesson we close it step by step, and for every step you know why. Nothing here is new. You have learned every single piece. Today, they become one wall.\n\nIn this lesson:\n- The one idea behind everything: less\n- Updates, and who does them at night\n- Users: nobody works as root\n- SSH: keys only\n- Doors: which ones are open, and why?\n- Services with small rights\n- Backups, and the one that saved a world company\n- Check it: measure before and after\n- Real applications: 62 passwords that took over 600,000 devices, one server in Ghana, and a hardened image for a thousand servers\n- Four common doubts, and three practice questions\n\nCommands in this lesson: apt upgrade, adduser, usermod -aG sudo, sshd_config, sshd -t, ss -tulpn, ufw, systemctl disable, systemd-analyze security, lynis\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "SAFE, STEP",
+    "BY STEP"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "open server",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "hardened",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "server hardening",
+   "linux security",
+   "ssh hardening",
+   "cis benchmark",
+   "lynis",
+   "mirai botnet",
+   "notpetya maersk",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "less": "One idea behind everything: less",
+  "s1": "Step 1: updates",
+  "s2": "Step 2 and 3: your own user, and only keys",
+  "s3": "Step 4 and 5: doors and services",
+  "s4": "Step 6 and 7: small rights, and copies",
+  "s5": "Step 8 and 9: watch, and measure",
+  "app1": "Real application 1: 62 passwords, 600,000 devices",
+  "app2": "Real application 2: the one server in Ghana",
+  "app3": "Real application 3: once right, a thousand times the same",
+  "d1": "Common doubt: Is my server safe now?",
+  "d2": "Common doubt: I made it so safe that it doesn't work",
+  "d3": "Common doubt: Do I need a virus scanner on Linux?",
+  "d4": "Common doubt: SELinux, AppArmor: what is that?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      5.8,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 0.8
+    },
+    {
+     "k": "text",
+     "t": "a new server",
+     "pos": [
+      5.8,
+      -0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.6,
+       3.4,
+       0
+      ],
+      [
+       -1.5999999999999999,
+       3.52,
+       0.1
+      ],
+      [
+       3.4,
+       3.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.6,
+       2.55,
+       0
+      ],
+      [
+       -1.5999999999999999,
+       2.67,
+       0.1
+      ],
+      [
+       3.4,
+       2.55,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 9
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.6,
+       1.7,
+       0
+      ],
+      [
+       -1.5999999999999999,
+       1.8199999999999998,
+       0.1
+      ],
+      [
+       3.4,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 18
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.6,
+       0.8500000000000001,
+       0
+      ],
+      [
+       -1.5999999999999999,
+       0.9700000000000001,
+       0.1
+      ],
+      [
+       3.4,
+       0.8500000000000001,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 27
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.6,
+       0.0,
+       0
+      ],
+      [
+       -1.5999999999999999,
+       0.12,
+       0.1
+      ],
+      [
+       3.4,
+       0.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "the first robots, after minutes",
+     "pos": [
+      -1.6,
+      -1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "which door is still open?",
+     "pos": [
+      -1.6,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Hardening a server",
+   "n": 45,
+   "at": "0.1"
+  },
+  "less": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "less software",
+     "pos": [
+      -5.7,
+      2.9,
+      0
+     ],
+     "size": [
+      5.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "what isn't there has no holes",
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "less open doors",
+     "pos": [
+      0.0,
+      2.9,
+      0
+     ],
+     "size": [
+      5.2,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "what is closed, nobody knocks on",
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "less rights",
+     "pos": [
+      5.7,
+      2.9,
+      0
+     ],
+     "size": [
+      5.2,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "sub": "what may do little, breaks little",
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "and more than one wall",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "if one falls, the next one still stands",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "change one thing. test it. write it down",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "s1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo apt update && sudo apt upgrade",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "today",
+     "pos": [
+      -5.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and tomorrow?",
+     "pos": [
+      -1.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "unattended-upgrades",
+     "pos": [
+      5.0,
+      1.7,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the holes that are used most are old ones",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a new kernel only works after a reboot",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "s2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo adduser asha",
+     "pos": [
+      -4.6,
+      3.35,
+      0
+     ],
+     "size": [
+      7.6,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "sudo usermod -aG sudo asha",
+     "pos": [
+      -4.6,
+      2.3,
+      0
+     ],
+     "size": [
+      7.6,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "ssh-copy-id asha@server",
+     "pos": [
+      -4.6,
+      1.25,
+      0
+     ],
+     "size": [
+      7.6,
+      0.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "PermitRootLogin no",
+     "pos": [
+      4.6,
+      3.35,
+      0
+     ],
+     "size": [
+      7.8,
+      0.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "PasswordAuthentication no",
+     "pos": [
+      4.6,
+      2.3,
+      0
+     ],
+     "size": [
+      7.8,
+      0.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "/etc/ssh/sshd_config",
+     "pos": [
+      4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "test the file first:  sudo sshd -t",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "keep this window open. log in with a second one",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "s3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo ss -tulpn",
+     "pos": [
+      -4.8,
+      3.4,
+      0
+     ],
+     "size": [
+      6.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:22    sshd",
+     "pos": [
+      -4.8,
+      2.2,
+      0
+     ],
+     "size": [
+      6.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:443   nginx",
+     "pos": [
+      -4.8,
+      1.2000000000000002,
+      0
+     ],
+     "size": [
+      6.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:631   cupsd",
+     "pos": [
+      -4.8,
+      0.20000000000000018,
+      0
+     ],
+     "size": [
+      6.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "a printer service? on a server?",
+     "pos": [
+      4.2,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo systemctl disable --now cups",
+     "pos": [
+      3.9,
+      3.4,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "then the guard:  deny, allow 22, 443, enable",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "s4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "the shop",
+     "pos": [
+      -5.4,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "sub": "own user, no shell, no root",
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "$ systemd-analyze security shop",
+     "pos": [
+      3.4,
+      2.9,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "3",
+     "pos": [
+      -5.6,
+      0.7,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "sub": "copies",
+     "h": 0.95
+    },
+    {
+     "k": "block",
+     "t": "2",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "sub": "different places to store",
+     "h": 0.95,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      5.6,
+      0.7,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "outside, not reachable",
+     "h": 0.95,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "and once a month: bring one back",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "s5": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "logs to another machine",
+     "pos": [
+      -4.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "fail2ban, a small alarm script",
+     "pos": [
+      -4.6,
+      2.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "$ sudo lynis audit system",
+     "pos": [
+      4.0,
+      3.0,
+      0
+     ],
+     "size": [
+      7.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.2,
+      0.4,
+      0
+     ],
+     "size": [
+      6.0,
+      0.8,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "before",
+     "pos": [
+      -7.4,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.7,
+      -0.9,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "after",
+     "pos": [
+      -7.4,
+      -0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "the number is not the goal",
+     "pos": [
+      5.4,
+      -0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "2016: Mirai",
+     "pos": [
+      -5.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "admin / admin    root / 12345    root / root",
+     "pos": [
+      2.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "cameras, video recorders, routers",
+     "pos": [
+      -3.6,
+      1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "about 600,000",
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.8,
+       1.6,
+       0
+      ],
+      [
+       1.6,
+       1.7200000000000002,
+       0.1
+      ],
+      [
+       2.4,
+       1.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "Dyn",
+     "pos": [
+      5.0,
+      1.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "sub": "translates names for others",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "Twitter, Netflix and others: hard to reach",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "first step on every device: change the password",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "June 2017, Maersk: ships, harbours",
+     "pos": [
+      -3.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.85,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.7,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.5500000000000003,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4000000000000004,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.25,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.10000000000000053,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.049999999999999,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.1999999999999993,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.3499999999999996,
+      1.9,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.85,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.7,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.5500000000000003,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4000000000000004,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.25,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.10000000000000053,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.049999999999999,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.1999999999999993,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.3499999999999996,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.85,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.7,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.5500000000000003,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4000000000000004,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.25,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.10000000000000053,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.049999999999999,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.1999999999999993,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.3499999999999996,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.9,
+      0.55,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 29
+    },
+    {
+     "k": "text",
+     "t": "about 150 central servers: all deleted",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "one was off. no electricity in Ghana",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "offline",
+     "pos": [
+      6.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "checklist",
+     "pos": [
+      -6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "CIS: hundreds of points",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.7,
+       2.8,
+       0
+      ],
+      [
+       -3.0,
+       2.92,
+       0.1
+      ],
+      [
+       -2.3,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "image",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "hardened once",
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.1,
+       2.8,
+       0
+      ],
+      [
+       3.4,
+       3.4,
+       0.1
+      ],
+      [
+       4.6,
+       4.0,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.1,
+       2.8,
+       0
+      ],
+      [
+       3.4,
+       2.8,
+       0.1
+      ],
+      [
+       4.6,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.1,
+       2.8,
+       0
+      ],
+      [
+       3.4,
+       2.1999999999999997,
+       0.1
+      ],
+      [
+       4.6,
+       1.5999999999999999,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "web1",
+     "pos": [
+      6.6,
+      4.0,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "web2",
+     "pos": [
+      6.6,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "web 1000",
+     "pos": [
+      6.6,
+      1.6,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "nobody forgets step 6 on server 734",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "changed by hand? throw it away, start a new one",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "safer. never finished",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the robots go to the next one",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "once a month: go through the list again",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "one step back: which change was it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "so: one change, one test, one note",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "for your own server: the 9 steps first",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "for files that others upload: yes, good idea",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a second list of rights, for programs",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "even root's web server may only do web things",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "on Ubuntu: AppArmor is on already. leave it on",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a new server: what is first?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "updates. then user, key, no password",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "port 3306 is open to everybody",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "bind it to 127.0.0.1. then the firewall",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the backup is on the same server",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "then it is gone with the server",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "less",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "software, doors,",
+      "rights"
+     ]
+    },
+    {
+     "big": "keys",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "no root,",
+      "no passwords"
+     ]
+    },
+    {
+     "big": "3-2-1",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "copies, and",
+      "one offline"
+     ]
+    },
+    {
+     "big": "watch",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "logs, alarms,",
+      "every month"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Linux project: build, protect and monitor one server"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You rent a new server. It gets an address in the internet. |And after some minutes, long before your first visitor, the robots are there. They try every door. |Which one's still open?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "In the last lesson, one night was enough. Today, we take the same server, and close it, step by step. You know every single piece already. Now they become a wall.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty five. |Hardening a Linux server, step by step.",
+   "cap": ""
+  },
+  {
+   "scene": "less",
+   "say": "Hardening sounds like a lot to learn. But there's only one idea behind it. Less. |Less software, because a program that isn't there has no holes. |Less open doors. |And less rights, because what may do little can break little.",
+   "cap": ""
+  },
+  {
+   "scene": "less",
+   "say": "|And never trust only one wall. If one falls, the next one must still stand. |Work slowly. Change one thing, test it, and write it down. Then you always know what broke something.",
+   "cap": "Less software, less doors, less rights"
+  },
+  {
+   "scene": "s1",
+   "say": "Step one. Updates. You know both lines. |That's for today. But who does it tomorrow, and on Sunday night? |On Ubuntu, this small service installs security updates every day. Look if it's running.",
+   "cap": ""
+  },
+  {
+   "scene": "s1",
+   "say": "|Do you remember Equifax? The repair was there, for two months. Most attacks don't use secrets. They use old holes with a known repair. |And if there's a new kernel, it only works after a reboot. So plan one, for a quiet hour.",
+   "cap": "Updates every day, by themselves"
+  },
+  {
+   "scene": "s2",
+   "say": "Step two. Nobody works as root. |Make your own user, and give it sudo. |Step three. Bring your key there. And now, in the settings of S S H, two small lines. |No login for root. |And no passwords. Now the whole night from the last lesson is impossible.",
+   "cap": ""
+  },
+  {
+   "scene": "s2",
+   "say": "|Before you load it, test the file. S S H D, minus T, tells you about a typing mistake. |And you know the golden rule. Keep this window open, until a second login works.",
+   "cap": "First the key, then forbid the password"
+  },
+  {
+   "scene": "s3",
+   "say": "Step four. Look at every open door. |The login, yes. The website, yes. |And this one? A printer service, on a server without a printer! |Switch it off. What doesn't run can't be attacked.",
+   "cap": ""
+  },
+  {
+   "scene": "s3",
+   "say": "|And only then comes step five, the firewall, with the four lines from lesson forty one. Many people do it the other way round. They put a guard in front of a door that nobody needs. Better, there's no door.",
+   "cap": "First remove the door, then place the guard"
+  },
+  {
+   "scene": "s4",
+   "say": "Step six. |Every service has its own user, with small rights. |And with this command from lesson thirty two, you see how much it may do.",
+   "cap": ""
+  },
+  {
+   "scene": "s4",
+   "say": "Step seven. One day, all walls fall. Then you need copies. |Three of them, on two kinds of storage, and one outside, where no attacker can reach it. |And a backup that you've never brought back isn't a backup. It's a hope. So test it, once a month.",
+   "cap": "3 copies, 2 kinds, 1 outside"
+  },
+  {
+   "scene": "s5",
+   "say": "Step eight. Watch it. |Send the logs away, use fail to ban, and your own small script. |Step nine. Measure. Lynis is a free program that looks at your system, and gives you a list of what could be better.",
+   "cap": ""
+  },
+  {
+   "scene": "s5",
+   "say": "|Do it before you start, and again at the end. Then you see what you've reached. |But don't run after the number. For every point on the list, ask why. If you can't explain it, don't do it, but learn it first.",
+   "cap": "Measure before, measure after"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In twenty sixteen, a program called Mirai goes through the internet. |In its pocket, it has a list of only about sixty names and passwords. The ones from the factory. |With that, it takes over about six hundred thousand devices. Cameras, video recorders, routers. |Then they attacked a company that translates names for others. And for many people, Twitter and Netflix were gone for hours.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|No secret hole was needed. Only a door that nobody had closed after unpacking. So whatever you buy, a camera, a router, a server, the first step is always the same. A new password, and switch off what you don't need.",
+   "cap": "Change what comes from the factory"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. June, twenty seventeen. The virus Not Petya hits Maersk, one of the biggest shipping companies in the world. |Their central servers, with all users in them, are deleted, around one hundred and fifty of them. They copied from each other, so all of them were gone at the same time. |Only one survived, in Ghana. Because there, the power was out when it happened. |With this one, they could begin again. In about ten days, they built four thousand servers and forty five thousand computers new.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "It was only luck. That's why you need the one copy outside, that's not connected. A copy that's always online is deleted together with the rest. Don't wait for a power cut in Ghana. Plan it.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. How does a company do that for a thousand servers? |There are public checklists, for example from C I S, with hundreds of points, and a reason for every one. |They do it once, very carefully, and make an image of this machine. |Every new server is a copy of it.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So nobody can forget step six on server seven hundred and thirty four. |And if somebody has changed something by hand, they don't repair it. They throw it away, and start a new one. You can do the same in small, with a script. You know how.",
+   "cap": "Do it once, as a script or an image"
+  },
+  {
+   "scene": "d1",
+   "say": "Is my server safe now? |Safer, but it's never finished. |Most attacks are robots that look for the easy ones. They'll go on to the next. |Go through your list again, once a month.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Now the website doesn't work any more! |Go one step back. Which change was the last one? |That's why you change only one thing, test it, and write it down.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Do I need a virus scanner on Linux? |These nine steps bring much more, so do them first. |But if strangers can upload files, for example in a mail server, then a scanner is a good idea.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What are S E Linux and App Armor? |A second list of rights, not for users, but for programs. |Even if somebody takes over your web server, it may only do what a web server needs. |On Ubuntu, App Armor is already on. Leave it on, even if a forum says something else.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A new server. What do you do first? |The updates. Then your user, your key, and no passwords.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The database is open to everybody. What do you do? |Bind it to one two seven. Then, as a second wall, the firewall.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The backup lies on the same server. Good? |No. If the server's gone, the backup is, too.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Less software, less doors, less rights. |Only keys, and no login for root. |Three copies, and one of them offline. |And watch it, again and again.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Take a virtual machine, and do all nine steps. Write down every command. You'll need this list in the next lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One lesson is left. No new commands. You'll build a real server, from nothing. You protect it, you watch it, and then, we try to break it. At the end, you have something that you can show. That's the last video of this course. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

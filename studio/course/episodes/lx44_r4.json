@@ -1,0 +1,181 @@
+{
+ "id": "lx44_r4",
+ "title": "The attack that no alarm sees",
+ "yt": {
+  "title": "400 users, 1 password each. No alarm #shorts",
+  "description": "Password spraying: many users, one password each.\n\nFull lesson: Linux for Cyber Security, lesson 44, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "log analysis"
+  ]
+ },
+ "chapters": {
+  "a": "Why does nobody notice?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "loud",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "1 user, 400 passwords",
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "account locked, alarm",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "quiet",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "400 users, 1 password each",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one mistake per user: normal",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "violet",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "count the users that fail per hour",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "+ a second factor",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Many users,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "one password",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "An attacker can also be quiet, and then, no alarm goes off. Why does nobody notice? Four hundred passwords for one user, that's loud. |The account gets locked. |But four hundred users, and only one password for each? Everybody makes one mistake. It looks completely normal.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So a good team also counts how many different users fail in the same hour. |And with a second factor, the right password alone isn't enough. In twenty twenty four, Microsoft told us that attackers had come in this way, through an old test account without one.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Quiet attacks need another question.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

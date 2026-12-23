@@ -1,0 +1,2257 @@
+{
+ "id": "lx25",
+ "title": "Reading rwx",
+ "yt": {
+  "title": "rwx Explained: Who May Do What in Linux | Linux for Cyber Security 25",
+  "playlist": "Linux for Cyber Security",
+  "description": "In front of every file there are ten strange signs. Whoever can read them knows in one second who may open the file, who may change it, and who may start it. And there is a surprise: sometimes everybody may read a file, only its owner may not.\n\nIn this lesson:\n- Ten signs, cut into four pieces\n- r, w, x on a file\n- r, w, x on a folder: the part that nearly everybody gets wrong\n- How the kernel decides: only one group counts, the first that fits\n- See who you are, and what you may do\n- Real applications: a key that SSH refuses, homes that were open for years, and a folder where you can go in but not look around\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ls -l, ls -ld, stat, id, namei -l\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "READ IT IN",
+    "1 SECOND"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "rwx",
+     "pos": [
+      -5.6,
+      -0.9,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "r-x",
+     "pos": [
+      0.0,
+      -0.9,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "r--",
+     "pos": [
+      5.6,
+      -0.9,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.0
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux permissions",
+   "rwx",
+   "file permissions",
+   "ls -l",
+   "ssh key permissions",
+   "linux for beginners",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ten": "Ten signs, four pieces",
+  "file": "On a file",
+  "folder": "On a folder, it means something else",
+  "decide": "How the kernel decides",
+  "see": "Look at the whole way",
+  "app1": "Real application 1: the key that SSH refuses",
+  "app2": "Real application 2: homes that were open for years",
+  "app3": "Real application 3: go in, but don't look around",
+  "d1": "Common doubt: I may write, but not read?",
+  "d2": "Common doubt: Is x needed for a script?",
+  "d3": "Common doubt: I can delete a file that I can't read?",
+  "d4": "Common doubt: What is the + or the s at the end?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "-rw-r-----   root  shadow   /etc/shadow",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      -5.45,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "w",
+     "pos": [
+      -4.4,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -3.35,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      -4.4,
+      0.1499999999999999,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      -1.05,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      0.0,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      1.05,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      0.1499999999999999,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      3.3500000000000005,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      4.4,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      5.450000000000001,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      4.4,
+      0.1499999999999999,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who may open the passwords?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Reading rwx",
+   "n": 25,
+   "at": "0.1"
+  },
+  "ten": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -7.4,
+      2.8,
+      0
+     ],
+     "size": [
+      1.3,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.9
+    },
+    {
+     "k": "text",
+     "t": "kind",
+     "pos": [
+      -7.4,
+      1.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      -4.95,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "w",
+     "pos": [
+      -3.9000000000000004,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      -2.85,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "owner",
+     "pos": [
+      -3.9,
+      1.7499999999999998,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      0.050000000000000044,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      1.1,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      2.1500000000000004,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "group",
+     "pos": [
+      1.1,
+      1.7499999999999998,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      5.05,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      6.1,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      7.15,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "all others",
+     "pos": [
+      6.1,
+      1.7499999999999998,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "always in the same order:  r  w  x",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a line = no",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "file": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      -5.7,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "read what is in it",
+     "hot": [
+      "0.1"
+     ],
+     "h": 1.1
+    },
+    {
+     "k": "block",
+     "t": "w",
+     "pos": [
+      0.0,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "change what is in it",
+     "hot": [
+      "0.2"
+     ],
+     "h": 1.1
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      5.7,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      2.0,
+      1.0
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "start it as a program",
+     "hot": [
+      "0.3"
+     ],
+     "h": 1.1
+    },
+    {
+     "k": "text",
+     "t": "delete it?   not decided here",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the name is in the folder. so the folder decides",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "folder": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      -5.7,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.7,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "read the list of names",
+     "hot": [
+      "0.1"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "w",
+     "pos": [
+      0.0,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.7,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "change the list",
+     "hot": [
+      "0.2"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      5.7,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.7,
+      1.0
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "walk through the door",
+     "hot": [
+      "0.3"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "text",
+     "t": "ls",
+     "pos": [
+      -5.7,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "new, rename, delete",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "cd, and open files in it",
+     "pos": [
+      5.7,
+      1.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "x without r: go in, but don't look around",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "r without x: see the names, reach nothing",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "decide": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "are you the owner?",
+     "pos": [
+      -5.2,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "are you in the group?",
+     "pos": [
+      -5.2,
+      1.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "then you are the others",
+     "pos": [
+      -5.2,
+      0.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      0.1499999999999999,
+      3.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      1.2,
+      3.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      2.25,
+      3.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      0.1499999999999999,
+      1.6,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "w",
+     "pos": [
+      1.2,
+      1.6,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      2.25,
+      1.6,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      0.1499999999999999,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "w",
+     "pos": [
+      1.2,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      2.25,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "yes: stop here",
+     "pos": [
+      5.8,
+      3.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the owner is refused!",
+     "pos": [
+      5.8,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "everybody else may",
+     "pos": [
+      5.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "root is asked nearly nothing",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "see": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "ls -ld /home/ravi",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "drwxr-x--- ravi ravi /home/ravi",
+       "at": "0.1",
+       "d": 14,
+       "color": "amber",
+       "hl": "0.1"
+      },
+      {
+       "t": "",
+       "at": "1.0"
+      },
+      {
+       "t": "namei -l /home/ravi/a.txt",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "drwxr-xr-x root root /",
+       "at": "1.0",
+       "d": 14
+      },
+      {
+       "t": "drwxr-xr-x root root home",
+       "at": "1.0",
+       "d": 18
+      },
+      {
+       "t": "drwxr-x--- ravi ravi ravi",
+       "at": "1.0",
+       "d": 22,
+       "color": "red",
+       "hl": "1.1"
+      },
+      {
+       "t": "-rw-r--r-- ravi ravi a.txt",
+       "at": "1.0",
+       "d": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "d = the folder itself",
+     "pos": [
+      6.2,
+      2.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "every door on the way",
+     "pos": [
+      6.2,
+      0.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "closed here!",
+     "pos": [
+      6.2,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rw-r--r--  asha  server-key.pem",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "WARNING: UNPROTECTED PRIVATE KEY FILE!",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "everybody on this machine could read it",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ chmod 600 server-key.pem",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "-rw-------  asha  server-key.pem",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "d": 12
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "before 2021",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "r",
+     "pos": [
+      -5.85,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -4.8,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      -3.7499999999999996,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "all others",
+     "pos": [
+      -4.8,
+      0.1499999999999999,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "since Ubuntu 21.04",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      3.75,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      4.8,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      5.85,
+      1.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "all others",
+     "pos": [
+      4.8,
+      0.1499999999999999,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "others could look into your home",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "check:  ls -ld ~",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -6.45,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "x",
+     "pos": [
+      -4.35,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "all others",
+     "pos": [
+      -5.4,
+      1.7499999999999998,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "violet",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "/srv/share",
+     "pos": [
+      0.2,
+      2.8,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "ls:  refused",
+     "pos": [
+      0.2,
+      1.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "x7Kq92/plan.pdf",
+     "pos": [
+      6.2,
+      2.8,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.45,
+     "sub": "if you know the name",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the web server can deliver it, nobody can list it",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "but: a hidden name is not a lock",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -1.05,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "w",
+     "pos": [
+      0.0,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.8,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      1.05,
+      2.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.8,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "like a letter box",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "put in: yes.   take out: no",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "./run.sh",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "needs x, and r"
+    },
+    {
+     "k": "block",
+     "t": "bash run.sh",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "needs only r",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "so: no x is not a wall against running it",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rw-------  root  secret.txt",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "in your own folder",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "rm secret.txt: works",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "you change your list, not the file",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "rwxr-xr-x+",
+     "pos": [
+      -4.4,
+      2.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "more rules: getfacl",
+     "pos": [
+      -4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "rwsr-xr-x",
+     "pos": [
+      4.4,
+      2.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "special: lesson 29",
+     "pos": [
+      4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rwxr-x---  asha  team  tool",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "may a stranger start it?",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "no: ---",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "drwxr-xr-x  asha  asha  photos",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1",
+     "mono": true,
+     "h": 0.55,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "may ravi delete a photo?",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1",
+     "until": "2.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "no: no w on the folder",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "file: r for all.   still: Permission denied",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "a door on the way is closed",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "2.1"
+    },
+    {
+     "k": "text",
+     "t": "namei -l",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "d": 14
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "1+3+3+3",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "kind, owner,",
+      "group, others"
+     ]
+    },
+    {
+     "big": "file",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "read, change,",
+      "start"
+     ]
+    },
+    {
+     "big": "folder",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "list, change it,",
+      "the door"
+     ]
+    },
+    {
+     "big": "first fit",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "only one piece",
+      "decides"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "chmod: change the rights"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Do you remember this line? It's the file with all password hashes. And |in front of it, there are some letters and lines. They look like a secret code.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|But they answer one of the most important questions in security. Who may open this file? After this lesson, you'll read them in one second.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty five. |R, W, X. Who may do what?",
+   "cap": ""
+  },
+  {
+   "scene": "ten",
+   "say": "There are ten signs. Don't read them as one word, cut them into pieces. |The first one is the kind. A line for a file, D for a folder, L for a link. |Then three signs for the owner. |Three for the group. |And three for all others.",
+   "cap": ""
+  },
+  {
+   "scene": "ten",
+   "say": "|In every piece, the order is always the same. Read, write, execute. |If there's a line, this right is missing. So here, the owner may do everything, the group may read and start it, and the others may only read.",
+   "cap": "1 kind + owner + group + others"
+  },
+  {
+   "scene": "file",
+   "say": "What do the letters mean on a file? |R, read. You may see what's in it, and copy it. |W, write. You may change it. |X, execute. You may start it as a program.",
+   "cap": ""
+  },
+  {
+   "scene": "file",
+   "say": "|And who may delete it? That's not here! |You know from lesson eleven, the name is in the list of the folder. So the rights of the folder decide.",
+   "cap": "r read   w write   x start"
+  },
+  {
+   "scene": "folder",
+   "say": "And now the part that many people never learned. A folder is a list, so the letters mean something else. |R, you may read the list. |W, you may change the list. Make files, rename, and delete. |And X is the door. Without it, you can't go in, and can't reach anything in it.",
+   "cap": ""
+  },
+  {
+   "scene": "folder",
+   "say": "I tested the strange cases. |X without R, you can't see the list. But if you know the exact name, you can open the file. |R without X, you see the names, and nothing else, only question marks.",
+   "cap": "Folder: r = list, w = change it, x = the door"
+  },
+  {
+   "scene": "decide",
+   "say": "How does the kernel decide? It asks three questions, in this order. |Are you the owner? Then only the first three signs count, and it stops. |If not, are you in the group? Then only the middle ones. |If not, you're one of the others.",
+   "cap": ""
+  },
+  {
+   "scene": "decide",
+   "say": "Only one piece counts, the first that fits. And this gives a funny result. I tried it. |The owner has no rights, but everybody else has all. |Now the owner is refused, and all others may read! |Only root is different. For it, the kernel doesn't ask when it wants to read or write.",
+   "cap": "The first that fits decides, and only that one"
+  },
+  {
+   "scene": "see",
+   "say": "A small tip. If you want to see the rights of a folder, and not of the things in it, |add a D. Otherwise, L S goes in.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "And if a file says, everybody may read, but you still get permission denied? Then a door on the way is closed. |This command shows every folder on the way. |Here it is. No X for the others.",
+   "cap": "To reach a file, every door must be open"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one happens to nearly everybody who gets a cloud server. You download a key, you want to connect, and you get |a big warning. Unprotected private key file. And the key is ignored. |Why? Look at the last three signs. Everybody on this computer may read your secret key.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "So the program protects you from yourself. |The repair is one command, and you'll understand it in the next lesson. After that, only the owner has rights, and the connection works.",
+   "cap": "A secret file: nothing for group and others"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. For many years, when you made a new user on Ubuntu, |the last three signs of the home folder were R, line, X. |So every other user of the machine could go in and look around. Nobody had broken anything. It was simply made like this, in a time when people shared.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "In twenty twenty one, |Ubuntu changed it for new users. Now, the others have nothing. But old machines that were only updated kept the old rights. |So look at your own home. One line, and you know.",
+   "cap": "Old defaults stay, until somebody looks"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three uses the strange case. A folder where the others only have the X. |Nobody can see what's in it. |But whoever knows the exact name can open it. |Administrators use this for web folders. The server can deliver a page, but nobody else can list the files.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "Do you know links in the internet with a long, random name? It's the same idea. |But remember, a hidden name isn't a lock. Names get into logs, and into chats. For real secrets, you need real rights.",
+   "cap": "x without r: useful, but no lock"
+  },
+  {
+   "scene": "d1",
+   "say": "Can somebody have W, but no R? Yes. |It's like a letter box. |You can put something in, but you can't read what's there. Rare, but possible.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does a script need the X? |If you start it by its own name, yes. |But if you give it to bash, bash only reads it, and then R is enough. |So a missing X doesn't stop somebody who really wants to run it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "There's a file of root in my home. I can't read it, but I can delete it? |Yes! The folder is yours, and the list is yours. |You only take a name out of your own list.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Sometimes there's a plus, or an S. What's that? |A plus means, there are more rules for single people. |An S instead of an X is something special, and dangerous. It gets its own lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A stranger, not Asha, and not in the team. May they start this tool? |No. The last three signs are only lines.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. This is a folder. May Ravi delete a photo in it? |No. That would need the W on the folder.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Everybody may read the file, but you get permission denied. Why? |A folder on the way has no X for you. Look at every door.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |One sign for the kind, then owner, group, and others. |On a file, read, change, and start. |On a folder, the list, changing it, and the door. |And only the first piece that fits decides.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your home with L S, minus L A, and read ten lines aloud. After the tenth, you won't need to think any more.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Reading is easy now. But how do you change these rights? And what do the famous numbers mean, seven five five, six four four, and the dangerous seven seven seven? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

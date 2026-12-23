@@ -1,0 +1,180 @@
+{
+ "id": "lx28_r1",
+ "title": "Why sudo wants YOUR password",
+ "yt": {
+  "title": "sudo wants your password, not root's. Why? #shorts",
+  "description": "sudo checks that it is really you, then a list, then it writes a record.\n\nFull lesson: Linux for Cyber Security, lesson 28, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "sudo"
+  ]
+ },
+ "chapters": {
+  "a": "Why your own one?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  is it really you?",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "your own password",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  may you do this?",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      8.2,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "a list: /etc/sudoers",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3  write it down",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      8.2,
+      1.4,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "sub": "who, when, what"
+    },
+    {
+     "k": "block",
+     "t": "4  one command as root",
+     "pos": [
+      0,
+      -2.1,
+      0
+     ],
+     "size": [
+      8.2,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "then you are you again",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Your password",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "= it's you",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You need the power of root, and sudo asks for your own password. Why your own one? |It only wants to know if it's really you, and not somebody who walked past your desk. |Then it looks into a list. May you do this? |And it writes it down.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then it runs this one command as root. |After that, you're a normal user again. So nobody has to share the password of root, and every command has a name.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Your password proves that it's you.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

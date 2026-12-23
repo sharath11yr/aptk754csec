@@ -1,0 +1,1860 @@
+{
+ "id": "lx38",
+ "title": "Ports and ss",
+ "yt": {
+  "title": "Ports and ss: Which Doors Are Open on Your Computer? | Linux for Cyber Security 38",
+  "playlist": "Linux for Cyber Security",
+  "description": "A computer has one address, but a web server, a login and a database run on it at the same time. How does a packet know where to go? It carries a second number: the port. And right now, some of these doors are open on your own machine. Do you know which ones?\n\nIn this lesson:\n- A port is a door number, from 0 to 65,535\n- The famous doors: 22, 53, 80, 443\n- How one web server talks to a thousand people at once\n- ss -tulpn, letter by letter\n- 127.0.0.1 or 0.0.0.0: the difference that has cost thousands of databases\n- Open, closed, silent: three answers\n- Real applications: the empty databases of 2017, \"address already in use\", and a connection that nobody can explain\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ss -tulpn, ss -tnp, nc -zv, sudo lsof -i :80\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHICH DOORS",
+    "ARE OPEN?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "0.0.0.0:27017",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "127.0.0.1:5432",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "ports explained",
+   "ss command",
+   "open ports linux",
+   "localhost vs 0.0.0.0",
+   "mongodb ransom",
+   "network security",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "door": "A port is a door number",
+  "famous": "The famous doors",
+  "many": "One door, a thousand visitors",
+  "ss": "See your doors: ss -tulpn",
+  "bind": "127.0.0.1 or 0.0.0.0",
+  "app1": "Real application 1: the empty databases",
+  "app2": "Real application 2: Address already in use",
+  "app3": "Real application 3: a conversation that nobody can explain",
+  "d1": "Common doubt: How do I test a door from outside?",
+  "d2": "Common doubt: TCP or UDP: what is the difference?",
+  "d3": "Common doubt: Should I hide my SSH on another port?",
+  "d4": "Common doubt: Many lines with [::]. What is that?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1.20",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.6,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.949999999999999,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.3,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.6500000000000004,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.6500000000000004,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.299999999999999,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.949999999999999,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 35
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.6,
+      1.0,
+      0
+     ],
+     "size": [
+      1.1,
+      2.2,
+      0.4
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "22",
+     "pos": [
+      -3.3,
+      -0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "443",
+     "pos": [
+      1.65,
+      -0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "27017",
+     "pos": [
+      4.95,
+      -0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "one house, 65,536 doors",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Ports and ss",
+   "n": 38,
+   "at": "0.1"
+  },
+  "door": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "packet",
+     "pos": [
+      -6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "sub": "to: 192.168.1.20 : 443"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.4,
+       2.6,
+       0
+      ],
+      [
+       -3.6,
+       2.72,
+       0.1
+      ],
+      [
+       -2.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -0.8,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "whose door is 443?"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.2,
+       2.6,
+       0
+      ],
+      [
+       2.2,
+       3.1500000000000004,
+       0.1
+      ],
+      [
+       3.2,
+       3.7,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.2,
+       2.6,
+       0
+      ],
+      [
+       2.2,
+       2.5,
+       0.1
+      ],
+      [
+       3.2,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.2,
+       2.6,
+       0
+      ],
+      [
+       2.2,
+       1.85,
+       0.1
+      ],
+      [
+       3.2,
+       1.1,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "22  sshd",
+     "pos": [
+      5.8,
+      3.7,
+      0
+     ],
+     "size": [
+      4.8,
+      1.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.42,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "443  nginx",
+     "pos": [
+      5.8,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.42,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "5432  postgres",
+     "pos": [
+      5.8,
+      1.1,
+      0
+     ],
+     "size": [
+      4.8,
+      1.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.42,
+     "hot": []
+    },
+    {
+     "k": "text",
+     "t": "a program must first ask for a door: listen",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "nobody behind it? then it is closed",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "famous": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "22",
+     "pos": [
+      -6.45,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "ssh: remote login",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.9
+    },
+    {
+     "k": "block",
+     "t": "53",
+     "pos": [
+      -2.1500000000000004,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "DNS: names",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.9
+    },
+    {
+     "k": "block",
+     "t": "80",
+     "pos": [
+      2.1499999999999995,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "http: web, open",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.9
+    },
+    {
+     "k": "block",
+     "t": "443",
+     "pos": [
+      6.449999999999998,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "sub": "https: web, encrypted",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.9
+    },
+    {
+     "k": "text",
+     "t": "below 1024: only root may open them",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the numbers are only an agreement",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "a login can also sit behind 443",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1",
+     "d": 14
+    }
+   ]
+  },
+  "many": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "203.0.113.5 : 50112",
+     "pos": [
+      -5.6,
+      3.3,
+      0
+     ],
+     "size": [
+      6.2,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.5 : 50113",
+     "pos": [
+      -5.6,
+      1.9999999999999998,
+      0
+     ],
+     "size": [
+      6.2,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.7 : 41020",
+     "pos": [
+      -5.6,
+      0.6999999999999997,
+      0
+     ],
+     "size": [
+      6.2,
+      1.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 16
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       3.3,
+       0
+      ],
+      [
+       0.0,
+       2.65,
+       0.1
+      ],
+      [
+       2.6,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       1.9999999999999998,
+       0
+      ],
+      [
+       0.0,
+       2.0,
+       0.1
+      ],
+      [
+       2.6,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       0.6999999999999997,
+       0
+      ],
+      [
+       0.0,
+       1.3499999999999999,
+       0.1
+      ],
+      [
+       2.6,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": ": 443",
+     "pos": [
+      5.2,
+      2.0,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "one web server"
+    },
+    {
+     "k": "text",
+     "t": "your side has a door, too: a random one",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "4 numbers = one conversation",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "ss": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "sudo ss -tulpn",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "State  Local Address:Port  Process",
+       "at": "0.2",
+       "color": "soft"
+      },
+      {
+       "t": "LISTEN 0.0.0.0:22          sshd",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "LISTEN 127.0.0.1:5432      postgres",
+       "at": "0.3",
+       "color": "blue",
+       "hl": "0.3"
+      },
+      {
+       "t": "LISTEN 0.0.0.0:27017       mongod",
+       "at": "1.0",
+       "color": "red",
+       "hl": "1.0"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "t tcp   u udp",
+     "pos": [
+      6.3,
+      3.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "l listening",
+     "pos": [
+      6.3,
+      2.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "p program",
+     "pos": [
+      6.3,
+      1.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "n numbers",
+     "pos": [
+      6.3,
+      0.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "a database?!",
+     "pos": [
+      6.3,
+      -0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "bind": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "127.0.0.1:5432",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "a door inside the house",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "only programs of this machine",
+     "pos": [
+      -4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:27017",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "a door to the street",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "everybody who can reach you",
+     "pos": [
+      4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "does a visitor need this door?",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "web: yes.    database: no",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "January 2017",
+     "pos": [
+      -5.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:27017   no password",
+     "pos": [
+      2.8,
+      3.3,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "robots try all addresses",
+     "pos": [
+      -4.2,
+      1.4,
+      0
+     ],
+     "size": [
+      6.8,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.48
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.6,
+       1.4,
+       0
+      ],
+      [
+       0.2,
+       1.52,
+       0.1
+      ],
+      [
+       1.0,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "all data gone. pay!",
+     "pos": [
+      4.6,
+      1.4,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "more than 20,000 databases",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "the program was fine. the door was wrong",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "bind: Address already in use",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "one door, one program",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo ss -tlnp | grep :80",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "LISTEN 0.0.0.0:80  users:((\"apache2\",pid=771))",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "text",
+     "t": "the old web server still sits there",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo ss -tnp state established",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.20:22      192.168.1.5:51002    sshd",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.20:48822   203.0.113.66:4444   bash",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "bash talks to a stranger?",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "a door from inside to outside",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ nc -zv 192.168.1.20 443",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "open:  succeeded!",
+     "pos": [
+      -4.4,
+      1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "closed:  refused",
+     "pos": [
+      0.6,
+      1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "firewall:  silence",
+     "pos": [
+      5.4,
+      1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "only your own machines, or with permission",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "TCP",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "like a phone call: did you get it?"
+    },
+    {
+     "k": "block",
+     "t": "UDP",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "like calling out: fast, no answer"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "22 -> 2222",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "fewer robots in your log",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "not safer: a key is safer",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "[::]:22",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "violet",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the same, for IPv6: everybody",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "[::1] = only inside",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "LISTEN 0.0.0.0:6379 redis",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.6,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "good or bad?",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "bad: a database, open to everybody",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "nc says: refused",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the machine is there, but nobody listens",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "which program has port 8080?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo ss -tlnp | grep :8080",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "port",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "a door, and a",
+      "program behind it"
+     ]
+    },
+    {
+     "big": "ss -tulpn",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "show me",
+      "all doors"
+     ]
+    },
+    {
+     "big": "127.0.0.1",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "inside",
+      "the house"
+     ]
+    },
+    {
+     "big": "0.0.0.0",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "open to",
+      "the street"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "SSH and keys"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your computer is a house with one address. But it has very many doors. |More than sixty five thousand! |Most of them are closed. But behind some, a program is waiting right now for a visitor.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Do you know which ones? An attacker would look at them first. So let's be faster, and look ourselves.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty eight. |Ports, and S S.",
+   "cap": ""
+  },
+  {
+   "scene": "door",
+   "say": "On every packet, there are two numbers. The address leads to the house, and the port leads to the right door. |The kernel looks, whose door is four hundred and forty three? |The web server's. So it gets the packet.",
+   "cap": ""
+  },
+  {
+   "scene": "door",
+   "say": "|A program first has to ask the kernel for a door. This is called, listen. |If nobody listens, the door is closed. So a port isn't something that's open by itself. Behind every open door, there's a program. And a program can have mistakes.",
+   "cap": "Open port = a program is listening"
+  },
+  {
+   "scene": "famous",
+   "say": "Some doors are the same everywhere. |Twenty two is the remote login. |Fifty three translates names. |Eighty is the web, |and four hundred and forty three is the web with encryption. That's why you never type a port in the browser. It knows it.",
+   "cap": ""
+  },
+  {
+   "scene": "famous",
+   "say": "|The doors below one thousand and twenty four are normally only for root. |But all this is only an agreement. Behind any door, there can be any program. So don't trust the number. Look which program is really there.",
+   "cap": "A number is a custom, not a proof"
+  },
+  {
+   "scene": "many",
+   "say": "How can a thousand people use the same door at once? |Your browser has a door on its own side, too. A random one, with a high number. |So for every conversation, there are four numbers. Your address, your door, the other address, the other door.",
+   "cap": ""
+  },
+  {
+   "scene": "many",
+   "say": "|If you open two tabs, you use two of your own doors. |And with these four numbers, the server never mixes up two people. When you see a high number like fifty thousand, it's mostly only somebody's own side.",
+   "cap": "Two addresses + two ports = one connection"
+  },
+  {
+   "scene": "ss",
+   "say": "This is the command. |T and U are the two ways to send, T C P, and U D P. L, only the doors where somebody listens. P, which program. And N, show numbers. |Here's the login. |Here's a database, on door five four three two.",
+   "cap": ""
+  },
+  {
+   "scene": "ss",
+   "say": "|And here's another database, twenty seven thousand and seventeen. But look at the address in front of it. It's not the same as in the line above. And this small difference is the most important thing in this lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "bind",
+   "say": "|One two seven, zero, zero, one. You know it, that's yourself. This door is inside the house. Only programs on the same machine can reach it. |Zero, zero, zero, zero means, on every side of the house. This door goes to the street.",
+   "cap": ""
+  },
+  {
+   "scene": "bind",
+   "say": "So ask for every line, |does a visitor from outside need this door? |The web server, yes. The database, no. Only the web server talks to it, and it lives in the same house.",
+   "cap": "127.0.0.1 = inside.   0.0.0.0 = everybody"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. January, twenty seventeen. Many people had installed the database Mongo D B on a server. |The door was open to the whole world, and there was no password. |Robots tried all addresses in the internet, one after the other. |In more than twenty thousand databases, all data was gone, and there was only a letter. Pay, if you want it back.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|No clever trick was needed. The program did what it was told. Today, it listens only inside the house, if you don't change it. But even now, researchers find thousands that are open. So look at your list after every installation.",
+   "cap": "Look at your doors after every install"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two is one that every programmer meets. You start your web server, and it says, address already in use. |One door can only belong to one program. |So who's sitting there? Ask S S, and take only the lines with your door. |Here it is, with its name and its number.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|An old web server, forgotten by somebody. Now you can decide. Stop it, with system C T L, if it's a service, or take another door for yours. No guessing, no restart of the whole machine.",
+   "cap": "Who has my port? ss -tlnp"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Doors are one half. The other half is, who's talking right now? |This line shows it. |Here's your own login, from your laptop. Good. |And here, a bash is talking to an unknown address outside. A shell on your machine, and at the other end, a stranger!",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Attackers like this way, because many firewalls only look at visitors who want to come in. But here, your own machine called them. Do you remember the family tree of processes? Look who started this bash, save the evidence, and then call for help.",
+   "cap": "Not only who listens. Who talks?"
+  },
+  {
+   "scene": "d1",
+   "say": "How do I test a door from outside? |With N C, that's net cat. |There are three answers. Open, refused, or silence, then a firewall is in front of it. |Do it only on your own machines, or with permission.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "T C P or U D P, what's the difference? |T C P is like a phone call. Everything is confirmed. |U D P just calls out. It's fast, but nobody checks. Good for games, for calls, and for names.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Should I move my login to another door? |Then there are fewer robots in your log, that's nice. |But it isn't a lock. Somebody who searches will find it. Use a key, that's the next lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What are these double points in brackets? |That's the same as the four zeros, but for I P version six. The door is open to everybody. |With a one, it's only inside.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You see this line on a server. Good or bad? |Bad. Redis is a database, and this door is open to everybody.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You test a door, and the answer is, refused. What does that tell you? |The machine is there, but nobody listens at this door.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Which program has the door eighty eighty? |S S, and grep.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A port is a door, and behind every open one, there's a program. |S S shows you all doors. |One two seven is inside the house. |And four zeros are open to the street.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now run it on your own machine, and explain every line. A door that you can't explain is a question that you must answer.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One of these doors is the most important of all, door twenty two. Through it, you can work on a computer on the other side of the world, as if you were sitting in front of it. But how do you prove who you are, without ever sending a password? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

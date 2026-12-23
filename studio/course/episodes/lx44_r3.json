@@ -1,0 +1,213 @@
+{
+ "id": "lx44_r3",
+ "title": "You changed the password. Too late",
+ "yt": {
+  "title": "After a break-in, a new password isn't enough #shorts",
+  "description": "Look for the second way in after a break-in.\n\nFull lesson: Linux for Cyber Security, lesson 44, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "log analysis"
+  ]
+ },
+ "chapters": {
+  "a": "What did they leave behind?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "02:10:44  asha: login",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "02:11:31  new user: support",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "harmless name, isn't it?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "new users?     /etc/passwd",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "new keys?      authorized_keys",
+     "pos": [
+      0,
+      -0.9000000000000001,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "new jobs?      crontab",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "one door is never alone",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Look for the",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "second door",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Somebody was in the account of Asha. The account gets a new password, and everybody feels safe. What did they leave behind? |Look at the minutes after the login. |Under a minute later, there's a new user, support. Tomorrow, they come back with this one.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So after a break-in, look for new users, new keys, and new jobs in cron. |Whoever comes in builds a second door at once. And if they were root, build the machine new, from a clean copy.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Always look for the second door.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,1772 @@
+{
+ "id": "lx33",
+ "title": "apt and packages",
+ "yt": {
+  "title": "apt and Packages: Where Linux Programs Come From | Linux for Cyber Security 33",
+  "playlist": "Linux for Cyber Security",
+  "description": "On Linux, you don't search for a download on the internet. You type one line, and the program is there. But the file comes from a server that you don't know, often over a line that isn't even encrypted. Why can you trust it? In this lesson you follow a package the whole way.\n\nIn this lesson:\n- What a package is, and what is in it\n- apt update and apt upgrade: the difference that everybody mixes up\n- Why installing one program brings ten others\n- The chain of trust: from one signature to every file\n- Where apt puts the files, and how to remove everything\n- Real applications: a backdoor that was stopped by half a second, an update that nobody installed, and a name with one wrong letter\n- Four common doubts, and three practice questions\n\nCommands in this lesson: sudo apt update, apt upgrade, apt install, apt search, apt show, apt remove, apt purge, apt autoremove, dpkg -L, dpkg -S\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHO CHECKS",
+    "YOUR DOWNLOAD?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "setup.exe",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "apt install",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "apt",
+   "apt update vs upgrade",
+   "linux packages",
+   "dpkg",
+   "xz backdoor",
+   "supply chain security",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "pkg": "What is in a package?",
+  "update": "update is not upgrade",
+  "deps": "One program brings its friends",
+  "trust": "The chain of trust",
+  "where": "Look around, and clean up",
+  "app1": "Real application 1: a backdoor, and half a second",
+  "app2": "Real application 2: the update that nobody installed",
+  "app3": "Real application 3: one wrong letter",
+  "d1": "Common doubt: remove or purge, apt or apt-get?",
+  "d2": "Common doubt: \"Could not get lock\"",
+  "d3": "Common doubt: My Linux has no apt!",
+  "d4": "Common doubt: Why is the version so old?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "search, click, setup.exe",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "the first result: is it the real one?",
+     "pos": [
+      -4.8,
+      1.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "0",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "$ sudo apt install tree",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "done in 3 seconds",
+     "pos": [
+      4.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "http://archive.ubuntu.com",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "http, without the s!  is that safe?",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "apt and packages",
+   "n": 33,
+   "at": "0.1"
+  },
+  "pkg": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "nginx.deb",
+     "pos": [
+      -6.0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.4,
+      2.0,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "the files",
+     "pos": [
+      2.6,
+      3.4,
+      0
+     ],
+     "size": [
+      9.6,
+      1.05,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.46,
+     "sub": "program, settings, manual, and where each one goes"
+    },
+    {
+     "k": "block",
+     "t": "a list",
+     "pos": [
+      2.6,
+      2.05,
+      0
+     ],
+     "size": [
+      9.6,
+      1.05,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.46,
+     "sub": "what else must be there, and in which version"
+    },
+    {
+     "k": "block",
+     "t": "small scripts",
+     "pos": [
+      2.6,
+      0.6999999999999997,
+      0
+     ],
+     "size": [
+      9.6,
+      1.05,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.46,
+     "sub": "before and after: make a user, start the service"
+    },
+    {
+     "k": "text",
+     "t": "the scripts run as root: so trust is everything",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "update": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "apt update",
+     "pos": [
+      -4.8,
+      2.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "load the new catalogue",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "apt upgrade",
+     "pos": [
+      4.8,
+      2.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "install what is newer",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "changes no program",
+     "pos": [
+      -4.8,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "changes the programs",
+     "pos": [
+      4.8,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "only upgrade?  it reads an old catalogue",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "sudo apt update && sudo apt upgrade",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      13.0,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "deps": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "nginx",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "libssl",
+     "pos": [
+      -6.6,
+      1.0,
+      0
+     ],
+     "size": [
+      3.9,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "libpcre2",
+     "pos": [
+      -2.1999999999999993,
+      1.0,
+      0
+     ],
+     "size": [
+      3.9,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "zlib1g",
+     "pos": [
+      2.200000000000001,
+      1.0,
+      0
+     ],
+     "size": [
+      3.9,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "nginx-common",
+     "pos": [
+      6.600000000000001,
+      1.0,
+      0
+     ],
+     "size": [
+      3.9,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "d": 24
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.55,
+       0
+      ],
+      [
+       -3.3,
+       2.1,
+       0.1
+      ],
+      [
+       -6.6,
+       1.55,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.55,
+       0
+      ],
+      [
+       -1.0999999999999996,
+       2.1,
+       0.1
+      ],
+      [
+       -2.1999999999999993,
+       1.55,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 8
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.55,
+       0
+      ],
+      [
+       1.1000000000000005,
+       2.1,
+       0.1
+      ],
+      [
+       2.200000000000001,
+       1.55,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 16
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.55,
+       0
+      ],
+      [
+       3.3000000000000007,
+       2.1,
+       0.1
+      ],
+      [
+       6.600000000000001,
+       1.55,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "one library, used by many programs",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one hole in it? one update repairs them all",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "trust": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "the key",
+     "pos": [
+      -6.5,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "already on your disk",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "InRelease",
+     "pos": [
+      -2.1500000000000004,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "signed, with hashes",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "Packages",
+     "pos": [
+      2.1999999999999993,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "sub": "a hash for each one",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "tree.deb",
+     "pos": [
+      6.549999999999999,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "sub": "hash must fit",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.44
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.5,
+       2.8,
+       0
+      ],
+      [
+       -4.35,
+       2.92,
+       0.1
+      ],
+      [
+       -4.2,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.15000000000000036,
+       2.8,
+       0
+      ],
+      [
+       -4.440892098500626e-16,
+       2.92,
+       0.1
+      ],
+      [
+       0.14999999999999947,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.199999999999999,
+       2.8,
+       0
+      ],
+      [
+       4.35,
+       2.92,
+       0.1
+      ],
+      [
+       4.499999999999999,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.4",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "one byte changed on the way?",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the hash is different: refused",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "so it doesn't matter over which line it comes",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "where": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "dpkg -L tree",
+     "pos": [
+      -4.4,
+      3.3,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "dpkg -S /usr/bin/ls",
+     "pos": [
+      -4.4,
+      2.05,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "apt remove tree",
+     "pos": [
+      -4.4,
+      0.7999999999999998,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "apt purge tree",
+     "pos": [
+      -4.4,
+      -0.4500000000000002,
+      0
+     ],
+     "size": [
+      7.8,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "which files are from it?",
+     "pos": [
+      4.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "whose file is this?",
+     "pos": [
+      4.4,
+      2.05,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "violet",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "away, but settings stay",
+     "pos": [
+      4.4,
+      0.7999999999999998,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "1.0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "away, with its settings",
+     "pos": [
+      4.4,
+      -0.4500000000000002,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "1.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "apt autoremove: friends that nobody needs any more",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "xz: a small library",
+     "pos": [
+      -4.8,
+      3.1,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "packs files, on nearly every Linux"
+    },
+    {
+     "k": "block",
+     "t": "backdoor",
+     "pos": [
+      4.6,
+      3.1,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "versions 5.6.0 and 5.6.1, 2024",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "login:  0.3 s   ->   0.8 s",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "one person asked: why?",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "testing versions",
+     "pos": [
+      -4.4,
+      -1.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "stable versions: not reached",
+     "pos": [
+      4.0,
+      -1.3,
+      0
+     ],
+     "size": [
+      8.4,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "h": 0.48,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "7 March 2017   the repair is ready",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "mid-May         attackers are in",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "July            somebody notices",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "Equifax: data of about 147 million people",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "Ubuntu: security updates every day, by itself",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "apt",
+     "pos": [
+      -5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "chosen and built by people of Ubuntu"
+    },
+    {
+     "k": "block",
+     "t": "pip, npm",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "everybody can upload"
+    },
+    {
+     "k": "block",
+     "t": "puppeteer",
+     "pos": [
+      -4.4,
+      1.0,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "pupeter",
+     "pos": [
+      4.4,
+      1.0,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "two letters less: malware",
+     "pos": [
+      4.4,
+      0.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "copy the name from the official page",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "apt",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "for you: colours, progress"
+    },
+    {
+     "k": "block",
+     "t": "apt-get",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "for scripts: always the same"
+    },
+    {
+     "k": "text",
+     "t": "the same packages behind both",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "another apt is working",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "often: the automatic updates",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "wait. don't delete the lock!",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "dnf",
+     "pos": [
+      -5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "Fedora, Red Hat",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "pacman",
+     "pos": [
+      0.0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "sub": "Arch",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "apk",
+     "pos": [
+      5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "Alpine",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "other words, the same idea",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "1.18.0-6ubuntu14.7",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the old number, with new repairs",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "stable = nothing surprises you",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "apt upgrade: nothing to do. really?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "first: apt update",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "a strange file: /usr/bin/zxhelper",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ dpkg -S /usr/bin/zxhelper",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "curl https://... | sudo bash",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "no package, no signature, no list",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "2.1"
+    },
+    {
+     "k": "text",
+     "t": "first look: is it in apt?",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "2.1",
+     "d": 16
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "package",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "files, needs,",
+      "scripts"
+     ]
+    },
+    {
+     "big": "update",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "the catalogue,",
+      "then upgrade"
+     ]
+    },
+    {
+     "big": "key",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "one signature",
+      "for all"
+     ]
+    },
+    {
+     "big": "source",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "whom do you",
+      "trust?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "cron: jobs at a fixed time"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do you install a program? On many computers, you search for it, click on the first result, and hope. |On Linux, you type one line, and it's there. |But look closely. On many machines, it comes over a line without encryption, from a server that you've never heard of.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "So anybody on the way could change it. And still, you can trust it more than your download. Why? That's a really beautiful story.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty three. |Installing software, with A P T.",
+   "cap": ""
+  },
+  {
+   "scene": "pkg",
+   "say": "A package is one file, like a parcel. What's in it? |First, all files of the program, and for each one, the place where it goes. |Then a list. What does this program need, and in which version? |And small scripts that prepare everything, for example, they make a user for the web server.",
+   "cap": ""
+  },
+  {
+   "scene": "pkg",
+   "say": "|And these scripts run as root! So whoever can change a package can do everything on your computer. That's why trust is everything here.",
+   "cap": "Package = files + needs + scripts"
+  },
+  {
+   "scene": "update",
+   "say": "And here are two words that nearly everybody mixes up. |Update doesn't renew any program. It only loads the new catalogue. What is there, in which version? |Upgrade looks into this catalogue, and then renews your programs.",
+   "cap": ""
+  },
+  {
+   "scene": "update",
+   "say": "|So if you only type upgrade, you're ordering from last month's catalogue, and you think that everything is new. |So always both, first the catalogue, then the programs.",
+   "cap": "update = the catalogue.   upgrade = the programs"
+  },
+  {
+   "scene": "deps",
+   "say": "You want one web server, and A P T says, I'll install some more. Why? |Nginx doesn't bring everything itself. For encryption, it uses the library lib S S L, like many other programs. So this must be there, too.",
+   "cap": ""
+  },
+  {
+   "scene": "deps",
+   "say": "|That saves space, but above all, it's good for security. |If there's a hole in this library, one update repairs all programs that use it. If every program had its own copy, you'd have to wait for every single one.",
+   "cap": "Dependencies: shared parts"
+  },
+  {
+   "scene": "trust",
+   "say": "Now the beautiful part. |When you installed Ubuntu, a key was already in it. |With this key, A P T checks the signature under one small file. |In this file, there are the hashes of the big catalogues. |And in the catalogue, there's the hash of every single package.",
+   "cap": ""
+  },
+  {
+   "scene": "trust",
+   "say": "|If anybody on the way changes only one byte, the hash is different, and A P T refuses it. You know hashes from the lesson about passwords. |So it doesn't matter how the package comes to you, over which line, or from which copy of the server. One signature protects tens of thousands of packages.",
+   "cap": "key -> signature -> hashes -> package"
+  },
+  {
+   "scene": "where",
+   "say": "Because everything is written down, you can ask. |Which files came with this package? |And the other way round, to whom does this file belong? For a defender, that's great. A program that belongs to no package needs a closer look.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "|With remove, the program goes, but its settings stay. |With purge, they go, too. |And auto remove takes away the friends that nobody needs any more. But read the list before you say yes.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, March twenty twenty four. X Z is a small library that's on nearly every Linux. |Somebody had worked on it for years, won trust, and then hid a back door in it. With it, they could have come into servers all over the world. |Andres Freund, a developer, noticed that a login needed half a second more than before. And didn't stop asking why.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "You see, the signature was right, because the bad code came in at the source. |It was already in some testing versions of Linux. |But it hadn't reached the big stable ones, because they take new versions slowly, on purpose. So slow and boring can be very good.",
+   "cap": "A signature says who, not that it is good"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |On the seventh of March, twenty seventeen, there was a repair for a hole in a program for websites. |In May, attackers came through exactly this hole, into the company Equifax. |In July, it was noticed. By then, the data of about one hundred and forty seven million people was gone.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "The repair had been there for two months. Nobody had installed it. |That's why a fresh Ubuntu installs security updates every day, by itself. Is it so on your server, too? It's one of the first questions in every security check.",
+   "cap": "Most break-ins use old holes"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. The packages of Ubuntu are chosen and built by its own people. |But programmers also use other shops, pip and N P M, and there, everybody can upload something. |In twenty twenty four, criminals uploaded hundreds of packages with nearly right names. If you forget one letter, you get their program.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "The same is true for strange sources that you add to A P T. From this day on, they can bring you any package, with scripts that run as root. |So copy names from the official page, and add only sources that you really trust.",
+   "cap": "Every source gets root on your machine"
+  },
+  {
+   "scene": "d1",
+   "say": "Is there a difference between A P T and A P T get? |A P T is made for people. |A P T get is for scripts, because its output stays the same. |Behind both are the same packages.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "It says, couldn't get lock. |Another A P T is working right now, often the automatic update. |Wait some minutes. Don't delete the lock, two at the same time can break your system.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "My Linux doesn't know A P T. |Every family has its own tool. D N F, pacman, A P K. |Other words, but the same idea. A catalogue, packages, and signatures.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Why does Ubuntu give me such an old version? Isn't that dangerous? |No. They take the security repairs, and build them into the old version. |So your system stays the same, and nothing surprises you.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Upgrade says, nothing to do. Is that true? |Only if the catalogue is new. First, update.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You find a strange program. How do you ask to which package it belongs? |D P K G, minus S. If the answer is none, look closer.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A website wants you to send its script directly to bash, as root. What's missing? |Everything that you learned today. No package, no signature, and no list for removing it. Look first if A P T has it.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A package has the files, what it needs, and small scripts. |Update loads the catalogue, and upgrade renews the programs. |One key protects them all, through hashes. |And every source that you add gets the power of root.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type update and upgrade on your own machine. How many security updates were waiting?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Every day, updates. Every night, a backup. Every Monday, a report. Who remembers all that? Not you. You write one line with five stars, and a small old program does it for you. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

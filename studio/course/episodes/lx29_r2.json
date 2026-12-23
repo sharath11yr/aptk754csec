@@ -1,0 +1,207 @@
+{
+ "id": "lx29_r2",
+ "title": "A mistake that waited 12 years",
+ "yt": {
+  "title": "One mistake. 12 years. Every user could be root #shorts",
+  "description": "PwnKit: a bug in the SUID program pkexec, May 2009 to January 2022.\n\nFull lesson: Linux for Cyber Security, lesson 29, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "suid"
+  ]
+ },
+ "chapters": {
+  "a": "Why was it so strong?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rwsr-xr-x root pkexec",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "May 2009",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "the mistake comes in"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.4,
+       0.1
+      ],
+      [
+       0,
+       0.95,
+       0.1
+      ],
+      [
+       0,
+       0.5,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "January 2022",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "somebody finds it",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the s: it runs as root",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "fix: update",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "until then: take the s away",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Few s, fast",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "updates",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "P K exec is a small program on nearly every big Linux system. |In two thousand nine, a mistake came into it. |And only twelve years later, a security company found it. Every normal user could become root with it! Why was it so strong?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Because the program has an S. It runs as root, whoever starts it. So a mistake in it's a mistake with full power. |The answer was an update. And until it came, they said, take the S away.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Every S must be a perfect program.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

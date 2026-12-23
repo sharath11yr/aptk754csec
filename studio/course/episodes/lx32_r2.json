@@ -1,0 +1,179 @@
+{
+ "id": "lx32_r2",
+ "title": "start is not enable",
+ "yt": {
+  "title": "It worked yesterday. After the reboot it is gone #shorts",
+  "description": "start runs now, enable makes a link for every boot.\n\nFull lesson: Linux for Cyber Security, lesson 32, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "systemd"
+  ]
+ },
+ "chapters": {
+  "a": "What did you forget?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "start",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "now, until the next boot",
+     "h": 0.8
+    },
+    {
+     "k": "block",
+     "t": "enable",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.5,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "at every boot, but not now",
+     "h": 0.8,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "it only makes a soft link",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "systemctl enable --now shop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "both in one line",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "enable --now",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "does both",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your web server worked yesterday. Then you rebooted the machine, and it's gone. What did you forget? |Start means only now. |Enable means, at every boot.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And enable does something very simple. It puts a soft link into a folder, and at boot, everything with a link there is started. |With this line, you get both, now and always.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Start is now, enable is always.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,1809 @@
+{
+ "id": "lx37",
+ "title": "ip and ping",
+ "yt": {
+  "title": "ip and ping: Your Address, and What Really Goes Over the Wire | Linux for Cyber Security 37",
+  "playlist": "Linux for Cyber Security",
+  "description": "You ask another computer: are you there? Some milliseconds later, the answer is back, from the other side of the world. What was sent? Which way did it take? And why does your computer have an address that thousands of other computers have, too? In this lesson you follow one small packet all the way.\n\nIn this lesson:\n- Your address, and how to read it\n- Neighbours or far away: what /24 means\n- The gateway: the door of your network\n- What is in a ping packet\n- TTL: the number that stops lost packets\n- Why the light is too slow for your game\n- Real applications: finding the broken place in four steps, the day when Facebook disappeared, and servers that don't answer on purpose\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip addr, ip route, ip neigh, ping -c 4, traceroute, tracepath\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "ARE YOU",
+    "THERE?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "ping",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "64 bytes back",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "ip addr",
+   "ping command",
+   "private ip address",
+   "default gateway",
+   "ttl",
+   "traceroute",
+   "linux networking",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "addr": "Your address",
+  "net": "Neighbour, or far away?",
+  "private": "Why thousands have your address",
+  "packet": "What is in a ping?",
+  "ttl": "TTL: against lost packets",
+  "app1": "Real application 1: find the broken place in 4 steps",
+  "app2": "Real application 2: the day when Facebook disappeared",
+  "app3": "Real application 3: silence on purpose",
+  "d1": "Common doubt: What is IPv6?",
+  "d2": "Common doubt: ifconfig: command not found",
+  "d3": "Common doubt: Does ping stop by itself?",
+  "d4": "Common doubt: Can my ping get faster?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.4,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.5,
+       3.1,
+       0
+      ],
+      [
+       0.0,
+       3.22,
+       0.1
+      ],
+      [
+       4.5,
+       3.1,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "are you there?",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      6.4,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.5,
+       2.4,
+       0
+      ],
+      [
+       0.0,
+       2.52,
+       0.1
+      ],
+      [
+       -4.5,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "yes!",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "6,000 km away.   80 milliseconds",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "which way did it take?",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "ip and ping",
+   "n": 37,
+   "at": "0.1"
+  },
+  "addr": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "ip addr",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "1: lo",
+       "at": "0.1",
+       "color": "soft"
+      },
+      {
+       "t": "   inet 127.0.0.1/8",
+       "at": "0.1",
+       "color": "soft",
+       "hl": "0.1"
+      },
+      {
+       "t": "2: eth0",
+       "at": "0.2",
+       "color": "blue"
+      },
+      {
+       "t": "   link/ether 52:54:00:a1:b2:c3",
+       "at": "1.0",
+       "color": "violet",
+       "hl": "1.0"
+      },
+      {
+       "t": "   inet 192.168.1.20/24",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I talk to myself",
+     "pos": [
+      6.2,
+      2.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "my address",
+     "pos": [
+      6.2,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the number of the card",
+     "pos": [
+      6.2,
+      1.8,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "violet",
+     "at": "1.0"
+    }
+   ]
+  },
+  "net": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1",
+     "pos": [
+      -3.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the street",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": ".20",
+     "pos": [
+      1.6,
+      3.0,
+      0
+     ],
+     "size": [
+      3.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "the house",
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "/24",
+     "pos": [
+      5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      3.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "192.168.1.35:  same street. go directly",
+     "pos": [
+      -0.2,
+      1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "93.184.215.14:  another street. to the gateway!",
+     "pos": [
+      -0.2,
+      0.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "block",
+     "t": "$ ip route      default via 192.168.1.1",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "private": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "10. ...",
+     "pos": [
+      -5.6,
+      3.1,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "172.16 - 172.31",
+     "pos": [
+      -5.6,
+      1.7000000000000002,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "192.168. ...",
+     "pos": [
+      -5.6,
+      0.30000000000000027,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "private: free for every home",
+     "pos": [
+      -5.6,
+      -1.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.6,
+       1.7,
+       0
+      ],
+      [
+       -1.7000000000000002,
+       1.8199999999999998,
+       0.1
+      ],
+      [
+       -0.8,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      1.2,
+      1.7,
+      0
+     ],
+     "size": [
+      3.6,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "writes its own address on it",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.2,
+       1.7,
+       0
+      ],
+      [
+       3.85,
+       1.8199999999999998,
+       0.1
+      ],
+      [
+       4.5,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "internet",
+     "pos": [
+      6.4,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "one address outside, for the whole family",
+     "pos": [
+      1.8,
+      -0.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "packet": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "from, to",
+     "pos": [
+      -5.7,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "two addresses",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "echo request, 1",
+     "pos": [
+      0.0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "please send it back",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "56 bytes",
+     "pos": [
+      5.7,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "sub": "any content",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "64 bytes from 93.184.215.14: icmp_seq=1 ttl=52 time=81 ms",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      15.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.4
+    },
+    {
+     "k": "text",
+     "t": "which one",
+     "pos": [
+      -1.0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ttl",
+     "pos": [
+      3.0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "violet",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "there and back",
+     "pos": [
+      6.0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "like the sound of a submarine: ping",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.3"
+    }
+   ]
+  },
+  "ttl": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "64",
+     "pos": [
+      -6.8,
+      2.7,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "you",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "63",
+     "pos": [
+      -3.4,
+      2.7,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "router 1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "62",
+     "pos": [
+      0.0,
+      2.7,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "router 2",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "61",
+     "pos": [
+      3.3999999999999995,
+      2.7,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "router 3",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "...",
+     "pos": [
+      6.8,
+      2.7,
+      0
+     ],
+     "size": [
+      2.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "goal",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.3,
+       2.7,
+       0
+      ],
+      [
+       -5.1,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       -4.9,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.9,
+       2.7,
+       0
+      ],
+      [
+       -1.7000000000000002,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       -1.5000000000000004,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07,
+     "d": 8
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.5,
+       2.7,
+       0
+      ],
+      [
+       1.6999999999999997,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       1.8999999999999995,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07,
+     "d": 16
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.8999999999999995,
+       2.7,
+       0
+      ],
+      [
+       5.1,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       5.299999999999999,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "0: thrown away. a message goes back",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "traceroute",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "sub": "TTL 1, 2, 3 ... who answers?",
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ip addr",
+     "pos": [
+      -4.2,
+      3.3,
+      0
+     ],
+     "size": [
+      8.2,
+      0.98,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "ping 192.168.1.1",
+     "pos": [
+      -4.2,
+      2.0999999999999996,
+      0
+     ],
+     "size": [
+      8.2,
+      0.98,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "ping 1.1.1.1",
+     "pos": [
+      -4.2,
+      0.8999999999999999,
+      0
+     ],
+     "size": [
+      8.2,
+      0.98,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "ping example.com",
+     "pos": [
+      -4.2,
+      -0.2999999999999998,
+      0
+     ],
+     "size": [
+      8.2,
+      0.98,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "no address? cable, or router",
+     "pos": [
+      4.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "blue",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "no? the way to the router",
+     "pos": [
+      4.6,
+      2.0999999999999996,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "green",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "no? the line of the provider",
+     "pos": [
+      4.6,
+      0.8999999999999999,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "amber",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "only this fails? DNS, the names",
+     "pos": [
+      4.6,
+      -0.2999999999999998,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "violet",
+     "at": "0.4",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "from near to far",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "4 October 2021",
+     "pos": [
+      -5.0,
+      3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "facebook.com = ?",
+     "pos": [
+      3.4,
+      3.3,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "name servers",
+     "pos": [
+      -4.4,
+      1.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "running, but ..."
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.2,
+       1.2,
+       0
+      ],
+      [
+       0.2,
+       1.4,
+       0.1
+      ],
+      [
+       1.4,
+       1.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "no way to them",
+     "pos": [
+      4.6,
+      1.2,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "the routes were withdrawn",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "about 6 hours. Instagram and WhatsApp, too",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the servers were fine. nobody could find them",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.2,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       2.6,
+       0
+      ],
+      [
+       -3.0999999999999996,
+       2.72,
+       0.1
+      ],
+      [
+       -1.6,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.6,
+      2.6,
+      0
+     ],
+     "size": [
+      0.6,
+      2.6,
+      1.2
+     ],
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "firewall",
+     "pos": [
+      -0.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "working well",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no answer to ping is not \"off\"",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "many clouds block it from the start",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "2606:4700:4700::1111",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "4 billion addresses were not enough",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the same idea, longer numbers",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ifconfig",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the old tool"
+    },
+    {
+     "k": "block",
+     "t": "ip",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "today: ip a",
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Windows: after 4",
+     "pos": [
+      -4.6,
+      2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Linux: never",
+     "pos": [
+      4.6,
+      2.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Ctrl C,  or  ping -c 4",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "light in glass: 200,000 km per second",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "6,000 km there and back: at least 60 ms",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "so big websites have copies near you",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "you: 192.168.1.20/24.   goal: 192.168.1.77",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the same street: direct",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ping 1.1.1.1 works.  ping example.com fails",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the names: DNS",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "in the log: login from 10.0.3.7",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "private: from inside your own network!",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "address",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "street,",
+      "and house"
+     ]
+    },
+    {
+     "big": "gateway",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "the door to",
+      "the world"
+     ]
+    },
+    {
+     "big": "ping",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "send it back,",
+      "how long?"
+     ]
+    },
+    {
+     "big": "near -> far",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "find the",
+      "broken place"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Ports and ss"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You ask a computer on another continent, |are you there? |And it says, yes. |Six thousand kilometers there, and six thousand back, in less than a tenth of a second. That's faster than you can blink.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|What did you send? Which way did it take? And how did the answer find you, in the middle of billions of computers? Let's go with this small packet.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty seven. |I P, ping, and what they send.",
+   "cap": ""
+  },
+  {
+   "scene": "addr",
+   "say": "I P, A D D R, shows your addresses. |The first one is always there. One two seven, zero, zero, one. That's yourself. A program can talk to another one on the same machine with it. |And the second one is your real address in your network. Four numbers, each from zero to two hundred and fifty five.",
+   "cap": ""
+  },
+  {
+   "scene": "addr",
+   "say": "|There's also a longer number, the one of your network card. It's for the last few meters, from the router to you. The address with the four numbers is for the way through the whole world.",
+   "cap": "127.0.0.1 = always yourself"
+  },
+  {
+   "scene": "net",
+   "say": "Behind the address, there's a slash and twenty four. It means, |the first three numbers are the street, |and the last one is the house. |If somebody has the same street, your computer sends the packet directly. |If not, it gives it to the gateway.",
+   "cap": ""
+  },
+  {
+   "scene": "net",
+   "say": "|I P route shows who that is. Default via, that means, everything that I don't know goes there. In your home, it's the router. It's the door of your street to the world. If this door is broken, you can still talk to your neighbours, but to nobody else.",
+   "cap": "Same street: direct.   Else: the gateway"
+  },
+  {
+   "scene": "private",
+   "say": "Your friend probably has an address like yours, too. How can that work? |Some groups of addresses are private. Everybody may use them at home, but in the internet, nobody knows them. |So your router writes its own address on every packet, and remembers whose it was. |Only this address is seen in the world.",
+   "cap": ""
+  },
+  {
+   "scene": "private",
+   "say": "|So from outside, your whole family looks like one computer. When you see an address in a log, ask first, is it private, or from the world? It's the difference between, somebody in our house, and somebody from outside.",
+   "cap": "10.   172.16-31.   192.168.  = private"
+  },
+  {
+   "scene": "packet",
+   "say": "What do you send with ping? A small packet. |In front, two addresses, from, and to. |Then, I'm an echo request, number one. |And some bytes without any meaning. The other side sends the same ones back.",
+   "cap": ""
+  },
+  {
+   "scene": "packet",
+   "say": "And this is the answer. |Which packet it was. If a number is missing, it got lost on the way. |T T L, we'll see it in a second. |And the time, there and back. |The name comes from submarines. They send a sound, ping, and listen to the echo.",
+   "cap": "ping = send it back to me, please"
+  },
+  {
+   "scene": "ttl",
+   "say": "On every packet, there's a number, often sixty four at the start. |Every router on the way takes one away. |If it's zero, the packet is thrown away, and the sender gets a message. Without it, a lost packet could run in a circle for ever.",
+   "cap": ""
+  },
+  {
+   "scene": "ttl",
+   "say": "And somebody had a clever idea. |Trace route sends a packet with only one. It dies at the first router, and this router says so. Then with two, with three. And so, one after the other, all stations on the way tell you their names.",
+   "cap": "Every router: minus one"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one is your new superpower. Somebody shouts, the internet is broken! You check it from near to far. |Do I have an address? If not, it's the cable, or the router. |Does the router answer? If not, the problem is in your own home. |Does a computer outside answer, by its number? If not, it's the line of your provider. |And does it also work with a name?",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "If only the last one fails, the internet works, but nobody translates names into numbers. |Four lines, one minute, and you know where the broken place is. That's how people work in every big company, too.",
+   "cap": "Near, router, world, names"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Fourth of October, twenty twenty one. |Suddenly, nobody in the world knows the name Facebook any more. Many people think it's an attack. But it was a mistake during work on their own network. |The routers told the world, there's no way to us any more. So nobody could reach the name servers. |Facebook, Instagram, and WhatsApp were gone for about six hours.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The servers were fine. Only the way to them was missing. So when something is down, don't only look at the machine. Look at the way, and at the names.",
+   "cap": "Down can also mean: no way to it"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You ping a server, and get nothing. Is it off? |Perhaps there's a firewall in front of it that throws away your question. |Behind it, the server works very well, and serves thousands of people.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So no answer means only, no answer. |In many clouds, new servers don't answer ping, until you allow it. So the better question is, does the service answer? For this, you need doors, and they come in the next lesson.",
+   "cap": "Silence is not proof"
+  },
+  {
+   "scene": "d1",
+   "say": "There's also a long address with letters. What's that? |That's I P version six. |The old system has about four billion addresses, that's not enough for everybody. The idea is the same.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "In my old book, it says I F config. It's not there! |This tool is old, and many systems don't have it any more. |Take I P, and A alone is enough.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Ping doesn't stop! |On Linux, it runs until you stop it. |Control C, or count with C, four.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can I make the time shorter? Only a bit. |Even light needs time in the glass. |Six thousand kilometers there and back, that's at least sixty milliseconds. |That's why big websites put copies near you.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Does this packet need the gateway? |No. The same street, so it goes directly.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The number works, the name doesn't. What's broken? |The translation of names, D N S.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A strange login comes from an address with ten in front. What does that tell you? |It comes from inside your own network. That's more serious than one from outside.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |An address has a street and a house. |What isn't in your street goes to the gateway. |Ping asks for an echo, and measures the time. |And if something is broken, search from near to far.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now do these four steps on your own machine, while everything works. Then you know how it looks when it's healthy.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now the packet reaches the right computer. But there, a web server is running, a login, a database. For whom is it? For this, there's a second number, the door. And you should know which doors are open on your own machine. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

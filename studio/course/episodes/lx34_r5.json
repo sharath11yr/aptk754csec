@@ -1,0 +1,227 @@
+{
+ "id": "lx34_r5",
+ "title": "Your backup stopped 3 months ago",
+ "yt": {
+  "title": "Your backup runs every night. Are you sure? #shorts",
+  "description": "Send an ok signal after success; a missing ok is the alarm.\n\nFull lesson: Linux for Cyber Security, lesson 34, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "cron"
+  ]
+ },
+ "chapters": {
+  "a": "Who tells you if it fails?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "Mon",
+     "pos": [
+      -3.3,
+      3.6,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "Tue",
+     "pos": [
+      -1.0999999999999996,
+      3.6,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "Wed",
+     "pos": [
+      1.1000000000000005,
+      3.6,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "Thu",
+     "pos": [
+      3.3000000000000007,
+      3.6,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "disk full. cron says nothing",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "backup.sh && send-ok",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "another machine waits",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "sub": "no ok until 3:00?"
+    },
+    {
+     "k": "text",
+     "t": "alarm!",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Silence",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "= alarm",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your backup runs every night. Are you sure? Who tells you if it fails? |Cron only starts things. If the disk is full on Wednesday, nobody says a word, until the day when you need the backup.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "So turn it round. |The script sends an okay, only if everything went well. |Another machine waits for this okay. |If it doesn't come, there's an alarm. Now silence isn't good news any more.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Silence must be the alarm.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

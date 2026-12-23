@@ -1,0 +1,1909 @@
+{
+ "id": "lx35",
+ "title": "Disks, mount and df",
+ "yt": {
+  "title": "Disks, mount and df: Where Does the USB Stick Appear? | Linux for Cyber Security 35",
+  "playlist": "Linux for Cyber Security",
+  "description": "You plug in a USB stick. On other systems, a new letter appears, D or E. On Linux, there is no letter. The stick becomes a folder, in the middle of the tree. How does that work? And why is a disk full, although you have deleted the big file?\n\nIn this lesson:\n- From the metal to the folder: disk, partition, file system\n- lsblk: see all your disks\n- mount: hang a tree into the tree\n- df and du: how full, and what fills it\n- Why you should never just pull out the stick\n- /etc/fstab: what is there after every boot\n- Real applications: a full disk without a big file, a /tmp where nothing can start, and a stolen laptop\n- Four common doubts, and three practice questions\n\nCommands in this lesson: lsblk, df -h, df -i, du -sh, sudo mount, sudo umount, findmnt, lsof +L1, sync\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "DISK FULL,",
+    "NO BIG FILE?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "df: 100%",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "du: 12 GB",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "mount",
+   "df du",
+   "lsblk",
+   "fstab",
+   "disk full linux",
+   "luks encryption",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "layers": "From the metal to the folder",
+  "lsblk": "See your disks",
+  "mount": "Hang the stick into the tree",
+  "space": "How full, and what fills it?",
+  "pull": "Don't just pull it out",
+  "fstab": "The same after every boot: /etc/fstab",
+  "app1": "Real application 1: full, but there is no big file",
+  "app2": "Real application 2: a folder where nothing can start",
+  "app3": "Real application 3: the stolen laptop",
+  "d1": "Common doubt: The folder wasn't empty. Where are my files?",
+  "d2": "Common doubt: No space left, but df shows 40 %",
+  "d3": "Common doubt: My stick can't take a big film",
+  "d4": "Common doubt: What are all these loop and tmpfs lines?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Windows",
+     "pos": [
+      -5.0,
+      3.1,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "C:",
+     "pos": [
+      -6.6,
+      1.6,
+      0
+     ],
+     "size": [
+      1.4,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "D:",
+     "pos": [
+      -4.8999999999999995,
+      1.6,
+      0
+     ],
+     "size": [
+      1.4,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "E:",
+     "pos": [
+      -3.1999999999999997,
+      1.6,
+      0
+     ],
+     "size": [
+      1.4,
+      1.1,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.6,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      4.6,
+      3.1,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      2.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "no letters. only one tree",
+     "pos": [
+      4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "so where is my USB stick?",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Disks, mount and df",
+   "n": 35,
+   "at": "0.1"
+  },
+  "layers": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      -6.4,
+      2.3,
+      0
+     ],
+     "at": "0",
+     "s": 1.1
+    },
+    {
+     "k": "text",
+     "t": "/dev/sda",
+     "pos": [
+      -6.4,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.8,
+       2.3,
+       0
+      ],
+      [
+       -4.2,
+       2.42,
+       0.1
+      ],
+      [
+       -3.6,
+       2.3,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "partition",
+     "pos": [
+      -1.5,
+      2.3,
+      0
+     ],
+     "size": [
+      3.9,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "/dev/sda1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.6,
+       2.3,
+       0
+      ],
+      [
+       1.0,
+       2.42,
+       0.1
+      ],
+      [
+       1.4,
+       2.3,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "file system",
+     "pos": [
+      3.3,
+      2.3,
+      0
+     ],
+     "size": [
+      3.6,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "ext4: shelves, lists",
+     "h": 0.46
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.2,
+       2.3,
+       0
+      ],
+      [
+       5.5,
+       2.42,
+       0.1
+      ],
+      [
+       5.8,
+       2.3,
+       0
+      ]
+     ],
+     "at": "1.0",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "folder",
+     "pos": [
+      7.2,
+      2.3,
+      0
+     ],
+     "size": [
+      2.7,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "/data",
+     "hot": [
+      "1.0"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "empty hall  ->  rooms  ->  shelves  ->  a door",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "lsblk": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "lsblk",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "NAME   SIZE TYPE MOUNTPOINTS",
+       "at": "0",
+       "d": 12,
+       "color": "soft"
+      },
+      {
+       "t": "sda    256G disk",
+       "at": "0.1",
+       "color": "blue"
+      },
+      {
+       "t": " sda1    1G part /boot",
+       "at": "0.1",
+       "d": 8
+      },
+      {
+       "t": " sda2  255G part /",
+       "at": "0.1",
+       "d": 12,
+       "hl": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "sdb     32G disk",
+       "at": "0.3",
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": " sdb1   32G part",
+       "at": "0.3",
+       "d": 8,
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the main tree",
+     "pos": [
+      6.3,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the stick:",
+     "pos": [
+      6.3,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no door yet",
+     "pos": [
+      6.3,
+      -0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3",
+     "d": 8
+    }
+   ]
+  },
+  "mount": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo mkdir /mnt/stick",
+     "pos": [
+      -3.4,
+      3.3,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "$ sudo mount /dev/sdb1 /mnt/stick",
+     "pos": [
+      -1.9,
+      2.1,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/mnt/stick",
+     "pos": [
+      -5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.1,
+       0.0,
+       0
+      ],
+      [
+       -2.35,
+       0.12,
+       0.1
+      ],
+      [
+       -1.6,
+       0.0,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      0.6,
+      0.0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "a.pdf",
+     "pos": [
+      3.6,
+      0.0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "music",
+     "pos": [
+      6.6,
+      0.0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "$ sudo umount /mnt/stick",
+     "pos": [
+      -2.0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "(without the n)",
+     "pos": [
+      4.4,
+      -1.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "space": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "df -h",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "Filesystem  Size  Used Avail Use% Mounted",
+       "at": "0.1",
+       "d": 10,
+       "color": "soft"
+      },
+      {
+       "t": "/dev/sda2   250G  231G   19G  93% /",
+       "at": "0.1",
+       "d": 14,
+       "color": "red",
+       "hl": "0.1"
+      },
+      {
+       "t": "sudo du -sh /var/* | sort -h",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "1.2G  /var/cache",
+       "at": "0.3"
+      },
+      {
+       "t": "4.1G  /var/lib",
+       "at": "0.3",
+       "d": 4
+      },
+      {
+       "t": "180G  /var/log",
+       "at": "0.3",
+       "d": 8,
+       "color": "red",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "df: how full?",
+     "pos": [
+      6.3,
+      2.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "du: what fills it?",
+     "pos": [
+      6.3,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "found!",
+     "pos": [
+      6.3,
+      -0.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "pull": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "cp film.mkv",
+     "pos": [
+      -6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "ready!  says cp"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.6,
+       2.8,
+       0
+      ],
+      [
+       -2.75,
+       2.92,
+       0.1
+      ],
+      [
+       -1.9,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "ram",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.9
+    },
+    {
+     "k": "text",
+     "t": "memory first: fast",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.9,
+       2.8,
+       0
+      ],
+      [
+       2.95,
+       2.92,
+       0.1
+      ],
+      [
+       4.0,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "disk",
+     "pos": [
+      6.0,
+      2.8,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.9
+    },
+    {
+     "k": "text",
+     "t": "then the stick: slow",
+     "pos": [
+      6.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "pull it out now = half a film",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "umount waits until everything is written",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "fstab": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "UUID=7f3a..",
+     "pos": [
+      -6.3,
+      2.8,
+      0
+     ],
+     "size": [
+      4.3,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "which one",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "/data",
+     "pos": [
+      -2.6,
+      2.8,
+      0
+     ],
+     "size": [
+      2.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "which door",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "ext4",
+     "pos": [
+      0.2,
+      2.8,
+      0
+     ],
+     "size": [
+      2.5,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "which shelves",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "defaults,nofail",
+     "pos": [
+      4.2,
+      2.8,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "sub": "how",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "a UUID never changes. sdb can be another disk tomorrow",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one mistake: the machine may not start",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo mount -a",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "df: 100 %",
+     "pos": [
+      -5.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "du: 12 GB of 250",
+     "pos": [
+      4.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "app.log, 238 GB",
+     "pos": [
+      -4.6,
+      1.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "deleted yesterday, with rm"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.4,
+       1.4,
+       0
+      ],
+      [
+       -0.19999999999999996,
+       1.52,
+       0.1
+      ],
+      [
+       1.0,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "java",
+     "pos": [
+      3.8,
+      1.4,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "still holds it open",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$ sudo lsof +L1",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "restart this program: the space is back",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "small hole in a website",
+     "pos": [
+      -5.0,
+      2.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.48
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.5,
+       2.9,
+       0
+      ],
+      [
+       -0.55,
+       3.02,
+       0.1
+      ],
+      [
+       0.4,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "/tmp/miner",
+     "pos": [
+      4.0,
+      2.9,
+      0
+     ],
+     "size": [
+      6.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "Permission denied",
+     "pos": [
+      4.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "/tmp   nosuid,nodev,noexec",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no s.   no devices.   nothing starts here",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a step more, not a wall",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -5.6,
+      1.8,
+      0
+     ],
+     "s": 0.6,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 70,
+     "lines": [
+      {
+       "t": "asha's laptop",
+       "at": "0",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "strong password",
+     "pos": [
+      -5.6,
+      -0.3,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.0,
+       2.0,
+       0
+      ],
+      [
+       -2.2,
+       2.12,
+       0.1
+      ],
+      [
+       -1.4,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "disk",
+     "pos": [
+      0.4,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.9
+    },
+    {
+     "k": "text",
+     "t": "taken out",
+     "pos": [
+      0.4,
+      0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo mount /dev/sdb2 /mnt",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.31
+    },
+    {
+     "k": "text",
+     "t": "root on another computer",
+     "pos": [
+      5.8,
+      1.6,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "all rights: worthless",
+     "pos": [
+      5.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "LUKS: the whole room is encrypted",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "without the password: only noise",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "the door is in front of them",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "umount: they are there again",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "df -i",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "millions of tiny files: no cards left",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "lesson 14",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "FAT32",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "at most 4 GB for one file"
+    },
+    {
+     "k": "block",
+     "t": "exFAT",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "for every computer"
+    },
+    {
+     "k": "block",
+     "t": "ext4",
+     "pos": [
+      5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "sub": "Linux, with rights",
+     "d": 10
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "loop",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "a file that plays a disk"
+    },
+    {
+     "k": "block",
+     "t": "tmpfs",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "a disk in the memory"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the disk is 98 % full. two commands",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "df -h,  then  du -sh * | sort -h",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "umount: target is busy",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "somebody is in there: maybe you.  cd ~",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a stick of a stranger, on the parking place",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "don't plug it in!",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "2.1"
+    },
+    {
+     "k": "text",
+     "t": "give it to the security team",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "2.1",
+     "d": 14
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "mount",
+     "color": "violet",
+     "at": "0.1",
+     "lines": [
+      "a door",
+      "in the tree"
+     ]
+    },
+    {
+     "big": "df, du",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "how full, and",
+      "what fills it"
+     ]
+    },
+    {
+     "big": "umount",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "first write,",
+      "then pull"
+     ]
+    },
+    {
+     "big": "LUKS",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "rights don't",
+      "stop a thief"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Logs and journalctl"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You plug in a U S B stick. On Windows, a new letter appears, for example E. |But Linux doesn't have any letters. It only has one tree, which begins at slash. |So where's the stick?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "It becomes a folder, somewhere in the middle of the tree. This sounds strange, but after this lesson, you'll find it much better.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty five. |Disks, mount, and D F.",
+   "cap": ""
+  },
+  {
+   "scene": "layers",
+   "say": "How does metal become a folder? A disk is only a row of numbers, like an empty hall. |First, you divide it into rooms, the partitions. |Then you put shelves into a room, with lists of what's where. That's the file system. On Linux, it's often E X T four.",
+   "cap": ""
+  },
+  {
+   "scene": "layers",
+   "say": "|And at the end, you need a door into this room. The door is an empty folder in your tree. |This last step is called mount. And now, everybody can go in, without knowing that there's another disk behind the door.",
+   "cap": "Mount = give the disk a door in the tree"
+  },
+  {
+   "scene": "lsblk",
+   "say": "This command shows all your disks, as a list of blocks. |Here's the first one, with two rooms. |The second room is the main tree, slash. |And here's something new, thirty two gigabytes. That's the stick. It's there, but it has no door yet.",
+   "cap": ""
+  },
+  {
+   "scene": "lsblk",
+   "say": "Use this command before every work on a disk. A wrong letter here means the wrong disk, and that has cost many people all their photos.",
+   "cap": ""
+  },
+  {
+   "scene": "mount",
+   "say": "On a desktop, it happens by itself. But let's do it by hand once. |First, an empty folder. That's the door. |Then mount, which room, and which door. |And now you go into this folder, and you're on the stick.",
+   "cap": ""
+  },
+  {
+   "scene": "mount",
+   "say": "|At the end, U mount, without the N, takes the door away. The files aren't gone. They're on the stick, only the door is closed. If it says, busy, then somebody is still in this folder, perhaps your own terminal.",
+   "cap": "mount what where"
+  },
+  {
+   "scene": "space",
+   "say": "Two commands belong together. |D F shows how full every disk is. H makes the numbers easy to read. Ninety three percent, that's getting dangerous. |And D U adds up the folders, so you see what fills it. You know the pipe to sort. |There, the logs!",
+   "cap": ""
+  },
+  {
+   "scene": "space",
+   "say": "So first D F, which disk? Then D U, which folder? And then you go one level deeper, and again, until you've found it.",
+   "cap": "df = the disk.   du = the folder"
+  },
+  {
+   "scene": "pull",
+   "say": "Copy says, ready. But is it? |To be fast, Linux first writes into the memory, |and only then, slowly, onto the stick. |If you pull it out now, half of the film is missing, or even the list on the stick is broken.",
+   "cap": ""
+  },
+  {
+   "scene": "pull",
+   "say": "|U mount writes the rest first, and then it closes the door. So that's why your computer sometimes says, please wait. It's not a formality. It's still writing.",
+   "cap": "First umount, then pull"
+  },
+  {
+   "scene": "fstab",
+   "say": "And how does Linux know this after a reboot? There's a small table, F S tab. |Which one? |Which door? |Which kind of file system? |And how? No fail means, start anyway, even if this disk isn't there.",
+   "cap": ""
+  },
+  {
+   "scene": "fstab",
+   "say": "|The U U I D is like a serial number. S D B could be another disk tomorrow, this number not. |But be careful. With one mistake in this file, the machine may stop while it boots. |So test it before, with mount, minus A. If this gives no error, you can sleep well.",
+   "cap": "Test fstab before you reboot"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, a riddle that nearly every administrator meets once. The disk is full. But if you add up all folders, there are only twelve gigabytes! Where's the rest? |Yesterday, somebody deleted a huge log. |But the program still has it open, and goes on writing.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "You know why. R M only takes the name out of the list. The file lives until the last one lets it go. |This command shows files that are open, but have no name any more. |Restart the program, and the space is back at once. Red Hat has its own article about it, because so many people ask.",
+   "cap": "No name, but still there"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. An attacker has found a small hole in a website. Where can they put their program? |In the folder T M P, because everybody may write there. |But on this server, it says permission denied. |Because the door has a rule, no exec. In this room, nothing can be started.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The rules of a door also say, no S from lesson twenty nine, and no devices. Security checklists ask for all three on this folder. |A script can still be read by bash, you know that. So it's one step more for the attacker, and not a wall. But many simple attacks end exactly here.",
+   "cap": "A door can have its own rules"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A laptop is stolen. The password is strong, so everything is safe? |No! The thief takes out the disk, |and mounts it on another computer, where they are root. You know what root means. All rights, all R W X, worthless.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "Only one thing helps. |The disk itself must be encrypted. On Linux, this is called LUKS, and you can switch it on when you install the system. |Then a thief only sees noise. Is it on, on your laptop? L S B L K shows you a line with crypt.",
+   "cap": "Rights protect a running system. Encryption protects the disk"
+  },
+  {
+   "scene": "d1",
+   "say": "I mounted a disk on a folder that wasn't empty. Where are my files? |They're still there, but the new door is in front of them. |U mount, and you see them again.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "No space left, but D F says forty percent. How? |Add an I. |Perhaps all the cards for files are used up, by millions of tiny ones. You know them from lesson fourteen.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "There's enough space on my stick, but the film doesn't fit. Why? |It has the old file system FAT thirty two, and there, one file can have four gigabytes at most. |Take ex FAT for all computers, or E X T four, if it's only for Linux.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "D F shows many strange lines. What are they? |Loop is a file that's used like a disk, for example by snap. |And T M P F S lives only in the memory. After a reboot, it's empty.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The disk is nearly full. Which two commands? |D F for the disk, and D U for the folders.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. U mount says, busy. What do you check first? |If your own terminal is still standing in this folder. Go home first.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You find a stick on the parking place. What do you do? |Never plug it in. That's an old trick. Give it to the security team.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Mount gives a disk a door in your tree. |D F shows how full it is, and D U shows what fills it. |U mount first, then pull it out. |And against a thief, only encryption helps.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own machine with L S B L K. Can you explain every line? And is there one with crypt?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In this lesson, the logs filled a whole disk. What's in there? Every login, every error, every service writes its diary. And if somebody was on your server last night, it's in there. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

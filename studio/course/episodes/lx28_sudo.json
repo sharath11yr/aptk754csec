@@ -1,0 +1,1776 @@
+{
+ "id": "lx28",
+ "title": "root, su and sudo",
+ "yt": {
+  "title": "root, su and sudo: The Most Powerful Word in Linux | Linux for Cyber Security 28",
+  "playlist": "Linux for Cyber Security",
+  "description": "You type sudo, Linux asks for your own password, and suddenly you may do everything. Why your password, and not the password of root? And why is it better to be root for one second than for one hour? In this lesson you see what really happens.\n\nIn this lesson:\n- What root is: the user that the kernel doesn't ask\n- su: change into another user\n- sudo: one command, your own password, and a record\n- How sudo decides, step by step\n- /etc/sudoers and why you only open it with visudo\n- Real applications: a root without a password, a log book that shows who did it, and a small rule that was too big\n- Four common doubts, and three practice questions\n\nCommands in this lesson: su -, sudo, sudo -l, sudo -u, sudo -i, sudo visudo, sudo tee, sudo -k\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "1 SECOND",
+    "OF POWER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "su",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "sudo",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "sudo",
+   "su vs sudo",
+   "linux root",
+   "visudo",
+   "sudoers",
+   "linux security",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "root": "root: the user that isn't asked",
+  "su": "su: change into another user",
+  "sudo": "sudo: one command, then it's over",
+  "sudoers": "The list: /etc/sudoers",
+  "ways": "Three more forms",
+  "app1": "Real application 1: a root without a password",
+  "app2": "Real application 2: who did it?",
+  "app3": "Real application 3: a small rule that was too big",
+  "d1": "Common doubt: \"asha is not in the sudoers file\"",
+  "d2": "Common doubt: Should I work as root all day?",
+  "d3": "Common doubt: Does sudo make a command safe?",
+  "d4": "Common doubt: I forgot sudo. Do I type it all again?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "sudo apt update",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "[sudo] password for asha:",
+       "at": "0.1",
+       "color": "amber",
+       "hl": "0.1"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "root's password?",
+     "pos": [
+      6.1,
+      2.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "no: your own!",
+     "pos": [
+      6.1,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "why?",
+     "pos": [
+      6.1,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "root, su and sudo",
+   "n": 28,
+   "at": "0.1"
+  },
+  "root": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.2,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.3,
+       3.0,
+       0
+      ],
+      [
+       -3.25,
+       3.12,
+       0.1
+      ],
+      [
+       -2.2,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "may I?",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "sub": "the kernel checks"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.1,
+       3.0,
+       0
+      ],
+      [
+       3.1500000000000004,
+       3.12,
+       0.1
+      ],
+      [
+       4.2,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "green",
+     "r": 0.07,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "file",
+     "pos": [
+      6.2,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "root = 0",
+     "pos": [
+      -6.2,
+      0.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.3,
+       0.8,
+       0
+      ],
+      [
+       -0.04999999999999982,
+       0.92,
+       0.1
+      ],
+      [
+       4.2,
+       0.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "file",
+     "pos": [
+      6.2,
+      0.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "no question",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "no question for a mistake, either",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no question for a program with a virus",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "su": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "su - ravi",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "Password:",
+       "at": "0.1",
+       "d": 12,
+       "color": "amber"
+      },
+      {
+       "t": "whoami",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "ravi",
+       "at": "0.2",
+       "d": 12,
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "exit",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ravi's password!",
+     "pos": [
+      6.1,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a new shell as ravi",
+     "pos": [
+      6.1,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "exit: back again",
+     "pos": [
+      6.1,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "su alone = root",
+     "pos": [
+      6.1,
+      -0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "sudo": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "who are you?",
+     "pos": [
+      -6.45,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "your own password",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "may you do this?",
+     "pos": [
+      -2.1500000000000004,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "/etc/sudoers",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "write it down",
+     "pos": [
+      2.1499999999999995,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "sub": "who, when, what",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "one command",
+     "pos": [
+      6.449999999999998,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.7,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.4",
+     "sub": "as root",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.46
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.45,
+       2.8,
+       0
+      ],
+      [
+       -4.2,
+       2.92,
+       0.1
+      ],
+      [
+       -3.95,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.15000000000000036,
+       2.8,
+       0
+      ],
+      [
+       0.09999999999999964,
+       2.92,
+       0.1
+      ],
+      [
+       0.34999999999999964,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.1499999999999995,
+       2.8,
+       0
+      ],
+      [
+       4.3999999999999995,
+       2.92,
+       0.1
+      ],
+      [
+       4.6499999999999995,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.4",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "then you are asha again",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "next 15 minutes: no password in this terminal",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "sudo -k   forget it now",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1",
+     "mono": true,
+     "d": 20
+    }
+   ]
+  },
+  "sudoers": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "%sudo",
+     "pos": [
+      -6.4,
+      3.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the group sudo",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "ALL=",
+     "pos": [
+      -2.6,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "sub": "on every computer",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "(ALL:ALL)",
+     "pos": [
+      1.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "sub": "as every user",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "ALL",
+     "pos": [
+      5.9,
+      3.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "sub": "every command",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "deploy ALL=(root) /usr/bin/systemctl restart shop",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "exactly one command, nothing else",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "$ sudo visudo",
+     "pos": [
+      -4.4,
+      -1.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "checks before it saves",
+     "pos": [
+      2.8,
+      -1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "ways": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo -l",
+     "pos": [
+      -4.2,
+      3.2,
+      0
+     ],
+     "size": [
+      7.4,
+      1.15,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "sudo -u postgres psql",
+     "pos": [
+      -4.2,
+      1.7500000000000002,
+      0
+     ],
+     "size": [
+      7.4,
+      1.15,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "sudo -i",
+     "pos": [
+      -4.2,
+      0.30000000000000027,
+      0
+     ],
+     "size": [
+      7.4,
+      1.15,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "what may I do?",
+     "pos": [
+      4.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "as another user",
+     "pos": [
+      4.4,
+      1.7500000000000002,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "a whole shell as root",
+     "pos": [
+      4.4,
+      0.30000000000000027,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "echo hi | sudo tee /etc/motd",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      12.0,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "the internet",
+     "pos": [
+      -6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "tries: root, root, root"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.7,
+       2.8,
+       0
+      ],
+      [
+       -2.45,
+       2.92,
+       0.1
+      ],
+      [
+       -1.2,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "root:!:...",
+     "pos": [
+      2.6,
+      2.8,
+      0
+     ],
+     "size": [
+      5.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nothing to guess",
+     "pos": [
+      2.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Ubuntu: root has no usable password",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "now they also need your name",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "14:02 asha : COMMAND=/usr/bin/apt upgrade",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "14:07 ravi : COMMAND=/usr/bin/systemctl stop shop",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "14:09 guest : user NOT in sudoers",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "su to root:  only  \"root did it\"",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "sudo:  who, when, what",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0",
+     "d": 16
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "anna ALL=(root) /usr/bin/vim /etc/shop.conf",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "only this one file?",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "vim",
+     "pos": [
+      -4.6,
+      0.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "runs as root"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       0.6,
+       0
+      ],
+      [
+       -0.8999999999999999,
+       0.72,
+       0.1
+      ],
+      [
+       0.6,
+       0.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "open any file, start a shell",
+     "pos": [
+      4.8,
+      0.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "anna ALL=(root) sudoedit /etc/shop.conf",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "This incident will be reported.",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "reported = written into the log",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo usermod -aG sudo asha",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      11.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "by somebody who may. then log in again",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "mistake as asha",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "your files"
+    },
+    {
+     "k": "block",
+     "t": "mistake as root",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "the whole machine",
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "sudo curl ... | sudo bash",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "sudo does not check what it does",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it only makes it stronger",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "apt update",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "Permission denied",
+       "at": "0",
+       "d": 12,
+       "color": "red"
+      },
+      {
+       "t": "sudo !!",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "sudo apt update",
+       "at": "0.1",
+       "d": 12,
+       "color": "green",
+       "hl": "0.1"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "!! = the last line",
+     "pos": [
+      6.1,
+      2.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.1"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "sudo asks for a password. whose?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "your own",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "what may I do on this server?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo -l",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "bob ALL=(root) /usr/bin/less /var/log/shop.log",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "is this rule strict?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "no: less can start a shell",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "2.1"
+    },
+    {
+     "k": "text",
+     "t": "better: put bob into a group that may read it",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "2.1",
+     "d": 20
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "root",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "number 0,",
+      "never asked"
+     ]
+    },
+    {
+     "big": "su",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "become another,",
+      "their password"
+     ]
+    },
+    {
+     "big": "sudo",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "one command,",
+      "your password"
+     ]
+    },
+    {
+     "big": "log",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "who, when,",
+      "what"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "SUID, SGID and the sticky bit"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You want to do something that only the boss of the system may do. You write sudo in front of it, |and Linux asks for a password. |For the password of the boss? No. For your own!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Isn't that strange? You ask for the key to the safe, and the guard only wants to see your own identity card. But it's a very good idea. Let me show you why.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty eight. |Root, S U, and sudo.",
+   "cap": ""
+  },
+  {
+   "scene": "root",
+   "say": "Who's root? For a normal user, the kernel checks the rights at every file. |For the user with the number zero, it doesn't ask, whether it's reading, writing, or deleting. Root may do nearly everything.",
+   "cap": ""
+  },
+  {
+   "scene": "root",
+   "say": "That sounds great. But it's also dangerous. |If you make a typing mistake as root, nobody stops you. |And every program that you start is root, too. A bad program can then take the whole computer. So the rule is, be root as short as possible.",
+   "cap": "root: as rarely and as short as possible"
+  },
+  {
+   "scene": "su",
+   "say": "There are two ways. The older one is S U, substitute user. |You say who you want to be, and you need the password of this user. |Then you get a new shell, and you are Ravi, |until you type exit. The line in the middle means, a fresh login, with Ravi's own settings.",
+   "cap": ""
+  },
+  {
+   "scene": "su",
+   "say": "|Without a name, you become root. Then five administrators all need the same password of root. And if one of them leaves, everybody has to learn a new one. And in the record, there's only root. Nobody knows who it really was.",
+   "cap": "su: the other one's password"
+  },
+  {
+   "scene": "sudo",
+   "say": "And this is what sudo does. |First it asks, who are you? That's why it wants your own password. It wants to be sure that you're sitting there, and not somebody who walked past. |Then it looks into a list. May this person do this? |It writes it down. |And then it runs this one command as root.",
+   "cap": ""
+  },
+  {
+   "scene": "sudo",
+   "say": "|After that, you're a normal user again. |Normally, it remembers you for some minutes, on Ubuntu, for fifteen, so that you don't have to type all the time. If you leave your desk, sudo minus K makes it forget at once.",
+   "cap": "Your password, one command, one record"
+  },
+  {
+   "scene": "sudoers",
+   "say": "How does this list look? On Ubuntu, there's this line. |The percent means a group. Everybody in the group sudo, |on every computer, |may, as every user, |run every command.",
+   "cap": ""
+  },
+  {
+   "scene": "sudoers",
+   "say": "But you can also be much stricter. |Here, the user deploy may restart the shop, and nothing else. |And you never open this file with a normal editor. V I sudo checks it for mistakes first. One wrong sign, and nobody could use sudo any more.",
+   "cap": "who  where=(as whom)  what"
+  },
+  {
+   "scene": "ways",
+   "say": "Three forms are useful. |With L, sudo tells you what you may do on this machine. |With U, you're not root, but another user, for example the user of a database. |And with I, you get a whole shell as root. Leave it as soon as possible.",
+   "cap": ""
+  },
+  {
+   "scene": "ways",
+   "say": "And one famous trap. Sudo echo, arrow, some file of the system, is refused. Do you know why? You learned it in the lesson about the arrow. The shell opens the file, and the shell is only you. |So send the text through a pipe, to T, and let T run with sudo.",
+   "cap": "The arrow belongs to your shell, not to sudo"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Every Linux has a user called root. So attackers all over the world try exactly this name, day and night. |On Ubuntu, the password of root is locked. You know the exclamation mark from the file shadow. |So they can try as long as they want. There's nothing to guess.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "The documentation of Ubuntu gives this as a reason itself. |An attacker first has to know what you're called, and then your password. And you lose nothing, because you have sudo.",
+   "cap": "No password = nothing to guess"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. At seven minutes past two, the shop stops. What happened? Sudo has written everything down. |Asha has installed updates. |And here, Ravi has stopped the shop. Perhaps by mistake. |And somebody who isn't on the list has tried something. That's interesting for a defender.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|With one shared password of root, you'd only see that root did it. With sudo, every line has a name. In companies, these lines are sent to another machine at once, because whoever is root here could also delete the log here.",
+   "cap": "Every command has a name"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Anna should change one file, so somebody writes this rule. It looks strict. But think. |The editor runs as root. |And in an editor, you can open other files, or start a shell. So this small rule gives Anna the whole machine.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "There's a right tool for that. |With sudo edit, Anna gets a copy, and edits it as a normal user. Only at the end, sudo puts it back. When you check a server, with permission, read every line of this list, and ask, what else can this program do?",
+   "cap": "Ask: what else can this program do?"
+  },
+  {
+   "scene": "d1",
+   "say": "It says, this incident will be reported. Are the police coming? |No. It's only written into the log. |Somebody with rights has to put you into the group, and then you log in again.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "It's boring to type sudo all the time. Can't I just stay root? |If you make a mistake as Asha, you lose your own files at most. |As root, the whole machine. These four letters are a small moment to think.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "The website says, put sudo in front. Is it safe then? |No! Sudo doesn't check what a command does. It only makes it stronger. So read it first.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I forgot sudo, and the line was long. |Sudo, and two exclamation marks. They mean, the last line again.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Whose password does sudo want? |Your own.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You're on a new server. How do you see what you may do? |Sudo, minus L.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Bob should only read a log. Is this rule strict? |No. Less can open other files, and start a shell, as root. For reading, a group is enough.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Root is the user that the kernel doesn't ask. |With S U, you become somebody else, with their password. |With sudo, you do one thing as root, with your own password. |And everything is written down, with your name.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type sudo, minus L, on your own machine, and read every word of the answer. You know all of them now.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "But wait. You're a normal user, and you can change your own password. For that, somebody has to write into the file shadow, and only root may do that. No sudo, no question. How can that be? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

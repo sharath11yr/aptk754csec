@@ -1,0 +1,191 @@
+{
+ "id": "lx39_r3",
+ "title": "Password changed. They still get in",
+ "yt": {
+  "title": "You changed the password. The attacker is still in #shorts",
+  "description": "A stranger's line in authorized_keys.\n\nFull lesson: Linux for Cyber Security, lesson 39, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ssh keys"
+  ]
+ },
+ "chapters": {
+  "a": "How do they get in?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "~/.ssh/authorized_keys",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "... asha@laptop",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      8.2,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "sub": "your own key"
+    },
+    {
+     "k": "block",
+     "t": "... root@kali",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.2,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "sub": "who is that?",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a key needs no password",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "check it for every user",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "root, too",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.1",
+     "d": 10
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Every line",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "is a way in",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "After a break-in, you change the password. And the next night, they're back. How do they get in? |Look into this file. Every line in it's one way into your account. |This one's yours. |And this one? Nobody knows it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The attacker has added a key of their own. For that, they don't need your password any more. |So after a break-in, look into this file for every user, and for root, too. Every line must belong to somebody you know.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One line is one more way in.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

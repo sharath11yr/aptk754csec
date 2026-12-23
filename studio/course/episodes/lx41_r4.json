@@ -1,0 +1,221 @@
+{
+ "id": "lx41_r4",
+ "title": "All closed. How can Google answer?",
+ "yt": {
+  "title": "Everything is forbidden, and the web still works? #shorts",
+  "description": "Stateful firewall: replies to your own connections pass.\n\nFull lesson: Linux for Cyber Security, lesson 41, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux firewall"
+  ]
+ },
+ "chapters": {
+  "a": "How can the answer come in?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "incoming: deny",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "you ask",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.8,
+       0.1
+      ],
+      [
+       0,
+       1.4500000000000002,
+       0.1
+      ],
+      [
+       0,
+       1.1,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "the guard makes a note",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      8.0,
+      1.1,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       -0.2,
+       0.1
+      ],
+      [
+       0,
+       -0.55,
+       0.1
+      ],
+      [
+       0,
+       -0.9,
+       0.1
+      ]
+     ],
+     "at": "1.0",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "the answer: known, come in",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "h": 0.48,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "established",
+     "pos": [
+      0,
+      -3.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Answers: yes",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "strangers: no",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your firewall forbids everything that comes from outside. And you still see every website. How can the answer come in? |First, you ask. |And the guard makes a note. My owner has called this server.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The answer belongs to a call that it knows, so it may come in. A stranger, who calls first, may not. |In the rules, this is called established. That's why you never have to open a door only for surfing.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Answers yes, strangers no.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,1939 @@
+{
+ "id": "lx24",
+ "title": "Passwords",
+ "yt": {
+  "title": "Passwords and /etc/shadow: Linux Doesn't Know Your Password | Linux for Cyber Security 24",
+  "playlist": "Linux for Cyber Security",
+  "description": "You type your password, and Linux says: correct. But Linux doesn't know your password. It has never stored it. So how can it know? In this lesson you see the whole way, from the keyboard to the yes or no, and why it is slow on purpose.\n\nIn this lesson:\n- The meat grinder: what a hash is, and why there is no way back\n- How a login is checked, step by step\n- Salt: why two people with the same password have different hashes\n- Slow on purpose: 575,000 guesses in one second, or only 7\n- /etc/shadow, part by part\n- What makes a password strong: length\n- Real applications: LinkedIn and the missing salt, how to check a password without saying it, and a door that nobody can open\n- Four common doubts, and three practice questions\n\nCommands in this lesson: passwd, sudo passwd -l, sudo grep /etc/shadow, chage -l\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "LINUX DOESN'T",
+    "KNOW IT"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "password",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$y$j9T$...",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "etc shadow",
+   "password hash",
+   "salt",
+   "yescrypt",
+   "password security",
+   "linkedin breach",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "hash": "A hash: there is no way back",
+  "login": "What happens at the login",
+  "salt": "Salt: the same password, two hashes",
+  "slow": "Slow on purpose",
+  "file": "/etc/shadow, part by part",
+  "app1": "Real application 1: LinkedIn, and the missing salt",
+  "app2": "Real application 2: ask, without saying it",
+  "app3": "Real application 3: a door that nobody can open",
+  "d1": "Common doubt: Can root see my password?",
+  "d2": "Common doubt: Is a hash the same as encryption?",
+  "d3": "Common doubt: What makes a password strong?",
+  "d4": "Common doubt: I typed nothing, no stars. Is it broken?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "type your password"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.6,
+       2.6,
+       0
+      ],
+      [
+       0.0,
+       2.72,
+       0.1
+      ],
+      [
+       3.6,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "correct!",
+     "d": 8
+    },
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.9
+    },
+    {
+     "k": "text",
+     "t": "it does not know your password",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Passwords",
+   "n": 24,
+   "at": "0.1"
+  },
+  "hash": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "sunflower7",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.4,
+       2.6,
+       0
+      ],
+      [
+       -2.65,
+       2.72,
+       0.1
+      ],
+      [
+       -1.9,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "hash",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.7,
+      1.1
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.9,
+       2.6,
+       0
+      ],
+      [
+       2.65,
+       2.72,
+       0.1
+      ],
+      [
+       3.4,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "9f2c61...",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       1.2,
+       0
+      ],
+      [
+       0.0,
+       1.3199999999999998,
+       0.1
+      ],
+      [
+       -3.4,
+       1.2,
+       0
+      ]
+     ],
+     "at": "1.0",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "no way back",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "same in  =  same out,  always",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "one letter different  =  everything different",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "login": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "you type",
+     "pos": [
+      -6.2,
+      3.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.2,
+       3.0,
+       0
+      ],
+      [
+       -3.4000000000000004,
+       3.12,
+       0.1
+      ],
+      [
+       -2.6,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "hash",
+     "pos": [
+      -0.8,
+      3.0,
+      0
+     ],
+     "size": [
+      3.2,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.9,
+       3.0,
+       0
+      ],
+      [
+       2.2,
+       2.7,
+       0.1
+      ],
+      [
+       3.4,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "same?",
+     "pos": [
+      5.2,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      1.0
+     ],
+     "color": "green",
+     "at": "1.0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/etc/shadow",
+     "pos": [
+      -4.6,
+      0.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "the stored hash"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.8,
+       0.4,
+       0
+      ],
+      [
+       1.0,
+       0.6,
+       0.1
+      ],
+      [
+       3.4,
+       1.3,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "yes: come in",
+     "pos": [
+      5.2,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "no: wait a moment, try again",
+     "pos": [
+      5.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "1.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the password itself is forgotten at once",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "salt": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.6,
+      2.9,
+      0
+     ],
+     "size": [
+      2.8,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -6.6,
+      1.1,
+      0
+     ],
+     "size": [
+      2.8,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "test123",
+     "pos": [
+      -3.2,
+      2.9,
+      0
+     ],
+     "size": [
+      3.2,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "test123",
+     "pos": [
+      -3.2,
+      1.1,
+      0
+     ],
+     "size": [
+      3.2,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "+ abcdefgh",
+     "pos": [
+      0.6,
+      2.9,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "+ ijklmnop",
+     "pos": [
+      0.6,
+      1.1,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.6,
+       2.9,
+       0
+      ],
+      [
+       3.2,
+       3.02,
+       0.1
+      ],
+      [
+       3.8,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.6,
+       1.1,
+       0
+      ],
+      [
+       3.2,
+       1.2200000000000002,
+       0.1
+      ],
+      [
+       3.8,
+       1.1,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "mtjCt3Dh...",
+     "pos": [
+      6.2,
+      2.9,
+      0
+     ],
+     "size": [
+      4.2,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "hkG6TH/s...",
+     "pos": [
+      6.2,
+      1.1,
+      0
+     ],
+     "size": [
+      4.2,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "salt is not secret. it only has to be different",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one big ready-made list is worth nothing",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "slow": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "guesses in one second, one core of my machine",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.2,
+      2.5,
+      0
+     ],
+     "size": [
+      13.4,
+      0.9,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "SHA-256:   575,000",
+     "pos": [
+      -1.2,
+      2.5,
+      0.7
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.4,
+      1.0,
+      0
+     ],
+     "size": [
+      3.0,
+      0.9,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "$6$  sha512crypt:   about 200",
+     "pos": [
+      0.0,
+      1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.6,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.9,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "$y$  yescrypt:   about 7",
+     "pos": [
+      -1.4,
+      -0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "you: 0.15 s,   the thief: years",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "file": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "asha:$y$j9T$o8MJ...$FFcX...:20445:0:99999:7:::",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$y$",
+     "pos": [
+      -6.6,
+      1.7,
+      0
+     ],
+     "size": [
+      3.0,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "which method",
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "j9T",
+     "pos": [
+      -3.2,
+      1.7,
+      0
+     ],
+     "size": [
+      3.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "how slow",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "o8MJ...",
+     "pos": [
+      0.2,
+      1.7,
+      0
+     ],
+     "size": [
+      3.0,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "salt",
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "FFcX...",
+     "pos": [
+      3.6,
+      1.7,
+      0
+     ],
+     "size": [
+      3.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "sub": "the hash",
+     "h": 0.5,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "20445",
+     "pos": [
+      7.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "sub": "last change",
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-rw-r-----  root shadow  /etc/shadow",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "only root and its helpers may read it",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "1.1",
+     "d": 12
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "LinkedIn, 2012",
+     "pos": [
+      -5.2,
+      3.1,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "fast hash",
+     "pos": [
+      1.6,
+      3.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "no salt",
+     "pos": [
+      6.2,
+      3.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "117 million",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      8.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "sub": "e-mails and password hashes for sale, 2016",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "\"90 % cracked in 72 hours\"",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "says the site that got the list",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.38,
+     "color": "soft",
+     "at": "0.4",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "then the thieves try them everywhere",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your password",
+     "pos": [
+      -5.8,
+      3.0,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.2,
+       3.0,
+       0
+      ],
+      [
+       -2.6,
+       3.12,
+       0.1
+      ],
+      [
+       -2.0,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "21BD1 0018A45...",
+     "pos": [
+      1.4,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "21BD1",
+     "pos": [
+      -4.4,
+      1.0,
+      0
+     ],
+     "size": [
+      3.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "only this is sent",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       1.0,
+       0
+      ],
+      [
+       -0.7,
+       1.12,
+       0.1
+      ],
+      [
+       1.0,
+       1.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "Pwned Passwords",
+     "pos": [
+      4.4,
+      1.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "answers with hundreds of endings"
+    },
+    {
+     "k": "text",
+     "t": "your computer compares at home",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "found? change it, everywhere",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "www-data:*:...",
+     "pos": [
+      -4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      7.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "ravi:!$y$j9T$...",
+     "pos": [
+      -4.6,
+      1.9,
+      0
+     ],
+     "size": [
+      7.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no password fits a star",
+     "pos": [
+      4.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "locked: passwd -l",
+     "pos": [
+      4.4,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "ssh key",
+     "pos": [
+      -4.6,
+      0.1,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "may still open the door!"
+    },
+    {
+     "k": "text",
+     "t": "so also check ~/.ssh/authorized_keys",
+     "pos": [
+      3.4,
+      0.1,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "amber",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "empty second field = no password at all!",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "see it: no",
+     "pos": [
+      3.0,
+      3.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "set a new one: yes",
+     "pos": [
+      3.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "nobody from support needs your password",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "encryption",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "with a key: there and back"
+    },
+    {
+     "k": "block",
+     "t": "hash",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "no key: only one way",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "\"we send you your password\": leave!",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "P@ss1!",
+     "pos": [
+      -4.8,
+      2.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "short, in every list",
+     "pos": [
+      -4.8,
+      1.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "river-lamp-cactus-train",
+     "pos": [
+      3.4,
+      2.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "long, and easy for you",
+     "pos": [
+      3.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "length beats strange signs",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "sudo ls",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "[sudo] password for asha:",
+       "at": "0",
+       "d": 14,
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "on purpose",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "nobody sees how long it is",
+     "pos": [
+      6.0,
+      1.3,
+      0.3
+     ],
+     "h": 0.38,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$y$j9T$salt$hash",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "which method?",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "yescrypt",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "two users, exactly the same hash",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no salt: a bad system",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a colleague leaves today",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo passwd -l ravi",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "+ SSH keys, + other logins",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "2.1",
+     "d": 14
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "hash",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "one way,",
+      "no way back"
+     ]
+    },
+    {
+     "big": "salt",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "different for",
+      "every user"
+     ]
+    },
+    {
+     "big": "slow",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "7 guesses, not",
+      "half a million"
+     ]
+    },
+    {
+     "big": "long",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "length makes",
+      "it strong"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Reading rwx: who may do what"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You type your password, and Linux opens the door. So Linux knows it, right? |No! It has never stored it. Nowhere on the whole disk is your password.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Even the most powerful user, root, can't look it up. So how can Linux know that you typed the right one? That's one of the most beautiful tricks in security.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty four. |Passwords, and the file E T C, shadow.",
+   "cap": ""
+  },
+  {
+   "scene": "hash",
+   "say": "Think of a machine that grinds things. You put your password in at the front. |It cuts, mixes, and turns it, |and at the end, a row of strange letters comes out. This is called a hash.",
+   "cap": ""
+  },
+  {
+   "scene": "hash",
+   "say": "From flour, you can't make a grain again. And |from the hash, you can't make the password. But two things are certain. |The same password always gives the same hash. |And if only one letter is different, everything is different.",
+   "cap": "Hash: only one direction"
+  },
+  {
+   "scene": "login",
+   "say": "So this is the way at the login. |You type your password. |Linux puts it through the same machine. |And in the file E T C, shadow, there's the hash from the day when you chose your password.",
+   "cap": ""
+  },
+  {
+   "scene": "login",
+   "say": "|Now it only compares the two hashes. |The same? Come in. Different? Then the password was wrong. |What you typed is forgotten at once. So a thief who steals this file has only the flour, not the grain.",
+   "cap": "Linux compares hashes, not passwords"
+  },
+  {
+   "scene": "salt",
+   "say": "Asha and Ravi have chosen |the same bad password. Would they have the same hash? Then a thief would see it at once. So Linux adds something. |Some random letters, different for every user. This is called salt. |And look, the two hashes have nothing in common. I made these two for you with a real tool.",
+   "cap": ""
+  },
+  {
+   "scene": "salt",
+   "say": "|The salt isn't secret. It's written next to the hash. What's it good for? Without it, a thief could take a ready list with the hashes of a billion passwords, and only look them up. |With salt, this list is worth nothing. Every user has to be attacked alone.",
+   "cap": "Salt = random letters for every user"
+  },
+  {
+   "scene": "slow",
+   "say": "What can the thief still do? Guess! Take a word, add the salt, make the hash, compare. So the question is, how many guesses in one second? I tried it on my test machine. |With a normal fast hash, more than five hundred thousand. |With the older method of Linux, about two hundred. |And with the new one, yescrypt, about seven.",
+   "cap": ""
+  },
+  {
+   "scene": "slow",
+   "say": "For you at the login, it's a small part of a second. |For somebody who has to try billions, it's years. A thief has faster machines than mine, but the new method also needs a lot of memory, and that makes big machines expensive. So a password hash is slow on purpose.",
+   "cap": "Fast hash: good for files.   Slow hash: good for passwords"
+  },
+  {
+   "scene": "file",
+   "say": "Now you can read this wild line. Between the dollar signs, |first the method, Y for yescrypt. |Then, how slow it should be. |Then the salt. |And then the hash itself.",
+   "cap": ""
+  },
+  {
+   "scene": "file",
+   "say": "Behind it comes |the day of the last change, counted in days since nineteen seventy, and some rules about the age. |And look at the rights. A normal user can't even read this file. Even flour isn't given away.",
+   "cap": "$method$cost$salt$hash"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In twenty twelve, thieves stole the user list of LinkedIn. The passwords were hashed, but with |a fast method, and |without salt. Four years later, |more than a hundred million of them were for sale. |A site that had got the list said, we've cracked ninety percent in three days.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "And what do thieves do with that? |They try the same password at your mail, at your bank, everywhere. That's why everybody says, never use a password twice. It's not your fault when a website is robbed. But it's in your hand how much it costs you.",
+   "cap": "One website, one password"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Is your password in one of these stolen lists? You'd like to ask, but you can't just send your password to a stranger. The service Have I Been Pwned found a clever way. |Your computer makes the hash, |and sends only the first five letters of it. The service answers with all endings that it knows for these five. |And your own computer looks if yours is there.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "So the other side never learns your password, not even the whole hash. Password managers use this service, too. |And if it's found, change it, everywhere where you used it.",
+   "cap": "Ask with a small piece, compare at home"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. In your own file, you'll see strange signs. |A star means, there's no password for this account. No hash of this world is a star, so nobody can log in with a password. |And an exclamation mark in front means, locked. That's what happens when somebody leaves the company.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "But be careful. |With an S S H key, this person could perhaps still come in. So check that, too. |And the opposite is the worst. An empty field means no password at all, just press enter. Security checks look for this first.",
+   "cap": "* or ! = no password login"
+  },
+  {
+   "scene": "d1",
+   "say": "Can the administrator see my password? |No. There's only the hash. |But they can set a new one. |So if somebody from support asks for your password, it's a lie.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is a hash the same as encryption? |Encryption has a key, and you can go back. |A hash has no key, and no way back. |So if a website can send you your old password, it stored it in a wrong way. Leave.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What makes a password strong? |Short with strange signs isn't enough. The guessing programs know these tricks. |Four or five random words are long, and you can remember them. |Length beats strange signs. And for all the others, take a password manager.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "When I type my password in the terminal, I see nothing, not even stars! |That's on purpose. Nobody behind you should see how long it is. Just type, and press enter.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A hash begins with dollar Y. Which method is it? |Yescrypt, the slow one. Good.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. In a stolen list, two users have exactly the same hash. What does that tell you? |There was no salt. And both have the same password.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A colleague leaves today. What do you do? |Lock the password. And don't forget the keys, and the other logins.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Linux only stores a hash, and there's no way back. |Salt makes every hash different. |It's slow on purpose, against guessing. |And a long password makes guessing hopeless.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now do one thing for yourself. Is there a password that you use twice? Change one of them today.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "We've seen strange letters in front of every file. R, W, X, and some lines. They decide who may open the file shadow, and who may not. Now you'll learn to read them in one second. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

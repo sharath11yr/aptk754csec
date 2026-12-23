@@ -1,0 +1,227 @@
+{
+ "id": "lx40_r6",
+ "title": "What your browser really sends",
+ "yt": {
+  "title": "You open a page. What does your browser really say? #shorts",
+  "description": "curl -v shows the plain-text request and answer.\n\nFull lesson: Linux for Cyber Security, lesson 40, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "curl"
+  ]
+ },
+ "chapters": {
+  "a": "What does it send?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "curl -v site.org/news",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "> GET /news",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "give me this page",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "> User-Agent: curl/8.5.0",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "that's my name",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "< 200 OK",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "< Server: nginx",
+     "pos": [
+      0,
+      -2.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "only text. that's the web",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Question,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and answer",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You open a page. What does your browser really send? |Curl with V shows it. |Get me this page. |And that's my name. Just some lines of text!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And here's the answer. Okay, and often even the name of the program on the server. Attackers read that, too. |That's the whole web. A question, and an answer. All the rest is only colour.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The web is a talk, in plain text.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

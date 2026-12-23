@@ -1,0 +1,178 @@
+{
+ "id": "lx38_r4",
+ "title": "Your server calls a stranger",
+ "yt": {
+  "title": "bash is talking to a stranger. On your server #shorts",
+  "description": "ss -tnp shows established connections and programs.\n\nFull lesson: Linux for Cyber Security, lesson 38, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "ports"
+  ]
+ },
+ "chapters": {
+  "a": "How do you see that?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo ss -tnp",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sshd  <-  192.168.1.5",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "sub": "your own laptop"
+    },
+    {
+     "k": "block",
+     "t": "bash  ->  203.0.113.66",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "sub": "who is that?",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a shell, controlled from outside",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "keep the evidence, call for help",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.53,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Who listens?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Who talks?",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Everything looks fine on your server. But is somebody talking to it right now? How do you see that? |S S, without the L. Now it shows conversations, not doors. |Your own login, from your laptop. Good. |And here, bash talks to an unknown address!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Bash is your shell. If it talks to a stranger, somebody may be typing commands from there. |Look who started it, save this output, and call for help before you change anything.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Look who listens, and who talks.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

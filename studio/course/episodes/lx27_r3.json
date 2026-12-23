@@ -1,0 +1,224 @@
+{
+ "id": "lx27_r3",
+ "title": "umask: why every new file is 644",
+ "yt": {
+  "title": "Who decided that your new file is 644? #shorts",
+  "description": "Programs ask for 666, the umask 022 takes w from group and others.\n\nFull lesson: Linux for Cyber Security, lesson 27, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "chown"
+  ]
+ },
+ "chapters": {
+  "a": "Who decided that?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "666",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the program asks for this",
+     "h": 0.85
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0.1
+      ],
+      [
+       0,
+       2.65,
+       0.1
+      ],
+      [
+       0,
+       2.3,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "umask 022",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "takes rights away",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.75
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.8,
+       0.1
+      ],
+      [
+       0,
+       0.45,
+       0.1
+      ],
+      [
+       0,
+       0.1,
+       0.1
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "644",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "sub": "rw-r--r--",
+     "h": 0.85
+    },
+    {
+     "k": "text",
+     "t": "umask 077  ->  600",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "only for you, from the start",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "umask takes",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "rights away",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You make a new file, and it has six four four. Who decided that? |The program asks for a lot, six six six. Reading and writing for everybody. |But then comes a mask, and takes the writing away from the group and the others. |What's left is six four four.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Set the mask to zero seven seven, and a new file is only for you, from its first moment. The mask never gives something. It only takes away.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "U mask, the mask at the birth of a file.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

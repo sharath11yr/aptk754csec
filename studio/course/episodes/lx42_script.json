@@ -1,0 +1,1611 @@
+{
+ "id": "lx42",
+ "title": "Your first bash script",
+ "yt": {
+  "title": "Your First Bash Script: Let the Computer Type for You | Linux for Cyber Security 42",
+  "playlist": "Linux for Cyber Security",
+  "description": "Every morning, the same four commands. Then write them into a file, and the computer types them for you. That is a program, and you wrote it. You already know nearly everything that you need.\n\nIn this lesson:\n- A script is only a list of commands\n- #! : the first line that everybody asks about\n- chmod +x and ./ : why it doesn't start at first\n- Variables, and the command inside a sentence: $( )\n- $1: say something to your script\n- set -euo pipefail: stop at the first mistake\n- Real applications: an installer that erased disks because of two missing quotation marks, a game shop that deleted a home folder, and the morning report of an admin\n- Four common doubts, and three practice questions\n\nCommands in this lesson: nano morning.sh, chmod +x, ./morning.sh, bash -x, bash -n, set -euo pipefail\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "YOUR FIRST",
+    "PROGRAM"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "#!/bin/bash",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "./morning.sh",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "bash script",
+   "shell scripting",
+   "shebang",
+   "bash variables",
+   "set -e",
+   "bash quotes",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "list": "A script is a list of commands",
+  "run": "Why it doesn't start at first",
+  "vars": "Give it a memory",
+  "args": "Say something to your script",
+  "safe": "Stop at the first mistake",
+  "app1": "Real application 1: two missing quotation marks",
+  "app2": "Real application 2: when a name is empty",
+  "app3": "Real application 3: the morning report",
+  "d1": "Common doubt: How do I find the mistake?",
+  "d2": "Common doubt: bad interpreter: ^M. What is that?",
+  "d3": "Common doubt: Must the name end with .sh?",
+  "d4": "Common doubt: My cd in the script does nothing",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ date",
+     "pos": [
+      -4.6,
+      3.4,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.56,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "$ df -h /",
+     "pos": [
+      -4.6,
+      2.3499999999999996,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.56,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "$ uptime",
+     "pos": [
+      -4.6,
+      1.2999999999999998,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.56,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "$ tail auth.log",
+     "pos": [
+      -4.6,
+      0.24999999999999956,
+      0
+     ],
+     "size": [
+      6.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.56,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "every morning",
+     "pos": [
+      -4.6,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.1,
+       1.8,
+       0
+      ],
+      [
+       -0.050000000000000044,
+       1.92,
+       0.1
+      ],
+      [
+       1.0,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "./morning.sh",
+     "pos": [
+      4.8,
+      1.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "one line",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.8
+    },
+    {
+     "k": "text",
+     "t": "your first program",
+     "pos": [
+      4.8,
+      -0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Your first script",
+   "n": 42,
+   "at": "0.1"
+  },
+  "list": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "#!/bin/bash",
+       "at": "0.2",
+       "color": "amber",
+       "hl": "0.2"
+      },
+      {
+       "t": "# morning report",
+       "at": "0.3",
+       "color": "soft"
+      },
+      {
+       "t": "echo \"Good morning\"",
+       "at": "0.1",
+       "color": "green"
+      },
+      {
+       "t": "date",
+       "at": "0.1",
+       "d": 6,
+       "color": "green"
+      },
+      {
+       "t": "df -h /",
+       "at": "0.1",
+       "d": 12,
+       "color": "green"
+      },
+      {
+       "t": "uptime",
+       "at": "0.1",
+       "d": 18,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "who reads this file?",
+     "pos": [
+      5.8,
+      2.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "bash, please",
+     "pos": [
+      5.8,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "# = only for people",
+     "pos": [
+      5.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "from top to bottom",
+     "pos": [
+      5.8,
+      -0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "run": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ./morning.sh",
+     "pos": [
+      -3.6,
+      3.3,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "Permission denied",
+     "pos": [
+      4.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ chmod +x morning.sh",
+     "pos": [
+      -3.6,
+      1.8,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "yes, this is a program",
+     "pos": [
+      4.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ ./morning.sh",
+     "pos": [
+      -3.6,
+      0.3,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "it runs!",
+     "pos": [
+      4.4,
+      0.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "./ = here, in this folder",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "vars": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "name=\"asha\"",
+     "pos": [
+      -4.4,
+      3.3,
+      0
+     ],
+     "size": [
+      6.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no spaces around =",
+     "pos": [
+      4.0,
+      3.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "echo \"Hello, $name\"",
+     "pos": [
+      -3.8,
+      1.9,
+      0
+     ],
+     "size": [
+      7.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "Hello, asha",
+     "pos": [
+      4.4,
+      1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "today=$(date +%F)",
+     "pos": [
+      -3.8,
+      0.4,
+      0
+     ],
+     "size": [
+      7.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "run this, and take its answer",
+     "pos": [
+      4.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "cp notes.txt \"notes-$today.txt\"",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.54
+    }
+   ]
+  },
+  "args": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ./backup.sh  photos  /mnt/usb",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "$0",
+     "pos": [
+      -5.0,
+      1.1,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "its own name",
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "$1",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "photos",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$2",
+     "pos": [
+      5.0,
+      1.1,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "sub": "/mnt/usb",
+     "h": 0.7,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "folder=\"${1:-photos}\"",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "nothing said? then take photos",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "safe": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "cd /mnt/usb/old",
+     "pos": [
+      -3.8,
+      3.3,
+      0
+     ],
+     "size": [
+      7.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "the stick isn't there!",
+     "pos": [
+      4.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "rm *.jpg",
+     "pos": [
+      -3.8,
+      2.1,
+      0
+     ],
+     "size": [
+      7.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "... in the wrong folder",
+     "pos": [
+      4.6,
+      2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "set -euo pipefail",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      9.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "e: stop at an error",
+     "pos": [
+      -5.4,
+      -1.1,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "u: unknown name = error",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "pipefail: in a pipe, too",
+     "pos": [
+      5.6,
+      -1.1,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "November 2001",
+     "pos": [
+      -5.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "iTunes 2.0, installer",
+     "pos": [
+      3.0,
+      3.3,
+      0
+     ],
+     "size": [
+      8.0,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "name of the disk:  My Disk",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      10,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "$disk   ->   My    and    Disk",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "\"$disk\"   ->   My Disk",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "some people lost a whole disk",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "January 2015, Steam for Linux",
+     "pos": [
+      -3.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "delete \"$STEAMROOT/\"*",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "folder moved: the name is empty",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "delete \"/\"*",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everything that this user may delete",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "set -u  would have stopped it",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 42,
+     "lines": [
+      {
+       "t": "#!/bin/bash",
+       "at": "0.1",
+       "color": "soft"
+      },
+      {
+       "t": "set -euo pipefail",
+       "at": "0.1",
+       "d": 4,
+       "color": "soft"
+      },
+      {
+       "t": "echo \"Date: $(date +%F)\"",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "echo \"Disk: $(df -h / | awk",
+       "at": "0.3",
+       "color": "blue"
+      },
+      {
+       "t": "     'NR==2{print $5}')\"",
+       "at": "0.3",
+       "d": 4,
+       "color": "blue"
+      },
+      {
+       "t": "echo \"Bad logins: $(grep -c",
+       "at": "0.4",
+       "color": "red"
+      },
+      {
+       "t": "     'Failed' /var/log/auth.log)\"",
+       "at": "0.4",
+       "d": 4,
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Date: 2026-12-24",
+     "pos": [
+      6.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "Disk: 33%",
+     "pos": [
+      6.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "blue",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "Bad logins: 412",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "red",
+     "at": "0.4",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "+ cron, 07:00",
+     "pos": [
+      6.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ bash -x morning.sh",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "+ name=asha",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "shows every line, before it runs",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "written on Windows",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "an invisible sign at the end of every line",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "$ sed -i 's/\\r$//' morning.sh",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. Linux doesn't care",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the first line and the x decide",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": ".sh is only for you",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "your shell",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "stays where it is"
+    },
+    {
+     "k": "block",
+     "t": "the script",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "sub": "a process of its own",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "source script.sh:  in your own shell",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "name = \"asha\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "no spaces around the =",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "./test.sh: Permission denied",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$ chmod +x test.sh",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a file name with the date of today",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "\"log-$(date +%F).txt\"",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      10.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "#!",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "who shall",
+      "read this file"
+     ]
+    },
+    {
+     "big": "set -euo",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "stop at the",
+      "first mistake"
+     ]
+    },
+    {
+     "big": "\"$name\"",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "always in",
+      "quotation marks"
+     ]
+    },
+    {
+     "big": "$( )",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "the answer of",
+      "a command"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "If, loops and functions"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Every morning, you check your server. The date, the disk, the load, the logs. Always the same four commands. |Now imagine you type only one. The computer does the rest, in the same order, and never forgets one. |That's a program. And you can write it today.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "You won't have to learn a new language for it. You've been speaking it for forty one lessons. You only have to write it down.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty two. |Your first bash script.",
+   "cap": ""
+  },
+  {
+   "scene": "list",
+   "say": "Open nano, and make a file, morning dot S H. |In it, you write the commands, one per line, exactly as you'd type them. |And in the very first line, hash, exclamation mark, slash bin, slash bash. It tells the kernel who shall read this file. |Any other line with a hash is a note for people. The computer skips it.",
+   "cap": ""
+  },
+  {
+   "scene": "list",
+   "say": "|Then bash goes through it from top to bottom, one line after the other. It waits until one command is ready, then it takes the next. There's no more magic in it.",
+   "cap": "Line 1: who reads it. Then: commands"
+  },
+  {
+   "scene": "run",
+   "say": "Now start it. |Permission denied! Everybody gets this the first time. And you know why. |The file has no X. So give it one. |And now, it runs. Your first program!",
+   "cap": ""
+  },
+  {
+   "scene": "run",
+   "say": "|And why the point and the slash in front? Because bash looks for programs only in the folders of your path, and this folder isn't one of them. You know it from lesson twenty two, and you know that it's a good protection.",
+   "cap": "chmod +x once, then ./name"
+  },
+  {
+   "scene": "vars",
+   "say": "Your script can remember things. |A name, an equals sign, and the content. But no spaces around the equals sign. Bash would think that name is a command. |With a dollar in front, you get the content back. |And this is the most useful sign of all. Dollar, and brackets. Bash runs the command inside, and puts its answer here.",
+   "cap": ""
+  },
+  {
+   "scene": "vars",
+   "say": "|So now you can build a name with the date of today, and every day, you've got a new copy. One line, and you have a small backup.",
+   "cap": "$name = the content.   $(cmd) = the answer"
+  },
+  {
+   "scene": "args",
+   "say": "How do you tell the script what you want? You write it behind the name, as with every other command. |Dollar zero is the script itself. |Dollar one is the first word. |Dollar two, the second. So the same script works for every folder.",
+   "cap": ""
+  },
+  {
+   "scene": "args",
+   "say": "|And if somebody forgets the word? With these signs, you give it a value for this case. Nothing said, then take photos. It looks strange, but you'll see it in many scripts.",
+   "cap": "$1, $2 = the words behind the name"
+  },
+  {
+   "scene": "safe",
+   "say": "Now something very important. A script doesn't think. |It wants to go into a folder on the stick, but the stick isn't there. Bash prints an error, and just goes on! |And the next line deletes all pictures, in the wrong folder. |So write this line at the beginning, always.",
+   "cap": ""
+  },
+  {
+   "scene": "safe",
+   "say": "|E, stop at the first error. |U, if you use a name that doesn't exist, that's an error, too. |And pipe fail, you know it from lesson eighteen. With this line, your script stops, before it does something stupid.",
+   "cap": "Line 2 of every script"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In two thousand and one, Apple brings out a new version of iTunes. The installer is a script, and it wants to delete an old copy. |But some people have a disk with a space in its name. |Without quotation marks, bash makes two words out of it, and the command hits something completely different. |Some people lost everything on a disk. Apple took the installer back on the same day.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The repair was nearly only quotation marks. So here's the rule for your whole life. A dollar always goes into quotation marks. Always.",
+   "cap": "Always \"$name\", never $name"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. The game shop Steam had a script that cleaned its own folder. |It said, delete everything in Steam root. |But somebody had moved this folder, and the script couldn't find it. So the name was empty. |What's left? Slash, star. Everything on the computer that this user may delete, even on the disk for backups!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The quotation marks were right here. But nobody had asked, is there something in it at all? With U, the script stops at a name that was never set. And for an empty one, you test it, and that's in the next lesson.",
+   "cap": "Before you delete: is the name empty?"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is yours. A small report, as many administrators have one. |The first lines, you know them. |The date. |How full is the disk? D F, and A W K takes the one number that you need. |And how many failed logins? Grep counts them.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Give it to cron, for seven o'clock. And when you drink your coffee, the answer is already there. Look at it. Nearly every word in this script was a lesson of its own. And now they work together.",
+   "cap": "All your lessons, in ten lines"
+  },
+  {
+   "scene": "d1",
+   "say": "My script does something wrong. How do I find the mistake? |Start it with bash, minus X. |Then you see every line with its real values, just before it runs.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "It says, bad interpreter. What's that? |The file was written on Windows. There, every line has an invisible sign at its end. |This line takes it away.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Must the name end with dot S H? |No, Linux doesn't care. |The first line, and the X, decide. The ending is only for you.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "My script says C D, but afterwards, I'm still in the old folder! |The script is a process of its own. It walks, not you. |With source, bash reads the lines in your own shell.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. What's wrong in this line? |The spaces. Without them, it's right.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Permission denied. What's missing? |The X. C H mod, plus X.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You want a file name with today's date. |Dollar, brackets, and date inside.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The first line says who reads the file. |The second one stops at the first mistake. |Every dollar goes into quotation marks. |And dollar with brackets takes the answer of a command.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now write your own morning report, with three lines that you really want to know every day.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Your script says, the disk is ninety five percent full. Every morning, and nobody reads it. Couldn't it decide by itself when it's serious, and only then wake you up? And do it for fifty servers? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

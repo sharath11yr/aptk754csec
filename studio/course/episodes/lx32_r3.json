@@ -1,0 +1,214 @@
+{
+ "id": "lx32_r3",
+ "title": "Your own service in 6 lines",
+ "yt": {
+  "title": "Your program should always run. 6 lines #shorts",
+  "description": "A unit file: After, User, ExecStart, Restart, WantedBy.\n\nFull lesson: Linux for Cyber Security, lesson 32, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "systemd"
+  ]
+ },
+ "chapters": {
+  "a": "Which lines?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "After=network.target",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "User=www-data",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ExecStart=/srv/shop/run",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "Restart=on-failure",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "WantedBy=multi-user.target",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "/etc/systemd/system/shop.service",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "daemon-reload, enable --now",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.2",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "A service =",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "a text file",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your own program should run day and night. You need only a small text file. Which lines? |After the network is ready. |As which user? Never as root! |And which program, with its full path.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|If it crashes, start it again. |And it belongs to a normal boot. |Save it in this folder, tell system D to read it, and switch it on. A few headings, and you're ready.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A service is only a small text file.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

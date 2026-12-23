@@ -1,0 +1,210 @@
+{
+ "id": "lx29_r6",
+ "title": "How ping lost its power",
+ "yt": {
+  "title": "ping had all the power of root. For one packet! #shorts",
+  "description": "ping went from SUID root to one capability to none on many systems.\n\nFull lesson: Linux for Cyber Security, lesson 29, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "suid"
+  ]
+ },
+ "chapters": {
+  "a": "How do you give it less?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "SUID root",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.0,
+      1.5,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "sub": "all the power, for many years",
+     "h": 0.7
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.8,
+       0.1
+      ],
+      [
+       0,
+       2.4,
+       0.1
+      ],
+      [
+       0,
+       2.0,
+       0.1
+      ]
+     ],
+     "at": "1.0",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "one single right",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "sub": "cap_net_raw",
+     "hot": [
+      "1.0"
+     ],
+     "h": 0.65
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.3,
+       0.1
+      ],
+      [
+       0,
+       -0.1,
+       0.1
+      ],
+      [
+       0,
+       -0.5,
+       0.1
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "nothing",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "sub": "a safe door in the kernel",
+     "hot": [
+      "1.1"
+     ],
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "the same work, less power",
+     "pos": [
+      0,
+      -3.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Same work,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "less power",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Ping asks another computer, are you there? It needs one special packet for that. |So for many years, it had all the power of root. For one packet! How do you give it less?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|First, the power of root was cut into small pieces, and ping got only one of them. |Today, on many systems, the kernel has a safe door for exactly this job, and ping needs nothing at all. |The same work, with less and less power. That's how good security grows.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Give one right, not all of them.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

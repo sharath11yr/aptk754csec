@@ -1,0 +1,209 @@
+{
+ "id": "lx42_r6",
+ "title": "See what your script really does",
+ "yt": {
+  "title": "Your script is wrong, but where? #shorts",
+  "description": "bash -x prints each line with real values.\n\nFull lesson: Linux for Cyber Security, lesson 42, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "bash script"
+  ]
+ },
+ "chapters": {
+  "a": "How do you find the place?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "bash -x backup.sh",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "+ folder=photos",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "+ target=",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "empty!",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "+ cp photos ''",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "so that's why",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "no guessing",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1",
+     "d": 24
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "bash -x",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "shows it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your script does something wrong, and you stare at it for an hour. How do you find the place? |Start it with bash, minus X. |Now it shows every line, just before it runs, with the real values, and not with the names.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Look here. The target is empty! |And so the copy fails one line later. The mistake was never where the error was. With X, you see it at once.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Don't guess, look.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,168 @@
+{
+ "id": "lx22_r3",
+ "title": "What 'command not found' really means",
+ "yt": {
+  "title": "The program is there. Linux says: not found #shorts",
+  "description": "Not found means: not in the folders of PATH.\n\nFull lesson: Linux for Cyber Security, lesson 22, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "PATH variable"
+  ]
+ },
+ "chapters": {
+  "a": "Why is it not found?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "hello.sh",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "is in this folder"
+    },
+    {
+     "k": "text",
+     "t": "command not found",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the shell only looks in PATH",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "this folder is not in it",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "./hello.sh",
+     "pos": [
+      0,
+      -2.2,
+      0
+     ],
+     "size": [
+      7.4,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true,
+     "sub": "exactly this file, here",
+     "hot": [
+      "1.2"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Not found =",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not in PATH",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Your script is here, you can see it. You type its name, and Linux says, |command not found. Why?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "The shell doesn't look around. |It only looks into the folders of the list PATH. |And the folder where you are isn't one of them. That's for your safety. |Write dot, slash, in front. That means, exactly this file, here.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Not found means, not in my list.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

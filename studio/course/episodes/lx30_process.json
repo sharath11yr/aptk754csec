@@ -1,0 +1,3169 @@
+{
+ "id": "lx30",
+ "title": "What is a process?",
+ "yt": {
+  "title": "What Is a Process? ps and top Explained | Linux for Cyber Security 30",
+  "playlist": "Linux for Cyber Security",
+  "description": "Your computer has four cores. But right now, more than a hundred programs are running on it. How can that be? In this lesson you see what it means that a program runs, and how to find the one that makes your computer slow, or that should not be there at all.\n\nIn this lesson:\n- A program is a recipe, a process is somebody cooking\n- What the kernel keeps for every process: number, parent, user, memory\n- How four cores do the work of a hundred programs\n- Sleeping, running, zombie: the state letters\n- ps, top, and the load numbers\n- /proc: the kernel shows you everything as files\n- Real applications: a crypto miner with a nearly right name, a password that everybody could see, and a program whose file is gone\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ps aux, ps -ef --forest, pgrep, top, htop, uptime, ls -l /proc/PID/exe\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "100 PROGRAMS",
+    "4 CORES ?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "ps aux",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "top",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux process",
+   "ps aux",
+   "top command",
+   "load average",
+   "zombie process",
+   "crypto miner linux",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "recipe": "A recipe, and somebody who cooks",
+  "card": "What the kernel knows about it",
+  "share": "How 4 cores do the work of 158",
+  "ps": "ps: a photo",
+  "top": "top: a film",
+  "app1": "Real application 1: a miner with a nearly right name",
+  "app2": "Real application 2: a password that everybody could see",
+  "app3": "Real application 3: the program whose file is gone",
+  "d1": "Common doubt: What is a zombie?",
+  "d2": "Common doubt: 400 % CPU: how can that be?",
+  "d3": "Common doubt: My memory is full! Is that bad?",
+  "d4": "Common doubt: Can I see the processes of other users?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "cpu",
+     "pos": [
+      -6.2,
+      1.8,
+      0
+     ],
+     "at": "0",
+     "s": 1.2
+    },
+    {
+     "k": "text",
+     "t": "4 cores",
+     "pos": [
+      -6.2,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      3.4,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      2.78,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      2.16,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      1.54,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      0.9199999999999999,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.22,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.43999999999999995,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.33999999999999986,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 29
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.12,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 29
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.9000000000000004,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 29
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.6799999999999997,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.46,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.24,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0200000000000005,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 31
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.800000000000001,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 31
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.58,
+      -0.94,
+      0
+     ],
+     "size": [
+      0.62,
+      0.42,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 31
+    },
+    {
+     "k": "text",
+     "t": "158 processes",
+     "pos": [
+      2.3,
+      -2.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "What is a process?",
+   "n": 30,
+   "at": "0.1"
+  },
+  "recipe": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "/usr/bin/nano",
+     "pos": [
+      -5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "a file on the disk: the recipe"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.2,
+       2.9,
+       0
+      ],
+      [
+       0.4,
+       3.4,
+       0.1
+      ],
+      [
+       2.4,
+       3.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.2,
+       2.6,
+       0
+      ],
+      [
+       0.4,
+       1.4,
+       0.1
+      ],
+      [
+       2.4,
+       1.2,
+       0
+      ]
+     ],
+     "at": "1.0",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "process 4120",
+     "pos": [
+      5.2,
+      3.2,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "asha writes a letter"
+    },
+    {
+     "k": "block",
+     "t": "process 4388",
+     "pos": [
+      5.2,
+      1.2,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "sub": "ravi changes a list"
+    },
+    {
+     "k": "text",
+     "t": "one program, many processes",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "card": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "PID 4120",
+     "pos": [
+      -4.4,
+      3.1,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "its number",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.55,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "PPID 2210",
+     "pos": [
+      4.4,
+      3.1,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "sub": "the parent that started it",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.55,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "user 1000",
+     "pos": [
+      -4.4,
+      1.35,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "sub": "with whose rights it runs",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.55,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "memory, open files",
+     "pos": [
+      4.4,
+      1.35,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "sub": "what it holds in its hands",
+     "hot": [
+      "1.0"
+     ],
+     "h": 0.55,
+     "mono": false
+    },
+    {
+     "k": "text",
+     "t": "PID 1  ->  sshd  ->  bash  ->  nano",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "a family tree. everything comes from number 1",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.1",
+     "d": 14
+    }
+   ]
+  },
+  "share": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "core 1",
+     "pos": [
+      -6.8,
+      2.6,
+      0
+     ],
+     "size": [
+      3.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "nano",
+     "pos": [
+      -3.6,
+      2.6,
+      0
+     ],
+     "size": [
+      1.8,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.38,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "web",
+     "pos": [
+      -1.6500000000000001,
+      2.6,
+      0
+     ],
+     "size": [
+      1.8,
+      1.0,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.38,
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "music",
+     "pos": [
+      0.2999999999999998,
+      2.6,
+      0
+     ],
+     "size": [
+      1.8,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.38,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "nano",
+     "pos": [
+      2.2499999999999996,
+      2.6,
+      0
+     ],
+     "size": [
+      1.8,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.38,
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "web",
+     "pos": [
+      4.199999999999999,
+      2.6,
+      0
+     ],
+     "size": [
+      1.8,
+      1.0,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.38,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "music",
+     "pos": [
+      6.15,
+      2.6,
+      0
+     ],
+     "size": [
+      1.8,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.38,
+     "d": 35
+    },
+    {
+     "k": "text",
+     "t": "some milliseconds each",
+     "pos": [
+      1.2,
+      1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "S  sleeping: waits for a key, for the disk, for the net",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      14.0,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "R  running, or ready to run",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      14.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "h": 0.46,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "ps": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "ps aux",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "USER   PID %CPU %MEM STAT COMMAND",
+       "at": "0",
+       "d": 10,
+       "color": "soft"
+      },
+      {
+       "t": "root     1  0.0  0.3 Ss   systemd",
+       "at": "0",
+       "d": 14
+      },
+      {
+       "t": "asha  4120  0.0  0.1 S+   nano plan",
+       "at": "0.1",
+       "color": "green",
+       "hl": "0.1"
+      },
+      {
+       "t": "www    912 98.7  2.0 R    convert",
+       "at": "0.2",
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "ps -ef --forest",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "who, number, how much",
+     "pos": [
+      6.3,
+      2.8,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "98 %: this one!",
+     "pos": [
+      6.3,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the family tree",
+     "pos": [
+      6.3,
+      0.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "top": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "load average: 14.14, 14.25, 14.39",
+       "at": "0",
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "",
+       "at": "0"
+      },
+      {
+       "t": " PID USER  %CPU %MEM COMMAND",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "2101 root  97.4  4.1 chrome",
+       "at": "0.1",
+       "color": "amber"
+      },
+      {
+       "t": "2102 root  96.9  4.0 chrome",
+       "at": "0.1",
+       "color": "amber"
+      },
+      {
+       "t": "  12 root   0.3  0.0 kworker",
+       "at": "0.1"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "q = quit",
+     "pos": [
+      6.3,
+      3.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "4 cores,",
+     "pos": [
+      6.3,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "14 want one",
+     "pos": [
+      6.3,
+      1.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "1, 5, 15 minutes",
+     "pos": [
+      6.3,
+      -0.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "kdevtmpfs",
+     "pos": [
+      -4.4,
+      3.2,
+      0
+     ],
+     "size": [
+      6.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "a part of the kernel",
+     "pos": [
+      -4.4,
+      2.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "kdevtmpfsi",
+     "pos": [
+      4.4,
+      3.2,
+      0
+     ],
+     "size": [
+      6.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one letter more: a miner",
+     "pos": [
+      4.4,
+      2.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "$ ls -l /proc/3317/exe",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "-> /tmp/kdevtmpfsi",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a kernel thread has no file on the disk",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "backup --password=Sun99",
+     "pos": [
+      -4.0,
+      3.0,
+      0
+     ],
+     "size": [
+      8.6,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "ravi: ps aux",
+     "pos": [
+      5.0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "root  5120  backup --password=Sun99",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "command lines are public",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "better: ask for it, or a file with 600",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "process 3317",
+     "pos": [
+      -5.0,
+      2.9,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "still running"
+    },
+    {
+     "k": "block",
+     "t": "its file",
+     "pos": [
+      4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "deleted by the attacker"
+    },
+    {
+     "k": "block",
+     "t": "/proc/3317/exe -> /tmp/x (deleted)",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$ sudo cp /proc/3317/exe evidence",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "don't stop it before you have copied it",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Z",
+     "pos": [
+      0,
+      3.0,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "violet",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "it is already finished",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "only its card is left, until the parent reads it",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "no core, no memory. many of them: a bug in the parent",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "100 % = one core",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "4 cores = 400 %",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "used",
+     "pos": [
+      -4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "cache",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "given back at once",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "free",
+     "pos": [
+      4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "look at: available",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "normally: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "their memory and files: no",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "servers can hide it: hidepid",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "which process eats the most?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "top   or   ps aux --sort=-%cpu",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "2 cores,   load 2.0",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "busy, but no waiting line",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "nginx -> sh -> curl",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "2",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "what do you think?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "a web server doesn't need a shell: look closer!",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "process",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "a program",
+      "that runs"
+     ]
+    },
+    {
+     "big": "PID",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "number, parent,",
+      "user"
+     ]
+    },
+    {
+     "big": "top",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "who eats the",
+      "cores now?"
+     ]
+    },
+    {
+     "big": "/proc",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "names lie,",
+      "exe doesn't"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Signals: kill, Ctrl C, Ctrl Z"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is the test machine on which I try everything for you. It has four cores, so it can do four things at the same time. |But at this moment, one hundred and fifty eight processes live on it. How can that be?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "And if your own computer is suddenly slow and hot, which one of them is it? And is it one that you know?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty. |What is a process? P S, and top.",
+   "cap": ""
+  },
+  {
+   "scene": "recipe",
+   "say": "Let's begin with two words. |A program is a file on the disk. It's like a recipe in a book. It does nothing. |When you start it, the kernel loads it into the memory, and somebody begins to cook. That's a process.",
+   "cap": ""
+  },
+  {
+   "scene": "recipe",
+   "say": "|And two people can cook the same recipe at the same time, in two kitchens. Asha and Ravi both use nano. |One program, but two processes, and each one has its own memory. The one can't look into the other one.",
+   "cap": "Program = recipe.   Process = cooking"
+  },
+  {
+   "scene": "card",
+   "say": "For every process, the kernel keeps a card. |A number, the P I D. It's given out new at every start. |The number of the parent, that's the process that started it. |And the user. From there come all the rights that you know.",
+   "cap": ""
+  },
+  {
+   "scene": "card",
+   "say": "|And also, how much memory it uses, and which files it has open. |So there's a big family tree. Your shell started nano. The login started your shell. And at the very top, there's number one, which you met in the lesson about booting.",
+   "cap": "Every process has a parent"
+  },
+  {
+   "scene": "share",
+   "say": "So how do four cores do all this? The kernel gives every process a core for a very short time. |Nano, a few milliseconds. The web server. The music. Then nano again. It's so fast that for you, everything runs at the same time.",
+   "cap": ""
+  },
+  {
+   "scene": "share",
+   "say": "And there's a second secret. |Nearly all of them sleep! Nano waits for your next key. A server waits for a visitor. In this time, they need no core at all. |Only a few really run. On my machine, it's often less than fifteen of one hundred and fifty eight.",
+   "cap": "Most processes sleep"
+  },
+  {
+   "scene": "ps",
+   "say": "How do you see them? P S makes a photo of this moment. A, U, X means, of all users, with details. |Here's Asha with nano. Zero percent, sleeping. |And here's one that needs nearly a whole core. That's why the machine is hot.",
+   "cap": ""
+  },
+  {
+   "scene": "ps",
+   "say": "|With forest, you see the family tree. For a defender, that's gold. If a web server suddenly has a shell as its child, somebody is probably sitting in your web server.",
+   "cap": "ps = a photo"
+  },
+  {
+   "scene": "top",
+   "say": "Top is the same, but as a film. |It's new every few seconds, and the hungry ones are at the top. With Q, you leave. |And at the very top, there's the load. This one is really from my machine. About fourteen processes want to work, but there are only four cores. So most of them stand in a line.",
+   "cap": ""
+  },
+  {
+   "scene": "top",
+   "say": "|The three numbers are the last one, five, and fifteen minutes. Fourteen, fourteen, fourteen. So it's been busy for a long time. In my case, that's right. It's drawing the pictures for this course. But on a server that should be bored at night, you'd ask, who's working here?",
+   "cap": "Load bigger than the cores = a waiting line"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. A server is at one hundred percent. In top, you see a name that sounds important. |On every Linux, there's a K dev T M P F S, a part of the kernel. |But look closely. There's an I at the end! This name comes from the malware Kinsing. It uses other people's servers to make digital money.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "How do you prove it? |Ask the kernel where the process comes from. |It comes from the folder T M P. |A real part of the kernel has no file on the disk at all. A name can lie. This link can't, as long as the kernel itself is healthy.",
+   "cap": "Don't trust the name. Look at /proc/PID/exe"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. The administrator starts a backup, and writes the password into the line. The file with the script is locked, everything seems good. |But Ravi types P S, and there it is. |The command line of a process can normally be read by every user.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "The documentation of MySQL warns about exactly this. Some programs try to hide it quickly, but there's always a moment. |So let the program ask you, or put the password into a file that only you can read. Never into the line.",
+   "cap": "Never a password in a command line"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Attackers often start a program, and |delete its file at once. Then there's nothing to find on the disk. But you know why it still runs! The name is gone, but the file lives as long as somebody holds it open. |And the kernel tells you so.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So a defender can get it back, with a simple copy, out of the running process. I tried it with a small program, and the copy was the same, byte by byte. |But only as long as it runs. If you stop it first, the evidence is gone for ever.",
+   "cap": "First copy, then stop"
+  },
+  {
+   "scene": "d1",
+   "say": "Top says, one zombie. Is that a virus? |No. This process is already finished, and only its card is left. The parent has to read how it ended. |One zombie does no harm. If there are thousands, the parent has a mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "A process uses four hundred percent. How can that be? |In top, one hundred percent is one core. |So with four cores, one process can reach four hundred.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "It says, only a little memory is free. Is that bad? |No. Linux uses the empty memory to remember files, and gives it back at once. |So don't look at free, look at available.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can everybody see my processes? |Normally, yes, the names and the lines. |Not what's in the memory. |On a server for many people, the administrator can hide that, too.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Which process eats the most? |Top shows it at once, or P S, sorted.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A machine with two cores has a load of two. Is it too much? |No. Every core has work, and nobody waits.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. In the family tree, a web server has started a shell, and the shell is loading something from the internet. |Normally, a web server doesn't do that. Look closer, now.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A process is a program that runs. |It has a number, a parent, and a user. |P S is a photo, top is a film. |And if a name looks strange, slash proc tells you where it really comes from.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open top on your own machine, take three names that you don't know, and find out what they do.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now you can find the process that hangs, or that shouldn't be there. But how do you stop it? The command is called kill, but most of the time, it doesn't kill at all. It only sends a short message. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

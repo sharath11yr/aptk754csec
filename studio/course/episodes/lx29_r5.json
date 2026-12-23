@@ -1,0 +1,216 @@
+{
+ "id": "lx29_r5",
+ "title": "Find every program that runs as root",
+ "yt": {
+  "title": "Which programs on your Linux run as root for everybody? #shorts",
+  "description": "find / -perm -4000 lists all SUID programs.\n\nFull lesson: Linux for Cyber Security, lesson 29, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "suid"
+  ]
+ },
+ "chapters": {
+  "a": "How do you find them?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "find / -xdev -perm -4000",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/passwd",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/sudo",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/mount",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "known, and needed",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "/tmp/.x",
+     "pos": [
+      0,
+      -2.3,
+      0
+     ],
+     "size": [
+      7.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "alarm!",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1.0",
+     "d": 10
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Know your list",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "of s programs",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Some programs run as root, whoever starts them. How do you find them all? |With this line. Four thousand stands for the S. |Passwd, sudo, mount, they're known, and the system needs them. On my small test machine, there are eleven.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|But if there's one in T M P, or in somebody's home, that's an alarm. An attacker may have left a back door. Don't start it, don't delete it, tell the security team. And save your list today, so that you see a change tomorrow.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Know your list, and you see what's new.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

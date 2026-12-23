@@ -1,0 +1,180 @@
+{
+ "id": "lx41_r2",
+ "title": "Close everything first. Why?",
+ "yt": {
+  "title": "Forbid the bad, or allow the good? #shorts",
+  "description": "Default deny: allow only what you need.\n\nFull lesson: Linux for Cyber Security, lesson 41, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux firewall"
+  ]
+ },
+ "chapters": {
+  "a": "Which one is safer?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "allow all, forbid the bad",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "you must know every danger",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "also the ones of tomorrow",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "forbid all, allow the good",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "you must know 3 lines",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "default deny",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Default:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "closed",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "There are two ways to write the list for a firewall. Which one is safer? |Allow everything, and forbid what's bad. But then you'd have to know every danger, also the ones of tomorrow. |Or forbid everything, and allow only what you need. Your login, your website. That's all.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This is called default deny. And if you forget something, a program doesn't work, and you notice it at once. In the other way, only the attacker notices.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Closed first, then open what you need.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
