@@ -1,0 +1,9 @@
+# Real applications of the course
+Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is fine). Every claim is checked on a reliable source before it is recorded.
+
+| Lesson | Applications | Checked on |
+|---|---|---|
+| 1 What is Linux? | web server and its log, Android app users (a game can't read the bank app), password attack in the log | see the lesson |
+| 2 Type a command | shop scanner that is a keyboard; Amazon S3, 28 February 2017: one wrong input; a web server that runs whoami raises an alarm | Zebra scanner manuals; aws.amazon.com/message/41926; Elastic rule "Suspicious Child Execution via Web Server" |
+
+Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.

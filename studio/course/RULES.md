@@ -9,3 +9,12 @@
 - Everything is uploaded PRIVATE. The owner reviews, then it is made public.
 - Facts (dates, names, numbers) are checked before the script is final.
 - No self-promotion at the end: no channel name, no logo card, no "follow", "subscribe" or "comment". A reel ends on the one idea to remember; a lesson ends on what comes next.
+
+## Every lesson, step by step (from the owner's plan, 23 December 2026)
+1. One topic, one video, in the order of SYLLABUS.md, from zero. Every fact, command and number is checked on a reliable source, or run on a real machine, before it is written.
+2. Order: a surprising question from real life, the topic step by step, worked examples, 2 to 3 real applications (new ones, see APPLICATIONS.md), common doubts (each one with its own picture: `L.doubts`), 3 practice questions, recap.
+3. Always show where a process starts, which way it goes, and where it ends. Nothing to memorize: say why it works.
+4. Before rendering: stills of every scene (course_stills.mjs), `node course_openings.mjs <dir> <props>` must say 0 empty, and look at the thumbnail (course_thumb.mjs, `thumb` in the lesson file).
+5. After rendering: check_video.py (sound, speech, pictures) and course_empty.py. Upload private. Nothing goes public until the owner says yes.
+6. Reels: 5 or more for each lesson, never cut from the long video. The question first, one example, a clear answer at the end, up to 60 seconds. Look at the picture sheet too: a check can miss something.
+7. Only one failed part is made again, never the whole video. Every install has a time limit and a retry (ci.sh).

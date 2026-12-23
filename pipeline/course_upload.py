@@ -21,7 +21,7 @@ def private_playlist(yt, title: str, video_id: str) -> None:
 def main(ep: str, video: Path, thumb: Path | None = None, run: str = "") -> None:
     from pipeline import youtube_upload as yt
     done = json.loads(STATE.read_text()) if STATE.exists() else {}
-    if ep in done and not os.getenv("FORCE"):
+    if ep in done and not done[ep].get("redo") and not os.getenv("FORCE"):
         print(f"{ep} is already uploaded: https://youtu.be/{done[ep]['id']}"); return
     meta = dict(json.loads(Path(f"studio/course/episodes/{ep}.json").read_text())["yt"]); playlist = meta.pop("playlist", None); meta.pop("thumb", None)
     os.environ["YT_PRIVACY"] = "private"

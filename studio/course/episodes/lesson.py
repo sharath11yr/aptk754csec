@@ -5,7 +5,7 @@ CUE = re.compile(r"\d+(\.\d+)?$")
 def refs(o, key=""):
     if isinstance(o, dict):
         for k, v in o.items():
-            if k in ("at", "until", "open", "bad", "on", "hl", "hot") and not isinstance(v, (dict,)): yield from (v if isinstance(v, list) else [v])
+            if k in ("at", "until", "open", "bad", "on", "off", "press", "hl", "hot") and not isinstance(v, (dict,)): yield from (v if isinstance(v, list) else [v])
             else: yield from refs(v, k)
     elif isinstance(o, list):
         for v in o: yield from refs(v, key)

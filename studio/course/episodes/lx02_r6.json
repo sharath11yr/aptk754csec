@@ -1,0 +1,260 @@
+{
+ "id": "lx02_r6",
+ "title": "How did one small command catch an attacker?",
+ "yt": {
+  "title": "Three words that catch a hacker: who am I #shorts",
+  "description": "A web server that suddenly runs whoami is a strong alarm for defenders. This is why.\n\nFull lesson: Linux for Cyber Security, lesson 2, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux commands"
+  ]
+ },
+ "chapters": {
+  "a": "How can whoami catch an attacker?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "whoami",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "www-data",
+       "at": "0.2",
+       "color": "#ff7a7a"
+      }
+     ],
+     "fs": 76,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a harmless command?",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      6.8,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "1",
+     "sub": "its job: send web pages",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.3,
+       0.1
+      ],
+      [
+       0,
+       1.9,
+       0.1
+      ],
+      [
+       0,
+       1.5,
+       0.1
+      ]
+     ],
+     "at": "1.2",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      6.8,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.2",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       -0.2,
+       0.1
+      ],
+      [
+       0,
+       -0.6,
+       0.1
+      ],
+      [
+       0,
+       -1.0,
+       0.1
+      ]
+     ],
+     "at": "1.3",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "whoami",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      6.8,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.3",
+     "mono": true,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ALARM",
+     "pos": [
+      0,
+      -4.1,
+      0
+     ],
+     "size": [
+      6.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "2.2",
+     "hot": [
+      "2.2"
+     ],
+     "on": "2.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Ask who",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "started it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Who am I. |A tiny command. It only prints |your user name. So how can it catch an attacker?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Look at |the web server. Its job is to send pages. It doesn't type commands. But an attacker who breaks in often starts |a shell, and asks first, |who am I?",
+   "cap": "An attacker wants to know where he is"
+  },
+  {
+   "scene": "a",
+   "say": "Linux knows |the parent of every program. A web server is the parent of who am I? That's not normal. The security tool |raises an alarm.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The command is harmless. But who started it, that tells the truth.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

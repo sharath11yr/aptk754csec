@@ -1,0 +1,327 @@
+{
+ "id": "lx02_r2",
+ "title": "What does command not found mean?",
+ "yt": {
+  "title": "What does command not found mean? #shorts",
+  "description": "Command not found: the shell searched its list of folders, and there is no program with this name.\n\nFull lesson: Linux for Cyber Security, lesson 2, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux commands"
+  ]
+ },
+ "chapters": {
+  "a": "What does command not found mean?",
+  "b": "The shell has a list",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "sl",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "command not found",
+       "at": "0.1",
+       "color": "#ff7a7a"
+      }
+     ],
+     "fs": 72
+    },
+    {
+     "k": "text",
+     "t": "what is not found? where?",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "b": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "PATH",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "/usr/local/bin",
+     "pos": [
+      -0.5,
+      2.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin",
+     "pos": [
+      -0.5,
+      0.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 8,
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/bin",
+     "pos": [
+      -0.5,
+      -1.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 16,
+     "mono": true,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      3.8,
+      2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      3.8,
+      0.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      3.8,
+      -1.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.4",
+     "d": 10
+    },
+    {
+     "k": "tag",
+     "t": "sl ?",
+     "pos": [
+      -3.0,
+      3.2,
+      1.2
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        -3.0,
+        2.95,
+        1.2
+       ],
+       "len": 10
+      },
+      {
+       "at": "0.3",
+       "pos": [
+        -3.0,
+        0.95,
+        1.2
+       ]
+      },
+      {
+       "at": "0.4",
+       "pos": [
+        -3.0,
+        -1.05,
+        1.2
+       ]
+      }
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "sl",
+     "pos": [
+      -2.0,
+      -3.9,
+      0
+     ],
+     "size": [
+      3.2,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      2.0,
+      -3.9,
+      0
+     ],
+     "size": [
+      3.2,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Not in the list?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Not found.",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You type a command, and Linux says, |command not found. But |what isn't found? And where did it look?",
+   "cap": ""
+  },
+  {
+   "scene": "b",
+   "say": "Most commands are small files on the disk. And the shell has a short list of folders, called path. Your word |goes to the first folder. |No. The second. |No. The last. |No.",
+   "cap": "PATH: the folders where Linux looks"
+  },
+  {
+   "scene": "b",
+   "say": "So the shell gives up. Here, the reason is simple. |S, L is a typing mistake. The real command is |L, S.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "So it means, I looked in all my folders, and there is no program with this name. Check the spelling, or install the program.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

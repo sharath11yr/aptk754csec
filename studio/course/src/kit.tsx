@@ -2,7 +2,7 @@
 // The main set is "stage": a list of objects, each with at (enter), until (leave), pos, rot, s, to:[{at,pos}] (moves) and hot:[...] (glows).
 import React from "react";
 import { BIN, Ball, Box, Cam, Clock, D3 as D3raw, DEC, HEX, Lbl, OCT, RED, Tile, V3, WHITE, Wire, mix, pop } from "./engine";
-import { Cpu, Disk, Laptop, Mon, MODELS, OldPC, Phone, Ram, TLine } from "./models";
+import { Cpu, Disk, Laptop, Mon, MODELS, OldPC, Keys, Phone, Ram, TLine } from "./models";
 // the 3D font draws a capital W with a fold in it, so words with W use the flat letters
 const D3: typeof D3raw = (q) => (/W/.test(q.t) ? <Lbl t={q.t} pos={q.pos || [0, 0, 0]} h={(q.size || 1) * 1.42} color={q.color} s={q.s} weight={600} /> : <D3raw {...q} />);
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -46,6 +46,8 @@ const Obj: React.FC<{ T: Clock; o: S }> = ({ T, o }) => { const p = at(T), en = 
   if (k === "laptop") return <Laptop pos={pos} rot={o.rot} s={sc} lines={tl(T, o.lines)} f={f} title={o.title} fs={o.fs} />;
   if (k === "oldpc") return <OldPC pos={pos} rot={o.rot} s={sc} lines={tl(T, o.lines)} f={f} fs={o.fs} />;
   if (k === "phone") return <Phone pos={pos} rot={o.rot} s={sc} app={o.app} on={o.open ? p(o.open, 10) : 0} />;
+  if (k === "keys") { let pr = -1; (o.press || []).forEach((r: string, i: number) => { const u = p(r, 5) * (1 - p(r, 6, o.keep || 12)); if (u > 0) pr = i + (1 - u) * 0.4; }); return <Keys pos={pos} rot={o.rot || [0.75, 0, 0]} s={sc} names={o.names} press={pr} />; }
+  if (k === "scanner") { const M = MODELS[k]; return <M pos={pos} rot={o.rot} s={sc} on={o.on ? p(o.on, 6) * (o.off ? 1 - p(o.off, 8) : 1) : 0} />; }
   const M = MODELS[k]; if (M) return <M pos={pos} rot={o.rot} s={sc} f={f} {...(o.n ? { n: o.n } : {})} />;
   return <group position={pos} rotation={o.rot} scale={sc}>
     {k === "block" && <Block o={o} hot={hot} />}{k === "tag" && <><Box size={[Math.max(0.7, o.t.length * 0.29 + 0.5), 0.72, 0.3]} color={col(o.color || "amber")} glow={0.35} r={0.12} rough={0.4} /><Lbl t={o.t} pos={[0, 0.02, 0.18]} h={0.6} color="#10151c" mono={o.mono} /></>}

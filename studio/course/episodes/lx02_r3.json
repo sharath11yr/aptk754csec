@@ -1,0 +1,241 @@
+{
+ "id": "lx02_r3",
+ "title": "How does a program start in Linux?",
+ "yt": {
+  "title": "Your Linux command starts as a COPY of something else #shorts",
+  "description": "Every program you start from the shell begins as a copy of the shell. This is fork and exec.\n\nFull lesson: Linux for Cyber Security, lesson 2, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux commands"
+  ]
+ },
+ "chapters": {
+  "a": "How does a program start?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Shell",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      2.2,
+      1.1
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "process 2001",
+     "to": [
+      {
+       "at": "1.1",
+       "pos": [
+        -2.25,
+        2.6,
+        0
+       ]
+      }
+     ],
+     "s": 0.92
+    },
+    {
+     "k": "text",
+     "t": "press Enter",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "Kernel",
+     "pos": [
+      0,
+      -2.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.5,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "hot": [
+      "1.1",
+      "2.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Shell copy",
+     "pos": [
+      2.25,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      2.2,
+      1.1
+     ],
+     "color": "green",
+     "at": "1.1",
+     "sub": "process 2002",
+     "s": 0.92,
+     "d": 8,
+     "until": "2.2"
+    },
+    {
+     "k": "text",
+     "t": "fork",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "1.2",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      2.25,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      2.2,
+      1.1
+     ],
+     "color": "blue",
+     "at": "2.2",
+     "sub": "process 2002",
+     "s": 0.92,
+     "hot": [
+      "2.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "exec",
+     "pos": [
+      2.25,
+      0.6,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "blue",
+     "at": "2.3"
+    },
+    {
+     "k": "text",
+     "t": "waits",
+     "pos": [
+      -2.25,
+      0.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "3.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "fork: copy",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "exec: become",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You type l s, and |press Enter. How does a new program begin? The shell asks |the kernel, and something strange happens.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "First, the kernel makes |a copy of the shell. Now there are two. This is called |fork.",
+   "cap": "fork = make a copy"
+  },
+  {
+   "scene": "a",
+   "say": "Then the copy says, |replace me. And the copy |becomes l s. This is called |exec.",
+   "cap": "exec = become the program"
+  },
+  {
+   "scene": "a",
+   "say": "The first shell only |waits. When the program ends, the shell shows the prompt again.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Copy, then become. That's how almost every command starts in Linux.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

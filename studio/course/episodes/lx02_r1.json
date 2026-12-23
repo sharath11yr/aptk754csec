@@ -1,0 +1,297 @@
+{
+ "id": "lx02_r1",
+ "title": "Why does Linux hide your password?",
+ "yt": {
+  "title": "Why is nothing shown when you type your Linux password? #shorts",
+  "description": "You type your password and nothing appears. The keyboard is not broken. This is what really happens.\n\nFull lesson: Linux for Cyber Security, lesson 2, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux commands"
+  ]
+ },
+ "chapters": {
+  "a": "You type, and see nothing?",
+  "b": "The secret of the letters",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "s": 1.02,
+     "at": "0",
+     "lines": [
+      {
+       "t": "[sudo] password for asha:",
+       "at": "0",
+       "color": "white"
+      }
+     ],
+     "fs": 66
+    },
+    {
+     "k": "keys",
+     "names": [
+      "•",
+      "•",
+      "•"
+     ],
+     "pos": [
+      0,
+      -3.6,
+      0
+     ],
+     "s": 0.95,
+     "at": "0",
+     "press": [
+      "0.1",
+      "0.2",
+      "1.1"
+     ],
+     "keep": 16
+    },
+    {
+     "k": "text",
+     "t": "nothing?",
+     "pos": [
+      0,
+      -1.75,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "b": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "keys",
+     "names": [
+      "L"
+     ],
+     "pos": [
+      0,
+      -3.3,
+      0
+     ],
+     "s": 0.85,
+     "at": "0",
+     "press": [
+      "0.1"
+     ],
+     "keep": 30
+    },
+    {
+     "k": "block",
+     "t": "Computer",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "hot": [
+      "0.2",
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Screen",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      7.4,
+      1.8,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "l",
+     "pos": [
+      2.2,
+      -2.6,
+      1.2
+     ],
+     "at": "0.1",
+     "color": "green",
+     "s": 1.2,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        2.2,
+        -0.6,
+        1.2
+       ]
+      },
+      {
+       "at": "0.3",
+       "pos": [
+        2.2,
+        2.9,
+        1.2
+       ]
+      }
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "letter",
+     "pos": [
+      -2.6,
+      -2.6,
+      1.2
+     ],
+     "at": "1",
+     "color": "green",
+     "s": 0.85,
+     "to": [
+      {
+       "at": "1.1",
+       "pos": [
+        -2.75,
+        -0.6,
+        1.2
+       ]
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      1.15,
+      0
+     ],
+     "size": [
+      8.4,
+      0.18,
+      1.6
+     ],
+     "color": "red",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "not sent back",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "It is typed.",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "It is just hidden.",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Linux asks for your password. You press |the keys. And |nothing appears. Not even stars.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Is |your keyboard broken? No.",
+   "cap": ""
+  },
+  {
+   "scene": "b",
+   "say": "Here is the secret. When you press |a key, the letter goes into |the computer first. And the computer |sends it back to the screen.",
+   "cap": "Key, computer, then screen"
+  },
+  {
+   "scene": "b",
+   "say": "For a password, the letter |goes in, but Linux |doesn't send it back. So the person behind you can't see it. He can't even count the letters.",
+   "cap": "The letters go in. Nothing comes back."
+  },
+  {
+   "scene": "end",
+   "say": "So type it slowly, trust your fingers, and press Enter. It works.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

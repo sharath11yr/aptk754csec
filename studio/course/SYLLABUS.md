@@ -14,7 +14,7 @@
 
 # Playlist 1: Linux for Cyber Security (one topic, one video; 5 or more reels each)
 **How Linux works**
-1. What is Linux? (made: lx01) 2. What really happens when you type a command 3. Terminal, shell and prompt: what each part means 4. Install Linux safely in a virtual machine 5. How Linux starts: from power button to login
+1. What is Linux? (made: lx01) 2. What really happens when you type a command (made: lx02) 3. Terminal, shell and prompt: what each part means 4. Install Linux safely in a virtual machine 5. How Linux starts: from power button to login
 **Files and folders**
 6. The Linux folder tree: why everything starts from / 7. pwd and cd: how the shell knows where you are 8. ls: how Linux lists a folder 9. mkdir, touch, rmdir 10. cp and mv: what really moves on the disk 11. rm: where does a deleted file go? 12. cat, less, head, tail 13. nano and vim 14. Inodes, hard links and soft links 15. find and locate 16. man and --help
 **Text, the power of the shell**
@@ -30,6 +30,7 @@
 
 # Upload plan (checked December 2026)
 - YouTube allows about 100 uploads a day through the API, in their own allowance. The other 10,000 credits a day pay for everything else: delete 50, change to public or schedule 50, add to a playlist 50. The day starts again at 13:30 IST (12:30 in US summer time).
-- Pace once the owner approves the sample: 1 long lesson every 2 days, and 3 reels a day (6 or more reels per lesson).
+- Pace the owner asked for (23 December 2026): 2 long lessons and 3 reels a day, reels on YouTube and Instagram. The first sample (lesson 1) is approved. Quality comes before speed: a lesson that is not ready waits.
+- Production line: course_queue.py starts the next lesson of queue.json by itself; only checked lessons are put in queue.json.
 - New videos are always uploaded first; deleting old ones only uses credits that are left over.
-- Everything is uploaded private. The owner approves, then it is scheduled.
+- Everything is uploaded private. Nothing goes public until the owner says yes.

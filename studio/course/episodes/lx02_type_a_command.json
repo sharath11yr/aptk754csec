@@ -1,0 +1,3850 @@
+{
+ "id": "lx02",
+ "title": "What happens when you type a command?",
+ "yt": {
+  "title": "What Really Happens When You Type a Linux Command? | Linux for Cyber Security 02",
+  "playlist": "Linux for Cyber Security",
+  "description": "You type ls, press Enter, and the answer is there. But what happened in between? We follow one command inside the machine, step by step, in 3D: from the key under your finger, to the disk, and back to the screen.\n\nIn this lesson:\n- The journey of one key press\n- How the shell cuts your line into command, option and argument\n- PATH: how the shell finds the program on the disk\n- fork and exec: how a new program is born, works and ends\n- Real applications: a shop scanner, one wrong command that stopped a big part of the internet, and how defenders catch an attacker by one command\n- Four common doubts, and three practice questions\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "scene": "t",
+   "at": 0.9,
+   "lines": [
+    "PRESS ENTER",
+    "THEN WHAT?"
+   ],
+   "items": [
+    {
+     "k": "keys",
+     "names": [
+      "L",
+      "S",
+      "Enter"
+     ],
+     "pos": [
+      -3.4,
+      -0.9,
+      0
+     ],
+     "rot": [
+      0.85,
+      0.18,
+      0
+     ],
+     "s": 1.35,
+     "at": "0",
+     "press": [
+      null,
+      null,
+      "0"
+     ],
+     "keep": 400
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      6.0,
+      1.7,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      6.0,
+      0.19999999999999996,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.7
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "new program",
+     "pos": [
+      6.0,
+      -1.3,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.0,
+       1.05,
+       0.2
+      ],
+      [
+       6.0,
+       0.95,
+       0.2
+      ],
+      [
+       6.0,
+       0.8,
+       0.2
+      ]
+     ],
+     "at": "0",
+     "color": "amber",
+     "r": 0.1
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.0,
+       -0.44999999999999996,
+       0.2
+      ],
+      [
+       6.0,
+       -0.55,
+       0.2
+      ],
+      [
+       6.0,
+       -0.7,
+       0.2
+      ]
+     ],
+     "at": "0",
+     "color": "amber",
+     "r": 0.1
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux command",
+   "linux shell",
+   "what happens when you type a command",
+   "fork exec",
+   "linux path",
+   "linux for beginners",
+   "bash",
+   "cyber security course",
+   "linux process"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "key": "Step 1: the key",
+  "proof": "Can we prove it?",
+  "enter": "Step 2: Enter, and the line is cut",
+  "path": "Step 3: where is the program?",
+  "born": "Step 4: a new program is born",
+  "work": "Step 5: the program works, and ends",
+  "whole": "The whole journey",
+  "see": "See it with your own eyes",
+  "ex": "Three small examples",
+  "app1": "Real application 1: the scanner in a shop",
+  "app2": "Real application 2: one wrong input",
+  "app3": "Real application 3: how defenders catch an attacker",
+  "d1": "Common doubt: How can all this be so fast?",
+  "d2": "Common doubt: Is every command a file?",
+  "d3": "Common doubt: Are ls and LS the same?",
+  "d4": "Common doubt: What if a command never ends?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "s": 1.08,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "ls",
+       "p": "asha@lab:~$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "notes  photo.jpg  report.txt",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "",
+       "at": "0.3",
+       "p": "asha@lab:~$"
+      }
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the time of one blink",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.3",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "keyboard",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1",
+     "d": 0,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.7
+     ],
+     "color": "amber",
+     "at": "1",
+     "d": 9,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.7
+     ],
+     "color": "green",
+     "at": "1",
+     "d": 18,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a new program",
+     "pos": [
+      5.6,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1",
+     "d": 27,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "disk",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1",
+     "d": 36,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "screen",
+     "pos": [
+      -5.6,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.7
+     ],
+     "color": "violet",
+     "at": "1",
+     "d": 45,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.3,
+       2.4,
+       0
+      ],
+      [
+       -2.8,
+       2.4,
+       0.1
+      ],
+      [
+       -2.3,
+       2.4,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.3,
+       2.4,
+       0
+      ],
+      [
+       2.8,
+       2.4,
+       0.1
+      ],
+      [
+       3.3,
+       2.4,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 7
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.6,
+       1.7,
+       0
+      ],
+      [
+       5.6,
+       0.9,
+       0.1
+      ],
+      [
+       5.6,
+       0.1,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 14
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.3,
+       -0.6,
+       0
+      ],
+      [
+       2.8,
+       -0.6,
+       0.1
+      ],
+      [
+       2.3,
+       -0.6,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 21
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.3,
+       -0.6,
+       0
+      ],
+      [
+       -2.8,
+       -0.6,
+       0.1
+      ],
+      [
+       -3.3,
+       -0.6,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 28
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "You type a command. Then?",
+   "n": 2,
+   "at": "0.1",
+   "size": 0.78
+  },
+  "key": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "keys",
+     "names": [
+      "L",
+      "S",
+      "Enter"
+     ],
+     "pos": [
+      -4.6,
+      -0.9,
+      0
+     ],
+     "s": 0.92,
+     "at": "0",
+     "press": [
+      "0.1"
+     ],
+     "keep": 20
+    },
+    {
+     "k": "tag",
+     "t": "number 38",
+     "pos": [
+      -5.8,
+      1.0,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "1.2",
+       "pos": [
+        1.1,
+        3.1,
+        1.0
+       ],
+       "len": 36
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "Kernel",
+     "pos": [
+      4.2,
+      2.7,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.7
+     ],
+     "color": "amber",
+     "at": "1.2",
+     "sub": "number 38 = the letter l",
+     "hot": [
+      "1.2",
+      "1.3"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "l",
+     "pos": [
+      1.0,
+      2.7,
+      1.0
+     ],
+     "at": "1.3",
+     "color": "green",
+     "s": 1.0,
+     "to": [
+      {
+       "at": "1.4",
+       "pos": [
+        1.0,
+        0.6,
+        1.0
+       ],
+       "len": 26
+      },
+      {
+       "at": "2.1",
+       "pos": [
+        1.0,
+        -1.6,
+        1.0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.2,
+       1.9,
+       0
+      ],
+      [
+       4.2,
+       1.7,
+       0.1
+      ],
+      [
+       4.2,
+       1.4,
+       0
+      ]
+     ],
+     "at": "1.4",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "Shell",
+     "pos": [
+      4.2,
+      0.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.4",
+     "sub": "reads your line",
+     "hot": [
+      "1.4",
+      "2.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.2,
+       -0.2,
+       0
+      ],
+      [
+       4.2,
+       -0.4,
+       0.1
+      ],
+      [
+       4.2,
+       -0.7,
+       0
+      ]
+     ],
+     "at": "2.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "Screen",
+     "pos": [
+      4.2,
+      -1.5,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.7
+     ],
+     "color": "violet",
+     "at": "2.1",
+     "sub": "only now you see the l",
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "proof": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.7,
+      0
+     ],
+     "s": 1.05,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "sudo ls",
+       "p": "asha@lab:~$",
+       "at": "0",
+       "type": true,
+       "d": 8
+      },
+      {
+       "t": "[sudo] password for asha:",
+       "at": "0.1",
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "k": "keys",
+     "names": [
+      "•",
+      "•",
+      "•"
+     ],
+     "pos": [
+      5.4,
+      -0.8,
+      0
+     ],
+     "s": 0.8,
+     "at": "0.1",
+     "press": [
+      "0.2",
+      "0.3",
+      "1.1"
+     ],
+     "keep": 14
+    },
+    {
+     "k": "text",
+     "t": "keys go in",
+     "pos": [
+      5.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "nothing comes back",
+     "pos": [
+      5.4,
+      2.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "enter": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "s": 1.02,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "ls -l /home",
+       "p": "asha@lab:~$",
+       "at": "0.1",
+       "type": true
+      }
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the shell waits for Enter",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "ls -l /home",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.7
+     ],
+     "color": "green",
+     "at": "1",
+     "mono": true,
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      -5.6,
+      1.5,
+      0
+     ],
+     "size": [
+      3.6,
+      1.8,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-l",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      3.6,
+      1.8,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "d": 6,
+     "mono": true,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/home",
+     "pos": [
+      5.6,
+      1.5,
+      0
+     ],
+     "size": [
+      3.6,
+      1.8,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "d": 12,
+     "mono": true,
+     "hot": [
+      "1.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "command",
+     "pos": [
+      -5.6,
+      -0.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "what to do",
+     "pos": [
+      -5.6,
+      -1.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "option",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "how to do it",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "argument",
+     "pos": [
+      5.6,
+      -0.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "1.4"
+    },
+    {
+     "k": "text",
+     "t": "on which thing",
+     "pos": [
+      5.6,
+      -1.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.4"
+    },
+    {
+     "k": "block",
+     "t": "ls-l",
+     "pos": [
+      -3.2,
+      -2.3,
+      0
+     ],
+     "size": [
+      3.2,
+      1.0,
+      0.6
+     ],
+     "color": "red",
+     "at": "2.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "one unknown word",
+     "pos": [
+      1.6,
+      -2.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "path": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "tag",
+     "t": "ls",
+     "pos": [
+      0,
+      1.4,
+      1.0
+     ],
+     "at": "0",
+     "color": "green",
+     "s": 1.4,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a word? a button?",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0",
+     "until": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a file on the disk",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "PATH",
+     "pos": [
+      -6.6,
+      3.5,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the list of folders to search",
+     "pos": [
+      -1.4,
+      3.45,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "/usr/local/bin",
+     "pos": [
+      0.6,
+      1.9,
+      0
+     ],
+     "size": [
+      7.4,
+      1.25,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1.1",
+     "d": 0,
+     "mono": true,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin",
+     "pos": [
+      0.6,
+      0.3,
+      0
+     ],
+     "size": [
+      7.4,
+      1.25,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 9,
+     "mono": true,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/bin",
+     "pos": [
+      0.6,
+      -1.3,
+      0
+     ],
+     "size": [
+      7.4,
+      1.25,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1.1",
+     "d": 18,
+     "mono": true,
+     "hot": [
+      "2.2"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "ls ?",
+     "pos": [
+      -5.6,
+      1.9,
+      1.0
+     ],
+     "at": "1.2",
+     "color": "blue",
+     "to": [
+      {
+       "at": "1.3",
+       "pos": [
+        -5.6,
+        0.3,
+        1.0
+       ],
+       "len": 20
+      }
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "tag",
+     "t": "sl ?",
+     "pos": [
+      -5.6,
+      1.9,
+      1.0
+     ],
+     "at": "2.1",
+     "color": "red",
+     "to": [
+      {
+       "at": "2.2",
+       "pos": [
+        -5.6,
+        -1.3,
+        1.0
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      5.5,
+      1.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "found",
+     "pos": [
+      6.0,
+      0.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.3",
+     "until": "2.1"
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      5.5,
+      0.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.2"
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      5.5,
+      -1.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "command not found",
+     "pos": [
+      0.6,
+      -2.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.3"
+    }
+   ]
+  },
+  "born": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Shell",
+     "pos": [
+      -4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      4.4,
+      2.0,
+      1.0
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "process 2001",
+     "hot": [
+      "0",
+      "3.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.0,
+      1.6,
+      0.3
+     ],
+     "h": 1.6,
+     "color": "soft",
+     "at": "0",
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "Kernel",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      13.6,
+      1.2,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "hot": [
+      "1.1",
+      "2.1"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "copy me",
+     "pos": [
+      -4.6,
+      0.1,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 8,
+       "pos": [
+        -4.6,
+        -1.7,
+        1.0
+       ],
+       "len": 26
+      }
+     ],
+     "until": "1.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.3,
+       1.6,
+       0
+      ],
+      [
+       0.9,
+       2.2,
+       0.2
+      ],
+      [
+       2.3,
+       1.6,
+       0
+      ]
+     ],
+     "at": "1.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "fork",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "Shell copy",
+     "pos": [
+      4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      4.4,
+      2.0,
+      1.0
+     ],
+     "color": "green",
+     "at": "1.2",
+     "sub": "process 2002",
+     "until": "2.2"
+    },
+    {
+     "k": "tag",
+     "t": "make me ls",
+     "pos": [
+      4.6,
+      0.1,
+      1.0
+     ],
+     "at": "2.1",
+     "color": "amber",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "2.1",
+       "d": 8,
+       "pos": [
+        4.6,
+        -1.7,
+        1.0
+       ],
+       "len": 26
+      }
+     ],
+     "until": "2.2"
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      4.4,
+      2.0,
+      1.0
+     ],
+     "color": "blue",
+     "at": "2.2",
+     "sub": "process 2002",
+     "hot": [
+      "2.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "exec",
+     "pos": [
+      4.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "2.3"
+    },
+    {
+     "k": "text",
+     "t": "waiting...",
+     "pos": [
+      -4.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "3.1"
+    }
+   ]
+  },
+  "work": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -4.4,
+      -1.8,
+      0
+     ],
+     "s": 0.92,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "ls",
+       "p": "asha@lab:~$",
+       "at": "0",
+       "type": true,
+       "d": 2
+      },
+      {
+       "t": "notes  photo.jpg  report.txt",
+       "at": "1.2",
+       "color": "green"
+      },
+      {
+       "t": "",
+       "at": "2.3",
+       "p": "asha@lab:~$"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      4.6,
+      3.3,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "until": "2.1",
+     "hot": [
+      "0.1",
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Kernel",
+     "pos": [
+      4.6,
+      1.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 8,
+     "hot": [
+      "0.2",
+      "1.2"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      4.6,
+      -1.5,
+      0
+     ],
+     "s": 1.25,
+     "at": "0.2",
+     "hot": [
+      "0.2",
+      "0.3"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "names?",
+     "pos": [
+      2.7,
+      3.3,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "s": 0.8,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        2.7,
+        1.2,
+        1.0
+       ]
+      },
+      {
+       "at": "0.3",
+       "pos": [
+        2.7,
+        -1.2,
+        1.0
+       ]
+      }
+     ],
+     "until": "0.4"
+    },
+    {
+     "k": "tag",
+     "t": "3 names",
+     "pos": [
+      6.4,
+      -1.2,
+      1.0
+     ],
+     "at": "0.4",
+     "color": "green",
+     "s": 0.8,
+     "to": [
+      {
+       "at": "0.4",
+       "d": 8,
+       "pos": [
+        6.4,
+        3.3,
+        1.0
+       ],
+       "len": 30
+      },
+      {
+       "at": "1.2",
+       "pos": [
+        1.0,
+        0.8,
+        1.0
+       ],
+       "len": 26
+      }
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a b c",
+     "pos": [
+      7.9,
+      3.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "tag",
+     "t": "0",
+     "pos": [
+      4.6,
+      3.3,
+      1.0
+     ],
+     "at": "2.1",
+     "color": "green",
+     "s": 1.2,
+     "to": [
+      {
+       "at": "2.2",
+       "pos": [
+        -6.6,
+        3.3,
+        1.0
+       ],
+       "len": 30
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "0 = all went well",
+     "pos": [
+      -4.0,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "2.2"
+    }
+   ]
+  },
+  "whole": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "keyboard",
+     "pos": [
+      -6.6,
+      2.6,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      -2.2,
+      2.6,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      2.2,
+      2.6,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 8,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "PATH",
+     "pos": [
+      6.6,
+      2.6,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 12,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "fork + exec",
+     "pos": [
+      6.6,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 16,
+     "hot": [
+      "0.5"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      2.2,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 20,
+     "hot": [
+      "0.6"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "kernel + disk",
+     "pos": [
+      -2.2,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 24,
+     "hot": [
+      "0.7"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "screen",
+     "pos": [
+      -6.6,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.7,
+      1.4,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0",
+     "d": 28,
+     "hot": [
+      "0.8"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.699999999999999,
+       2.6,
+       0
+      ],
+      [
+       -4.4,
+       2.6,
+       0.05
+      ],
+      [
+       -4.1,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.30000000000000027,
+       2.6,
+       0
+      ],
+      [
+       0.0,
+       2.6,
+       0.05
+      ],
+      [
+       0.30000000000000027,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.1,
+       2.6,
+       0
+      ],
+      [
+       4.4,
+       2.6,
+       0.05
+      ],
+      [
+       4.699999999999999,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.4",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.6,
+       1.8,
+       0
+      ],
+      [
+       6.6,
+       1.1,
+       0.05
+      ],
+      [
+       6.6,
+       0.4,
+       0
+      ]
+     ],
+     "at": "0.5",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.699999999999999,
+       -0.4,
+       0
+      ],
+      [
+       4.4,
+       -0.4,
+       0.05
+      ],
+      [
+       4.1,
+       -0.4,
+       0
+      ]
+     ],
+     "at": "0.6",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.30000000000000027,
+       -0.4,
+       0
+      ],
+      [
+       0.0,
+       -0.4,
+       0.05
+      ],
+      [
+       -0.30000000000000027,
+       -0.4,
+       0
+      ]
+     ],
+     "at": "0.7",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.1,
+       -0.4,
+       0
+      ],
+      [
+       -4.4,
+       -0.4,
+       0.05
+      ],
+      [
+       -4.699999999999999,
+       -0.4,
+       0
+      ]
+     ],
+     "at": "0.8",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "tag",
+     "t": "ls",
+     "pos": [
+      -6.6,
+      3.75,
+      0.8
+     ],
+     "at": "0.1",
+     "color": "green",
+     "s": 0.9,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        -2.2,
+        3.75,
+        0.8
+       ],
+       "len": 16
+      },
+      {
+       "at": "0.3",
+       "pos": [
+        2.2,
+        3.75,
+        0.8
+       ],
+       "len": 16
+      },
+      {
+       "at": "0.4",
+       "pos": [
+        6.6,
+        3.75,
+        0.8
+       ],
+       "len": 16
+      },
+      {
+       "at": "0.5",
+       "pos": [
+        6.6,
+        -1.5499999999999998,
+        0.8
+       ],
+       "len": 16
+      },
+      {
+       "at": "0.6",
+       "pos": [
+        2.2,
+        -1.5499999999999998,
+        0.8
+       ],
+       "len": 16
+      },
+      {
+       "at": "0.7",
+       "pos": [
+        -2.2,
+        -1.5499999999999998,
+        0.8
+       ],
+       "len": 16
+      },
+      {
+       "at": "0.8",
+       "pos": [
+        -6.6,
+        -1.5499999999999998,
+        0.8
+       ],
+       "len": 16
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "start",
+     "pos": [
+      -6.6,
+      1.45,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "end",
+     "pos": [
+      -6.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.8"
+    }
+   ]
+  },
+  "see": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -2.2,
+      0
+     ],
+     "s": 1.22,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "strace -f bash -c 'ls; true'",
+       "p": "asha@lab:~$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "clone(...) = 8959",
+       "at": "1.1",
+       "color": "soft",
+       "hl": "1.1"
+      },
+      {
+       "t": "execve(\"/usr/bin/ls\", [\"ls\"]...",
+       "at": "1.2",
+       "color": "soft",
+       "hl": "1.2"
+      },
+      {
+       "t": "getdents64(3, 5 entries...",
+       "at": "1.3",
+       "color": "soft",
+       "hl": "1.3"
+      },
+      {
+       "t": "write(1, \"notes\\nphoto.jpg\\n...",
+       "at": "1.4",
+       "color": "soft",
+       "hl": "1.4"
+      },
+      {
+       "t": "exit_group(0)",
+       "at": "1.5",
+       "color": "soft",
+       "hl": "1.5"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "make a copy",
+     "pos": [
+      6.0,
+      3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "become ls",
+     "pos": [
+      6.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "read the names",
+     "pos": [
+      6.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "write to the screen",
+     "pos": [
+      6.0,
+      0.6000000000000001,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "violet",
+     "at": "1.4"
+    },
+    {
+     "k": "text",
+     "t": "end, with 0",
+     "pos": [
+      6.0,
+      -0.3999999999999999,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.5"
+    }
+   ]
+  },
+  "ex": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.08,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "whoami",
+       "p": "asha@lab:~$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "asha",
+       "at": "0.2",
+       "color": "green"
+      }
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "find, copy, become, answer",
+     "pos": [
+      5.2,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "0",
+     "pos": [
+      5.2,
+      1.0,
+      1.0
+     ],
+     "at": "0.3",
+     "color": "green",
+     "s": 1.6,
+     "until": "1.0"
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.08,
+     "at": "1",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "sl",
+       "p": "asha@lab:~$",
+       "at": "1.1",
+       "type": true
+      },
+      {
+       "t": "sl: command not found",
+       "at": "1.2",
+       "color": "soft"
+      },
+      {
+       "t": "echo $?",
+       "p": "asha@lab:~$",
+       "at": "1.3",
+       "type": true
+      },
+      {
+       "t": "127",
+       "at": "1.4",
+       "color": "amber"
+      }
+     ],
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no file, no copy of it",
+     "pos": [
+      5.2,
+      2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.2",
+     "until": "2.0"
+    },
+    {
+     "k": "tag",
+     "t": "127",
+     "pos": [
+      5.2,
+      1.0,
+      1.0
+     ],
+     "at": "1.4",
+     "color": "red",
+     "s": 1.6,
+     "until": "2.0"
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.08,
+     "at": "2",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "sleep 5",
+       "p": "asha@lab:~$",
+       "at": "2.1",
+       "type": true
+      },
+      {
+       "t": "",
+       "at": "2.4",
+       "p": "asha@lab:~$"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sleep",
+     "pos": [
+      5.4,
+      2.7,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.7
+     ],
+     "color": "blue",
+     "at": "2.1",
+     "sub": "counts 5 seconds",
+     "hot": [
+      "2.2"
+     ],
+     "until": "2.4"
+    },
+    {
+     "k": "block",
+     "t": "Shell",
+     "pos": [
+      5.4,
+      0.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.7
+     ],
+     "color": "green",
+     "at": "2.1",
+     "sub": "waits",
+     "hot": [
+      "2.3"
+     ],
+     "until": "2.4"
+    },
+    {
+     "k": "block",
+     "t": "Shell",
+     "pos": [
+      5.4,
+      0.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.7
+     ],
+     "color": "green",
+     "at": "2.4",
+     "sub": "ready",
+     "hot": [
+      "2.4"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "scanner",
+     "pos": [
+      -6.4,
+      0.3,
+      0
+     ],
+     "s": 1.0,
+     "at": "0",
+     "on": "0.2",
+     "off": "1.1"
+    },
+    {
+     "k": "packet",
+     "pos": [
+      -1.2,
+      0.6,
+      0
+     ],
+     "s": 0.95,
+     "at": "0.1"
+    },
+    {
+     "k": "tag",
+     "t": "8",
+     "pos": [
+      -6.4,
+      2.6,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "d": 0,
+     "s": 0.75,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 6,
+       "pos": [
+        3.4,
+        3.4,
+        0.6
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "tag",
+     "t": "9",
+     "pos": [
+      -6.4,
+      2.6,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "d": 7,
+     "s": 0.75,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 13,
+       "pos": [
+        4.15,
+        3.4,
+        0.6
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "tag",
+     "t": "0",
+     "pos": [
+      -6.4,
+      2.6,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "d": 14,
+     "s": 0.75,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 20,
+       "pos": [
+        4.9,
+        3.4,
+        0.6
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "tag",
+     "t": "1",
+     "pos": [
+      -6.4,
+      2.6,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "d": 21,
+     "s": 0.75,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 27,
+       "pos": [
+        5.65,
+        3.4,
+        0.6
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "tag",
+     "t": "2",
+     "pos": [
+      -6.4,
+      2.6,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "d": 28,
+     "s": 0.75,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 34,
+       "pos": [
+        6.4,
+        3.4,
+        0.6
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "tag",
+     "t": "3",
+     "pos": [
+      -6.4,
+      2.6,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "d": 35,
+     "s": 0.75,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 41,
+       "pos": [
+        7.15,
+        3.4,
+        0.6
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "tag",
+     "t": "4",
+     "pos": [
+      -6.4,
+      2.6,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "amber",
+     "d": 42,
+     "s": 0.75,
+     "to": [
+      {
+       "at": "1.1",
+       "d": 48,
+       "pos": [
+        7.9,
+        3.4,
+        0.6
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.3"
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      5.0,
+      -1.9,
+      0
+     ],
+     "s": 0.9,
+     "at": "1",
+     "title": "shop billing",
+     "fs": 62,
+     "lines": [
+      {
+       "t": "scan the next item:",
+       "at": "1",
+       "color": "soft"
+      },
+      {
+       "t": "8901234",
+       "at": "1.2",
+       "color": "green"
+      },
+      {
+       "t": "Biscuits      Rs 20",
+       "at": "1.3",
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Enter",
+     "pos": [
+      5.0,
+      3.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.3"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -5.0,
+      -1.9,
+      0
+     ],
+     "s": 0.86,
+     "at": "0",
+     "title": "example, not the real command",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "remove servers: a few",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "really removed: too many",
+       "at": "1.2",
+       "color": "amber",
+       "hl": "1.2"
+      }
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      1.3,
+      2.5,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 0,
+     "until": "1.2"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      3.4000000000000004,
+      2.5,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 3,
+     "until": "1.2"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      5.5,
+      2.5,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 6,
+     "until": "1.2"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      7.6000000000000005,
+      2.5,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "rack",
+     "pos": [
+      1.3,
+      -0.7999999999999998,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 12,
+     "until": "1.2"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      3.4000000000000004,
+      -0.7999999999999998,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 15,
+     "until": "1.2"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      5.5,
+      -0.7999999999999998,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 18,
+     "until": "1.2"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      7.6000000000000005,
+      -0.7999999999999998,
+      -0.5
+     ],
+     "s": 0.52,
+     "at": "0.1",
+     "d": 21
+    },
+    {
+     "k": "text",
+     "t": "28 February 2017",
+     "pos": [
+      -5.0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "websites stop for hours",
+     "pos": [
+      4.4,
+      -2.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "2.1"
+    },
+    {
+     "k": "text",
+     "t": "too much? stop.",
+     "pos": [
+      3.2,
+      0.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "2.3"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "nginx",
+     "hot": [
+      "0.1",
+      "2.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "normal day",
+     "pos": [
+      -5.4,
+      3.95,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "web page",
+     "pos": [
+      0.2,
+      2.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.1,
+       2.6,
+       0
+      ],
+      [
+       -2.5,
+       2.6,
+       0.1
+      ],
+      [
+       -1.9,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      -5.4,
+      -0.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.2",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.4,
+       1.8,
+       0
+      ],
+      [
+       -5.4,
+       1.2,
+       0.1
+      ],
+      [
+       -5.4,
+       0.6,
+       0
+      ]
+     ],
+     "at": "1.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "whoami",
+     "pos": [
+      0.2,
+      -0.2,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.3",
+     "mono": true,
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.1,
+       -0.2,
+       0
+      ],
+      [
+       -2.5,
+       -0.2,
+       0.1
+      ],
+      [
+       -1.9,
+       -0.2,
+       0
+      ]
+     ],
+     "at": "1.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      6.2,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.8
+     ],
+     "color": "amber",
+     "at": "2.1",
+     "sub": "sees every exec",
+     "hot": [
+      "2.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.3,
+       -0.1,
+       0
+      ],
+      [
+       4.0,
+       0.6,
+       0.3
+      ],
+      [
+       5.6,
+       1.8,
+       0
+      ]
+     ],
+     "at": "2.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "ALARM",
+     "pos": [
+      6.2,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.7,
+      0.8
+     ],
+     "color": "red",
+     "at": "2.3",
+     "hot": [
+      "2.3"
+     ],
+     "on": "2.3"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.2,
+       1.8,
+       0
+      ],
+      [
+       6.2,
+       1.2,
+       0.1
+      ],
+      [
+       6.2,
+       0.6,
+       0
+      ]
+     ],
+     "at": "2.3",
+     "color": "red",
+     "r": 0.07
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "one second",
+     "pos": [
+      -6.2,
+      3.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      15.4,
+      0.5,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.6,
+      1.9,
+      0.35
+     ],
+     "size": [
+      0.2,
+      1.0,
+      0.6
+     ],
+     "color": "amber",
+     "fill": "#f2b24a",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "your ls: a few thousandths",
+     "pos": [
+      -4.4,
+      0.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "ram",
+     "pos": [
+      3.6,
+      -1.2,
+      0
+     ],
+     "s": 1.2,
+     "at": "0.3",
+     "label": "kept in memory",
+     "lp": [
+      0,
+      -0.95,
+      1.4
+     ],
+     "lh": 0.55
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Shell",
+     "pos": [
+      -4.6,
+      1.2,
+      0
+     ],
+     "size": [
+      4.4,
+      2.6,
+      1.0
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "folder: /home/asha"
+    },
+    {
+     "k": "tag",
+     "t": "cd /tmp",
+     "pos": [
+      -4.6,
+      3.5,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "to": [
+      {
+       "at": "0.1",
+       "d": 16,
+       "pos": [
+        -4.6,
+        2.55,
+        1.0
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "copy",
+     "pos": [
+      4.6,
+      1.2,
+      0
+     ],
+     "size": [
+      4.4,
+      2.6,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "sub": "folder: /tmp",
+     "until": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the copy moves, and ends",
+     "pos": [
+      4.6,
+      -0.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2",
+     "until": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "cd lives inside the shell",
+     "pos": [
+      3.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "type cd  tells you",
+     "pos": [
+      3.4,
+      0.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.7,
+      0
+     ],
+     "s": 1.1,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "ls",
+       "p": "asha@lab:~$",
+       "at": "0",
+       "type": true,
+       "d": 4
+      },
+      {
+       "t": "notes  photo.jpg",
+       "at": "0",
+       "d": 22,
+       "color": "green"
+      },
+      {
+       "t": "LS",
+       "p": "asha@lab:~$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "LS: command not found",
+       "at": "0.2",
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ls",
+     "pos": [
+      5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      3.0,
+      1.3,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "LS",
+     "pos": [
+      5.6,
+      0.7,
+      0
+     ],
+     "size": [
+      3.0,
+      1.3,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "d": 10,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "two different names",
+     "pos": [
+      5.6,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.08,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "sleep 1000",
+       "p": "asha@lab:~$",
+       "at": "0",
+       "type": true,
+       "d": 2
+      },
+      {
+       "t": "^C",
+       "at": "0.2",
+       "color": "amber"
+      },
+      {
+       "t": "",
+       "at": "0.3",
+       "p": "asha@lab:~$"
+      }
+     ]
+    },
+    {
+     "k": "keys",
+     "names": [
+      "Ctrl",
+      "C"
+     ],
+     "pos": [
+      5.4,
+      -0.7,
+      0
+     ],
+     "s": 0.85,
+     "at": "0.1",
+     "press": [
+      "0.2",
+      "0.2"
+     ],
+     "keep": 24
+    },
+    {
+     "k": "block",
+     "t": "sleep",
+     "pos": [
+      5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "until": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "ended",
+     "pos": [
+      5.4,
+      2.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "cat",
+     "pos": [
+      -5.4,
+      1.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.6,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "-n",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.6,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 6,
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "notes.txt",
+     "pos": [
+      5.4,
+      1.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.6,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 12,
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "command",
+     "pos": [
+      -5.4,
+      0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "option",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "argument",
+     "pos": [
+      5.4,
+      0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.3",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "who does the work?",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "1",
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "the copy",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the shell only waits",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.2",
+     "until": "2.0"
+    },
+    {
+     "k": "tag",
+     "t": "127",
+     "pos": [
+      0,
+      -0.8,
+      1.0
+     ],
+     "at": "2",
+     "color": "red",
+     "s": 1.7
+    },
+    {
+     "k": "text",
+     "t": "not found: check the spelling",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "Line",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "Enter sends it,",
+      "spaces cut it"
+     ]
+    },
+    {
+     "big": "PATH",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "folders where",
+      "programs are",
+      "searched"
+     ]
+    },
+    {
+     "big": "fork",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "a copy",
+      "is made"
+     ]
+    },
+    {
+     "big": "exec",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "the copy",
+      "becomes the",
+      "program"
+     ]
+    },
+    {
+     "big": "0",
+     "color": "green",
+     "at": "0.5",
+     "lines": [
+      "the end:",
+      "all went well"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Terminal, shell and prompt"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at this. |Two letters. L, S. Enter. And |the names of the files are there. It took |less time than the blink of an eye.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "But in that blink, your command |travelled through the whole computer. A new program was born. It did its work. And it |ended. Today we slow down that blink, and |walk with the command, from the key under your finger, to the disk, and back to the screen.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Hello, and welcome back. Lesson two. What really happens |when you type a command.",
+   "cap": ""
+  },
+  {
+   "scene": "key",
+   "say": "Step one. You press |the key L. What leaves the keyboard? You may think, a letter. But a keyboard doesn't know letters.",
+   "cap": ""
+  },
+  {
+   "scene": "key",
+   "say": "It only sends |a number. The key at this place was pressed. On a Linux machine, the key L is number thirty eight. The number reaches |the kernel. The kernel looks in a table, and says, on this keyboard, thirty eight is |a small l. Then it gives the letter to |the shell, the program that waits for your line.",
+   "cap": "The keyboard sends a number. The computer makes it a letter."
+  },
+  {
+   "scene": "key",
+   "say": "And now something surprising. The letter goes |back to the screen. Only now you see it. So the l on your screen didn't come from your finger directly. It went into the computer, and came back.",
+   "cap": ""
+  },
+  {
+   "scene": "proof",
+   "say": "Can we prove it? Yes. Think of the moment when |Linux asks for your password. You press |the keys, |and nothing appears. No letters, no stars.",
+   "cap": ""
+  },
+  {
+   "scene": "proof",
+   "say": "Beginners think that the keyboard is broken. It isn't. The letters go in, but |nobody sends them back to the screen. It's done on purpose, so a person behind you can't even count the letters.",
+   "cap": "Password: the letters go in, but nothing is sent back"
+  },
+  {
+   "scene": "enter",
+   "say": "Step two. Now I type |a longer one. While you type, the shell does almost nothing. It's |waiting for one key. Enter.",
+   "cap": ""
+  },
+  {
+   "scene": "enter",
+   "say": "When Enter comes, the shell takes the line and |cuts it at the spaces. Three pieces. The first piece is always |the command. What to do. Then |the option. How to do it. Here, l means long, show the details. And |the argument. On which thing. Here, the folder home.",
+   "cap": "Command: what. Option: how. Argument: on which thing."
+  },
+  {
+   "scene": "enter",
+   "say": "That's why the space matters so much. If you forget it, |the shell sees one single word, ls dash l, and no such command exists.",
+   "cap": ""
+  },
+  {
+   "scene": "path",
+   "say": "Step three. The shell knows the word, ls. But what is ls? It's not magic inside the shell. It's a normal |file on the disk. A small program. So the shell must find it.",
+   "cap": ""
+  },
+  {
+   "scene": "path",
+   "say": "But your disk has thousands of folders. Searching all of them would be slow. So the shell keeps |a short list of folders, called PATH. It goes in order. First folder. |Is ls here? No. Next folder. |Yes. Found. It stops, and it remembers the place for next time.",
+   "cap": "PATH = the folders where the shell looks for programs"
+  },
+  {
+   "scene": "path",
+   "say": "Now you can understand the most famous error in Linux. You type a |wrong name, sl. The shell looks in the first folder, |the second, the last. Nowhere. So it says, |command not found. It simply means, I looked in all the folders of my list, and there is no file with this name.",
+   "cap": ""
+  },
+  {
+   "scene": "born",
+   "say": "Step four. This is the most beautiful part. The shell found the file. But the shell can't start a program alone. Who can? |Only the kernel. And Linux does it in a strange way. In two steps.",
+   "cap": ""
+  },
+  {
+   "scene": "born",
+   "say": "First, the shell asks the kernel, |please make a copy of me. And the kernel does. Now there are |two shells, one next to the other. Each one has its own number, a process number. This step is called |fork, like a road that becomes two.",
+   "cap": "fork: one process becomes two"
+  },
+  {
+   "scene": "born",
+   "say": "Then the copy asks the kernel, |please throw away what is inside me, and put ls in its place. In one moment, |the copy becomes ls. The number stays the same, but now a different program lives there. This step is called |exec.",
+   "cap": "exec: the copy becomes the new program"
+  },
+  {
+   "scene": "born",
+   "say": "And why not simply turn the shell itself into ls? Because then, when ls ends, your shell is gone, and your terminal closes. So the copy does the work, and the real shell |waits. Quietly.",
+   "cap": ""
+  },
+  {
+   "scene": "work",
+   "say": "Step five. Now ls is alive. It must know |the names in this folder. But remember lesson one. No program touches the disk alone. So it asks |the kernel. The kernel |reads the folder from the disk, and |gives the names back.",
+   "cap": ""
+  },
+  {
+   "scene": "work",
+   "say": "Ls puts the names |in order, A, B, C. And to show them, it asks the kernel again. |Please write this to the screen. And there it is. The answer that you see.",
+   "cap": ""
+  },
+  {
+   "scene": "work",
+   "say": "The work is done. So the program |ends. But it leaves one small number for the shell. |Zero. Zero means, all went well. Any other number means, there was a problem. The shell wakes up, |shows the prompt again, and waits for your next command.",
+   "cap": "Every program ends with a number. 0 = all went well."
+  },
+  {
+   "scene": "whole",
+   "say": "Now watch the whole journey, without a stop. |The key sends a number. |The kernel makes it a letter. |The shell waits for Enter, and cuts the line. |PATH tells where the program is. |Fork and exec give it life. |Ls runs. |The kernel reads the disk. And |the screen shows the answer.",
+   "cap": ""
+  },
+  {
+   "scene": "whole",
+   "say": "This is the same for almost every command that you'll learn in this course. Learn this road once, and Linux stops being magic.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "Don't just believe me. Linux can show it to you. There is a tool called |s trace. It prints every question that a program asks the kernel. This is the real output. I only made it shorter.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "Look. |Clone. That's our fork, the copy is made. |Exec v e, with the file ls. The copy becomes ls. |Get dents. Read the names of the folder. |Write. Show them on the screen. And |exit, with zero. Exactly the story we just told.",
+   "cap": "strace shows every question a program asks the kernel"
+  },
+  {
+   "scene": "ex",
+   "say": "Now three small examples. First, |who am I. The shell finds the file, makes a copy, the copy becomes who am I, and it prints |your user name. It ends with |zero.",
+   "cap": ""
+  },
+  {
+   "scene": "ex",
+   "say": "Second, a wrong name. |S, L. The shell finds no file. |Command not found. And we can ask for the number of the last command. |Echo, dollar, question mark. |One hundred twenty seven. That's the number for, not found.",
+   "cap": ""
+  },
+  {
+   "scene": "ex",
+   "say": "Third, |sleep five. This program does only one thing. |It waits five seconds. And look at your prompt. It's not there. Why? Because |the shell is waiting for its child. After five seconds, sleep ends, and |the prompt comes back. Now you've seen the waiting with your own eyes.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Where is this used in real life? Application one. Next time you're in a shop, look at |the scanner. The person points it at the bar code. |Beep. The price is on the screen. How?",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Many of these scanners tell the computer, I am a keyboard. They read the bar code, and |type the digits, one after the other. Much faster than any finger. Then they press |Enter by themselves. And the billing program |takes the line, exactly like our shell. A key, a line, and Enter. Nothing more.",
+   "cap": "To the computer, the scanner is a very fast keyboard"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A true story. Big companies keep |thousands of servers, and engineers manage them with commands. On |the twenty eighth of February, twenty seventeen, an engineer at Amazon wanted to remove a few servers.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "The command was right. But |one input was wrong. The argument, the third piece. And |a much larger set of servers was removed.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Many websites and apps |had problems for about four hours. And what did Amazon do after that? They changed the tool. Now it removes servers slowly, and |it |refuses to go below a safe number. So remember. The computer does what you type, not what you mean. Read the line once more, before you press Enter.",
+   "cap": "The computer does what you type, not what you mean"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Now you think like a defender. On a normal day, |a web server reads files, and sends pages. That's all. It has no reason to open a shell and type commands.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "But one day, there is a hole in the website, and an attacker gets in. What does he do first? He doesn't know where he is. So the web server suddenly |starts |a shell, and the shell runs |who am I.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "And now remember step four. No program can start without the kernel. So a security tool watches |every exec at the kernel. It sees the parent and the child. |The web server is the parent of who am I? That never happens. |Alarm. One small command, and the attacker is seen.",
+   "cap": "Every start of a program can be watched, and recorded"
+  },
+  {
+   "scene": "d1",
+   "say": "So many steps. How can it be so fast? This bar is |one second. A small command like ls needs only |a few thousandths of it. A processor does billions of small steps in a second. And what was read once from the disk, the kernel |keeps in memory. So the second time is even faster.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is every command a file on the disk? No. Think of |c d, change folder. If a copy did it, |the copy would move to the new folder, and then end. Your own shell would still stand in the old place. So c d |lives inside the shell. If you want to know, ask. |Type, space, c d. Linux answers, it's a shell builtin.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Is l s in small letters the same as |L S in capitals? No. |Command not found. For Linux, a small letter and a capital letter are |two different characters. So these are two different names. Almost all Linux commands use small letters.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What if a command never ends, and my prompt doesn't come back? Don't close the window. Hold |control, and press C. |The kernel tells the program, please stop. The program ends, the shell wakes up, and |your prompt is back. Nothing is broken.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Cat, dash n, notes dot text. Name the three pieces. Think. |The command, |the option, and |the argument.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. When this command runs, who does the work, the shell, or somebody else? It's |the copy, which became cat. The shell |only waits.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A command ends with the number one hundred twenty seven. What went wrong? |The shell didn't find a program with that name. So check the spelling first.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Enter sends the line, and the spaces cut it. |PATH tells where to look. |Fork makes a copy. |Exec turns the copy into the program. And at the end, |zero means, all went well.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open a terminal, or any free Linux terminal in your browser. Type sleep five. And while the prompt is missing, tell yourself the story of what is happening inside.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Today I said terminal, shell and prompt, as if they were one thing. They're not. In the next video, we take them apart, and look at each one. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": [
+  "path.1",
+  "born.1",
+  "work.1"
+ ]
+}
