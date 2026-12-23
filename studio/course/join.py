@@ -13,5 +13,5 @@ run = lambda *a: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *a], chec
 run(*ins, "-filter_complex", g, "-map", "[o]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "voice.m4a")
 run("-f", "concat", "-safe", "0", "-i", "list.txt", "-i", "voice.m4a", "-map", "0:v", "-map", "1:a", "-c", "copy", "-movflags", "+faststart", f"{ep}.mp4")
 for s in ("v:0", "a:0"):
-    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", s, "-show_entries", "stream=duration", "-of", "csv=p=0", f"{ep}.mp4"]).decode())
+    d = float(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", s, "-show_entries", "stream=duration", "-of", "csv=p=0", f"{ep}.mp4"]).decode().strip().split(",")[0])
     print(s, round(d, 2), "s, expected", round(want, 2)); assert abs(d - want) < 0.5, "wrong length"
