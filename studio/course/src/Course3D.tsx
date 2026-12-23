@@ -7,6 +7,13 @@ import { SANS } from "./theme";
 import { BG, Rig, Studio, makeClock } from "./engine";
 import { kitSet } from "./kit";
 
+// Never talk over an empty stage: when nothing is on stage at the start of a scene, its first picture comes at once instead of waiting for its word.
+// ep.early adds more: "scene.2" = the first picture of sentence 2 (counted from 0) comes at once.
+const openAtOnce = (ep: any, id: string, beats: any[]) => {
+  const set = ep.sets[id] || {}, now = (b: any) => (b.cues?.length ? { ...b, cues: [Math.min(b.cues[0], 5), ...b.cues.slice(1)] } : b);
+  const start = (o: any) => o.at == null || /^0(\.0)?$/.test(String(o.at)); const bare = set.type === "stage" ? !set.items.some(start) : set.type === "cards";
+  return beats.map((b, i) => ((i === 0 && bare) || set.type === "ask" || (ep.early || []).includes(`${id}.${i}`) ? now(b) : b));
+};
 export const courseTotal = (ep: any) => ep.beats.reduce((s: number, b: any) => s + (b.frames || 90), 0);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -17,6 +24,7 @@ export const Course3D: React.FC<{ ep: any }> = ({ ep }) => {
   const { scenes, starts, total } = useMemo(() => {
     const scenes: { id: string; title: string; beats: any[]; from: number; dur: number }[] = []; let at = 0; const starts: number[] = [];
     for (const b of ep.beats) { starts.push(at); let s = scenes[scenes.length - 1]; if (!s || s.id !== b.scene) { s = { id: b.scene, title: ep.chapters?.[b.scene] || "", beats: [], from: at, dur: 0 }; scenes.push(s); } s.beats.push(b); s.dur += b.frames; at += b.frames; }
+    for (const s of scenes) s.beats = openAtOnce(ep, s.id, s.beats);
     return { scenes, starts, total: at };
   }, [ep]);
   const si = Math.max(0, scenes.findIndex((s) => f < s.from + s.dur)), sc = scenes[si], sf = f - sc.from;
