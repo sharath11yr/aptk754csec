@@ -27,3 +27,9 @@
 37. ip, ping and what they send 38. Ports and ss 39. SSH and keys 40. curl and wget 41. The firewall: ufw and nftables
 **Scripts and security**
 42. Your first bash script 43. If, loops and functions 44. Reading a login attack from logs 45. Hardening a Linux server step by step 46. Linux project: build, protect and monitor one server
+
+# Upload plan (checked December 2026)
+- YouTube allows about 100 uploads a day through the API, in their own allowance. The other 10,000 credits a day pay for everything else: delete 50, change to public or schedule 50, add to a playlist 50. The day starts again at 13:30 IST (12:30 in US summer time).
+- Pace once the owner approves the sample: 1 long lesson every 2 days, and 3 reels a day (6 or more reels per lesson).
+- New videos are always uploaded first; deleting old ones only uses credits that are left over.
+- Everything is uploaded private. The owner approves, then it is scheduled.
