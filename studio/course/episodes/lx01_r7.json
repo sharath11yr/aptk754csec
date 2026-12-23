@@ -14,10 +14,141 @@
  },
  "chapters": {
   "a": "Same phone, two apps",
+  "b": "The kernel checks",
   "end": ""
  },
  "sets": {
   "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "rot": [
+      0,
+      -0.3,
+      0
+     ],
+     "s": 1.45,
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "Bank app",
+     "pos": [
+      -2.4,
+      4.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Game",
+     "pos": [
+      2.4,
+      4.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "hot": [
+      "0.3",
+      "1.2"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "read it?",
+     "pos": [
+      2.6,
+      2.7,
+      1.4
+     ],
+     "at": "0.3",
+     "color": "red",
+     "to": [
+      {
+       "at": "0.3",
+       "d": 12,
+       "pos": [
+        -2.4,
+        2.7,
+        1.4
+       ],
+       "len": 26
+      }
+     ],
+     "until": "1.1"
+    },
+    {
+     "k": "tag",
+     "t": "user 10145",
+     "pos": [
+      0,
+      -1.0,
+      2.0
+     ],
+     "at": "1.1",
+     "color": "green",
+     "to": [
+      {
+       "at": "1.1",
+       "d": 14,
+       "pos": [
+        -2.5,
+        2.7,
+        1.4
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "user 10162",
+     "pos": [
+      0,
+      -1.0,
+      2.0
+     ],
+     "at": "1.2",
+     "color": "red",
+     "to": [
+      {
+       "at": "1.2",
+       "d": 10,
+       "pos": [
+        2.5,
+        2.7,
+        1.4
+       ],
+       "len": 24
+      }
+     ]
+    }
+   ]
+  },
+  "b": {
    "type": "stage",
    "acc": "green",
    "items": [
@@ -35,8 +166,11 @@
       0.7
      ],
      "color": "green",
-     "at": "0.1",
-     "sub": "user 10145"
+     "at": "0",
+     "sub": "user 10145",
+     "hot": [
+      "0.2"
+     ]
     },
     {
      "k": "block",
@@ -52,10 +186,10 @@
       0.7
      ],
      "color": "red",
-     "at": "0.2",
+     "at": "0",
      "sub": "user 10162",
      "hot": [
-      "2.1"
+      "1.1"
      ]
     },
     {
@@ -72,11 +206,11 @@
       1.0
      ],
      "color": "amber",
-     "at": "1.2",
+     "at": "0.2",
      "sub": "same user?",
      "hot": [
-      "1.2",
-      "2.2"
+      "0.3",
+      "1.2"
      ]
     },
     {
@@ -93,10 +227,10 @@
       0.7
      ],
      "color": "green",
-     "at": "1.1",
+     "at": "0.1",
      "sub": "owner: 10145",
      "hot": [
-      "1.3"
+      "0.4"
      ]
     },
     {
@@ -107,11 +241,20 @@
       2.8,
       1.2
      ],
-     "at": "1.2",
+     "at": "0.2",
      "color": "green",
      "to": [
       {
-       "at": "1.3",
+       "at": "0.3",
+       "pos": [
+        -2.4,
+        2.0,
+        1.2
+       ],
+       "len": 14
+      },
+      {
+       "at": "0.4",
        "pos": [
         -1.6,
         -1.2,
@@ -120,7 +263,7 @@
        "len": 30
       }
      ],
-     "until": "2.0"
+     "until": "1.0"
     },
     {
      "k": "tag",
@@ -130,11 +273,11 @@
       2.8,
       1.2
      ],
-     "at": "2.1",
+     "at": "1.1",
      "color": "red",
      "to": [
       {
-       "at": "2.1",
+       "at": "1.1",
        "d": 12,
        "pos": [
         2.4,
@@ -144,7 +287,7 @@
        "len": 16
       },
       {
-       "at": "2.2",
+       "at": "1.2",
        "pos": [
         2.4,
         3.0,
@@ -164,7 +307,7 @@
      ],
      "h": 0.7,
      "color": "red",
-     "at": "2.2"
+     "at": "1.2"
     }
    ]
   },
@@ -217,16 +360,21 @@
  "beats": [
   {
    "scene": "a",
-   "say": "You have |a bank app and |a game on the same phone. Why can't the game read your bank details?",
+   "say": "You have |a bank app and |a game on the same phone. Why can't the game |read your bank details?",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "Because Android makes a separate Linux user for every app. The bank file |belongs to user one zero one four five. The bank app asks. |The kernel checks. Same user. |Allowed.",
+   "say": "Because when you install an app, Android makes |a separate Linux user, only for that app. And |the next app gets a different one.",
    "cap": ""
   },
   {
-   "scene": "a",
+   "scene": "b",
+   "say": "The bank file |belongs to user one zero one four five. |The bank app asks. |The kernel checks. Same user. |Allowed.",
+   "cap": ""
+  },
+  {
+   "scene": "b",
    "say": "Now |the game asks for the same file. Different user. |Permission denied. The game never sees it.",
    "cap": "Every app is a separate Linux user"
   },

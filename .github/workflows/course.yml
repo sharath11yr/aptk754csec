@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq espeak-ng ffmpeg > /dev/null' && break; [ $t = 4 ] \&\& exit 1; sleep 5; done
           pip install -q "torch<2.9" --index-url https://download.pytorch.org/whl/cpu
           pip install -q "kokoro>=0.9.4" soundfile "torch<2.9"
           python -m spacy download en_core_web_sm -q || true
@@ -57,7 +57,7 @@ jobs:
         with: {name: voice, path: studio/course/v}
       - run: |
           # Mesa draws the 3D: many times faster on these machines than the browser's own drawing library, with matching pictures
-          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libgles2 > /dev/null; export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
+          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq libegl1 libgl1-mesa-dri libgles2 > /dev/null' && break; [ $t = 4 ] \&\& exit 1; sleep 5; done; export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
           npm ci
           # one new browser, fetched once before the four renders start: the old one that Remotion fetches is 2.7 times slower,
           # and four renders fetching it at the same moment crashed ("spawn ETXTBSY")
@@ -93,7 +93,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: "part-${{ matrix.ep }}-*", path: studio/course/parts}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          for t in 1 2 3 4; do sudo timeout -k 5 150 sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg > /dev/null' && break; [ $t = 4 ] \&\& exit 1; sleep 5; done
           python3 join.py "$EP"
       - uses: actions/upload-artifact@v4
         with: {name: "video-${{ matrix.ep }}", path: "studio/course/${{ matrix.ep }}.mp4", retention-days: 14}

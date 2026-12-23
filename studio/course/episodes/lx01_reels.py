@@ -62,10 +62,16 @@ END(L, "So practise only on your own machine, or on labs made for practice.", "P
 
 L = reel(7, "Why can't a game read your bank app?", "Every Android app is a separate Linux user. The Linux kernel keeps them apart.", "Why can't a game read your bank app?")
 L.scene("a", "Same phone, two apps", dict(type="stage", acc="green", items=[
-    B("Bank app", -2.4, 4.0, "0.1", (4.4, 1.5, 0.7), "green", sub="user 10145"), B("Game", 2.4, 4.0, "0.2", (4.4, 1.5, 0.7), "red", sub="user 10162", hot=["2.1"]), B("Linux kernel", 0, 0.9, "1.2", (8.6, 1.6, 1.0), "amber", sub="same user?", hot=["1.2", "2.2"]), B("bank file", 0, -2.4, "1.1", (5.4, 1.6, 0.7), "green", sub="owner: 10145", hot=["1.3"]),
-    dict(k="tag", t="open", pos=[-2.4, 2.8, 1.2], at="1.2", color="green", to=[dict(at="1.3", pos=[-1.6, -1.2, 1.2], len=30)], until="2.0"), dict(k="tag", t="open", pos=[2.4, 2.8, 1.2], at="2.1", color="red", to=[dict(at="2.1", d=12, pos=[2.4, 1.9, 1.2], len=16), dict(at="2.2", pos=[2.4, 3.0, 1.2], len=20)]), T("permission denied", 0, -4.0, "2.2", 0.7, "red")]),
-  "You have |a bank app and |a game on the same phone. Why can't the game read your bank details?",
-  "Because Android makes a separate Linux user for every app. The bank file |belongs to user one zero one four five. The bank app asks. |The kernel checks. Same user. |Allowed.",
+    dict(k="phone", pos=[0, -1.4, 0], rot=[0, -0.3, 0], s=1.45, at="0"),
+    B("Bank app", -2.4, 4.0, "0.1", (4.4, 1.5, 0.7), "green", hot=["1.1"]), B("Game", 2.4, 4.0, "0.2", (4.4, 1.5, 0.7), "red", hot=["0.3", "1.2"]),
+    dict(k="tag", t="read it?", pos=[2.6, 2.7, 1.4], at="0.3", color="red", to=[dict(at="0.3", d=12, pos=[-2.4, 2.7, 1.4], len=26)], until="1.1"),
+    dict(k="tag", t="user 10145", pos=[0, -1.0, 2.0], at="1.1", color="green", to=[dict(at="1.1", d=14, pos=[-2.5, 2.7, 1.4], len=24)]), dict(k="tag", t="user 10162", pos=[0, -1.0, 2.0], at="1.2", color="red", to=[dict(at="1.2", d=10, pos=[2.5, 2.7, 1.4], len=24)])]),
+  "You have |a bank app and |a game on the same phone. Why can't the game |read your bank details?",
+  "Because when you install an app, Android makes |a separate Linux user, only for that app. And |the next app gets a different one.")
+L.scene("b", "The kernel checks", dict(type="stage", acc="green", items=[
+    B("Bank app", -2.4, 4.0, "0", (4.4, 1.5, 0.7), "green", sub="user 10145", hot=["0.2"]), B("Game", 2.4, 4.0, "0", (4.4, 1.5, 0.7), "red", sub="user 10162", hot=["1.1"]), B("Linux kernel", 0, 0.9, "0.2", (8.6, 1.6, 1.0), "amber", sub="same user?", hot=["0.3", "1.2"]), B("bank file", 0, -2.4, "0.1", (5.4, 1.6, 0.7), "green", sub="owner: 10145", hot=["0.4"]),
+    dict(k="tag", t="open", pos=[-2.4, 2.8, 1.2], at="0.2", color="green", to=[dict(at="0.3", pos=[-2.4, 2.0, 1.2], len=14), dict(at="0.4", pos=[-1.6, -1.2, 1.2], len=30)], until="1.0"), dict(k="tag", t="open", pos=[2.4, 2.8, 1.2], at="1.1", color="red", to=[dict(at="1.1", d=12, pos=[2.4, 1.9, 1.2], len=16), dict(at="1.2", pos=[2.4, 3.0, 1.2], len=20)]), T("permission denied", 0, -4.0, "1.2", 0.7, "red")]),
+  "The bank file |belongs to user one zero one four five. |The bank app asks. |The kernel checks. Same user. |Allowed.",
   ("Now |the game asks for the same file. Different user. |Permission denied. The game never sees it.", "Every app is a separate Linux user"))
 END(L, "This happens on your phone, all day, and you never notice. That's the Linux kernel, protecting you.", "One app,", "one Linux user")
 
