@@ -1,0 +1,3058 @@
+{
+ "id": "lx07",
+ "title": "pwd and cd",
+ "yt": {
+  "title": "pwd and cd: How the Shell Knows Where You Are | Linux for Cyber Security 07",
+  "playlist": "Linux for Cyber Security",
+  "description": "The same command, typed twice, gives two different answers. Why? Because every program in Linux stands somewhere, and it never tells you. In this lesson you see where this place is stored, how you move, and how one failed step deleted people's files.\n\nIn this lesson:\n- The working directory: every program has one\n- pwd, cd, and the short ways: ~ and - and .. and .\n- Absolute and relative paths, with one street example\n- Why cd is not a program like ls\n- Real applications: the job that works by day and fails at night, the Steam bug of January 2015, and how a web server stops ../\n- Four common doubts, and three practice questions\n\nCommands in this lesson: pwd, cd, cd .., cd -, cd ~\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHERE",
+    "AM I?"
+   ],
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -5.2,
+      -0.9,
+      0
+     ],
+     "color": "blue",
+     "at": "0",
+     "s": 1.6
+    },
+    {
+     "k": "block",
+     "t": "/home/asha",
+     "pos": [
+      2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      8.2,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    },
+    {
+     "k": "block",
+     "t": "$ pwd",
+     "pos": [
+      2.8,
+      -2.0,
+      0
+     ],
+     "size": [
+      8.2,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "pwd command",
+   "cd command",
+   "linux commands",
+   "relative path",
+   "absolute path",
+   "working directory",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "map": "You always stand somewhere",
+  "where": "Where is this place stored?",
+  "cd": "cd: take a step",
+  "rel": "Two ways to say where",
+  "built": "Why cd is not a program",
+  "short": "Short ways",
+  "app1": "Real application 1: works by day, fails at night",
+  "app2": "Real application 2: a step that failed",
+  "app3": "Real application 3: the web server and the two dots",
+  "d1": "Common doubt: cd says: no such file or directory",
+  "d2": "Common doubt: Folder names with a space?",
+  "d3": "Common doubt: Can I go higher than /?",
+  "d4": "Common doubt: Why does every window start at home?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.8,
+      -1.7,
+      0
+     ],
+     "s": 1.22,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 60,
+     "lines": [
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "notes.txt  photo.jpg",
+       "at": "0.1",
+       "color": "green"
+      },
+      {
+       "t": "",
+       "at": "0.2"
+      },
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "hosts  passwd  ssh",
+       "at": "0.3",
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "same command",
+     "pos": [
+      6.2,
+      2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "another answer",
+     "pos": [
+      6.2,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "why?",
+     "pos": [
+      6.2,
+      -0.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "pwd and cd",
+   "n": 7,
+   "at": "0.1"
+  },
+  "map": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       -1.9,
+       2.45,
+       0.1
+      ],
+      [
+       -3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       1.9,
+       2.45,
+       0.1
+      ],
+      [
+       3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -4.9,
+       0.5,
+       0.1
+      ],
+      [
+       -6.0,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -2.7,
+       0.5,
+       0.1
+      ],
+      [
+       -1.6,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.8,
+       1.1,
+       0
+      ],
+      [
+       3.8,
+       0.5,
+       0.1
+      ],
+      [
+       3.8,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.0,
+       -0.9,
+       0
+      ],
+      [
+       -6.0,
+       -1.45,
+       0.1
+      ],
+      [
+       -6.0,
+       -2.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "home",
+     "pos": [
+      -3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "etc",
+     "pos": [
+      3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.0,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -1.6,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "ssh",
+     "pos": [
+      3.8,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "notes",
+     "pos": [
+      -6.0,
+      -2.4,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "person",
+     "pos": [
+      -4.25,
+      -0.6,
+      0.9
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "s": 0.62
+    },
+    {
+     "k": "text",
+     "t": "you are here",
+     "pos": [
+      -2.9,
+      -1.75,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ pwd",
+     "pos": [
+      4.4,
+      -2.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.0,
+      0.7
+     ],
+     "color": "steel",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "/home/asha",
+     "pos": [
+      4.4,
+      -3.05,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.2",
+     "mono": true
+    }
+   ]
+  },
+  "where": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      1.1,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "bash",
+     "pos": [
+      -5.4,
+      0.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "window 1",
+     "d": 0,
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bash",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "window 2",
+     "d": 8,
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "nginx",
+     "pos": [
+      5.4,
+      0.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "web server",
+     "d": 16,
+     "mono": true,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "/home/asha",
+     "pos": [
+      -5.4,
+      -0.7,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "s": 0.85,
+     "mono": true
+    },
+    {
+     "k": "tag",
+     "t": "/etc",
+     "pos": [
+      0,
+      -0.7,
+      1.0
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "s": 0.85,
+     "mono": true
+    },
+    {
+     "k": "tag",
+     "t": "/",
+     "pos": [
+      5.4,
+      -0.7,
+      1.0
+     ],
+     "at": "0.4",
+     "color": "amber",
+     "s": 0.85,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "/proc/<number>/cwd",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "cd": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       -1.9,
+       2.45,
+       0.1
+      ],
+      [
+       -3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       1.9,
+       2.45,
+       0.1
+      ],
+      [
+       3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -4.9,
+       0.5,
+       0.1
+      ],
+      [
+       -6.0,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -2.7,
+       0.5,
+       0.1
+      ],
+      [
+       -1.6,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.8,
+       1.1,
+       0
+      ],
+      [
+       3.8,
+       0.5,
+       0.1
+      ],
+      [
+       3.8,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.0,
+       -0.9,
+       0
+      ],
+      [
+       -6.0,
+       -1.45,
+       0.1
+      ],
+      [
+       -6.0,
+       -2.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "home",
+     "pos": [
+      -3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "etc",
+     "pos": [
+      3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.0,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -1.6,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "ssh",
+     "pos": [
+      3.8,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "notes",
+     "pos": [
+      -6.0,
+      -2.4,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -4.25,
+      -0.6,
+      0.9
+     ],
+     "at": "0",
+     "color": "blue",
+     "s": 0.62,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        -4.25,
+        -2.5,
+        0.9
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.3",
+       "pos": [
+        -4.25,
+        -0.6,
+        0.9
+       ],
+       "len": 26
+      },
+      {
+       "at": "1.1",
+       "pos": [
+        1.75,
+        3.3,
+        0.9
+       ],
+       "len": 34
+      },
+      {
+       "at": "1.2",
+       "pos": [
+        -4.25,
+        -0.6,
+        0.9
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "cd notes",
+     "pos": [
+      4.6,
+      -2.3,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "green",
+     "s": 1.15,
+     "mono": true,
+     "until": "0.3"
+    },
+    {
+     "k": "tag",
+     "t": "cd ..",
+     "pos": [
+      4.6,
+      -2.3,
+      1.0
+     ],
+     "at": "0.3",
+     "color": "green",
+     "s": 1.15,
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "cd /",
+     "pos": [
+      4.6,
+      -2.3,
+      1.0
+     ],
+     "at": "1.1",
+     "color": "green",
+     "s": 1.15,
+     "mono": true,
+     "until": "1.2"
+    },
+    {
+     "k": "tag",
+     "t": "cd",
+     "pos": [
+      4.6,
+      -2.3,
+      1.0
+     ],
+     "at": "1.2",
+     "color": "green",
+     "s": 1.15,
+     "mono": true
+    }
+   ]
+  },
+  "rel": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       -1.9,
+       2.45,
+       0.1
+      ],
+      [
+       -3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       1.9,
+       2.45,
+       0.1
+      ],
+      [
+       3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -4.9,
+       0.5,
+       0.1
+      ],
+      [
+       -6.0,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -2.7,
+       0.5,
+       0.1
+      ],
+      [
+       -1.6,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.8,
+       1.1,
+       0
+      ],
+      [
+       3.8,
+       0.5,
+       0.1
+      ],
+      [
+       3.8,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.0,
+       -0.9,
+       0
+      ],
+      [
+       -6.0,
+       -1.45,
+       0.1
+      ],
+      [
+       -6.0,
+       -2.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "home",
+     "pos": [
+      -3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "etc",
+     "pos": [
+      3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.0,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -1.6,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "ssh",
+     "pos": [
+      3.8,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "notes",
+     "pos": [
+      -6.0,
+      -2.4,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "person",
+     "pos": [
+      -4.25,
+      -0.6,
+      0.9
+     ],
+     "at": "0",
+     "color": "blue",
+     "s": 0.62
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.9,
+       3.6,
+       0.6
+      ],
+      [
+       5.6,
+       3.0,
+       0.8
+      ],
+      [
+       5.4,
+       1.4,
+       0.8
+      ],
+      [
+       5.3,
+       -0.3,
+       0.6
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.08,
+     "until": "1.0",
+     "len": 36
+    },
+    {
+     "k": "block",
+     "t": "/etc/ssh",
+     "pos": [
+      5.4,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "absolute: starts at /",
+     "until": "1.0",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.0,
+       -0.9,
+       0.8
+      ],
+      [
+       -4.0,
+       -1.5,
+       0.9
+      ],
+      [
+       -1.0,
+       -1.5,
+       0.9
+      ],
+      [
+       -1.6,
+       -0.9,
+       0.8
+      ]
+     ],
+     "at": "1.1",
+     "color": "violet",
+     "r": 0.08,
+     "len": 30
+    },
+    {
+     "k": "block",
+     "t": "../ravi",
+     "pos": [
+      5.4,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      1.2,
+      0.8
+     ],
+     "color": "violet",
+     "at": "1.1",
+     "mono": true,
+     "sub": "relative: starts here",
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "built": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your shell",
+     "pos": [
+      -5.2,
+      2.2,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "/home/asha",
+     "pos": [
+      -5.2,
+      0.7,
+      1.0
+     ],
+     "at": "0",
+     "color": "amber",
+     "s": 0.9,
+     "mono": true,
+     "until": "1.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.7,
+       2.2,
+       0
+      ],
+      [
+       0,
+       2.7,
+       0.2
+      ],
+      [
+       2.5,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "copy",
+     "pos": [
+      5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "sub": "a new program",
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "/etc",
+     "pos": [
+      5.0,
+      0.7,
+      1.0
+     ],
+     "at": "0.3",
+     "color": "green",
+     "s": 0.9,
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ends, and its place is forgotten",
+     "pos": [
+      5.0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "0.4",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "chdir",
+     "pos": [
+      4.6,
+      2.2,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "mono": true,
+     "sub": "the shell asks the kernel",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.7,
+       2.2,
+       0
+      ],
+      [
+       0,
+       2.7,
+       0.2
+      ],
+      [
+       2.1,
+       2.2,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "tag",
+     "t": "/etc",
+     "pos": [
+      -5.2,
+      0.6,
+      1.0
+     ],
+     "at": "1.2",
+     "color": "green",
+     "s": 1.1,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$ type cd",
+     "pos": [
+      2.4,
+      -0.6,
+      0
+     ],
+     "size": [
+      8.0,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "cd is a shell builtin",
+     "pos": [
+      2.4,
+      -1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.3",
+     "mono": true,
+     "d": 12
+    }
+   ]
+  },
+  "short": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "~",
+     "pos": [
+      -6.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.5,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "my home",
+     "hot": [
+      "0.1"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "-",
+     "pos": [
+      -2.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.5,
+      1.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "the last place",
+     "hot": [
+      "0.2"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": "..",
+     "pos": [
+      2.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.5,
+      1.9,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "one up",
+     "hot": [
+      "0.3"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "block",
+     "t": ".",
+     "pos": [
+      6.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.5,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "sub": "here",
+     "hot": [
+      "0.4"
+     ],
+     "h": 1.0
+    },
+    {
+     "k": "text",
+     "t": "cd -   like the back button",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "mono": false
+    },
+    {
+     "k": "text",
+     "t": "Tab: Linux finishes the name for you",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "you, by day",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "tag",
+     "t": "/home/asha/shop",
+     "pos": [
+      -4.8,
+      1.8,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "s": 0.85,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "backup.sh",
+     "pos": [
+      -4.8,
+      0.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "copy  data/orders.db"
+    },
+    {
+     "k": "text",
+     "t": "found",
+     "pos": [
+      -4.8,
+      -1.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "timer, at 2 in the night",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.1,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "tag",
+     "t": "/home/asha",
+     "pos": [
+      4.8,
+      1.8,
+      1.0
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "s": 0.85,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "backup.sh",
+     "pos": [
+      4.8,
+      0.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "sub": "copy  data/orders.db"
+    },
+    {
+     "k": "text",
+     "t": "not found!",
+     "pos": [
+      4.8,
+      -1.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "/home/asha/shop/data/orders.db",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  find my own folder",
+     "pos": [
+      -4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  delete everything in it",
+     "pos": [
+      -4.6,
+      1.1,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "hot": [
+      "0.2",
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "January 2015",
+     "pos": [
+      5.0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "Steam folder",
+     "pos": [
+      5.0,
+      1.9,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "(nothing)",
+     "pos": [
+      5.0,
+      1.9,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      5.0,
+      0.0,
+      0
+     ],
+     "size": [
+      3.2,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.2",
+     "h": 1.0,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "cd worked? only then go on",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.3"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "/var/www/site",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      6.2,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "for everybody"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.2,
+      1.4,
+      0
+     ],
+     "size": [
+      0.28,
+      4.4,
+      2.2
+     ],
+     "color": "amber",
+     "glass": true,
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "/etc",
+     "pos": [
+      4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "only for the system"
+    },
+    {
+     "k": "tag",
+     "t": "../../..",
+     "pos": [
+      -4.4,
+      0.6,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "red",
+     "s": 1.1,
+     "mono": true,
+     "to": [
+      {
+       "at": "0.3",
+       "pos": [
+        -1.8,
+        0.6,
+        1.0
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "wanted: out of the folder",
+     "pos": [
+      -4.4,
+      -0.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "1  work out the real address",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "2  still inside?  if not: refuse",
+     "pos": [
+      0,
+      -2.45,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 60,
+     "lines": [
+      {
+       "t": "cd Notes",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "No such file or directory",
+       "at": "0",
+       "d": 16,
+       "color": "red"
+      },
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "notes  photos",
+       "at": "0.1",
+       "d": 12,
+       "color": "green",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Notes",
+     "pos": [
+      6.2,
+      2.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "notes",
+     "pos": [
+      6.2,
+      0.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "cd my photos",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "two words",
+     "pos": [
+      -4.6,
+      1.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "cd \"my photos\"",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      6.8,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one name",
+     "pos": [
+      4.6,
+      1.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "my_photos",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.3",
+     "mono": true
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      3.6,
+      2.2,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 1.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.9,
+       2.2,
+       0
+      ],
+      [
+       4.2,
+       3.6,
+       0.3
+      ],
+      [
+       4.2,
+       0.4,
+       0.3
+      ],
+      [
+       1.9,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "violet",
+     "r": 0.08,
+     "len": 30
+    },
+    {
+     "k": "text",
+     "t": "cd ..",
+     "pos": [
+      5.8,
+      2.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "violet",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the root is its own parent",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "login",
+     "pos": [
+      -5.4,
+      1.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.4,
+       1.8,
+       0
+      ],
+      [
+       -2.4,
+       1.8,
+       0.1
+      ],
+      [
+       -1.4,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "your home",
+     "pos": [
+      1.0,
+      1.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "written in /etc/passwd",
+     "pos": [
+      1.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "person",
+     "pos": [
+      5.0,
+      1.6,
+      0.9
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "s": 0.9
+    },
+    {
+     "k": "text",
+     "t": "the copy starts where its mother stands",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       -1.9,
+       2.45,
+       0.1
+      ],
+      [
+       -3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04,
+     "until": "1.0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.0,
+       0
+      ],
+      [
+       1.9,
+       2.45,
+       0.1
+      ],
+      [
+       3.8,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04,
+     "until": "1.0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -4.9,
+       0.5,
+       0.1
+      ],
+      [
+       -6.0,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04,
+     "until": "1.0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       1.1,
+       0
+      ],
+      [
+       -2.7,
+       0.5,
+       0.1
+      ],
+      [
+       -1.6,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04,
+     "until": "1.0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.8,
+       1.1,
+       0
+      ],
+      [
+       3.8,
+       0.5,
+       0.1
+      ],
+      [
+       3.8,
+       -0.09999999999999998,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "home",
+     "pos": [
+      -3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "etc",
+     "pos": [
+      3.8,
+      1.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -6.0,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -1.6,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "ssh",
+     "pos": [
+      3.8,
+      -0.5,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [],
+     "until": "1.0"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -4.25,
+      -0.6,
+      0.9
+     ],
+     "at": "0",
+     "color": "blue",
+     "s": 0.62,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        -2.05,
+        1.4,
+        0.9
+       ],
+       "len": 24
+      },
+      {
+       "at": "0.1",
+       "d": 28,
+       "pos": [
+        1.75,
+        3.3,
+        0.9
+       ],
+       "len": 24
+      }
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "cd ../..",
+     "pos": [
+      3.0,
+      -2.2,
+      1.0
+     ],
+     "at": "0",
+     "color": "violet",
+     "s": 1.3,
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "../music",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.0,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1",
+     "mono": true,
+     "until": "2.0",
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "/home/asha/music",
+     "pos": [
+      0,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      9.0,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "music",
+     "pos": [
+      0,
+      -0.6000000000000001,
+      0
+     ],
+     "size": [
+      9.0,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1",
+     "mono": true,
+     "until": "2.0",
+     "hot": []
+    },
+    {
+     "k": "text",
+     "t": "starts with /",
+     "pos": [
+      6.7,
+      1.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "2",
+     "title": "Terminal",
+     "fs": 64,
+     "lines": [
+      {
+       "t": "cd /etc",
+       "p": "$",
+       "at": "2",
+       "type": true
+      },
+      {
+       "t": "cd /var/log",
+       "p": "$",
+       "at": "2",
+       "type": true,
+       "d": 20
+      },
+      {
+       "t": "cd -",
+       "p": "$",
+       "at": "2",
+       "type": true,
+       "d": 44
+      },
+      {
+       "t": "/etc",
+       "at": "2.1",
+       "color": "green",
+       "hl": "2.1"
+      }
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "pwd",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "where am I?"
+     ]
+    },
+    {
+     "big": "cd",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "walk. alone:",
+      "back home"
+     ]
+    },
+    {
+     "big": "/...",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "full address,",
+      "right everywhere"
+     ]
+    },
+    {
+     "big": "../...",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "from here,",
+      "short, but only",
+      "right here"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "ls: how Linux lists a folder"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "I type L S. |I see my notes, and a photo. A minute later I type |exactly the same two letters. And now I get |something completely different. Nobody has touched the files.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "So what has changed? Not the command. |I have. I was standing in another place. Every command in Linux secretly asks, where are you? Today you'll see where this answer is stored.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson seven. |P W D, and C D.",
+   "cap": ""
+  },
+  {
+   "scene": "map",
+   "say": "Do you remember the tree from the last lesson? A shell always stands |on one point of this tree. |You are here, like the red point on the map at a railway station. This place is called the working directory.",
+   "cap": ""
+  },
+  {
+   "scene": "map",
+   "say": "How do you ask for it? |P W D. Three letters for, print working directory. |Slash home, slash asha. That's my place. If you ever feel lost, this is the first command.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "And who remembers it? The kernel. For |every running program, the kernel keeps one small note. This window stands in |home, asha. The second window stands |in E T C. And the web server has |its own place too. So two windows can stand in two places, and nobody disturbs the other.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "You can even see this note. In |proc, the window into the kernel, every program has an entry called C W D. Current working directory.",
+   "cap": ""
+  },
+  {
+   "scene": "cd",
+   "say": "Now we walk. C D means, change directory. |C D notes. I go |down into my notes. And back? |Two dots. They always mean, one floor up, to the parent.",
+   "cap": ""
+  },
+  {
+   "scene": "cd",
+   "say": "|C D, slash, brings me to the very beginning of the tree. And if I only type |C D, and nothing else, I'm at home again. From anywhere. You can't get lost.",
+   "cap": "cd .. = one up.   cd = home."
+  },
+  {
+   "scene": "rel",
+   "say": "There are two ways to tell somebody a place. The first is the full address. City, street, number. |It begins at the root, with a slash. |E T C, S S H. It's right from everywhere, no matter where you stand. This is called an absolute path.",
+   "cap": ""
+  },
+  {
+   "scene": "rel",
+   "say": "The second way is, go one house back, and then the next door. |Two dots, slash, ravi. It's short, but it's only right from where I'm standing. From another street, you arrive in a wrong house. This is a relative path.",
+   "cap": "Starts with / = absolute.   Without / = from here"
+  },
+  {
+   "scene": "built",
+   "say": "Now something that many people never notice. L S is a program, a file in U S R, bin. For it, |the shell makes a copy of itself, you know it from lesson two. |The copy has its own place. If C D worked like this, |the copy would walk away, and then it ends. |And your shell? Still standing where it was.",
+   "cap": ""
+  },
+  {
+   "scene": "built",
+   "say": "So C D can't be a program. |The shell does it itself. It asks the kernel, move me. |And now the shell stands in the new place. You can prove it. |Type C D, and Linux says, it's a built in part of the shell.",
+   "cap": "Nobody else can walk for you"
+  },
+  {
+   "scene": "short",
+   "say": "Four small signs save you a lot of typing. |The wave is my home. |Minus is the last place. C D, minus, is like the back button of your browser. |Two dots, one up. And |one dot is, here.",
+   "cap": ""
+  },
+  {
+   "scene": "short",
+   "say": "And the best helper is a key. Type the first letters of a folder, and |press tab. Linux writes the rest. And if it doesn't, then the name isn't there, or there are several. So it also protects you from typing errors.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Is this only theory? Application one. An engineer writes a small backup script. By day, |she tests it, and it works. Then a timer should start it |every night at two. In the morning, there's no backup. The script is the same. But the timer |starts it from another place, and from there, data, orders, doesn't exist.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "This is one of the most common faults on servers. The repair is one line. |Write the full address, from the root. Then it doesn't matter who starts it, or from where.",
+   "cap": "In scripts: always the full path"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two, a famous one. In January twenty fifteen, people used Steam, the game shop, on Linux. A script in it did two things. |First, find the folder where Steam lives. |Second, delete everything in this folder. That was fine, as long as step one worked.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "But some people had moved the folder. Step one failed, and |the answer was empty. And step two? Delete everything in, nothing, slash. |In the root. People lost their own files, even on connected disks. So the rule is, |check that the step worked, before you do something dangerous.",
+   "cap": "First pwd, then rm"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A web server shows files from |one folder to the whole world. All the rest of the disk is private. Now somebody asks for a page, and writes |two dots into the address. One up, one up, one up. He wants to |walk out of the folder.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "A good web server doesn't believe the address. |First it works out where the path really ends. |Then it checks, is this still inside my folder? If not, refused. In October twenty twenty one, one version of the Apache web server made a mistake exactly here, and everybody had to update quickly.",
+   "cap": "Work out the real path first, then decide"
+  },
+  {
+   "scene": "d1",
+   "say": "C D says, no such file or directory. But I know that it exists! |Look with L S. What's really there? |Notes with a small n. For Linux, big and small letters are different names. And use tab, then this can't happen.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "My folder has a space in its name, and C D doesn't work. Why? Because |the shell cuts at the space, and sees two words. |Put it in quotation marks, and it's one name. Even better, |never use spaces in names. Use a line instead.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What happens if I stand on the root, and go one up? |Nothing. You stay where you are. |The root is its own parent. So you can't fall out of the tree.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Why does a new window start in my home? |At the login, Linux reads your home from a list of users, and puts your shell there. |And every program that you start from a shell begins at the place where the shell is standing.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You're in home, asha, and you type C D, two dots, slash, two dots. Where are you? |One up is home, and one more, the root.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Which of these three is right from every place? |The one that starts with a slash.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. First E T C, then var log, and then C D minus. Where do you stand now? |In E T C again, the last place before.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |P W D asks, where am I? |C D walks, and alone it brings you home. |A path with a slash at the beginning is right everywhere. |A path without it's only right from here.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open your machine. Walk to the root, look around, and come home with two letters.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can walk now. But when you arrive in a folder, what do you really see? L S shows you names. But it hides some of them, and behind every name, there's much more. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

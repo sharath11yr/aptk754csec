@@ -1,0 +1,366 @@
+{
+ "id": "lx07_r1",
+ "title": "Same command, different answer?",
+ "yt": {
+  "title": "Same command, different answer. Why? #shorts",
+  "description": "Every program stands in one folder. pwd shows which one. That is why ls gives different answers.\n\nFull lesson: Linux for Cyber Security, lesson 7, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "cd command"
+  ]
+ },
+ "chapters": {
+  "a": "Why two answers?",
+  "b": "You moved",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "notes.txt photo.jpg",
+       "at": "0.1",
+       "color": "#4fd6a8"
+      },
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "hosts passwd ssh",
+       "at": "0.3",
+       "color": "#f2b24a"
+      }
+     ],
+     "fs": 66
+    },
+    {
+     "k": "text",
+     "t": "what changed?",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "b": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.5,
+       0
+      ],
+      [
+       -1.0,
+       3.0,
+       0.1
+      ],
+      [
+       -2.0,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.5,
+       0
+      ],
+      [
+       1.2,
+       3.0,
+       0.1
+      ],
+      [
+       2.4,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0,
+       1.5,
+       0
+      ],
+      [
+       -2.0,
+       1.0,
+       0.1
+      ],
+      [
+       -2.0,
+       0.5,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0,
+       -0.5,
+       0
+      ],
+      [
+       -2.0,
+       -1.0,
+       0.1
+      ],
+      [
+       -2.0,
+       -1.5,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "block",
+     "t": "/",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "home",
+     "pos": [
+      -2.0,
+      2.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "etc",
+     "pos": [
+      2.4,
+      2.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "asha",
+     "pos": [
+      -2.0,
+      0.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "notes",
+     "pos": [
+      -2.0,
+      -2.0,
+      0
+     ],
+     "size": [
+      2.9,
+      1.0,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "person",
+     "pos": [
+      0.10000000000000009,
+      -0.1,
+      0.9
+     ],
+     "at": "0",
+     "color": "blue",
+     "s": 0.75,
+     "to": [
+      {
+       "at": "0.2",
+       "pos": [
+        2.4,
+        0.2,
+        0.9
+       ],
+       "len": 34
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "pwd = where am I?",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Lost?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Type pwd",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "I type L S, and |I see my files. A moment later, |the same command again, and |I see completely different files. Who changed them?",
+   "cap": ""
+  },
+  {
+   "scene": "b",
+   "say": "Nobody. I was standing in another place. First |in my home, and then |in E T C. Every command asks silently, where are you? If you don't know it either, type |P W D.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Lost? Three letters show you where you are.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

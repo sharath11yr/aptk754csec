@@ -1,0 +1,226 @@
+{
+ "id": "lx07_r5",
+ "title": "Why is cd not a program?",
+ "yt": {
+  "title": "ls is a program. cd is not. Why? #shorts",
+  "description": "ls is a program. cd is a part of the shell, because nobody else can walk for you.\n\nFull lesson: Linux for Cyber Security, lesson 7, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "cd command"
+  ]
+ },
+ "chapters": {
+  "a": "Why not a program?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your shell",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      6.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "/home/asha",
+     "pos": [
+      0,
+      1.9,
+      1.2
+     ],
+     "at": "0",
+     "color": "amber",
+     "s": 1.0,
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.3,
+       0
+      ],
+      [
+       1.2,
+       0.5,
+       0.3
+      ],
+      [
+       0,
+       -0.3,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.09,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "a copy",
+     "pos": [
+      0,
+      -1.1,
+      0
+     ],
+     "size": [
+      6.2,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "/etc",
+     "pos": [
+      0,
+      -2.6,
+      1.2
+     ],
+     "at": "0.2",
+     "color": "green",
+     "s": 1.0,
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "walks, ends, forgotten",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3",
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "/etc",
+     "pos": [
+      0,
+      1.7,
+      1.2
+     ],
+     "at": "1.0",
+     "color": "green",
+     "s": 1.4,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "cd is a shell builtin",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      8.2,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Nobody else can",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "walk for you",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "When you start a program, the shell |makes a copy of itself. If C D were a program, |the copy would walk into the new folder, and |then it ends. And you? You'd still stand where you were.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So the shell has to walk itself. C D is a part of the shell. Ask Linux with, type C D, and it says, |builtin.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Nobody else can walk for you. Not in life, and not in Linux.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,195 @@
+{
+ "id": "lx07_r4",
+ "title": "Works by day, fails at night",
+ "yt": {
+  "title": "The backup worked by day. At night, nothing #shorts",
+  "description": "A backup script with a relative path fails when a timer starts it from another folder. Use the full path.\n\nFull lesson: Linux for Cyber Security, lesson 7, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "cd command"
+  ]
+ },
+ "chapters": {
+  "a": "Why does it fail at night?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "by day",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "started in  /home/asha/shop",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "found",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "at night",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "started in  /home/asha",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not found",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "data/orders.db",
+     "pos": [
+      0,
+      -2.8,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "/home/asha/shop/data/orders.db",
+     "pos": [
+      0,
+      -2.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.42,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "In scripts:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the full path",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A backup script copies the file, data, orders. By day, you start it yourself, and |it works. At night, |the timer starts it, and the same script says, |file not found. Why?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Because it was started from another place. From there, this short path leads to nowhere. |Write the full address, from the first slash on.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In scripts, always write the full path.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

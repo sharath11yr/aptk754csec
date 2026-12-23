@@ -1,0 +1,185 @@
+{
+ "id": "lx07_r6",
+ "title": "Two dots that open a door",
+ "yt": {
+  "title": "Two dots can open a closed door #shorts",
+  "description": "../ in a web address tries to leave the folder of the website. A good server works out the real path first.\n\nFull lesson: Linux for Cyber Security, lesson 7, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "cd command"
+  ]
+ },
+ "chapters": {
+  "a": "How does a server stop this?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "/var/www/site",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "for everybody",
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      8.4,
+      0.24,
+      2.2
+     ],
+     "color": "amber",
+     "glass": true,
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "/etc",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "only for the system"
+    },
+    {
+     "k": "tag",
+     "t": "../../..",
+     "pos": [
+      0,
+      1.8,
+      1.2
+     ],
+     "at": "0.1",
+     "color": "red",
+     "s": 1.2,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "what is the real address?",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "outside: refused",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Real path first,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then decide",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A web server shows one folder to the world. The rest is private. Now somebody writes |two dots into the address, again and again. One up, one up. He wants to walk out of the folder.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "A good server doesn't just open it. |First, it works out where the path really ends. Outside of my folder? |Refused. This check is needed in every program that opens files for strangers.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Never trust a path from a stranger. Work out the real place first.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
