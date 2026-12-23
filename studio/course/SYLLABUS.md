@@ -18,7 +18,7 @@
 **Files and folders**
 6. The Linux folder tree: why everything starts from / (made: lx06) 7. pwd and cd: how the shell knows where you are (made: lx07) 8. ls: how Linux lists a folder (made: lx08) 9. mkdir, touch, rmdir (made: lx09) 10. cp and mv: what really moves on the disk (made: lx10) 11. rm: where does a deleted file go? (made: lx11) 12. cat, less, head, tail (made: lx12) 13. nano and vim (made: lx13) 14. Inodes, hard links and soft links (made: lx14) 15. find and locate (made: lx15) 16. man and --help (made: lx16)
 **Text, the power of the shell**
-17. Input, output and error: > >> 2> (made: lx17) 18. Pipes: how two programs talk (made: lx18) 19. grep (made: lx19) 20. sort, uniq, wc, cut (made: lx20) 21. sed and awk (made: lx21) 22. Variables, PATH and environment
+17. Input, output and error: > >> 2> (made: lx17) 18. Pipes: how two programs talk (made: lx18) 19. grep (made: lx19) 20. sort, uniq, wc, cut (made: lx20) 21. sed and awk (made: lx21) 22. Variables, PATH and environment (made: lx22)
 **Users and permissions**
 23. Users, groups and /etc/passwd 24. Passwords and /etc/shadow 25. Reading rwx 26. chmod 27. chown and umask 28. root, su and sudo 29. SUID, SGID and the sticky bit
 **Programs and the system**

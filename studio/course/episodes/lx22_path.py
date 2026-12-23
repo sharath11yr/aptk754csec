@@ -22,7 +22,7 @@ Practise only on systems that are yours, or where you have permission.
 Watch the playlist in order. Every video builds on the last one.
 
 #linux #cybersecurity #linuxforbeginners""",
-  thumb=dict(lines=["WHICH ls", "IS REAL?"], items=[dict(k="block", t="ls", pos=[-4.4, -0.9, 0], size=[7.0, 2.0, 0.9], color="green", at="0", mono=True, h=1.1), dict(k="block", t="ls", pos=[4.4, -0.9, 0], size=[7.0, 2.0, 0.9], color="red", at="0", mono=True, hot=["0"], hold=400, h=1.1)]),
+  thumb=dict(lines=["THE FAKE", "COMMAND"], items=[dict(k="block", t="ls", pos=[-4.4, -0.9, 0], size=[7.0, 2.0, 0.9], color="green", at="0", mono=True, h=1.1), dict(k="block", t="ls", pos=[4.4, -0.9, 0], size=[7.0, 2.0, 0.9], color="red", at="0", mono=True, hot=["0"], hold=400, h=1.1)]),
   tags=["linux", "environment variables", "PATH variable", "path hijacking", "export", "bashrc", "command not found", "linux for beginners", "learn linux", "cyber security course"]))
 T = lambda t, x, y, at, h=0.6, color="white", **k: dict(k="text", t=t, pos=[x, y, k.pop("z", 0.3)], h=h, color=color, at=at, **k)
 B = lambda t, x, y, at, size=(3, 1.2, 0.5), color="steel", **k: dict(k="block", t=t, pos=[x, y, k.pop("z", 0)], size=list(size), color=color, at=at, **k)

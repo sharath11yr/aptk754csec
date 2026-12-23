@@ -24,6 +24,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 19 grep and patterns | search for Log4Shell (jndi) in logs, and its hidden forms; 23.8 million new secrets in public code in 2024; tail -f with grep as a live alarm | Neo23x0, Qualys; GitGuardian 2025; own test |
 | 20 sort, uniq, wc, cut, comm | 15,841 lost test results in England 2020; password spraying seen by another column; comm shows a new account | PHE reports (The Register, ICAEW); MITRE T1110.003; own test |
 | 21 sed and awk | hide the last part of IP addresses in a log, as Google Analytics did; bytes for every computer show who carries data out (example); the same change on 100 servers with -i.bak and diff | Google Analytics help; own tests; gawk manual (history) |
+| 22 variables, export, PATH, .bashrc | one program with different environment variables (docker -e); Codecov 2021, stolen environment, found by a checksum; sudo with secure_path and env_reset | Docker and postgres docs; Codecov security update; sudoers(5), own test, MITRE T1574.007 |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -43,3 +44,4 @@ Facts of lesson 18: sleep, buffer, pipefail and xargs tested on this machine
 Facts of lesson 19: one million lines, options, patterns and exit codes tested on this machine
 Facts of lesson 20: all outputs tested on this machine
 Facts of lesson 21: all commands and the quote trap tested on this machine
+Facts of lesson 22: fake ls, export and quotes tested on this machine
