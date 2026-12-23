@@ -54,6 +54,6 @@ export const Course3D: React.FC<{ ep: any; bare?: boolean }> = ({ ep, bare }) =>
 export const CourseThumb: React.FC<{ ep: any; t: any }> = ({ ep, t }) => <AbsoluteFill style={{ background: BG }}>
   <AbsoluteFill style={{ transform: "translateY(150px) scale(1.04)" }}><Course3D ep={ep} bare /></AbsoluteFill>
   <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,11,16,.97) 0%, rgba(8,11,16,.9) 34%, rgba(8,11,16,0) 56%)" }} />
-  <div style={{ position: "absolute", left: 80, right: 80, top: 56, fontFamily: SANS, fontWeight: 700, fontSize: t.size || 178, lineHeight: 1.04, letterSpacing: -4, textAlign: "center" }}><div style={{ color: "#f4f7fb" }}>{t.lines[0]}</div><div style={{ color: "#f2b24a" }}>{t.lines[1]}</div></div>
+  <div style={{ position: "absolute", left: 80, right: 80, top: 56, fontFamily: SANS, fontWeight: 700, fontSize: t.size || Math.round(Math.min(178, 1260 / (0.6 * t.lines[0].length), 1720 / (0.6 * t.lines[1].length))), lineHeight: 1.04, letterSpacing: -4, textAlign: "center" }}><div style={{ color: "#f4f7fb" }}>{t.lines[0]}</div><div style={{ color: "#f2b24a" }}>{t.lines[1]}</div></div>
   <div style={{ position: "absolute", left: 44, top: 44, fontFamily: SANS, fontWeight: 700, fontSize: 46, color: "#0b0f15", background: "#4fd6a8", borderRadius: 12, padding: "8px 28px" }}>LINUX {t.n}</div>
 </AbsoluteFill>;
