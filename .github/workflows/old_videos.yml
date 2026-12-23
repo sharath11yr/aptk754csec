@@ -1,0 +1,27 @@
+name: Old Cyber videos - list or delete
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "list, shorts or all (only videos in the old upload logs)", default: "list"}
+permissions: {contents: write}
+concurrency: {group: old-videos, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - env:
+          MODE: ${{ inputs.mode }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          pip install -q google-api-python-client google-auth
+          python -u tools/old_videos.py
+      - if: always() && inputs.mode != 'list'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/deleted_videos.json && git commit -qm "Log of deleted old videos [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done; exit 1
