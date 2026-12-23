@@ -1,0 +1,231 @@
+{
+ "id": "lx03_r3",
+ "title": "The wrong window",
+ "yt": {
+  "title": "The command went to the wrong window #shorts",
+  "description": "In January 2017, a delete command ran on the wrong GitLab database machine. The prompt shows which machine you are on.\n\nFull lesson: Linux for Cyber Security, lesson 3, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux terminal"
+  ]
+ },
+ "chapters": {
+  "a": "January 2017",
+  "b": "The prompt knew it",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "db1",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      7.6,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "the real data, about 300 GB",
+     "hot": [
+      "0.1"
+     ],
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "db1",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      7.6,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.2",
+     "sub": "4.5 GB left",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "db2",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.8,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "the copy",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "delete",
+     "pos": [
+      0,
+      -2.6,
+      1.2
+     ],
+     "at": "0.3",
+     "color": "red",
+     "s": 1.3,
+     "to": [
+      {
+       "at": "1.1",
+       "pos": [
+        0,
+        4.5,
+        1.2
+       ],
+       "len": 30
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "which window?",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "b": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "",
+       "p": "you@db1:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 72,
+     "title": "example"
+    },
+    {
+     "k": "text",
+     "t": "machine: db1",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Which machine?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Read the prompt.",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Can the wrong window delete a company's data? It happened at GitLab. They had |one machine with the real data, and |one with a copy. An engineer wanted to |delete the copy.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "But the command ran |in the wrong window. It was stopped after a second or two. From three hundred gigabytes, |four and a half were left.",
+   "cap": ""
+  },
+  {
+   "scene": "b",
+   "say": "And the name of the machine? It's normally written in |the prompt. That's why, after that night, they wanted prompts in different colours.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Before you delete anything, read the name of the machine.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

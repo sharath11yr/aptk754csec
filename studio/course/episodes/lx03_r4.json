@@ -1,0 +1,204 @@
+{
+ "id": "lx03_r4",
+ "title": "Why is it called a terminal?",
+ "yt": {
+  "title": "Your Linux window still has the name of a 50 year old machine #shorts",
+  "description": "Long ago, the terminal was a real machine at the end of a cable. Its short name tty still lives in Linux.\n\nFull lesson: Linux for Cyber Security, lesson 3, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux terminal"
+  ]
+ },
+ "chapters": {
+  "a": "Why is it called a terminal?",
+  "b": "The name is still there",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "big computer",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.9,
+      1.2
+     ],
+     "color": "steel",
+     "at": "0",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.4,
+       0
+      ],
+      [
+       1.2,
+       1.2,
+       0.3
+      ],
+      [
+       0,
+       0.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "tty",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "rot": [
+      0,
+      0.25,
+      0
+     ],
+     "s": 1.25,
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the end of the cable",
+     "pos": [
+      0,
+      -4.6,
+      2.0
+     ],
+     "h": 0.7,
+     "color": "violet",
+     "at": "0.3"
+    }
+   ]
+  },
+  "b": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "tty",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "/dev/pts/0",
+       "at": "0.2",
+       "color": "#4fd6a8"
+      }
+     ],
+     "fs": 76
+    },
+    {
+     "k": "text",
+     "t": "tty = teletype",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The machine is gone.",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "The name stayed.",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Why is the black window called a terminal? Long ago, people sat at |a machine with a keyboard and paper. A cable went |to one big computer. And this machine was at |the end of the cable. The terminal.",
+   "cap": ""
+  },
+  {
+   "scene": "b",
+   "say": "Today it's only a program. But ask Linux for the name of your window. |Type, t t y. |It answers. And t t y is the short form of |teletype, the old machine.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The machine is gone. The name stayed.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,176 @@
+{
+ "id": "lx03_r5",
+ "title": "Why does this account have no shell?",
+ "yt": {
+  "title": "The account that nobody can log in to #shorts",
+  "description": "Accounts of services get /usr/sbin/nologin instead of a shell. A simple and strong defence.\n\nFull lesson: Linux for Cyber Security, lesson 3, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux terminal"
+  ]
+ },
+ "chapters": {
+  "a": "An account without a shell?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "www-data ...",
+       "at": "0",
+       "color": "white"
+      },
+      {
+       "t": "/usr/sbin/nologin",
+       "at": "0.2",
+       "color": "#f2b24a",
+       "hl": "0.2"
+      }
+     ],
+     "fs": 74,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the web server's account",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -2.4,
+      1.8,
+      0
+     ],
+     "at": "1",
+     "color": "red",
+     "s": 1.3
+    },
+    {
+     "k": "lock",
+     "pos": [
+      2.2,
+      2.2,
+      0
+     ],
+     "at": "1.1",
+     "s": 1.5,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "no shell = no commands",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "account not available",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No need to type?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "No shell.",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "On a Linux server, this account belongs to |the web server. And at the place of the shell, it says, |no login. Why?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "A web server never types commands. So if somebody steals the password, and tries to log in, |there is no shell for him. He only reads, |this account isn't available.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "If an account never types, don't give it a shell. One closed door more.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
