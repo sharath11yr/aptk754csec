@@ -56,6 +56,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: voice, path: studio/course/v}
       - run: |
+          # Mesa draws the 3D: many times faster on these machines than the browser's own drawing library, with matching pictures
+          sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri libgles2 > /dev/null; export LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
           npm ci
           # one new browser, fetched once before the four renders start: the old one that Remotion fetches is 2.7 times slower,
           # and four renders fetching it at the same moment crashed ("spawn ETXTBSY")
@@ -65,7 +67,7 @@ jobs:
           # one browser uses only one processor core, so four browsers render four slices side by side (3 times faster)
           A=${{ matrix.p.a }}; N=$(( ${{ matrix.p.b }} - A + 1 )); mkdir -p out; pids=()
           for j in 0 1 2 3; do
-            npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=swangle --timeout=180000 --log=error --browser-executable="$B" > "out$j.log" 2>&1 & pids+=($!)
+            npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=angle-egl --timeout=180000 --log=error --browser-executable="$B" > "out$j.log" 2>&1 & pids+=($!)
           done
           # stop at once if any slice fails, so a broken part never wastes hours
           for _ in 0 1 2 3; do wait -n || { tail -c 1500 out?.log; kill "${pids[@]}" 2>/dev/null; exit 1; }; done; ls -la out
