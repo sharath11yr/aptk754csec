@@ -1,0 +1,211 @@
+{
+ "id": "lx09_r5",
+ "title": "Three folders in one line",
+ "yt": {
+  "title": "Three folders with one command #shorts",
+  "description": "mkdir -p makes every missing folder of a path.\n\nFull lesson: Linux for Cyber Security, lesson 9, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "mkdir command"
+  ]
+ },
+ "chapters": {
+  "a": "How do you do it in one line?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "mkdir 2026/12/photos",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "No such file or directory",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "mkdir -p 2026/12/photos",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2026",
+     "pos": [
+      -1.6,
+      1.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "12",
+     "pos": [
+      0.0,
+      -0.40000000000000013,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      1.6,
+      -2.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "p = parents",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The whole path:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "mkdir -p",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Year, month, photos. Three folders, one in the other. You type it in one line, and |Linux refuses. The folder twelve doesn't exist yet, so nothing can be written into it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Add minus p. |Now it walks along the path, and makes every folder that's missing. |P stands for parents. WordPress does the same for your photos, every month.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Minus p makes the whole path, and never complains.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

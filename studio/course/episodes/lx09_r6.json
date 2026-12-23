@@ -1,0 +1,150 @@
+{
+ "id": "lx09_r6",
+ "title": "Empty, but not empty?",
+ "yt": {
+  "title": "Linux says: not empty. But I see nothing #shorts",
+  "description": "rmdir refuses because of a hidden file. ls -a shows it.\n\nFull lesson: Linux for Cyber Security, lesson 9, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "mkdir command"
+  ]
+ },
+ "chapters": {
+  "a": "What is still in there?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "ls shop",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "rmdir shop",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "Directory not empty",
+       "at": "0.2",
+       "color": "#ff6b6b"
+      },
+      {
+       "t": "ls -a shop",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": ".  ..  .config",
+       "at": "1.1",
+       "color": "#4fd6a8"
+      }
+     ],
+     "fs": 60
+    },
+    {
+     "k": "text",
+     "t": "rmdir never deletes your work",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Not empty?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "ls -a",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "L S shows nothing in this folder. So you want to remove it. |RM DIR, shop. And Linux says, |directory not empty. Who's right?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Look with minus a. |A hidden file! Its name starts with a dot. Be happy that this command is so careful. |It only removes what's really empty.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Not empty means, look again.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

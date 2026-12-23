@@ -1,0 +1,1917 @@
+{
+ "id": "lx09",
+ "title": "mkdir, touch, rmdir",
+ "yt": {
+  "title": "mkdir, touch, rmdir: What Linux Writes When You Create Something | Linux for Cyber Security 09",
+  "playlist": "Linux for Cyber Security",
+  "description": "A file with zero bytes tells a whole server to restart. How can an empty file say anything? In this lesson you make folders and files, and you see what Linux really writes on the disk.\n\nIn this lesson:\n- mkdir: one new line in a list, and two entries inside\n- mkdir -p: a whole path at once\n- touch: why it makes a file, although its job is the time\n- A file of zero bytes: what exists, and what does not\n- rmdir: why it refuses, and why that is good\n- Real applications: WordPress makes a folder for every month, a file that asks for a restart, and changed file times that a defender still finds\n- Four common doubts, and three practice questions\n\nCommands in this lesson: mkdir, mkdir -p, touch, rmdir, stat\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "0 BYTES",
+    "SAY A LOT"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "$ touch",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "0 bytes",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "mkdir command",
+   "touch command",
+   "rmdir",
+   "linux commands",
+   "linux for beginners",
+   "create file linux",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "mk": "mkdir: one new line",
+  "two": "Is a new folder empty?",
+  "p": "A whole path at once",
+  "touch": "touch: a strange name",
+  "zero": "What is a file with 0 bytes?",
+  "rm": "rmdir: the careful one",
+  "app1": "Real application 1: a new folder every month",
+  "app2": "Real application 2: a file that asks for a restart",
+  "app3": "Real application 3: the wrong time",
+  "d1": "Common doubt: mkdir says: File exists",
+  "d2": "Common doubt: I typed a space, and got two folders",
+  "d3": "Common doubt: Why no .txt needed?",
+  "d4": "Common doubt: Permission denied",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      -4.8,
+      1.8,
+      0
+     ],
+     "size": [
+      5.4,
+      3.0,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "reboot-required",
+     "pos": [
+      4.0,
+      2.4,
+      0
+     ],
+     "size": [
+      7.2,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nobody reads what is in it",
+     "pos": [
+      4.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "please restart",
+     "pos": [
+      -4.8,
+      -0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "it exists. That is the message",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "mkdir, touch, rmdir",
+   "n": 9,
+   "at": "0.1"
+  },
+  "mk": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.6,
+      -1.7,
+      0
+     ],
+     "s": 1.1,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 62,
+     "lines": [
+      {
+       "t": "mkdir shop",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "",
+       "at": "0.2"
+      },
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "notes  photos  shop",
+       "at": "1.0",
+       "d": 16,
+       "color": "green",
+       "hl": "1.0"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "list of /home/asha",
+     "pos": [
+      5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      0.9,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "notes",
+     "pos": [
+      5.2,
+      1.7,
+      0
+     ],
+     "size": [
+      5.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      5.2,
+      0.5,
+      0
+     ],
+     "size": [
+      5.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      5.2,
+      -0.7,
+      0
+     ],
+     "size": [
+      5.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "new line",
+     "pos": [
+      5.2,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "two": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".",
+     "pos": [
+      -2.8,
+      1.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 1.0,
+     "sub": "itself",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "..",
+     "pos": [
+      2.8,
+      1.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 1.0,
+     "sub": "its parent",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.0,
+       1.2,
+       0.2
+      ],
+      [
+       6.6,
+       1.9,
+       0.4
+      ],
+      [
+       5.6,
+       3.2,
+       0.3
+      ],
+      [
+       3.4,
+       3.0,
+       0.3
+      ]
+     ],
+     "at": "1.1",
+     "color": "blue",
+     "r": 0.07,
+     "len": 30
+    },
+    {
+     "k": "block",
+     "t": "/home/asha",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "this is why  cd ..  works",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "p": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "mkdir 2026/12/photos",
+     "pos": [
+      -3.6,
+      3.0,
+      0
+     ],
+     "size": [
+      9.4,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "No such file or directory",
+     "pos": [
+      -3.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "mkdir -p 2026/12/photos",
+     "pos": [
+      -3.6,
+      3.0,
+      0
+     ],
+     "size": [
+      9.8,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2026",
+     "pos": [
+      3.4,
+      1.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "12",
+     "pos": [
+      4.7,
+      0.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      6.0,
+      -1.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "p = parents",
+     "pos": [
+      -3.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "touch": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "notes.txt",
+     "pos": [
+      -4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "last change",
+     "pos": [
+      -4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "tag",
+     "t": "Dec 20 09:14",
+     "pos": [
+      -4.8,
+      0.2,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "steel",
+     "s": 1.1,
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "tag",
+     "t": "Dec 23 21:53",
+     "pos": [
+      -4.8,
+      0.2,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "green",
+     "s": 1.1,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the text stays the same",
+     "pos": [
+      -4.8,
+      -1.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "new.txt",
+     "pos": [
+      4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true,
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not there?",
+     "pos": [
+      4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1",
+     "until": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "then make it, empty",
+     "pos": [
+      4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "0 bytes",
+     "pos": [
+      4.8,
+      -0.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.2",
+     "d": 12
+    }
+   ]
+  },
+  "zero": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "name",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "in the folder's list",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "card",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "owner, rights, times",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "content",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "sub": "0 blocks on the disk",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.4,
+       2.4,
+       0
+      ],
+      [
+       -2.9,
+       2.6,
+       0.1
+      ],
+      [
+       -2.4,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "not yet",
+     "pos": [
+      5.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a book cover, with no pages",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "rm": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "old",
+     "pos": [
+      -4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "sub": "empty",
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "gone",
+     "pos": [
+      -4.8,
+      2.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "orders.db",
+     "pos": [
+      4.6,
+      1.5,
+      0
+     ],
+     "size": [
+      5.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "Directory not empty",
+     "pos": [
+      4.6,
+      0.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "your safety belt",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "WordPress",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "cat.jpg",
+     "pos": [
+      -5.4,
+      0.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.6,
+       0
+      ],
+      [
+       -1.6,
+       2.9,
+       0.1
+      ],
+      [
+       -0.4,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "uploads",
+     "pos": [
+      2.4,
+      3.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "2026",
+     "pos": [
+      3.6,
+      1.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "12",
+     "pos": [
+      4.8,
+      0.2,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "tag",
+     "t": "cat.jpg",
+     "pos": [
+      6.0,
+      -1.2,
+      1.0
+     ],
+     "at": "0.3",
+     "color": "green",
+     "s": 1.1,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "programs may not start here",
+     "pos": [
+      -2.4,
+      -2.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "update",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "a new kernel"
+    },
+    {
+     "k": "block",
+     "t": "/run/reboot-required",
+     "pos": [
+      1.6,
+      2.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       2.6,
+       0
+      ],
+      [
+       -3.3,
+       2.8,
+       0.1
+      ],
+      [
+       -2.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "login: System restart required",
+     "pos": [
+      1.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "night tool: file there? restart",
+     "pos": [
+      1.6,
+      -0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.4"
+    },
+    {
+     "k": "block",
+     "t": "memory",
+     "pos": [
+      -5.8,
+      0.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.8
+     ],
+     "color": "violet",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "after the restart it is gone",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "1",
+     "title": "Terminal",
+     "fs": 54,
+     "lines": [
+      {
+       "t": "stat login.php",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "Modify: 2020-01-01 10:00",
+       "at": "1.1",
+       "color": "amber"
+      },
+      {
+       "t": "Change: 2026-12-23 21:59",
+       "at": "1.2",
+       "color": "green",
+       "hl": "1.2"
+      }
+     ]
+    },
+    {
+     "k": "block",
+     "t": "login.php",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "changed last night",
+     "until": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "2020",
+     "pos": [
+      2.4,
+      2.4,
+      1.0
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "s": 1.6,
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "looks old",
+     "pos": [
+      2.4,
+      0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "can be set",
+     "pos": [
+      6.2,
+      2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the kernel's own time",
+     "pos": [
+      6.0,
+      0.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "they don't match",
+     "pos": [
+      6.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.3"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "mkdir shop",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "File exists",
+     "pos": [
+      -4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      4.4,
+      2.4,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a name only once in a list",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "mkdir my shop",
+     "pos": [
+      -4.2,
+      2.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "my",
+     "pos": [
+      -5.8,
+      0.6,
+      0
+     ],
+     "size": [
+      3.2,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      -2.4,
+      0.6,
+      0
+     ],
+     "size": [
+      3.2,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "mkdir \"my shop\"",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "my shop",
+     "pos": [
+      4.6,
+      0.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 10
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "notes",
+     "pos": [
+      -5.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "notes.txt",
+     "pos": [
+      0.4,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "notes.jpg",
+     "pos": [
+      5.8,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "all three: an empty file",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "$ file photo   looks inside",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "mkdir /etc/shop",
+     "pos": [
+      -4.4,
+      2.4,
+      0
+     ],
+     "size": [
+      7.2,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "Permission denied",
+     "pos": [
+      -4.4,
+      1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "list of /etc",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "only root may write",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "new name = writing into the list",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "music / rock / old",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      9.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ mkdir -p music/rock/old",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      11.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$ touch notes.txt",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      9.0,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the text stays",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "only the time is new",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0",
+     "d": 10
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "2",
+     "title": "Terminal",
+     "fs": 62,
+     "lines": [
+      {
+       "t": "rmdir shop",
+       "p": "$",
+       "at": "2",
+       "type": true
+      },
+      {
+       "t": "Directory not empty",
+       "at": "2",
+       "d": 20,
+       "color": "red"
+      },
+      {
+       "t": "ls -a shop",
+       "p": "$",
+       "at": "2.1",
+       "type": true
+      },
+      {
+       "t": ".  ..  .config",
+       "at": "2.1",
+       "d": 24,
+       "color": "green",
+       "hl": "2.1"
+      }
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "mkdir",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "a new line in the",
+      "parent's list"
+     ]
+    },
+    {
+     "big": "-p",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "the whole path"
+     ]
+    },
+    {
+     "big": "touch",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "time = now, or",
+      "an empty file"
+     ]
+    },
+    {
+     "big": "rmdir",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "only when",
+      "it is empty"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "cp and mv: what really moves on the disk"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Somewhere on an Ubuntu server, |a tiny file appears. |Hardly anybody looks at what's written in it. And still, |the whole server gets restarted because of it. How can that be?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Because sometimes, |a file says something just by being there. Today you'll make files and folders yourself, and you'll see what Linux really writes at that moment.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson nine. |Make, touch, and remove.",
+   "cap": ""
+  },
+  {
+   "scene": "mk",
+   "say": "M K DIR means, make directory. Directory is only another word for folder. You type |M K DIR, a space, and the name, shop. Enter. |And Linux says nothing. Remember? No news is good news. What has happened? |In the list of your home, there's one new line.",
+   "cap": ""
+  },
+  {
+   "scene": "mk",
+   "say": "|And L S shows it. That's all that a new folder is, from outside. One more name in the list of its parent.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "And from inside? Is the new folder empty? Not quite. Linux writes two names into it, at once. |One dot, for the folder itself. |Two dots, for its parent.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "Now you understand something from lesson seven. When you type C D, two dots, |Linux just looks up this name, and finds the way back. No magic. It's written there since the first moment.",
+   "cap": ""
+  },
+  {
+   "scene": "p",
+   "say": "Now you want three folders, one in the other. |Year, month, photos. You type it in one line, and get |an error. No such file or directory. Of course. Linux wants to write a line into the folder twelve. But twelve doesn't exist yet.",
+   "cap": ""
+  },
+  {
+   "scene": "p",
+   "say": "|Add minus p, and it works. |Linux walks along the path, and makes every folder that's missing. |P stands for parents. And if they're all there already, it doesn't complain.",
+   "cap": "mkdir -p = make the whole path"
+  },
+  {
+   "scene": "touch",
+   "say": "Now a file. The command is called touch. Why touch? Because its real job is something else. Every file |remembers the time of its last change. When you touch a file, |this time becomes now. |The text inside doesn't change. As if you only put your finger on it.",
+   "cap": ""
+  },
+  {
+   "scene": "touch",
+   "say": "And what if there's |no file with this name? Then touch |makes a new one, empty. And because that's so handy, most people use it only for this.",
+   "cap": "touch = set the time to now, or make an empty file"
+  },
+  {
+   "scene": "zero",
+   "say": "Zero bytes. So does it exist at all? Yes. There's |a name in the list of the folder. And there's |a card for it, with owner, rights, and times. Only the third part is missing. |No content. Not one block on the disk is used for it.",
+   "cap": ""
+  },
+  {
+   "scene": "zero",
+   "say": "Think of |a book with a cover, a title and a number in the library, but no pages. You can find it, you can lend it. There's just nothing to read yet.",
+   "cap": ""
+  },
+  {
+   "scene": "rm",
+   "say": "And how do you remove a folder? RM DIR. Remove directory. |This one is empty. RM DIR, old, and |it's gone.",
+   "cap": ""
+  },
+  {
+   "scene": "rm",
+   "say": "But |here's a file inside. RM DIR says, |directory not empty, and does nothing. That's annoying? No. |It's a safety belt. This command can never delete your work. The dangerous one comes in lesson eleven.",
+   "cap": "rmdir only removes empty folders"
+  },
+  {
+   "scene": "app1",
+   "say": "Where is this used? Application one. Millions of websites run with WordPress. |You upload a photo. Before it's stored, WordPress makes |a folder for the year, and a folder for the month, if they're not there yet. Exactly your minus p. |Then the photo goes in. So no folder gets too full.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "And here's the security part. Strangers can write into this folder. That's why careful owners |tell the web server, never start a program from here. Photos, yes. Programs, no.",
+   "cap": "Where strangers may write, nothing may start"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two, the file from the beginning. An Ubuntu server gets |a new kernel. It's on the disk, but the old one is still running. So the update |leaves this file. Reboot required. |At the login, people see a message. And |tools that work at night only ask, is this file there? If yes, restart.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "And who deletes it? Nobody has to. It lies in slash run, and you know from lesson six, |run lives in the memory. |After the restart, it's gone by itself. Isn't that clever?",
+   "cap": "Existing or not existing: that is the message"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Touch can also set another time than now. And attackers know this. They change a file on a server, and then give it |a time from years ago, so that it |looks old, and nobody checks it. This trick is called timestomping.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "How does a defender see it? |With the command stat. The first time can be set by anybody who owns the file. But there's a second one, the change time. |That one is written by the kernel, at the moment when the card was touched. |Six years between them? Now she knows where to look.",
+   "cap": "Modify can be set. Change is written by the kernel"
+  },
+  {
+   "scene": "d1",
+   "say": "M K DIR says, file exists. But I want a folder! |There's already something with this name. A folder or a file, it doesn't matter. |In one list, every name can only be there once.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "I wanted one folder, my shop. But I got |two. You know why. A space cuts. |With quotation marks, it's one name. But you can also use it. Three names in one line make three folders.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Do I have to write dot T X T? No. |For the kernel, these are only names. |All three are the same, an empty file. The ending helps you, and your programs. |If you want to know what's really inside, the command file looks into it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Why does Linux say, permission denied? You want to make a folder in E T C. |This list belongs to root. |And to make something new, you have to write into the list of the parent. At home, you may. Here, you may not.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You need three folders, one in the other. What do you type? |M K DIR, minus p, and the whole path.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A file is full of text, and you touch it. What happens to the text? |Nothing. Only the time is new.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. L S shows nothing in this folder, but RM DIR says, not empty. Why? |A hidden file! Lesson eight. L S, minus a.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |M K DIR writes a new line into the list of the parent. |Minus p makes the whole path. |Touch sets the time to now, or makes an empty file. |And RM DIR only removes what's really empty.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now build a small tree on your own machine, look at it with L S, and take it away again.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can build now. But here's a question. You copy a big film, and it takes a minute. You move it, and it's done before you can blink. Why? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
