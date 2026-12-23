@@ -16,6 +16,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 11 rm | Toy Story 2 at Pixar about 1998: about 90 % of the files gone, the backup had stopped working, a copy at home saved it; 159 used disks, 42 % with private data; a deleted log that is still open keeps the disk full (lsof +L1) | Pixar's own retelling (Oren Jacob, Galyn Susman); Blancco and Ontrack study 2018-19, Apple Platform Security; Red Hat knowledge base |
 | 12 cat, less, head, tail | docker logs --follow in the first minutes of a sale; an uploaded picture that is really a program (first bytes, file); escape sequences that hide log lines | Docker docs; Black Hat 2023 (STÖK); own tests with cat -v and less |
 | 13 nano and vim | vim .swp files with passwords on about 750 of the top million websites; visudo copies, checks, replaces; text saved by vim -r after a crash | Hanno Böck 2017; visudo(8); own test |
+| 14 inodes, hard links, soft links | backups that share files with hard links; no space left although the disk has space (inodes used up); the symlink trap in /tmp and fs.protected_symlinks | rsync docs, Ubuntu security docs, own tests |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -27,3 +28,4 @@ Facts of lesson 10: cp writes new bytes and a new inode, mv in the same file sys
 Facts of lesson 11: rm calls unlink, the link count goes down, the blocks are free when no name and no open program is left; tested with small files in a scratch folder.
 Facts of lesson 12: less shows -v style codes; tail reads only the end (size from the inode); own tests
 Facts of lesson 13: vi 1976 by Bill Joy, ADM-3A keys; Ctrl+S / Ctrl+Q flow control; own tests of .swp and -r
+Facts of lesson 14: inode numbers and link counts, ln, ln -s, df -i tested on this machine; rsync --link-dest from its documentation

@@ -1,0 +1,230 @@
+{
+ "id": "lx14_r5",
+ "title": "A trap in /tmp",
+ "yt": {
+  "title": "A signpost that tricks the most powerful user #shorts",
+  "description": "A soft link in a shared folder can lead a program of root to the wrong file. The kernel can refuse to follow it.\n\nFull lesson: Linux for Cyber Security, lesson 14, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "inode"
+  ]
+ },
+ "chapters": {
+  "a": "How does the kernel stop it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "program of root",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "writes /tmp/report"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.1,
+       0.1
+      ],
+      [
+       0,
+       2.75,
+       0.1
+      ],
+      [
+       0,
+       2.4,
+       0.1
+      ]
+     ],
+     "at": "0",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "/tmp/report",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "a soft link!",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.0,
+       0.1
+      ],
+      [
+       0,
+       0.65,
+       0.1
+      ],
+      [
+       0,
+       0.3,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.09,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "/etc/passwd",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "STOP",
+     "pos": [
+      0,
+      0.65,
+      0.8
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "who made this sign?",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "not you: refused",
+     "pos": [
+      0,
+      -3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Shared folder:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "trust nothing",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A program of root always writes to the same name in slash T M P. But everybody may write there. So a bad user puts |a signpost with this name there first. It points to |an important file. And root's program would write over it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "The kernel can stop this. |It looks who made the signpost. |Not you, and not the owner of the folder? Then it doesn't follow. On Ubuntu this guard is on.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In a folder for everybody, don't trust a signpost.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

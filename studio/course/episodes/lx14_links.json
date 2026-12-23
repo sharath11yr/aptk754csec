@@ -1,0 +1,2348 @@
+{
+ "id": "lx14",
+ "title": "Inodes and links",
+ "yt": {
+  "title": "Inodes, Hard Links and Soft Links: One File, Two Names | Linux for Cyber Security 14",
+  "playlist": "Linux for Cyber Security",
+  "description": "Thirty backups, each one complete, and together they are hardly bigger than one. That is not a trick. It is one of the most beautiful ideas of Linux: the name of a file is not the file.\n\nIn this lesson:\n- The inode: the card behind every file, and what is written on it\n- What is not on the card: the name\n- Hard link: a second name for the same number\n- Soft link: a small file that holds only a path\n- What happens to both when you delete the first name\n- Why a hard link can't go to another disk, or to a folder\n- Real applications: backups that share their files, a disk that is full although it has space, and a trap in /tmp that the kernel closes\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ls -i, stat, ln, ln -s, df -i\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "ONE FILE",
+    "TWO NAMES"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "a.txt",
+     "pos": [
+      -5.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.4,
+      2.2,
+      1.1
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    },
+    {
+     "k": "block",
+     "t": "b.txt",
+     "pos": [
+      5.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.8,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "inode",
+   "hard link",
+   "soft link",
+   "symbolic link",
+   "ln command",
+   "linux commands",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "inode": "The card has a name: inode",
+  "see": "See the number yourself",
+  "hard": "Hard link: a second name",
+  "soft": "Soft link: a signpost",
+  "delete": "Now delete the first name",
+  "limits": "Why two kinds?",
+  "app1": "Real application 1: backups that share",
+  "app2": "Real application 2: full, although there is space",
+  "app3": "Real application 3: a trap in /tmp",
+  "d1": "Common doubt: Is a hard link a copy?",
+  "d2": "Common doubt: How do I see that two names are one file?",
+  "d3": "Common doubt: Which one should I use?",
+  "d4": "Common doubt: What happens when I delete a soft link?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "day 1",
+     "pos": [
+      -7.0,
+      2.4,
+      0
+     ],
+     "size": [
+      2.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "100 GB",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "day 2",
+     "pos": [
+      -4.65,
+      2.4,
+      0
+     ],
+     "size": [
+      2.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "100 GB",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "day 3",
+     "pos": [
+      -2.3,
+      2.4,
+      0
+     ],
+     "size": [
+      2.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "100 GB",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "day 4",
+     "pos": [
+      0.05000000000000071,
+      2.4,
+      0
+     ],
+     "size": [
+      2.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "100 GB",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "day 5",
+     "pos": [
+      2.4000000000000004,
+      2.4,
+      0
+     ],
+     "size": [
+      2.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "100 GB",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "day 6",
+     "pos": [
+      4.75,
+      2.4,
+      0
+     ],
+     "size": [
+      2.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "100 GB",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "day 7",
+     "pos": [
+      7.100000000000001,
+      2.4,
+      0
+     ],
+     "size": [
+      2.0,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "100 GB",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "7 complete backups",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "700 GB?",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1",
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "102 GB",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "how?",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Inodes and links",
+   "n": 14,
+   "at": "0.1"
+  },
+  "inode": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "a.txt",
+     "pos": [
+      -6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      2.6,
+      0
+     ],
+     "size": [
+      1.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       2.6,
+       0
+      ],
+      [
+       -1.2,
+       2.8,
+       0.1
+      ],
+      [
+       -0.4,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.4,
+      1.0,
+      0
+     ],
+     "size": [
+      5.2,
+      5.0,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "inode 1188",
+     "pos": [
+      2.4,
+      3.0,
+      0.8
+     ],
+     "h": 0.6,
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "kind and rights",
+     "pos": [
+      2.4,
+      2.2,
+      0.8
+     ],
+     "h": 0.43,
+     "color": "white",
+     "at": "1.0",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "owner, group",
+     "pos": [
+      2.4,
+      1.58,
+      0.8
+     ],
+     "h": 0.43,
+     "color": "white",
+     "at": "1.0",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "size",
+     "pos": [
+      2.4,
+      0.9600000000000002,
+      0.8
+     ],
+     "h": 0.43,
+     "color": "white",
+     "at": "1.0",
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "times",
+     "pos": [
+      2.4,
+      0.3400000000000003,
+      0.8
+     ],
+     "h": 0.43,
+     "color": "white",
+     "at": "1.0",
+     "d": 38
+    },
+    {
+     "k": "text",
+     "t": "how many names",
+     "pos": [
+      2.4,
+      -0.2799999999999998,
+      0.8
+     ],
+     "h": 0.43,
+     "color": "white",
+     "at": "1.0",
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "where the bytes are",
+     "pos": [
+      2.4,
+      -0.95,
+      0.8
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the name is not here",
+     "pos": [
+      -4.6,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "see": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 58,
+     "lines": [
+      {
+       "t": "ls -i a.txt",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "1188  a.txt",
+       "at": "0.1",
+       "d": 18,
+       "color": "green",
+       "hl": "0.1"
+      },
+      {
+       "t": "",
+       "at": "1.0"
+      },
+      {
+       "t": "stat a.txt",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "Size: 6   Links: 1",
+       "at": "1.1",
+       "color": "amber"
+      },
+      {
+       "t": "Inode: 1188",
+       "at": "1.1",
+       "d": 6,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "i = inode",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "shows the whole card",
+     "pos": [
+      6.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "hard": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "a.txt",
+     "pos": [
+      -6.0,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      3.0,
+      0
+     ],
+     "size": [
+      1.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "b.txt",
+     "pos": [
+      -6.0,
+      1.2,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      1.2,
+      0
+     ],
+     "size": [
+      1.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "inode 1188",
+     "pos": [
+      2.0,
+      2.1,
+      0
+     ],
+     "size": [
+      4.8,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "names: 1",
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "inode 1188",
+     "pos": [
+      2.0,
+      2.1,
+      0
+     ],
+     "size": [
+      4.8,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "sub": "names: 2",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "hello",
+     "pos": [
+      7.0,
+      2.1,
+      0
+     ],
+     "size": [
+      2.4,
+      1.6,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "bytes"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       3.0,
+       0
+      ],
+      [
+       -1.2,
+       2.8,
+       0.1
+      ],
+      [
+       -0.5,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       1.2,
+       0
+      ],
+      [
+       -1.2,
+       1.4,
+       0.1
+      ],
+      [
+       -0.5,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.4,
+       2.1,
+       0
+      ],
+      [
+       5.1,
+       2.2,
+       0.1
+      ],
+      [
+       5.8,
+       2.1,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "$ ln a.txt b.txt",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "no original and no copy",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "soft": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "a.txt",
+     "pos": [
+      -6.0,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      3.0,
+      0
+     ],
+     "size": [
+      1.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "s.txt",
+     "pos": [
+      -6.0,
+      0.6,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1202",
+     "pos": [
+      -3.15,
+      0.6,
+      0
+     ],
+     "size": [
+      1.9,
+      1.0,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "inode 1188",
+     "pos": [
+      2.0,
+      3.0,
+      0
+     ],
+     "size": [
+      4.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "sub": "hello"
+    },
+    {
+     "k": "block",
+     "t": "inode 1202",
+     "pos": [
+      2.0,
+      0.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "only a path:  \"a.txt\"",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       3.0,
+       0
+      ],
+      [
+       -1.2,
+       3.1,
+       0.1
+      ],
+      [
+       -0.5,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       0.6,
+       0
+      ],
+      [
+       -1.2,
+       0.7,
+       0.1
+      ],
+      [
+       -0.5,
+       0.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.5,
+       0.6,
+       0.2
+      ],
+      [
+       7.6,
+       1.6,
+       0.5
+      ],
+      [
+       4.0,
+       1.75,
+       0.6
+      ],
+      [
+       -4.6,
+       1.75,
+       0.6
+      ],
+      [
+       -6.0,
+       2.4,
+       0.4
+      ]
+     ],
+     "at": "0.4",
+     "color": "amber",
+     "r": 0.07,
+     "len": 30
+    },
+    {
+     "k": "block",
+     "t": "$ ln -s a.txt s.txt",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      9.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "s.txt -> a.txt",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "delete": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ rm a.txt",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      6.0,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "b.txt",
+     "pos": [
+      -5.2,
+      1.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "sub": "hard link",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.7,
+       1.6,
+       0
+      ],
+      [
+       -1.6,
+       1.8,
+       0.1
+      ],
+      [
+       -0.6,
+       1.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "hello",
+     "pos": [
+      1.6,
+      1.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "still there",
+     "pos": [
+      6.2,
+      1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "s.txt",
+     "pos": [
+      -5.2,
+      -0.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "soft link",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.7,
+       -0.6,
+       0
+      ],
+      [
+       -1.6,
+       -0.4,
+       0.1
+      ],
+      [
+       -0.6,
+       -0.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "a.txt ?",
+     "pos": [
+      1.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "points to nothing",
+     "pos": [
+      6.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "new a.txt?  the sign works again",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "limits": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "hard link",
+     "pos": [
+      -4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "soft link",
+     "pos": [
+      4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "other disk",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "no: other numbers",
+     "pos": [
+      -5.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "yes",
+     "pos": [
+      5.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a folder",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "no: the tree gets circles",
+     "pos": [
+      -5.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "yes",
+     "pos": [
+      5.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "/etc/localtime  ->  /usr/share/zoneinfo/Asia/Kolkata",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      15.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Monday",
+     "pos": [
+      -5.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "Tuesday",
+     "pos": [
+      5.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "photos: 100 GB",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.6,
+       2.3,
+       0
+      ],
+      [
+       -5.0,
+       1.6,
+       0.1
+      ],
+      [
+       -3.4,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.6,
+       2.3,
+       0
+      ],
+      [
+       5.0,
+       1.6,
+       0.1
+      ],
+      [
+       3.4,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "1 new letter",
+     "pos": [
+      5.6,
+      -0.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.6,
+       2.3,
+       0
+      ],
+      [
+       7.4,
+       1.4,
+       0.1
+      ],
+      [
+       6.8,
+       0.4,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "delete Monday: Tuesday stays complete",
+     "pos": [
+      -1.6,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "No space left on device",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "$ df -h",
+     "pos": [
+      -4.8,
+      1.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "40 % free",
+     "pos": [
+      -4.8,
+      0.3,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "$ df -i",
+     "pos": [
+      4.8,
+      1.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "0 cards left",
+     "pos": [
+      4.8,
+      0.3,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "6 million tiny session files",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "program of root",
+     "pos": [
+      -5.4,
+      2.9,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "writes /tmp/report"
+    },
+    {
+     "k": "block",
+     "t": "/tmp/report",
+     "pos": [
+      0.8,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "a soft link!",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/etc/passwd",
+     "pos": [
+      6.6,
+      2.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       2.9,
+       0
+      ],
+      [
+       -2.0,
+       3.0,
+       0.1
+      ],
+      [
+       -1.8,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       2.9,
+       0
+      ],
+      [
+       3.8,
+       3.0,
+       0.1
+      ],
+      [
+       4.2,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07,
+     "until": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "written over",
+     "pos": [
+      6.6,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2",
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      2.2,
+      0.3
+     ],
+     "size": [
+      0.25,
+      3.0,
+      1.8
+     ],
+     "color": "green",
+     "glass": true,
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "kernel: whose link is this?",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "not yours: refused",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "fs.protected_symlinks = 1",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.2",
+     "mono": true,
+     "d": 12
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "cp",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "new number, new bytes"
+    },
+    {
+     "k": "block",
+     "t": "ln",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "same number",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "change one: the other changes too",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "ls -li",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "1188 -rw-r--r-- 2  a.txt",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "1188 -rw-r--r-- 2  b.txt",
+       "at": "0.2",
+       "d": 6,
+       "color": "green"
+      },
+      {
+       "t": "1202 lrwxrwxrwx 1  s.txt -> a.txt",
+       "at": "0.3",
+       "color": "amber"
+      }
+     ]
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "ln -s",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "nearly always",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ln",
+     "pos": [
+      4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "backups, same disk"
+    },
+    {
+     "k": "text",
+     "t": "a full path in the sign is safer",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ rm s.txt",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "only the sign is gone",
+     "pos": [
+      4.4,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the city is still there",
+     "pos": [
+      4.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "careful:  rm -r link/   with a slash",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "a",
+     "pos": [
+      -5.6,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "77",
+     "pos": [
+      -2.7499999999999996,
+      2.8,
+      0
+     ],
+     "size": [
+      1.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "b",
+     "pos": [
+      3.5999999999999996,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.0,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "77",
+     "pos": [
+      6.449999999999999,
+      2.8,
+      0
+     ],
+     "size": [
+      1.9,
+      1.0,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "rm a",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "b still has everything",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "disk C  ->  USB stick",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      9.0,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "soft: the numbers are different there",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "df -h: 50 % free",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "no space left",
+     "pos": [
+      4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "2",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "$ df -i",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "inode",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "everything about a",
+      "file, but no name"
+     ]
+    },
+    {
+     "big": "ln",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "second name,",
+      "same number"
+     ]
+    },
+    {
+     "big": "ln -s",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "a signpost",
+      "with a path"
+     ]
+    },
+    {
+     "big": "df -i",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "how many cards",
+      "are left?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "find and locate: search the whole tree"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Seven backups, one for every day. Each one is complete, with a hundred gigabytes. So together they need |seven hundred. But the disk says, |one hundred and two!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|How can that be? The answer is something that you've met many times already. A small number, and a card.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fourteen. |Inodes, hard links, and soft links.",
+   "cap": ""
+  },
+  {
+   "scene": "inode",
+   "say": "Let's look at the picture once more. |In the list of the folder, there's a name and a number. The number leads to |a card. Now it gets its real name. Inode. Nobody is completely sure what the I stands for. Probably, index.",
+   "cap": ""
+  },
+  {
+   "scene": "inode",
+   "say": "|On this card is everything that Linux knows about the file. What kind it is, who may use it, who it belongs to, how big it is, the times. And |where on the disk the bytes are. But look, what's missing? |The name! It's only in the list of the folder.",
+   "cap": "inode = everything about a file, except its name"
+  },
+  {
+   "scene": "see",
+   "say": "Do you want to see it? |L S, minus I. There it is, the number in front of the name.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "And |stat, a dot T X T, |reads the whole card for you. Size, links, inode, all the times. You know this command from the file that lied about its age.",
+   "cap": ""
+  },
+  {
+   "scene": "hard",
+   "say": "If the name is only a line in a list, then one file could have two lines, right? Exactly. |L N, link. Old name, new name. |Linux writes a second line, with the same number. And on the card, |the count of names goes up to two.",
+   "cap": ""
+  },
+  {
+   "scene": "hard",
+   "say": "This is a hard link. Write something through B, and you read it in A. It's the same file. And please notice, |there's no original and no copy. Both names have the same value.",
+   "cap": ""
+  },
+  {
+   "scene": "soft",
+   "say": "And now the other kind. |L N, minus S. S for symbolic, or soft. Here, Linux makes |a new, tiny file with its own number. And what's in it? |Only a path. The text, a dot T X T. If you open it, the kernel reads this path, |and goes there.",
+   "cap": ""
+  },
+  {
+   "scene": "soft",
+   "say": "|You know the arrow from lesson eight. It's like a signpost in the street. The sign isn't the city. It only says where the city is.",
+   "cap": "Hard link = second name.   Soft link = signpost"
+  },
+  {
+   "scene": "delete",
+   "say": "And this is where you see the difference. We remove the first name. |The hard link doesn't even notice. There's still one name, so the text is still there. |The soft link says, no such file or directory. The sign is still standing, but the city is gone.",
+   "cap": ""
+  },
+  {
+   "scene": "delete",
+   "say": "We call it a broken link. But if somebody makes |a new file with this name, the sign works again, and shows the new one. It never knew the file. It only knew the path.",
+   "cap": "Hard link follows the file, soft link follows the name"
+  },
+  {
+   "scene": "limits",
+   "say": "Why do we need both? The hard link has two limits. |It can't go to another disk, because the numbers there mean something else. And |it can't point to a folder. If a folder could be its own grandchild, a program that walks through the tree would never come back. |The soft link can do both. It's only a text.",
+   "cap": ""
+  },
+  {
+   "scene": "limits",
+   "say": "And so you find soft links everywhere in Linux. How does your computer know its time zone? |This one signpost shows to the file of your city. Do you move to another country? Linux only changes the sign.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, our seven backups. On Monday, everything is copied. |On Tuesday, the program looks at every file. Has it changed? No? Then it doesn't copy it. |It only writes a hard link to Monday's file. Only what's new |is really stored.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "So every day looks complete, but the same photo is on the disk only once. And you can |delete Monday without fear. Tuesday still has its names. Programs like R sync and Back In Time work exactly like this.",
+   "cap": "Every day complete, every file only once"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A website stops. The message is, no space left on device. You look, and |forty percent of the disk is free! Is Linux lying?",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "No. You've run out of something else. |D F, minus I, shows it. No inodes left. On many disks, the number of cards is fixed when the disk is formatted. And every file needs one, even a tiny one. In one real case, a web server had collected |more than six million small files of old sessions. Clean them up, and it works again.",
+   "cap": "Every file costs one inode"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, for defenders. A program of root always writes its report to the same file in slash T M P. But there, everybody may write. So a bad user is faster, and puts |a soft link with this name there. It points to an important file of the system. Root's program follows the sign, and |writes over the wrong file.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "How is this stopped? Good programs ask for a random name. And since twenty twelve, the kernel helps. In such shared folders, |it looks who made the signpost. |Not you, and not the owner of the folder? Then it doesn't follow. On Ubuntu this guard is switched on.",
+   "cap": "In a shared folder: don't trust a signpost"
+  },
+  {
+   "scene": "d1",
+   "say": "Is a hard link a copy? No. |A copy has a new number and new bytes. |A link has the same number. |If you change one, the other changes too, because there is no other.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "How do I see that two names are one file? |L S, minus L I. |The same number, and a two behind the rights. |And the soft link has its own number, an L in front, and the arrow.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Which one should I use? |Nearly always the soft one. Everybody sees at once that it's a link. |Hard links are for backups and programs. |And give the sign a full path. Then it's still right when you move it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "If I delete a soft link, is the real file gone? |No. You only take away the sign. |But be careful with a slash at the end. Then you mean the folder behind it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A and B have the same number. You remove A. What's in B? |Still everything. One name is enough.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You need a link to a file on a USB stick. Hard or soft? |Soft. The numbers of another disk mean nothing here.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Half of the disk is free, but Linux says, no space left. What do you type? |D F, minus I. Perhaps there are no cards left.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The inode knows everything about a file, but not its name. |A hard link is a second name for the same number. |A soft link is a signpost with a path. |And cards can run out, too.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now make one of each on your own machine, delete the first name, and look what happens.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Names, numbers, cards. You know what's behind a file now. But where is the file that you saved last week? How do you search a tree with a million branches? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

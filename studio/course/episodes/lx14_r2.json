@@ -1,0 +1,258 @@
+{
+ "id": "lx14_r2",
+ "title": "Hard link or soft link?",
+ "yt": {
+  "title": "Hard link vs soft link, in 30 seconds #shorts",
+  "description": "A hard link is a second name for the same inode, a soft link holds only a path.\n\nFull lesson: Linux for Cyber Security, lesson 14, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "inode"
+  ]
+ },
+ "chapters": {
+  "a": "What is the difference?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "a.txt",
+     "pos": [
+      -1.3,
+      3.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      2.6,
+      3.8,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a.txt deleted",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "b.txt",
+     "pos": [
+      -1.3,
+      1.9,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      2.6,
+      1.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "hard: second name, same number",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "violet",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "s.txt",
+     "pos": [
+      -1.3,
+      -0.9,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1202",
+     "pos": [
+      2.6,
+      -0.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "soft: a sign, \"go to a.txt\"",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "b: still works",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "s: points to nothing",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Second name,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "or signpost",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "One file, and two kinds of links. What's the difference? |The hard link is a second name with the same number. |The soft link is a small file of its own, and in it's only a path. Like a signpost.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Now |delete the first name. |The hard link still shows the text. |The soft link points to nothing. The sign is still there, but the city is gone.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Hard link, second name. Soft link, signpost.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
