@@ -8,3 +8,4 @@
 - Reels are written and rendered separately (1080x1920), 5 or more for each lesson. Never cropped from the long video.
 - Everything is uploaded PRIVATE. The owner reviews, then it is made public.
 - Facts (dates, names, numbers) are checked before the script is final.
+- No self-promotion at the end: no channel name, no logo card, no "follow", "subscribe" or "comment". A reel ends on the one idea to remember; a lesson ends on what comes next.

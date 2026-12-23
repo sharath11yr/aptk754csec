@@ -198,7 +198,7 @@ L.scene("faq", "Questions you feel shy to ask", dict(type="ask", acc="amber", it
 L.scene("recap", "Recap", dict(type="cards", acc="green", items=[
     dict(big="1991", color="amber", at="0.1", lines=["Linus Torvalds", "a hobby kernel", "+ GNU tools"]), dict(big="Kernel", color="amber", at="0.2", lines=["the only one who", "touches", "the hardware"]), dict(big="Shell", color="green", at="0.3", lines=["reads the", "commands", "you type"]), dict(big="Distro", color="blue", at="0.4", lines=["same kernel,", "different", "package"])]),
   "Let us put it together. Linux began in |nineteen ninety one, as a hobby kernel, and joined with the GNU tools. |The kernel is the only one that touches the hardware. |The shell reads the commands you type. And |a distribution is the same kernel in a different package.",
-  "Now you try. Take your phone, open settings, and look for the kernel version. If it is an Android phone, you will find a Linux number there. Write that number in the comments, but only the first two parts.")
-L.scene("end", "", dict(type="end", next="Next: what really happens when you type a command"),
-  "In the next video, we type one single command, and follow it inside the machine, step by step. From the key under your finger, to the disk, and back to the screen. This is Get Your Roots. See you there.")
+  "Now you try. Take your phone, open settings, and look for the kernel version. If it is an Android phone, you will find a Linux number there. That is the kernel running in your hand, right now.")
+L.scene("end", "", dict(type="end", next="What really happens when you type a command"),
+  "In the next video, we type one single command, and follow it inside the machine, step by step. From the key under your finger, to the disk, and back to the screen. See you there.")
 L.save()
