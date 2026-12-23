@@ -1,0 +1,37 @@
+name: Cyber course - render speed test
+# Draws the same few frames with different free drawing libraries on one machine, prints the time, and keeps the pictures for comparing.
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+defaults: {run: {working-directory: studio/course}}
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          lscpu | grep -E "Model name|^CPU\(s\)|Thread"
+          sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers libegl1 libgl1-mesa-dri libgles2 libvulkan1 ffmpeg > /dev/null; ls /usr/share/vulkan/icd.d
+          npm ci --silent; curl -fsSL --retry 5 -o /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
+          unzip -q /tmp/c.zip -d /tmp/chrome; B=/tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell
+          npx remotion bundle src/index.ts --out-dir=build --log=error
+          python3 voice_course.py episodes/lx01_what_is_linux.json /tmp/p /tmp/props.json --estimate
+          mkdir -p /tmp/out; LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json | head -1)
+          t() { # name, gl, extra environment: four browsers, 6 frames each, in different scenes
+            n=$1; gl=$2; shift 2; s=$(date +%s); pids=()
+            for f in 3600 11500 15000 19500; do env "$@" timeout 170 npx remotion render build Course3D "/tmp/$n-$f.mp4" --props=/tmp/props.json --frames=$f-$((f+5)) --muted --concurrency=1 --crf=17 --gl=$gl --timeout=160000 --log=error --browser-executable=$B > "/tmp/$n-$f.log" 2>&1 & pids+=($!); done
+            ok=0; for p in "${pids[@]}"; do wait $p && ok=$((ok+1)) || true; done; echo "RESULT $n ok=$ok/4 seconds=$(( $(date +%s) - s ))"
+            [ $ok = 4 ] || tail -c 500 /tmp/$n-11500.log
+            for f in 3600 11500 15000 19500; do ffmpeg -y -loglevel error -sseof -0.05 -i /tmp/$n-$f.mp4 -frames:v 1 /tmp/out/$n-$f.png || true; done; }
+          t swangle swangle A=1
+          t lvp1 vulkan VK_DRIVER_FILES=$LVP VK_ICD_FILENAMES=$LVP LP_NUM_THREADS=1
+          t lvpsw swangle VK_DRIVER_FILES=$LVP VK_ICD_FILENAMES=$LVP LP_NUM_THREADS=1
+          t egl1 angle-egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
+          t egl0 angle-egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=0
+          t egl4 angle-egl LIBGL_ALWAYS_SOFTWARE=1
+      - if: always()
+        run: |
+          cd /tmp/out && git init -q -b course-bench && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Speed test pictures" && git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" course-bench
