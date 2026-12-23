@@ -1,10 +1,11 @@
 name: Cyber course - production line
-# Every hour, and whenever a course render ends: if no render is busy, start the next lesson of studio/course/queue.json that is not uploaded yet.
+# Every hour, and whenever a course render ends (it calls this): if no render is busy, start the next lesson of studio/course/queue.json that is not uploaded yet.
 # Uploads are always PRIVATE. To stop the line, remove episodes from queue.json or disable this workflow.
 on:
   schedule: [{cron: "41 * * * *"}]
-  workflow_run: {workflows: ["Cyber course - voice, render, upload private"], types: [completed]}
   workflow_dispatch:
+    inputs:
+      after: {description: "a render run that is just ending: wait for it first", default: ""}
 concurrency: {group: course-queue, cancel-in-progress: false}
 permissions: {contents: read, actions: write}
 jobs:
@@ -15,4 +16,4 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: main}
       - run: python3 studio/course/course_queue.py
-        env: {GH_TOKEN: "${{ github.token }}"}
+        env: {GH_TOKEN: "${{ github.token }}", AFTER: "${{ inputs.after }}"}

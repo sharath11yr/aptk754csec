@@ -114,3 +114,13 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state/course_uploads.json && git commit -qm "Course: $EP uploaded private [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done; exit 1
+  next:  # GitHub sends no "run finished" signal for a run that a workflow started, so every render calls the production line itself
+    needs: [voice, render, finish]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {actions: write}
+    defaults: {run: {working-directory: .}}
+    steps:
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/course_queue.yml/dispatches" -f ref=main -f "inputs[after]=$GITHUB_RUN_ID"
+        env: {GH_TOKEN: "${{ github.token }}"}

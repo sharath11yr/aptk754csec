@@ -1,7 +1,7 @@
 """The production line: starts the next lesson by itself.   python3 course_queue.py   (needs gh)
 queue.json lists the checked episodes in order. When no course render is busy, everything of the next lesson that is not uploaded yet
 (the long lesson first, its reels right after it) is started in one run. Something that failed twice in 18 hours waits for a person."""
-import datetime as dt, json, os, pathlib, subprocess
+import datetime as dt, json, os, pathlib, subprocess, time
 H = pathlib.Path(__file__).parent; REPO = f"repos/{os.environ['GITHUB_REPOSITORY']}"
 api = lambda *a: subprocess.run(["gh", "api", *a], capture_output=True, text=True, check=True).stdout
 Q = json.loads((H / "queue.json").read_text()); UP = {k: v for k, v in json.loads((H / "../../state/course_uploads.json").read_text()).items() if not v.get("redo")}  # "redo": made again, the old copy stays private
@@ -30,6 +30,9 @@ def pick(queue, uploads, runs, now):
 
 
 if __name__ == "__main__":
+    for _ in range(30 if os.environ.get("AFTER") else 0):  # the render that called us needs a few seconds to end
+        if json.loads(api(f"{REPO}/actions/runs/{int(os.environ['AFTER'])}"))["status"] == "completed": break
+        time.sleep(8)
     runs = json.loads(api(f"{REPO}/actions/workflows/course.yml/runs?per_page=50"))["workflow_runs"]
     if again := retry(runs, UP, Q): print("only the failed parts again:", again); api("-X", "POST", f"{REPO}/actions/runs/{again}/rerun-failed-jobs"); raise SystemExit
     todo, why = pick(Q, UP, runs, dt.datetime.now(dt.timezone.utc)); print(why, todo)
