@@ -1,0 +1,25 @@
+name: Cyber course - check finished videos
+# Takes finished videos of a course run, checks picture and speech, and puts small previews on the branch course-previews (one commit, replaced each time).
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: "run number of the course render", required: true}
+      eps: {description: "episode ids, comma separated", required: true}
+permissions: {contents: write, actions: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env: {GH_TOKEN: "${{ github.token }}", EPS: "${{ inputs.eps }}", RUN: "${{ inputs.run }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; pip install -q faster-whisper
+          IFS=',' read -ra L <<< "$EPS"
+          for e in "${L[@]}"; do gh run download "$RUN" -n "video-$e" -D "/tmp/in/$e"; python studio/course/check_video.py "$e" "/tmp/in/$e/$e.mp4" /tmp/out; done
+      - if: always()
+        run: |
+          cd /tmp/out && git init -q -b course-previews && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Previews for checking" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" course-previews
