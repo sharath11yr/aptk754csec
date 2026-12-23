@@ -1,0 +1,3016 @@
+{
+ "id": "lx15",
+ "title": "find and locate",
+ "yt": {
+  "title": "find and locate: Search the Whole Computer | Linux for Cyber Security 15",
+  "playlist": "Linux for Cyber Security",
+  "description": "Your computer has hundreds of thousands of files, and you don't remember where you saved one of them. One command walks through more than eight thousand folders in less than a second. And it can search for things that no search window on your desktop knows.\n\nIn this lesson:\n- find: where, what, and then what to do\n- How find really walks through the tree\n- Search by name, by kind, by size and by time\n- Why the star needs quotation marks\n- What to do with the results: -exec and -delete, and a safe order\n- locate: fast, because it asks yesterday's list\n- Real applications: a server that cleans itself every 30 minutes, a list of the most powerful programs, and the search after a break-in\n- Four common doubts, and three practice questions\n\nCommands in this lesson: find, locate, updatedb\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "ONE SECOND,",
+    "8,000 FOLDERS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "$ find",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    },
+    {
+     "k": "block",
+     "t": "where?",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0"
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "find command",
+   "locate command",
+   "search files linux",
+   "find by size",
+   "linux commands",
+   "linux for beginners",
+   "suid",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "form": "find: where, what",
+  "walk": "How it walks through the tree",
+  "tests": "What it can ask",
+  "quote": "Why the star needs quotation marks",
+  "exec": "Do something with the results",
+  "locate": "locate: ask yesterday's list",
+  "app1": "Real application 1: a server that cleans itself",
+  "app2": "Real application 2: the most powerful programs",
+  "app3": "Real application 3: the morning after a break-in",
+  "d1": "Common doubt: I get: Permission denied, hundreds of times",
+  "d2": "Common doubt: find or locate: which one?",
+  "d3": "Common doubt: Can it search inside the files?",
+  "d4": "Common doubt: What does the plus and the minus mean?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.92,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.44,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 1,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.960000000000001,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 1,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.4800000000000004,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.4799999999999986,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 3,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.959999999999999,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 3,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.4399999999999995,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 4,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.92,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 4,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.4,
+      3.2,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 5,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 5,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.92,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 6,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.44,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 6,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.960000000000001,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 7,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.4800000000000004,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 7,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 8,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.4799999999999986,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 8,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.959999999999999,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 9,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.4399999999999995,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 9,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.92,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 10,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.4,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 10,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 11,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.92,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 11,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.44,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 12,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.960000000000001,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 12,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.4800000000000004,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 13,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 13,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.4799999999999986,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 14,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.959999999999999,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 14,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.4399999999999995,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 15,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.92,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 15,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.4,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 16,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 16,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.92,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 17,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.44,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 17,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.960000000000001,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 18,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.4800000000000004,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 18,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 19,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.4799999999999986,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 19,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.959999999999999,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 20,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.4399999999999995,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 20,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.92,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 21,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.4,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      1.25,
+      0.85,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 21,
+     "hot": []
+    },
+    {
+     "k": "text",
+     "t": "where did I save it?",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "8,000 folders in less than a second",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "find and locate",
+   "n": 15,
+   "at": "0.1"
+  },
+  "form": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "find",
+     "pos": [
+      -6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.2,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      -2.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "where to start",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-name \"*.txt\"",
+     "pos": [
+      3.8,
+      2.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "sub": "what it looks like",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "shop/old.txt",
+     "pos": [
+      -1.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "shop/a.txt",
+     "pos": [
+      -1.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "the full way, not only the name",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "walk": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       -2.8,
+       2.4,
+       0.1
+      ],
+      [
+       -5.6,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       0.0,
+       2.4,
+       0.1
+      ],
+      [
+       0,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       2.8,
+       2.4,
+       0.1
+      ],
+      [
+       5.6,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.6,
+       1.1,
+       0
+      ],
+      [
+       -5.6,
+       0.55,
+       0.1
+      ],
+      [
+       -5.6,
+       0.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.1,
+       0
+      ],
+      [
+       -0.95,
+       0.55,
+       0.1
+      ],
+      [
+       -1.9,
+       0.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.1,
+       0
+      ],
+      [
+       1.2,
+       0.55,
+       0.1
+      ],
+      [
+       2.4,
+       0.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.04
+    },
+    {
+     "k": "block",
+     "t": "shop",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      3.4,
+      0.85,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "img",
+     "pos": [
+      -5.6,
+      1.5,
+      0
+     ],
+     "size": [
+      3.4,
+      0.85,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "log",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      3.4,
+      0.85,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "old.txt",
+     "pos": [
+      5.6,
+      1.5,
+      0
+     ],
+     "size": [
+      3.4,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "cat.jpg",
+     "pos": [
+      -5.6,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.4,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "big.log",
+     "pos": [
+      -1.9,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.4,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "B.TXT",
+     "pos": [
+      2.4,
+      -0.4,
+      0
+     ],
+     "size": [
+      3.4,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "hot": []
+    },
+    {
+     "k": "person",
+     "pos": [
+      2.3,
+      3.3,
+      0.9
+     ],
+     "at": "0",
+     "color": "amber",
+     "s": 0.5,
+     "to": [
+      {
+       "at": "0.2",
+       "d": 0,
+       "pos": [
+        -3.5999999999999996,
+        1.5,
+        0.9
+       ],
+       "len": 12
+      },
+      {
+       "at": "0.2",
+       "d": 22,
+       "pos": [
+        -3.5999999999999996,
+        -0.4,
+        0.9
+       ],
+       "len": 12
+      },
+      {
+       "at": "0.3",
+       "d": 0,
+       "pos": [
+        -3.5999999999999996,
+        1.5,
+        0.9
+       ],
+       "len": 12
+      },
+      {
+       "at": "0.3",
+       "d": 16,
+       "pos": [
+        2.0,
+        1.5,
+        0.9
+       ],
+       "len": 12
+      },
+      {
+       "at": "0.3",
+       "d": 32,
+       "pos": [
+        0.10000000000000009,
+        -0.4,
+        0.9
+       ],
+       "len": 12
+      },
+      {
+       "at": "0.3",
+       "d": 48,
+       "pos": [
+        4.4,
+        -0.4,
+        0.9
+       ],
+       "len": 12
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nothing prepared: it looks at the real tree",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "tests": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "-iname \"b.txt\"",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "big or small letters",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-type d",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "folders.   f = files",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-size +100M",
+     "pos": [
+      -4.6,
+      1.25,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "sub": "more than 100 megabytes",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-mtime -1",
+     "pos": [
+      4.6,
+      1.25,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "sub": "changed in the last 24 hours",
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-user asha",
+     "pos": [
+      -4.6,
+      -0.5,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "sub": "belongs to asha",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "-type f -size +100M",
+     "pos": [
+      4.6,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "both must be true",
+     "pos": [
+      4.6,
+      -1.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "quote": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "find . -name *.txt",
+     "pos": [
+      -3.4,
+      3.0,
+      0
+     ],
+     "size": [
+      9.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "shell",
+     "pos": [
+      -5.4,
+      1.2,
+      0
+     ],
+     "size": [
+      4.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "find . -name a.txt b.txt",
+     "pos": [
+      2.6,
+      1.2,
+      0
+     ],
+     "size": [
+      10.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.3,
+       1.2,
+       0
+      ],
+      [
+       -3.0,
+       1.3,
+       0.1
+      ],
+      [
+       -2.7,
+       1.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "paths must precede expression",
+     "pos": [
+      2.6,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "find . -name \"*.txt\"",
+     "pos": [
+      -3.0,
+      -1.5,
+      0
+     ],
+     "size": [
+      10.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the star arrives",
+     "pos": [
+      5.6,
+      -1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "exec": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "find . -name \"*.txt\"",
+     "pos": [
+      -3.6,
+      3.0,
+      0
+     ],
+     "size": [
+      10.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "-exec ls -l {} \\;",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      9.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "{}  = the file that was found",
+     "pos": [
+      -3.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "\\;  = end of the command",
+     "pos": [
+      4.4,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "-delete",
+     "pos": [
+      -4.6,
+      -1.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "always the last word, and only after a look",
+     "pos": [
+      3.8,
+      -1.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "locate": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "find",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "walks now",
+     "pos": [
+      -4.8,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "locate",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "the list",
+     "pos": [
+      4.8,
+      1.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "made once a day",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a file from 5 minutes ago?",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "find: yes",
+     "pos": [
+      -4.8,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "locate: not yet",
+     "pos": [
+      4.8,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "every 30 minutes",
+     "pos": [
+      -5.0,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 2,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 8,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 10,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 14,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 16,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 20,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 22,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 26,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.0,
+      1.4,
+      0
+     ],
+     "size": [
+      0.85,
+      0.85,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0",
+     "d": 28,
+     "until": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "one small file for every visitor",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "find ... older than 24 minutes ... -delete",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      14.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "6 million files: when nobody cleans",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ find / -perm -4000 -type f",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sudo",
+     "pos": [
+      -6.0,
+      1.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "passwd",
+     "pos": [
+      -2.0,
+      1.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "mount",
+     "pos": [
+      2.0,
+      1.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "su",
+     "pos": [
+      6.0,
+      1.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "known: good",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "/tmp/.x",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      4.6,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "why is this here?",
+     "pos": [
+      5.6,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "whoever runs this search is seen, too",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "website",
+     "pos": [
+      -5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "8,000 files"
+    },
+    {
+     "k": "block",
+     "t": "$ find /var/www -type f -mtime -1",
+     "pos": [
+      2.6,
+      3.0,
+      0
+     ],
+     "size": [
+      10.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "img/logo.php",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "changed at 3 in the night",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a program, between the pictures?",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "times can lie: compare with a clean copy",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "find / -name \"a.txt\"",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "find: '/root': Permission denied",
+       "at": "0",
+       "d": 16,
+       "color": "red"
+      },
+      {
+       "t": "find: '/etc/ssl/private': ...",
+       "at": "0",
+       "d": 22,
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "closed doors: it goes on",
+     "pos": [
+      5.8,
+      2.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "2>/dev/null",
+     "pos": [
+      6.0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "throw errors away",
+     "pos": [
+      6.0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "find",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "new, exact, size, time",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "locate",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "only the name, very fast",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "security work: find",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "find",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the name and the card"
+    },
+    {
+     "k": "block",
+     "t": "grep",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "the text inside",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "lesson 19",
+     "pos": [
+      4.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "-mtime -7",
+     "pos": [
+      -5.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "less than 7 days ago",
+     "pos": [
+      -5.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "-mtime +7",
+     "pos": [
+      5.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "more than 7 days ago",
+     "pos": [
+      5.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the same for size",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "all pictures  .jpg  in your home",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "find ~ -name \"*.jpg\"",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      10.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the disk is full: files over 1 GB",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "sudo find / -type f -size +1G",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "saved 2 minutes ago: locate finds nothing",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the list is from last night",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "2.1"
+    },
+    {
+     "k": "text",
+     "t": "take find",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "2.1",
+     "d": 16
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "find",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "where, what:",
+      "walks the tree"
+     ]
+    },
+    {
+     "big": "tests",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "name, type, size,",
+      "time, owner"
+     ]
+    },
+    {
+     "big": "-exec",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "do something",
+      "with each hit"
+     ]
+    },
+    {
+     "big": "locate",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "asks the list",
+      "of last night"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "man and --help: learn any command alone"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Hundreds of thousands of files are on your computer. And last week, you saved one of them. |Where was it?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "I tested it on a normal machine. One command walked through |more than eight thousand folders in about a third of a second. And it doesn't only know names. It can find what's too big, what's too old, and what was changed last night.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fifteen. |Search the whole tree.",
+   "cap": ""
+  },
+  {
+   "scene": "form",
+   "say": "Think of a sentence. |Find, then |where to start, then |what are you looking for? So here, find, in the folder shop, everything with a name that ends in dot T X T.",
+   "cap": ""
+  },
+  {
+   "scene": "form",
+   "say": "|And here's the answer. |You don't only get the name, you get the whole way to it. So you know where it is.",
+   "cap": ""
+  },
+  {
+   "scene": "walk",
+   "say": "What does it do inside? No magic. It starts at |the folder that you gave. It reads the list, you know this from lesson eight. Is there a folder in it? Then |it goes in, reads this list too, and comes back. |Then the next folder, down to the last leaf. And at every name it asks, does this fit?",
+   "cap": ""
+  },
+  {
+   "scene": "walk",
+   "say": "So find has no secret index. |It looks at the real tree, at this moment. That's why it's always right. And that's why it takes longer when you start at the root.",
+   "cap": "find walks. Every list, every name, now"
+  },
+  {
+   "scene": "tests",
+   "say": "And now the beautiful part. Find reads the card of every file, the inode. So it can ask for everything on the card. |Name, but big and small letters don't matter. |Only folders, or only files. |Everything over a hundred megabytes. |Everything that was changed in the last twenty four hours.",
+   "cap": ""
+  },
+  {
+   "scene": "tests",
+   "say": "|Everything that belongs to a person. And |you can put them together. Files, and over a hundred megabytes. Then both must be true.",
+   "cap": ""
+  },
+  {
+   "scene": "quote",
+   "say": "There's one trap that catches everybody. If you write the star without quotation marks, |the shell reads it first. You know it from lesson two, the shell cuts and prepares the line. It puts in |the names of this folder. And find gets something that you never typed, and |gives you a strange error.",
+   "cap": ""
+  },
+  {
+   "scene": "quote",
+   "say": "|With quotation marks, the shell keeps its hands off, and the star arrives at find.",
+   "cap": "Always:  -name \"*.txt\""
+  },
+  {
+   "scene": "exec",
+   "say": "Finding is only half of it. You can say what should happen with every hit. |Exec, and a command. |The two curly brackets are the place for the name of the file. |And this end sign says, here the command is over.",
+   "cap": ""
+  },
+  {
+   "scene": "exec",
+   "say": "There's also |minus delete. Be careful. |First run the line without it, and look at the list. If it's right, arrow up, and write delete at the very end. If you write it at the beginning, it deletes before it has asked anything.",
+   "cap": "First look, then add -delete"
+  },
+  {
+   "scene": "locate",
+   "say": "There's a second command, |locate. It doesn't walk at all. |Once a day, a program writes a list of all names on the computer. Locate only looks into this list. That's like the index at the end of a book. So it's even faster, for the whole computer.",
+   "cap": ""
+  },
+  {
+   "scene": "locate",
+   "say": "But think. |You saved a file five minutes ago. |Find sees it. |Locate doesn't, because the list is from last night. You can renew it with, sudo, update D B. On many systems, you have to install locate first.",
+   "cap": "find = now, exact.   locate = list, fast"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Many websites write a small file for every visitor, so that they remember who you are. On Debian and Ubuntu, a timer starts |every thirty minutes. And what does it start? In the heart of it's |find. It looks for session files that are older than normally twenty four minutes, and |deletes them.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Do you remember |the server with six million files, from the last lesson? That's what happens when this cleaning is missing. A search that runs by itself is a tool that keeps servers alive.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A few programs may work with the rights of root, no matter who starts them. You'll learn it in lesson twenty seven. For attackers, they're gold. So a security check, like the famous C I S list, says, |find all of them, and look at every one. On a fresh system, |you know them all.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "And then one day, |there's a new one, in a strange place. That's a case for you. By the way, attackers use the same search. So |security programs also raise an alarm when somebody who never does it, suddenly looks for this.",
+   "cap": "Know your normal list, then the new one stands out"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Something strange happened on a website last night. It has eight thousand files. Where do you start? The team asks, |which files were changed in the last twenty four hours? The answer is short. |A P H P file, in the folder for pictures, changed at three in the night. Programs don't belong there.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "Such a hidden file is called a web shell. A guide of the American N S A says, start with strange times. But you know that |times can be set by hand. So the best way is to compare all files with a clean copy.",
+   "cap": "Start with the time, prove it with a clean copy"
+  },
+  {
+   "scene": "d1",
+   "say": "I get permission denied, hundreds of times! That's normal. |Some folders are closed for you. Find tells you, and goes on. |With this at the end, you throw the error messages away. Lesson seventeen explains it.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Which one should I take? |Find, when it's new, or when you ask for size, time or owner. |Locate, when you only know a part of the name. |For security work, it's nearly always find.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can find search for a word inside the files? No. |It reads names and cards. |For the text inside, there's grep. That's lesson nineteen.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What do plus and minus mean? |Minus seven, less than seven days ago. So, new. |Plus seven, more than seven days. So, old. |With the size, it's the same. Plus is more, minus is less.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You want all J P G pictures in your home. |Find, the wave, minus name, and the star in quotation marks.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The disk of your server is full. How do you find the giants? |Type F, and size, plus one G. One line, and you see them all.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You saved a file two minutes ago, and locate doesn't find it. Is it lost? |No. The list is from last night. Take find.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Find walks through the real tree. |It can ask for everything that's on the card. |It can do something with every hit. |And locate only asks a list, very fast, but from yesterday.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now find the biggest file in your home. I promise, you'll be surprised.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "We've learned many commands. But Linux has thousands, and nobody knows them all. So how do the experts do it? They have a book that's always open. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

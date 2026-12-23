@@ -1,0 +1,209 @@
+{
+ "id": "lx15_r5",
+ "title": "The programs every defender knows",
+ "yt": {
+  "title": "Defenders check this list on every server #shorts",
+  "description": "find -perm -4000 lists programs that run with the rights of their owner, often root.\n\nFull lesson: Linux for Cyber Security, lesson 15, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "find command"
+  ]
+ },
+ "chapters": {
+  "a": "What does not belong here?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "find / -perm -4000",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/sudo",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      6.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/passwd",
+     "pos": [
+      0,
+      1.35,
+      0
+     ],
+     "size": [
+      6.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/mount",
+     "pos": [
+      0,
+      0.20000000000000018,
+      0
+     ],
+     "size": [
+      6.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "/tmp/.x",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      6.4,
+      1.1,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "why is it here?",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "know your normal list",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Know what is",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "normal",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Some programs work with the rights of root, no matter who starts them. This search shows them all. |Sudo, passwd, mount. These are normal.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "But |a hidden one in slash T M P? That's not normal at all. |If you know the list of a healthy server, the wrong one stands out at once. Check only machines that are yours, or where you have permission.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can only see the strange one if you know the normal ones.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

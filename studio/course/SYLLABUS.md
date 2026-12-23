@@ -16,7 +16,7 @@
 **How Linux works**
 1. What is Linux? (made: lx01) 2. What really happens when you type a command (made: lx02) 3. Terminal, shell and prompt: what each part means (made: lx03) 4. Install Linux safely in a virtual machine (made: lx04) 5. How Linux starts: from power button to login (made: lx05)
 **Files and folders**
-6. The Linux folder tree: why everything starts from / (made: lx06) 7. pwd and cd: how the shell knows where you are (made: lx07) 8. ls: how Linux lists a folder (made: lx08) 9. mkdir, touch, rmdir (made: lx09) 10. cp and mv: what really moves on the disk (made: lx10) 11. rm: where does a deleted file go? (made: lx11) 12. cat, less, head, tail (made: lx12) 13. nano and vim (made: lx13) 14. Inodes, hard links and soft links (made: lx14) 15. find and locate 16. man and --help
+6. The Linux folder tree: why everything starts from / (made: lx06) 7. pwd and cd: how the shell knows where you are (made: lx07) 8. ls: how Linux lists a folder (made: lx08) 9. mkdir, touch, rmdir (made: lx09) 10. cp and mv: what really moves on the disk (made: lx10) 11. rm: where does a deleted file go? (made: lx11) 12. cat, less, head, tail (made: lx12) 13. nano and vim (made: lx13) 14. Inodes, hard links and soft links (made: lx14) 15. find and locate (made: lx15) 16. man and --help
 **Text, the power of the shell**
 17. Input, output and error: > >> 2> 18. Pipes: how two programs talk 19. grep 20. sort, uniq, wc, cut 21. sed and awk 22. Variables, PATH and environment
 **Users and permissions**
