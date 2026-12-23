@@ -8,6 +8,8 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 3 Terminal, shell, prompt | text screen of a travel agent (AN20DECDELBOM); GitLab, 31 January 2017: the wrong database machine; the web server's account has no shell (nologin) | Amadeus command guides; GitLab postmortem; CIS benchmark (Tenable) |
 | 4 Virtual machine | Linux Mint website, February 2016: download link to a changed ISO; renting a cloud server; opening a strange file in a VM without network | news reports quoting the Linux Mint blog; AWS EC2 documentation; Zeltser / SANS lab guides |
 | 5 How Linux starts | rear camera of a car (US rule: picture within 2.0 seconds); phone checks every step of its start (verified boot); 19 July 2024: 8.5 million Windows computers crashed at the start | FMVSS 111 S5.5.3; Android Verified Boot documentation; CrowdStrike and Microsoft reports |
+| 6 Folder tree | factory reset of a phone (/system stays, /data is emptied); a log that fills the disk stops the website; defenders watch programs in /tmp | Android partitions documentation; CIS benchmark (separate /var/log, noexec); Elastic rules for world-writable folders |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
+Facts of lesson 6: Filesystem Hierarchy Standard 3.0, hier(7); /bin -> usr/bin, /tmp drwxrwxrwt, /proc files of size 0 seen on a real machine.

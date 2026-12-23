@@ -1,0 +1,230 @@
+{
+ "id": "lx06_r3",
+ "title": "The file that isn't there",
+ "yt": {
+  "title": "This Linux file is on no disk. And you can read it #shorts",
+  "description": "Files in /proc are not on any disk. The kernel writes the answer in the moment you read.\n\nFull lesson: Linux for Cyber Security, lesson 6, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux folders"
+  ]
+ },
+ "chapters": {
+  "a": "A file on no disk?",
+  "b": "Who wrote that?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "s": 1.04,
+     "at": "0",
+     "lines": [
+      {
+       "t": "cat /proc/uptime",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "4312.55 16802.10",
+       "at": "0.2",
+       "color": "#4fd6a8",
+       "hl": "0.2"
+      }
+     ],
+     "fs": 58,
+     "title": "example"
+    },
+    {
+     "k": "text",
+     "t": "running for 4312 seconds",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "b": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "you read",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.2,
+       2.6,
+       0.1
+      ],
+      [
+       -1.5,
+       1.8,
+       0.3
+      ],
+      [
+       -1.2,
+       1.0,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "kernel",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.2,
+       1.0,
+       0.1
+      ],
+      [
+       1.5,
+       1.8,
+       0.3
+      ],
+      [
+       1.2,
+       2.6,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "text",
+     "t": "the answer, made just now",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "/proc is a window",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "into the kernel",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "This file is on no disk. Its size is zero. And still, |if you read it, |there is an answer in it. How long has this machine been running? |Four thousand three hundred seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "b",
+   "say": "Who wrote that? In the moment you read it, |the kernel gets the question, and |writes the answer for you. Fresh, every time.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The folder proc is a window into the running kernel.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

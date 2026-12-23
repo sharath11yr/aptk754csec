@@ -1,0 +1,197 @@
+{
+ "id": "lx06_r2",
+ "title": "What does a factory reset delete?",
+ "yt": {
+  "title": "Factory reset: what is really deleted? #shorts",
+  "description": "Android keeps the system and your data in two places. A factory reset clears only /data.\n\nFull lesson: Linux for Cyber Security, lesson 6, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux folders"
+  ]
+ },
+ "chapters": {
+  "a": "What is really deleted?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "rot": [
+      0,
+      0.2,
+      0
+     ],
+     "s": 1.35,
+     "at": "0",
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "/system",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.8,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "Android itself",
+     "hot": [
+      "0.1",
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/data",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      6.8,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "apps, chats, photos",
+     "hot": [
+      "0.2"
+     ],
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "/data",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      6.8,
+      1.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "mono": true,
+     "sub": "empty",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "deleted",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Android stays",
+     "pos": [
+      0,
+      4.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "System stays.",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Your data goes.",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You sell your phone, and press factory reset. After a few minutes, it's like new. But why is Android still there? Because there are two rooms. In |system lives Android. In |data live your apps, chats and photos.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The reset empties only the second room. |The system was never touched. So nobody has to install it again.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Make a backup first. What was in data, is gone.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

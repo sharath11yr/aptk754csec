@@ -1,0 +1,171 @@
+{
+ "id": "lx06_r5",
+ "title": "Why do defenders look in /tmp?",
+ "yt": {
+  "title": "Why do defenders always look in this folder? #shorts",
+  "description": "Everybody may write in /tmp. A program that starts from there is a strong warning sign.\n\nFull lesson: Linux for Cyber Security, lesson 6, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux folders"
+  ]
+ },
+ "chapters": {
+  "a": "Why this folder?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "/usr/bin",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "sub": "programs: only root may write",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/tmp",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      7.0,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "everybody may write",
+     "hot": [
+      "0.2",
+      "1.0"
+     ]
+    },
+    {
+     "k": "tag",
+     "t": "unknown program",
+     "pos": [
+      0,
+      -1.6,
+      1.2
+     ],
+     "at": "0.3",
+     "color": "red",
+     "s": 1.0
+    },
+    {
+     "k": "text",
+     "t": "starts from /tmp?",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "tag",
+     "t": "ALARM",
+     "pos": [
+      0,
+      -4.2,
+      1.2
+     ],
+     "at": "1.1",
+     "color": "red",
+     "s": 1.2
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Know the normal,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "see the strange",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Somebody got into a server, as a small user. Where can he put his program? |In the folder of the normal programs? No, only root may write there. But |T M P is open for everybody. So strange files |very often lie there.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Normal programs almost never start from T M P. |If one does, |the security tool raises an alarm. And an administrator can forbid it completely.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "If you know the normal place of everything, you see what's in the wrong place.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
