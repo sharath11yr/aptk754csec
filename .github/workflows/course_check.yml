@@ -18,7 +18,12 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; pip install -q faster-whisper
           IFS=',' read -ra L <<< "$EPS"
-          for e in "${L[@]}"; do gh run download "$RUN" -n "video-$e" -D "/tmp/in/$e"; python studio/course/check_video.py "$e" "/tmp/in/$e/$e.mp4" /tmp/out; done
+          for e in "${L[@]}"; do
+            # not joined yet (the run is still busy with other videos): join its finished parts here
+            gh run download "$RUN" -n "video-$e" -D "/tmp/in/$e" || (cd studio/course && rm -rf parts v && gh run download "$RUN" -n voice -D v && gh run download "$RUN" -p "part-$e-*" -D parts && python join.py "$e" && mkdir -p "/tmp/in/$e" && mv "$e.mp4" "/tmp/in/$e/")
+            mkdir -p /tmp/out/full; case "$e" in *_r*) cp "/tmp/in/$e/$e.mp4" /tmp/out/full/;; esac
+            python studio/course/check_video.py "$e" "/tmp/in/$e/$e.mp4" /tmp/out
+          done
       - if: always()
         run: |
           cd /tmp/out && git init -q -b course-previews && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
