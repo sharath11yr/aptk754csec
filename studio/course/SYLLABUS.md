@@ -20,7 +20,7 @@
 **Text, the power of the shell**
 17. Input, output and error: > >> 2> (made: lx17) 18. Pipes: how two programs talk (made: lx18) 19. grep (made: lx19) 20. sort, uniq, wc, cut (made: lx20) 21. sed and awk (made: lx21) 22. Variables, PATH and environment (made: lx22)
 **Users and permissions**
-23. Users, groups and /etc/passwd 24. Passwords and /etc/shadow 25. Reading rwx 26. chmod 27. chown and umask 28. root, su and sudo 29. SUID, SGID and the sticky bit
+23. Users, groups and /etc/passwd (made: lx23) 24. Passwords and /etc/shadow 25. Reading rwx 26. chmod 27. chown and umask 28. root, su and sudo 29. SUID, SGID and the sticky bit
 **Programs and the system**
 30. What is a process? ps and top 31. Signals: kill, Ctrl C, Ctrl Z 32. Services and systemd 33. Installing software: apt and packages 34. cron: jobs at a fixed time 35. Disks, mount and df 36. Logs and journalctl
 **Network**
