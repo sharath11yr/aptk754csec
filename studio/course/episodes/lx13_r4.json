@@ -1,0 +1,195 @@
+{
+ "id": "lx13_r4",
+ "title": "The file that can lock you out",
+ "yt": {
+  "title": "One wrong sign, and you are locked out #shorts",
+  "description": "visudo edits a copy of the sudoers file, checks it, and only then replaces it.\n\nFull lesson: Linux for Cyber Security, lesson 13, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "vim"
+  ]
+ },
+ "chapters": {
+  "a": "How do you edit it safely?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "/etc/sudoers",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "who may become root"
+    },
+    {
+     "k": "text",
+     "t": "one wrong sign: no sudo",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "copy",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.25,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "sub": "you change only this",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "check",
+     "pos": [
+      0,
+      -0.7000000000000001,
+      0
+     ],
+     "size": [
+      7.6,
+      1.25,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "sub": "is every line right?",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "replace",
+     "pos": [
+      0,
+      -2.3000000000000003,
+      0
+     ],
+     "size": [
+      7.6,
+      1.25,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "sub": "only when it is right",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "visudo",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First check,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then replace",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "This file says who may work as root. |One wrong sign in it, and nobody can use sudo any more. You're locked out. So never open it directly. |Use the command, V I sudo.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It gives you a copy. When you save, |it checks every line. And only if everything is right, |it replaces the real file.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Copy, check, replace. A good rule for every important file.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

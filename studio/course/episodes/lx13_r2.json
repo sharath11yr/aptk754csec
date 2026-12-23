@@ -1,0 +1,241 @@
+{
+ "id": "lx13_r2",
+ "title": "Why does vim go crazy when you type?",
+ "yt": {
+  "title": "Why does vim go crazy when you type? #shorts",
+  "description": "vim has two modes: in normal mode keys are commands, in insert mode keys are letters.\n\nFull lesson: Linux for Cyber Security, lesson 13, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "vim"
+  ]
+ },
+ "chapters": {
+  "a": "Why does it do that?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "normal mode",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "sub": "keys are commands",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "d d",
+     "pos": [
+      -2.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "cuts a line"
+    },
+    {
+     "k": "block",
+     "t": "u",
+     "pos": [
+      2.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "undo",
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0,
+       0.8,
+       0.1
+      ],
+      [
+       -2.0,
+       0.15000000000000002,
+       0.1
+      ],
+      [
+       -2.0,
+       -0.5,
+       0.1
+      ]
+     ],
+     "at": "1.0",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "text",
+     "t": "i",
+     "pos": [
+      -2.9,
+      0.15,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.0,
+       -0.5,
+       0.1
+      ],
+      [
+       2.0,
+       0.15000000000000002,
+       0.1
+      ],
+      [
+       2.0,
+       0.8,
+       0.1
+      ]
+     ],
+     "at": "1.1",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "text",
+     "t": "Esc",
+     "pos": [
+      3.1,
+      0.15,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "insert mode",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "keys are letters",
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "i = write",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Esc = commands",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You type a word in vim, and lines disappear. Why? Because you start in |the normal mode. There, keys aren't letters, they're commands. |D D cuts a whole line, and U brings it back.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Press I, for insert. Now the keys write letters. And |escape brings you back to the commands. That's the whole secret. One keyboard, two jobs.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "I to write, escape for commands.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

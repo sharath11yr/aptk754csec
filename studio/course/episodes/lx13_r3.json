@@ -1,0 +1,209 @@
+{
+ "id": "lx13_r3",
+ "title": "750 websites showed their passwords",
+ "yt": {
+  "title": "This hidden file showed their passwords #shorts",
+  "description": "A vim swap file on a web server can show the source of a page. Found by Hanno Böck in 2017.\n\nFull lesson: Linux for Cyber Security, lesson 13, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "vim"
+  ]
+ },
+ "chapters": {
+  "a": "How could that happen?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "config.php",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "with a password in it"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.1,
+       0.1
+      ],
+      [
+       0,
+       2.75,
+       0.1
+      ],
+      [
+       0,
+       2.4,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": ".config.php.swp",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      7.8,
+      1.3,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "vim's safety copy",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "connection lost: it stays",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "the web server sends it",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      7.8,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "1.0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "750 websites",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "never edit on the live server",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Look for",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "forgotten files",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Somebody edits a file on a web server with vim. In it's a password. |Vim writes a safety copy next to it. Normally it disappears. But |if the connection breaks, it stays there.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And the web server gives it to everybody who asks. In twenty seventeen, a researcher found this |on about seven hundred fifty popular websites. |So don't edit on the live server, and refuse all names with a dot.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Your tools leave files behind. Know them.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,2082 @@
+{
+ "id": "lx13",
+ "title": "nano and vim",
+ "yt": {
+  "title": "nano and vim: Write in the Terminal, and Get Out Again | Linux for Cyber Security 13",
+  "playlist": "Linux for Cyber Security",
+  "description": "More than a million people have asked the internet how to leave this program. You will know it in a few minutes, and you will also know why it works like that.\n\nIn this lesson:\n- Why you need an editor without a window and without a mouse\n- What an editor really does: a copy in the memory, and one moment of saving\n- nano: everything is written on the screen\n- vim: one keyboard, two jobs, and that is the whole secret\n- The way out: Esc, :wq and :q!\n- Real applications: a forgotten file that showed passwords of websites, an editor that checks before it saves, and text that survives a crash\n- Four common doubts, and three practice questions\n\nCommands in this lesson: nano, vim, :w, :q, :wq, :q!, visudo\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "HOW DO I",
+    "GET OUT?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "vim",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ":q!",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "vim",
+   "nano",
+   "how to exit vim",
+   "vim for beginners",
+   "linux commands",
+   "linux for beginners",
+   "text editor linux",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why an editor without a window?",
+  "copy": "What an editor really does",
+  "nano": "nano: it tells you everything",
+  "modes": "vim: one keyboard, two jobs",
+  "why2": "Why did they build it like this?",
+  "exit": "The way out",
+  "app1": "Real application 1: the forgotten file",
+  "app2": "Real application 2: an editor that checks first",
+  "app3": "Real application 3: text that survives a crash",
+  "d1": "Common doubt: Which one should I learn?",
+  "d2": "Common doubt: It says: readonly",
+  "d3": "Common doubt: Vim says: swap file already exists",
+  "d4": "Common doubt: I pressed Ctrl + S, and all is frozen",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "vim",
+     "fs": 56,
+     "lines": [
+      {
+       "t": "~",
+       "at": "0"
+      },
+      {
+       "t": "~",
+       "at": "0"
+      },
+      {
+       "t": "~",
+       "at": "0"
+      },
+      {
+       "t": "\"config\" 12 lines",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "help  exit  quit",
+       "at": "0.1",
+       "color": "amber"
+      },
+      {
+       "t": "E37: No write since last change",
+       "at": "0.2",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1,000,000 people",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the same question",
+     "pos": [
+      6.0,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "how do I get out?",
+     "pos": [
+      5.9,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "nano and vim",
+   "n": 13,
+   "at": "0.1"
+  },
+  "why": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -5.4,
+      0.2,
+      0
+     ],
+     "s": 0.8,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 70,
+     "lines": [
+      {
+       "t": "ssh server",
+       "p": "$",
+       "at": "0",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.0,
+       1.4,
+       0
+      ],
+      [
+       0,
+       2.4,
+       0.3
+      ],
+      [
+       2.6,
+       1.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      5.0,
+      1.6,
+      0
+     ],
+     "size": [
+      5.0,
+      2.6,
+      1.4
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "sub": "no screen, no mouse"
+    },
+    {
+     "k": "text",
+     "t": "only text goes over the line",
+     "pos": [
+      1.2,
+      3.75,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "settings = text files in /etc",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "copy": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "disk",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "config: old text",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "memory",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.8,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "your copy",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.6,
+       2.8,
+       0
+      ],
+      [
+       -0.6,
+       3.3,
+       0.1
+      ],
+      [
+       1.6,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "open",
+     "pos": [
+      -0.5,
+      3.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "you change only this",
+     "pos": [
+      4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the file: still old",
+     "pos": [
+      -5.4,
+      1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "until": "1.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       2.3,
+       0
+      ],
+      [
+       -0.6,
+       1.7,
+       0.1
+      ],
+      [
+       -2.6,
+       2.3,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "save",
+     "pos": [
+      -0.5,
+      1.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "the file: new",
+     "pos": [
+      -5.4,
+      1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "this is why it asks when you leave",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.2"
+    }
+   ]
+  },
+  "nano": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.4,
+      -1.7,
+      0
+     ],
+     "s": 1.15,
+     "at": "0",
+     "title": "nano config",
+     "fs": 58,
+     "lines": [
+      {
+       "t": "GNU nano    config",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "port = 8080",
+       "at": "0.1",
+       "color": "green"
+      },
+      {
+       "t": "",
+       "at": "0"
+      },
+      {
+       "t": "^O Write Out   ^X Exit",
+       "at": "0.2",
+       "color": "amber",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "^  means  Ctrl",
+     "pos": [
+      5.6,
+      3.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "^O",
+     "pos": [
+      4.0,
+      1.2,
+      0
+     ],
+     "size": [
+      2.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "sub": "save",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "^X",
+     "pos": [
+      7.2,
+      1.2,
+      0
+     ],
+     "size": [
+      2.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.2",
+     "mono": true,
+     "sub": "leave",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Y = yes, keep it",
+     "pos": [
+      5.6,
+      -0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "N = no, throw it away",
+     "pos": [
+      5.6,
+      -1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.3",
+     "d": 8
+    }
+   ]
+  },
+  "modes": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "normal mode",
+     "pos": [
+      -4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.7,
+      1.0
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "sub": "keys are commands",
+     "hot": [
+      "0.1",
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "insert mode",
+     "pos": [
+      4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.7,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.3",
+     "sub": "keys are letters",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "d d",
+     "pos": [
+      -6.4,
+      0.6,
+      0
+     ],
+     "size": [
+      2.66,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "cut a line"
+    },
+    {
+     "k": "block",
+     "t": "u",
+     "pos": [
+      -3.2,
+      0.6,
+      0
+     ],
+     "size": [
+      2.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "undo",
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.4,
+       3.0,
+       0
+      ],
+      [
+       0,
+       3.6,
+       0.1
+      ],
+      [
+       1.4,
+       3.0,
+       0
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "i",
+     "pos": [
+      0,
+      4.05,
+      0.5
+     ],
+     "size": [
+      1.42,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.4,
+       2.2,
+       0
+      ],
+      [
+       0,
+       1.6,
+       0.1
+      ],
+      [
+       -1.4,
+       2.2,
+       0
+      ]
+     ],
+     "at": "1.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "Esc",
+     "pos": [
+      0,
+      0.9,
+      0.5
+     ],
+     "size": [
+      2.66,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "i = insert",
+     "pos": [
+      4.8,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "why2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "oldpc",
+     "pos": [
+      -5.0,
+      0.8,
+      0
+     ],
+     "s": 1.0,
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "1976: vi",
+     "pos": [
+      -5.0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "h",
+     "pos": [
+      1.6,
+      2.4,
+      0
+     ],
+     "size": [
+      1.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "j",
+     "pos": [
+      3.5,
+      2.4,
+      0
+     ],
+     "size": [
+      1.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "k",
+     "pos": [
+      5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      1.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "l",
+     "pos": [
+      7.299999999999999,
+      2.4,
+      0
+     ],
+     "size": [
+      1.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "left",
+     "pos": [
+      1.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "down",
+     "pos": [
+      3.5,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "up",
+     "pos": [
+      5.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "right",
+     "pos": [
+      7.299999999999999,
+      1.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3",
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "no arrow keys, no mouse",
+     "pos": [
+      4.4,
+      -0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "vim = vi improved",
+     "pos": [
+      4.4,
+      -1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "violet",
+     "at": "1.0"
+    }
+   ]
+  },
+  "exit": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Esc",
+     "pos": [
+      -6.6,
+      2.6,
+      0
+     ],
+     "size": [
+      2.66,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "1  always first",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ":wq",
+     "pos": [
+      -2.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "write and quit",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ":q!",
+     "pos": [
+      2.1,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "sub": "quit, forget it",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Enter",
+     "pos": [
+      6.6,
+      2.6,
+      0
+     ],
+     "size": [
+      3.9000000000000004,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "sub": "2  last"
+    },
+    {
+     "k": "text",
+     "t": ":",
+     "pos": [
+      -5.6,
+      0.2,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "violet",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "a command comes",
+     "pos": [
+      -5.6,
+      -0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "white",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "w",
+     "pos": [
+      -2.0,
+      0.2,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "1.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "write",
+     "pos": [
+      -2.0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "white",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "q",
+     "pos": [
+      1.6,
+      0.2,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "blue",
+     "at": "1.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "quit",
+     "pos": [
+      1.6,
+      -0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "white",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "!",
+     "pos": [
+      5.2,
+      0.2,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "1.4",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "I mean it",
+     "pos": [
+      5.2,
+      -0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "white",
+     "at": "1.4"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "config.php",
+     "pos": [
+      -5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "the password of the database"
+    },
+    {
+     "k": "block",
+     "t": ".config.php.swp",
+     "pos": [
+      -5.2,
+      1.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "sub": "vim's safety copy",
+     "hot": [
+      "0.1",
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "connection lost: it stays",
+     "pos": [
+      -5.2,
+      -0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "sub": "runs .php,  but only sends .swp"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.8,
+       1.0,
+       0.1
+      ],
+      [
+       0.4,
+       1.2,
+       0.3
+      ],
+      [
+       2.4,
+       2.3,
+       0.1
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "750 websites",
+     "pos": [
+      4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "refuse names with a dot",
+     "pos": [
+      4.8,
+      -0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "/etc/sudoers",
+     "pos": [
+      -5.0,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "who may become root"
+    },
+    {
+     "k": "text",
+     "t": "one wrong sign: nobody can use sudo",
+     "pos": [
+      -4.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ visudo",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1  copy",
+     "pos": [
+      -5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      4.9,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "sub": "you change the copy",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  check",
+     "pos": [
+      0.0,
+      0.0,
+      0
+     ],
+     "size": [
+      4.9,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.2",
+     "sub": "is every line right?",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3  replace",
+     "pos": [
+      5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      4.9,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.3",
+     "sub": "only when it is right",
+     "hot": [
+      "1.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "syntax error?  the old file stays",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.3",
+     "d": 20
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "your work, 2 hours",
+     "pos": [
+      -5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "until": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "no power",
+     "pos": [
+      -5.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": ".report.txt.swp",
+     "pos": [
+      4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.8,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "written again and again",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.2,
+       2.6,
+       0.1
+      ],
+      [
+       -0.4,
+       1.6,
+       0.3
+      ],
+      [
+       -1.6,
+       0.6,
+       0.1
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "$ vim -r report.txt",
+     "pos": [
+      -2.6,
+      0.0,
+      0
+     ],
+     "size": [
+      9.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "r = recover",
+     "pos": [
+      5.4,
+      0.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "then delete the .swp file",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.2"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "nano",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "today",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "vim",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "the basics, for every server",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "i   Esc   :wq   :q!",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.3",
+     "mono": true
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ nano /etc/hosts",
+     "pos": [
+      -4.4,
+      2.4,
+      0
+     ],
+     "size": [
+      8.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "not writable",
+     "pos": [
+      -4.4,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ sudo nano /etc/hosts",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      8.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "window 1",
+     "pos": [
+      -5.0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "still open?"
+    },
+    {
+     "k": "block",
+     "t": "a crash",
+     "pos": [
+      0.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "last time?"
+    },
+    {
+     "k": "text",
+     "t": "Q = quit, and look first",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "R = recover the text",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 10
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Ctrl + S",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "sub": "stop the output"
+    },
+    {
+     "k": "block",
+     "t": "Ctrl + Q",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "go on",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "an old rule of terminals",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "vim: you broke something. Leave, save nothing",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "Esc",
+     "pos": [
+      -3.0,
+      0.8,
+      0
+     ],
+     "size": [
+      2.66,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": ":q!",
+     "pos": [
+      1.0,
+      0.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "Enter",
+     "pos": [
+      5.0,
+      0.8,
+      0
+     ],
+     "size": [
+      3.9000000000000004,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "nano: save and leave",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "Ctrl O",
+     "pos": [
+      -2.8,
+      0.8,
+      0
+     ],
+     "size": [
+      4.52,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "Ctrl X",
+     "pos": [
+      2.8,
+      0.8,
+      0
+     ],
+     "size": [
+      4.52,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "you type  dd  in vim, and a line is gone",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "normal mode:  d d  = cut the line",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "violet",
+     "at": "2.1"
+    },
+    {
+     "k": "block",
+     "t": "u",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      2.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.2",
+     "mono": true,
+     "sub": "undo",
+     "hot": [
+      "2.2"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "copy",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "you change the",
+      "memory, then save"
+     ]
+    },
+    {
+     "big": "nano",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "the keys are",
+      "on the screen"
+     ]
+    },
+    {
+     "big": "i / Esc",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "write, or",
+      "give commands"
+     ]
+    },
+    {
+     "big": ":wq",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "write",
+      "and quit"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Inodes, hard links and soft links"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You open a file on a server, and suddenly nothing works. |You type exit. You type quit. You press control C. |The program only gives you strange answers. Don't worry. In twenty seventeen, the website Stack Overflow counted. |More than one million people had come with this one question.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|How do I get out of vim? Today you'll get out. And you'll also understand why it's built like that, and why so many experts love it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirteen. |Writing in the terminal.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Why don't we just use a normal program with a window? Because a server |stands in a data centre, far away. It has no screen and no mouse. You're connected only with |a line of text. So the editor must also work with nothing but text.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "And you'll need it all the time. In Linux, |almost every setting is a text file. If you can change a text file, you can change everything.",
+   "cap": ""
+  },
+  {
+   "scene": "copy",
+   "say": "First, one idea for all editors. When you open a file, the text is |copied from the disk into the memory. What you type, |changes only this copy. The file on the disk |doesn't know anything about it yet.",
+   "cap": ""
+  },
+  {
+   "scene": "copy",
+   "say": "Only when you save, |the copy is written back. So there are always two versions, and that's |why every editor asks you when you leave. What should I do with your changes? Keep them, or throw them away?",
+   "cap": ""
+  },
+  {
+   "scene": "nano",
+   "say": "Now the friendly one. Nano, and the name of the file. |You see the text, and you just type, like everywhere. And |at the bottom are the keys that you need. |This small roof means, the control key.",
+   "cap": ""
+  },
+  {
+   "scene": "nano",
+   "say": "|Control O, write it out, that means save. |Control X, leave. If you've changed something, |nano asks. Y for yes, N for no. That's all. For the first months, nano is enough.",
+   "cap": "nano: Ctrl O = save,   Ctrl X = leave"
+  },
+  {
+   "scene": "modes",
+   "say": "And now vim. Its secret is one single idea. The keyboard has two jobs. When you open vim, you're in |the normal mode. Here, the keys aren't letters. They're commands. |D D cuts a whole line. U takes back the last step. That's why it goes crazy when you type exit. And there's |a second mode, where the keys write letters.",
+   "cap": ""
+  },
+  {
+   "scene": "modes",
+   "say": "How do you change between them? |I, for insert. Now you can write. And |escape brings you back. If you ever don't know where you are, press escape. Then you're always in the normal mode.",
+   "cap": "i = write      Esc = back to commands"
+  },
+  {
+   "scene": "why2",
+   "say": "Why so complicated? Because its father, vi, is from nineteen seventy six. Bill Joy wrote it, on a terminal |without a mouse, and without separate arrow keys. So the normal letters had to do this job. |H, J, K, L. On that keyboard, |the arrows were printed on exactly these four keys.",
+   "cap": ""
+  },
+  {
+   "scene": "why2",
+   "say": "|Vim means, vi improved. And today people love it for the same reason. The hands never leave the keyboard. If you change texts eight hours a day, that's fast.",
+   "cap": ""
+  },
+  {
+   "scene": "exit",
+   "say": "So, how do you get out? |First, always, escape. Then you have two ways. |Colon, W Q. Save, and leave. Or, |colon, Q, exclamation mark. Leave, and throw my changes away. And then |enter.",
+   "cap": ""
+  },
+  {
+   "scene": "exit",
+   "say": "You don't have to memorize it, just read it. |The colon says, now comes a command. |W is write. |Q is quit. And |the exclamation mark means, I really mean it. That's all. You're free.",
+   "cap": "Esc   :wq   Enter     or     Esc   :q!   Enter"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Somebody changes a file on a web server with vim. In this file is the password of the database. While you work, |vim writes a second file next to it, with a dot in front and S W P at the end. A safety copy. Normally it disappears when you leave. But if |the connection breaks, it stays. And the web server doesn't know this ending. |It sends the text to everybody who asks.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "In twenty seventeen, the security researcher Hanno Böck looked at the most popular websites, and found this |on about seven hundred fifty of them. The answer? |Refuse all names with a dot, and don't edit on the live server at all.",
+   "cap": "Edit somewhere else, then deliver"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. There's a file that says who may work as root. One wrong sign in it, |and nobody can use sudo any more. You'd be locked out of your own server. So for this file, there's |a special command. V I sudo.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "It gives you |a copy, in your normal editor. When you save, |it checks every line. And only if everything is right, |it replaces the real file. If not, it asks, what now? This idea is everywhere in good systems. First check, then activate.",
+   "cap": "Copy, check, replace"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, the good side of the same file. You've been writing for two hours, and |the power goes off. Is everything lost? Not with vim. |Every few seconds, or after two hundred letters, it has written your work into this second file.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "So you start it again with |minus R, recover, and most of your text is back. |Then you save, and delete the second file. The same file can save you, or betray you. It depends on where it lies.",
+   "cap": "Know your safety copies"
+  },
+  {
+   "scene": "d1",
+   "say": "Which one should I learn? |Work with nano today. But |learn the basics of vim. On many small systems, vi is the only editor there. |These four are enough to survive.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "I can read the file, but I can't save it. Why? |It belongs to root, and you may only read it. |Open it with sudo, if the machine is yours. More about this in lesson twenty four.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Vim warns me, a swap file already exists. What does it want? There are two reasons. |The file is open in another window. |Or vim crashed the last time. |Press Q, and look first. If it was a crash, press R, and get your text back.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I pressed control S to save, and everything is frozen! |In many terminals, control S means, stop the output. It's older than your computer. |Press control Q, and it goes on. Nothing is lost.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You've broken something in vim, and want to leave without saving. |Escape, colon, Q, exclamation mark, enter.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. How do you save and leave in nano? |Control O, and control X.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You wanted to write a word with two D's in vim, and a whole line disappears. What happened? |You were in the normal mode, and there, D D is a command. |Press U, and it's back.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |An editor changes a copy, until you save. |Nano shows you its keys. |Vim has two modes. I to write, escape for commands. |And colon W Q brings you out.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open a small file in vim, write one line, and get out again. Do it three times, and you'll never be afraid of it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In the last lessons, we've often talked about a number, and a card behind every file. It's time to meet them properly. One file with two names? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
