@@ -1,0 +1,197 @@
+{
+ "id": "lx10_r3",
+ "title": "Three weeks of work, gone",
+ "yt": {
+  "title": "One copy command deleted 3 weeks of work #shorts",
+  "description": "cp and mv overwrite without asking. The option -i makes them ask first.\n\nFull lesson: Linux for Cyber Security, lesson 10, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "mv command"
+  ]
+ },
+ "chapters": {
+  "a": "How could that happen?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "cp new.txt report.txt",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "report.txt",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "three weeks of work",
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "report.txt",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "written over",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no question, no warning",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "cp -i new.txt report.txt",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      8.6,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "overwrite 'report.txt'?",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Always safe:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "cp -i, mv -i",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "This file holds three weeks of work. Then somebody |copies another file to the same name. |Linux writes over it. No question, no warning, no recycle bin.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Add minus i. It means interactive, talk to me. |Now Linux asks before it writes over a file, and you can say no.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One small letter saves your work.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

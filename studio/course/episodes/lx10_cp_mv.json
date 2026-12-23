@@ -1,0 +1,2924 @@
+{
+ "id": "lx10",
+ "title": "cp and mv",
+ "yt": {
+  "title": "cp and mv: What Really Moves on the Disk | Linux for Cyber Security 10",
+  "playlist": "Linux for Cyber Security",
+  "description": "Copying a big film takes a minute. Moving it takes no time at all. The film is the same size, so why? Because one of the two commands never touches the film.\n\nIn this lesson:\n- cp: a second file, with its own number and its own bytes\n- mv: the same file, with another name in another list\n- Why there is no command called rename\n- When mv is suddenly slow: two different disks\n- How you lose a file without any warning, and how -i saves you\n- cp -r for folders, and cp -p for time and rights\n- Real applications: the half file in your browser, a website that changes while people use it, and how a defender hears ransomware\n- Four common doubts, and three practice questions\n\nCommands in this lesson: cp, cp -r, cp -i, cp -p, mv, mv -i\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHAT REALLY",
+    "MOVES?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "cp  60 s",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "mv  0 s",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "cp command",
+   "mv command",
+   "copy file linux",
+   "move file linux",
+   "linux commands",
+   "linux for beginners",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "remember": "Three parts of every file",
+  "cp": "cp: everything is new",
+  "mv": "mv: only the name",
+  "rename": "There is no rename command",
+  "disks": "When mv is suddenly slow",
+  "over": "The silent danger",
+  "opts": "Folders, times and rights",
+  "app1": "Real application 1: the half file in your browser",
+  "app2": "Real application 2: change a website while people use it",
+  "app3": "Real application 3: how a defender hears ransomware",
+  "d1": "Common doubt: cp says: omitting directory",
+  "d2": "Common doubt: Into the folder, or a new name?",
+  "d3": "Common doubt: Can I get the old file back?",
+  "d4": "Common doubt: Can I copy many files at once?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "8 GB"
+    },
+    {
+     "k": "block",
+     "t": "copy",
+     "pos": [
+      -4.6,
+      1.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.8,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.05,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.3,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.55,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.8,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.05,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.3,
+      -0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.6,
+      0.5
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "a minute",
+     "pos": [
+      -4.6,
+      -1.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "move",
+     "pos": [
+      4.6,
+      1.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "done",
+     "pos": [
+      4.6,
+      -0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "cp and mv",
+   "n": 10,
+   "at": "0.1"
+  },
+  "remember": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "folder: films",
+     "pos": [
+      -5.0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      -6.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      1.7,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "card 1188",
+     "pos": [
+      0.9,
+      1.7,
+      0
+     ],
+     "size": [
+      4.0,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "sub": "owner, size, times",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.1,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.199999999999999,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.3,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.4,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the bytes on the disk",
+     "pos": [
+      5.8,
+      0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       1.7,
+       0
+      ],
+      [
+       -1.6,
+       1.9,
+       0.1
+      ],
+      [
+       -1.2,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.9,
+       1.7,
+       0
+      ],
+      [
+       3.2,
+       1.8,
+       0.1
+      ],
+      [
+       3.6,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "name    number    bytes",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cp": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "films",
+     "pos": [
+      -5.0,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      -6.0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      2.0,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.2,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.1,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "pos": [
+      5.0,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      4.0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2041",
+     "pos": [
+      6.85,
+      2.0,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.8,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.9,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.1,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.2,
+      0.4,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       0.4,
+       0.2
+      ],
+      [
+       0,
+       1.2,
+       0.5
+      ],
+      [
+       2.2,
+       0.4,
+       0.2
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07,
+     "len": 30
+    },
+    {
+     "k": "block",
+     "t": "$ cp films/film.mp4 backup/",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      12.0,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    }
+   ]
+  },
+  "mv": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "films",
+     "pos": [
+      -5.0,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      -6.0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      2.0,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "pos": [
+      5.0,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      4.0,
+      2.0,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      6.85,
+      2.0,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.2,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.1,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.1,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.2,
+      0.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "nobody touched the film",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.2,
+       1.4,
+       0.2
+      ],
+      [
+       4.4,
+       0.4,
+       0.3
+      ],
+      [
+       2.9,
+       0.0,
+       0.2
+      ]
+     ],
+     "at": "0.4",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.2,
+       1.4,
+       0.2
+      ],
+      [
+       -4.4,
+       0.4,
+       0.3
+      ],
+      [
+       -2.9,
+       0.0,
+       0.2
+      ]
+     ],
+     "at": "0",
+     "color": "blue",
+     "r": 0.07,
+     "until": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "$ mv films/film.mp4 backup/",
+     "pos": [
+      0,
+      -2.2,
+      0
+     ],
+     "size": [
+      12.0,
+      1.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    }
+   ]
+  },
+  "rename": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "films",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      -1.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      1.85,
+      1.7,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "holiday.mp4",
+     "pos": [
+      -1.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      1.85,
+      1.7,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "$ mv film.mp4 holiday.mp4",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      11.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the kernel calls it:  rename",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "violet",
+     "at": "1.1"
+    }
+   ]
+  },
+  "disks": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "disk",
+     "pos": [
+      -5.0,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      1.0
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "own numbers"
+    },
+    {
+     "k": "block",
+     "t": "USB stick",
+     "pos": [
+      5.0,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "own numbers",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.2,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 0,
+     "until": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.1,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 2,
+     "until": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.0,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 4,
+     "until": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 6,
+     "until": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.8,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 8,
+     "until": "1.3"
+    },
+    {
+     "k": "tag",
+     "t": "1188 ?",
+     "pos": [
+      0,
+      2.6,
+      1.0
+     ],
+     "at": "0.2",
+     "color": "red",
+     "s": 1.2,
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the number is worth nothing there",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.8,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.9,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.1,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.2,
+      0.8,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "1  copy",
+     "pos": [
+      -4.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "2  delete the first one",
+     "pos": [
+      3.2,
+      -1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "over": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ cp new.txt report.txt",
+     "pos": [
+      -3.8,
+      3.0,
+      0
+     ],
+     "size": [
+      10.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "report.txt",
+     "pos": [
+      -3.8,
+      0.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "sub": "your work of three weeks",
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "report.txt",
+     "pos": [
+      -3.8,
+      0.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "only new.txt is in it",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no question, no warning",
+     "pos": [
+      -3.8,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "-i",
+     "pos": [
+      5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.95,
+     "sub": "ask me first",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "overwrite 'report.txt'?",
+     "pos": [
+      5.2,
+      0.6,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "1.2",
+     "mono": true
+    }
+   ]
+  },
+  "opts": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "cp -r",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.85,
+     "sub": "the folder and all in it",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cp -p",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.85,
+     "sub": "keep time and rights",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cp -a",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.85,
+     "sub": "everything, as it was",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a copy is a new file: new time",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "mv needs none of them",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "film.mp4.crdownload",
+     "pos": [
+      -3.6,
+      2.8,
+      0
+     ],
+     "size": [
+      9.2,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "until": "1.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      -3.6,
+      2.8,
+      0
+     ],
+     "size": [
+      9.2,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.300000000000001,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.2,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.1,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 56
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.9000000000000004,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 70
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.7999999999999998,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 84
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.3000000000000007,
+      1.0,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 98
+    },
+    {
+     "k": "text",
+     "t": "not finished: other name",
+     "pos": [
+      5.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.2",
+     "until": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "complete",
+     "pos": [
+      5.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "then one rename, in no time",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -7.2,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "color": "blue",
+     "s": 0.62
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.9,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "color": "green",
+     "s": 0.62
+    },
+    {
+     "k": "person",
+     "pos": [
+      -4.6,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "color": "violet",
+     "s": 0.62
+    },
+    {
+     "k": "tag",
+     "t": "current",
+     "pos": [
+      -1.0,
+      2.0,
+      1.0
+     ],
+     "at": "0",
+     "color": "amber",
+     "s": 1.3,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "version 41",
+     "pos": [
+      5.0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "version 42",
+     "pos": [
+      5.0,
+      0.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.4,
+       2.1,
+       0.2
+      ],
+      [
+       1.2,
+       2.7,
+       0.3
+      ],
+      [
+       2.1,
+       3.0,
+       0.2
+      ]
+     ],
+     "at": "0",
+     "color": "blue",
+     "r": 0.07,
+     "until": "1.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.4,
+       1.9,
+       0.2
+      ],
+      [
+       1.2,
+       1.2,
+       0.3
+      ],
+      [
+       2.1,
+       0.6,
+       0.2
+      ]
+     ],
+     "at": "1.1",
+     "color": "green",
+     "r": 0.07,
+     "len": 10
+    },
+    {
+     "k": "text",
+     "t": "copying: half old, half new",
+     "pos": [
+      -3.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one rename: no moment between",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "bill.docx",
+     "pos": [
+      -5.6,
+      3.2,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "d": 0,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "plan.docx",
+     "pos": [
+      -5.6,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "d": 3,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "team.docx",
+     "pos": [
+      -5.6,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "d": 6,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "list.docx",
+     "pos": [
+      -5.6,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "d": 9,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "bill.locked",
+     "pos": [
+      -5.6,
+      3.2,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "plan.locked",
+     "pos": [
+      -5.6,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "team.locked",
+     "pos": [
+      -5.6,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "list.locked",
+     "pos": [
+      -5.6,
+      -0.24999999999999956,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "100 new endings",
+     "pos": [
+      4.0,
+      2.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "sub": "in 1 second, by 1 program",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.0,
+       2.1,
+       0.1
+      ],
+      [
+       4.0,
+       1.7,
+       0.1
+      ],
+      [
+       4.0,
+       1.3,
+       0.1
+      ]
+     ],
+     "at": "1.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "ALARM",
+     "pos": [
+      4.0,
+      0.5,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.2",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "then stop the program",
+     "pos": [
+      4.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.3"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 58,
+     "lines": [
+      {
+       "t": "cp photos backup",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "-r not specified",
+       "at": "0",
+       "d": 16,
+       "color": "red"
+      },
+      {
+       "t": "omitting directory",
+       "at": "0",
+       "d": 16,
+       "color": "red"
+      },
+      {
+       "t": "cp -r photos backup",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a folder is a list",
+     "pos": [
+      6.0,
+      2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "-r = go inside",
+     "pos": [
+      6.0,
+      0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ mv a.txt old",
+     "pos": [
+      -4.4,
+      2.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "folder there: into it",
+     "pos": [
+      4.0,
+      3.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "not there: new name",
+     "pos": [
+      4.0,
+      1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ mv a.txt old/",
+     "pos": [
+      -4.4,
+      0.2,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not there: an error",
+     "pos": [
+      4.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "report.txt",
+     "pos": [
+      -4.4,
+      2.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "written over"
+    },
+    {
+     "k": "text",
+     "t": "no undo",
+     "pos": [
+      -4.4,
+      0.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "pos": [
+      4.6,
+      2.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "on another disk",
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ cp a.txt b.txt c.txt backup/",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      13.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "the last one is always the goal",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ cp *.txt backup/",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      9.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "10 GB, same disk, mv",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "one line in a list",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      9.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "less than a second",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "before a dangerous change",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ cp -p config config.old",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "2",
+     "title": "Terminal",
+     "fs": 62,
+     "lines": [
+      {
+       "t": "mv notes.txt plan.txt",
+       "p": "$",
+       "at": "2",
+       "type": true
+      },
+      {
+       "t": "ls",
+       "p": "$",
+       "at": "2.1",
+       "type": true
+      },
+      {
+       "t": "plan.txt",
+       "at": "2.1",
+       "d": 12,
+       "color": "green",
+       "hl": "2.1"
+      }
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "cp",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "new name, number",
+      "and bytes"
+     ]
+    },
+    {
+     "big": "mv",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "only the name",
+      "is new"
+     ]
+    },
+    {
+     "big": "-i",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "ask before you",
+      "write over"
+     ]
+    },
+    {
+     "big": "-a",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "the whole folder,",
+      "as it was"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "rm: where does a deleted file go?"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A film with eight gigabytes. You |copy it into another folder, and you wait. A minute, perhaps more. Then you |move it instead. And it's |done, before you can blink.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|The film has the same size. So how can the same film be so slow once, and so fast the next time? Because moving doesn't move the film at all.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson ten. |C P, copy. And M V, move.",
+   "cap": ""
+  },
+  {
+   "scene": "remember",
+   "say": "Do you remember the last two lessons? A file has three parts. |The name, in the list of a folder, with a number next to it. |The card with this number. It holds the owner, the size and the times. |And the bytes themselves, somewhere on the disk.",
+   "cap": ""
+  },
+  {
+   "scene": "remember",
+   "say": "|Keep these three in your head. Name, number, bytes. Everything today is only about, which of them is new?",
+   "cap": ""
+  },
+  {
+   "scene": "cp",
+   "say": "First, copy. |C P, then what, then where. This order is always the same. From, to. Now Linux does real work. It makes |a new name with a new number. And then it |reads every byte of the film, and writes it again at another place. Eight gigabytes read, eight gigabytes written. That's your minute.",
+   "cap": ""
+  },
+  {
+   "scene": "cp",
+   "say": "At the end there are two films. They look the same, but |they're two different files. Change one, and the other doesn't notice.",
+   "cap": "cp from to   =   new name, new number, new bytes"
+  },
+  {
+   "scene": "mv",
+   "say": "Now, move. |M V, from, to. What happens? In the new list, Linux writes |the name, with the same old number. And in the first list, |the line is taken away. The number |still leads to the same bytes.",
+   "cap": ""
+  },
+  {
+   "scene": "mv",
+   "say": "That's all. |The film stays where it is. One line here, one line there. It doesn't matter if the film has eight gigabytes or eight bytes.",
+   "cap": "mv = same number, same bytes, another line"
+  },
+  {
+   "scene": "rename",
+   "say": "And how do you give a file another name? Many beginners look for a command called rename. You already have it. |M V, old name, new name. |The number stays, the bytes stay. Only the name in the list is new.",
+   "cap": ""
+  },
+  {
+   "scene": "rename",
+   "say": "Do you see why that's the same command? Moving and renaming are |the same thing for the kernel. It even has only one word for both. Rename.",
+   "cap": ""
+  },
+  {
+   "scene": "disks",
+   "say": "But then you move the film to |a USB stick, and it takes a minute again! Why now? Because a stick has its own numbers. |The number eleven eighty eight |means something completely different there. A line in a list isn't enough.",
+   "cap": ""
+  },
+  {
+   "scene": "disks",
+   "say": "So M V has to do it the hard way. |First it copies all the bytes. |Then it deletes the first file. That's |why you should never pull out the stick too early.",
+   "cap": "Other disk: mv = cp, and then delete"
+  },
+  {
+   "scene": "over",
+   "say": "Now the most important minute of this lesson. |You copy a file, and in the new place there's already one with this name. What does Linux do? |It writes over it. Your work of three weeks is gone. |No question. No warning. No recycle bin.",
+   "cap": ""
+  },
+  {
+   "scene": "over",
+   "say": "There's a small letter against it. |Minus i. I for interactive, it means, talk to me. Now Linux asks, |overwrite? And you can say no. It works for C P and for M V.",
+   "cap": "cp -i   and   mv -i   ask first"
+  },
+  {
+   "scene": "opts",
+   "say": "Three small letters for copying. |R means recursive, the folder and everything below it. Without it, C P refuses a folder. |P means preserve, keep the old time and the rights. And |A means archive. All of it together, that's what you want for a backup.",
+   "cap": ""
+  },
+  {
+   "scene": "opts",
+   "say": "Why do you need them? Because |a copy is a new file, born today. |M V doesn't need them. It never made anything new.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Where does this happen every day? Application one, your browser. You download a film with Chrome. Look into the folder while it's running. You'll see |a strange name at the end. C R download. |The bytes are coming in, piece by piece. A half film is no film, so it must not have the real name yet.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "And when the last byte is there? |Chrome gives it the right name. One rename. |Now you understand why this last step takes no time, even for a huge file.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A shop on the internet gets a new version, and thousands of people are on the page. If you |copy file after file over the old ones, then for some seconds the page is half old and half new. Errors everywhere. So the new version |is put into its own folder, and nobody sees it yet.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Then one single name, current, |is replaced by a rename. For the kernel, that's one step. |Every visitor sees the old one, or the new one, but never something in between. Tools like Deployer do exactly this, with M V.",
+   "cap": "Prepare slowly, switch with one rename"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Ransomware is a program that locks all your files, and then asks for money. Very often, |the files get a new ending. File after file, as fast as the machine can.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "And now think like a defender. No human changes |a hundred endings in one second. One rule in the security program Elastic waits for exactly this. One program, a hundred renames, one second. |Alarm. And then |somebody can stop the program, before the next ten thousand files.",
+   "cap": "Normal command, not a normal speed"
+  },
+  {
+   "scene": "d1",
+   "say": "C P says, omitting directory. What does it want? |You know that a folder is only a list. Copying the list alone makes no sense. |Minus r says, go inside, and take everything.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "M V, a dot T X T, old. Does it go into the folder, or is it renamed? |If the folder old exists, it goes in. |If not, your file is now called old. |Write a slash at the end. Then it's clear, and Linux tells you if the folder is missing.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I've written over a file. Can I get it back? |Not with an undo. There's none in the terminal. |Only from a backup. That's why people who work with servers copy first, and change later.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can I copy many files at once? Yes. |Write them one after the other. |The last word is always the goal. Or |write a star. Star dot T X T means, everything that ends like this.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You move ten gigabytes on the same disk. How long does it take? |Less than a second. It's only a line in a list.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You want to change an important file. What do you do first? |Make a copy, with another name at the end. Every good engineer does it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Both files exist, notes and plan. You type this. What do you have now? |One file, plan. With the text of notes. The old plan is gone. Did you remember minus i?",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |C P makes everything new. |M V only writes the name in another place. |Minus i asks, before something is lost. |And minus a copies a whole folder, just as it was.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now try it with a big file, and feel the difference yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now you know, moving a file only changes a line. So what happens when we delete a file? Do the bytes really go away? The answer is a bit scary, and it's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

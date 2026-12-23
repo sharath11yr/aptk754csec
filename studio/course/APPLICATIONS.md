@@ -12,6 +12,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 7 pwd and cd | backup script that works by day and fails at night (relative path, started by a timer); Steam for Linux, January 2015 (empty variable, delete from the root); Apache, October 2021: path traversal with ../ | cron starts in the home folder (tested); Steam for Linux issue on GitHub and news reports; CVE-2021-41773 and Apache 2.4.51 notes |
 | 8 ls | .nomedia: pictures the Android gallery does not show; .git folder open on about 4,500 of 1 million popular websites; a defender reads ls -lat /tmp (hidden name, can be started, owner is the web server) | Android MediaStore documentation; Truffle Security; MITRE T1564.001 and Elastic rules |
 | 9 mkdir, touch, rmdir | WordPress makes a folder for every year and month, programs may not start in it; /run/reboot-required on Ubuntu; changed file times (timestomping) and the change time of the kernel | WordPress media settings and hardening guides; Ubuntu Livepatch documentation; MITRE T1070.006, tested with stat |
+| 10 cp, mv | Chrome writes .crdownload and renames it when the last byte is there; a website is switched with one rename; 100 new file endings in one second by one program is the alarm for ransomware | Chromium code review; Deployer (mv -T); Elastic detection rule |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -19,3 +20,4 @@ Facts of lesson 6: Filesystem Hierarchy Standard 3.0, hier(7); /bin -> usr/bin, 
 Facts of lesson 7: cd and pwd are shell builtins, /proc/<pid>/cwd, cd in a child shell does not move the parent, cd .. at / stays at /, all tested on a real machine.
 Facts of lesson 8: getdents64 once, one question for each name with -l (strace); hidden files began as a shortcut in ls (Rob Pike).
 Facts of lesson 9: mkdir, touch (open with create, then utimensat), rmdir and a file with 0 blocks seen with strace and stat on a real machine.
+Facts of lesson 10: cp writes new bytes and a new inode, mv in the same file system only calls rename, to another disk it copies and deletes; seen with strace and ls -i on a real machine.
