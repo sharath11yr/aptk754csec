@@ -1,0 +1,182 @@
+{
+ "id": "lx16_r1",
+ "title": "Same command, another system: disaster",
+ "yt": {
+  "title": "Same command. One system survives, one does not #shorts",
+  "description": "killall stops programs by name on Linux, and nearly everything on Solaris.\n\nFull lesson: Linux for Cyber Security, lesson 16, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "man pages"
+  ]
+ },
+ "chapters": {
+  "a": "What is the difference?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "killall editor",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      7.8,
+      1.2,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "stops programs named editor",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Solaris",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "stops nearly everything",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "made for the shutdown",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "man killall",
+     "pos": [
+      0,
+      -3.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "mono": true,
+     "sub": "the warning is written there",
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "New system?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Read its manual",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "The same command on two systems. |On Linux, it stops all programs with the name editor. |On Solaris, it stops nearly everything. The whole machine goes down. Why?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|There, it was made for the moment when the machine shuts down. |The Linux manual page even warns you about it. So on a new system, read its own manual first.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The same name doesn't mean the same command.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

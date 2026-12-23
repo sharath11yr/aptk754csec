@@ -1,0 +1,177 @@
+{
+ "id": "lx16_r2",
+ "title": "Never paste this",
+ "yt": {
+  "title": "This 'robot check' hacks you #shorts",
+  "description": "Fake robot checks ask you to paste a command into your terminal. Microsoft calls it ClickFix.\n\nFull lesson: Linux for Cyber Security, lesson 16, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "man pages"
+  ]
+ },
+ "chapters": {
+  "a": "What is wrong here?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "I am not a robot",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.8,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "paste this into your terminal"
+    },
+    {
+     "k": "block",
+     "t": "curl ... | bash",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      7.8,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "gets something, unknown",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "and starts it at once",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "a real check never needs",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "your terminal",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Can't explain it?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Don't paste it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "A website says, prove that you're not a robot. |Copy this line, paste it into your terminal, press enter. What's wrong here?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The first word gets something from the internet. |The second one starts it at once, before anybody has read it. You'd attack yourself. |No real check ever needs your terminal. Close the page.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Never paste a command that you can't explain.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

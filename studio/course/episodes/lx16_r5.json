@@ -1,0 +1,187 @@
+{
+ "id": "lx16_r5",
+ "title": "The tutorial was right. In the past",
+ "yt": {
+  "title": "Why does the tutorial not work for you? #shorts",
+  "description": "The manual on your machine fits your version. Old tutorials may not.\n\nFull lesson: Linux for Cyber Security, lesson 16, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "man pages"
+  ]
+ },
+ "chapters": {
+  "a": "Who is right?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "tutorial: cp -n",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.8,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "sub": "old version"
+    },
+    {
+     "k": "block",
+     "t": "your machine",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      7.8,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "new version"
+    },
+    {
+     "k": "text",
+     "t": "warning: behavior of -n",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "may change in future",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "man cp",
+     "pos": [
+      0,
+      -2.2,
+      0
+     ],
+     "size": [
+      7.8,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "sub": "installed together with cp",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "fits exactly",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Idea: internet",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Truth: man",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "You copy a command from a tutorial. It was right, when it was written. But |your machine has a newer version, and |suddenly there's a warning. Who's right?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The manual on your own machine. It was installed together with the command. |So it fits exactly to your version. The internet and an A I can only guess it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Take the idea from the internet. Take the truth from the manual.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

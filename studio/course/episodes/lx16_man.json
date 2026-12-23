@@ -1,0 +1,1840 @@
+{
+ "id": "lx16",
+ "title": "man and --help",
+ "yt": {
+  "title": "man and --help: Learn Any Command on Your Own | Linux for Cyber Security 16",
+  "playlist": "Linux for Cyber Security",
+  "description": "The same command stops one program on Linux, and nearly all programs on another system. How should you know? It is written in a book that is on your own computer. In this lesson you learn to read it.\n\nIn this lesson:\n- Three ways to get help: --help, man, help\n- How a manual page is built, and where you look first\n- The secret language of the usage line: brackets, dots, and the bar\n- The number behind the name: passwd(1) and passwd(5)\n- How to find a command when you don't know its name\n- Real applications: one name with two meanings, a page that asks you to paste a command, and an old tutorial that is wrong\n- Four common doubts, and three practice questions\n\nCommands in this lesson: man, man -k, man 5, --help, help, type\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "THE BOOK",
+    "EXPERTS USE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "$ man ls",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    },
+    {
+     "k": "block",
+     "t": "--help",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "man command",
+   "man pages",
+   "linux help",
+   "how to learn linux",
+   "linux commands",
+   "linux for beginners",
+   "clickfix",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "three": "Three ways to get help",
+  "page": "How a manual page is built",
+  "syn": "The secret language of the usage line",
+  "num": "The number behind the name",
+  "search": "You don't know the name?",
+  "method": "Four steps with any new command",
+  "app1": "Real application 1: one name, two meanings",
+  "app2": "Real application 2: a page asks you to paste a command",
+  "app3": "Real application 3: the old tutorial",
+  "d1": "Common doubt: man says: No manual entry",
+  "d2": "Common doubt: It's all in difficult English",
+  "d3": "Common doubt: Do experts know everything by heart?",
+  "d4": "Common doubt: -h or --help?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ killall editor",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      -4.8,
+      1.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "stops: editor",
+     "pos": [
+      -4.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "Solaris",
+     "pos": [
+      4.8,
+      1.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "stops: nearly everything",
+     "pos": [
+      4.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "where is this written?",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "man and --help",
+   "n": 16,
+   "at": "0.1"
+  },
+  "three": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls --help",
+     "pos": [
+      -5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      5.0,
+      2.2,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "short, from the program",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.75
+    },
+    {
+     "k": "block",
+     "t": "man ls",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      5.0,
+      2.2,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "the whole manual",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.75
+    },
+    {
+     "k": "block",
+     "t": "help cd",
+     "pos": [
+      5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      5.0,
+      2.2,
+      1.0
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "sub": "for parts of the shell",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "$ type cd   tells you which kind it is",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "page": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.6,
+      0.9,
+      0
+     ],
+     "size": [
+      8.6,
+      6.0,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "NAME",
+     "pos": [
+      -3.6,
+      3.3,
+      0.8
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "SYNOPSIS",
+     "pos": [
+      -3.6,
+      2.15,
+      0.8
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "DESCRIPTION",
+     "pos": [
+      -3.6,
+      1.0,
+      0.8
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "EXAMPLES",
+     "pos": [
+      -3.6,
+      -0.1499999999999999,
+      0.8
+     ],
+     "h": 0.55,
+     "color": "violet",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "SEE ALSO",
+     "pos": [
+      -3.6,
+      -1.2999999999999998,
+      0.8
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "what is it?",
+     "pos": [
+      4.8,
+      3.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "how do I write it?",
+     "pos": [
+      4.8,
+      2.15,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "every option",
+     "pos": [
+      4.8,
+      1.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "sometimes: read this first",
+     "pos": [
+      4.8,
+      -0.1499999999999999,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "related commands",
+     "pos": [
+      4.8,
+      -1.2999999999999998,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.5"
+    }
+   ]
+  },
+  "syn": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "cp [OPTION]... SOURCE DEST",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "[  ]",
+     "pos": [
+      -5.6,
+      1.0,
+      0
+     ],
+     "size": [
+      4.9,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "you may, or not",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "...",
+     "pos": [
+      0.0,
+      1.0,
+      0
+     ],
+     "size": [
+      4.9,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "one, or many",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "SOURCE",
+     "pos": [
+      5.6,
+      1.0,
+      0
+     ],
+     "size": [
+      4.9,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "you must. your word",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cp  -p  a.txt  backup/",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      11.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a | b    this one, or that one",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "num": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "passwd",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      5.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.6,
+       2.6,
+       0
+      ],
+      [
+       -3.0,
+       2.2,
+       0.1
+      ],
+      [
+       -4.4,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       2.6,
+       0
+      ],
+      [
+       3.0,
+       2.2,
+       0.1
+      ],
+      [
+       4.4,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "passwd(1)",
+     "pos": [
+      -4.8,
+      1.1,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "the command",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "passwd(5)",
+     "pos": [
+      4.8,
+      1.1,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "the file /etc/passwd",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "$ man 5 passwd",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "1 commands     5 files     8 for administrators",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "search": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.6,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "man -k \"disk space\"",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "df (1) - report disk space usage",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "du (1) - estimate file space usage",
+       "at": "0.2",
+       "d": 10,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "k = keyword",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "now read:  man df",
+     "pos": [
+      6.0,
+      0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "method": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "NAME",
+     "pos": [
+      -6.3,
+      2.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "what is it?",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "options",
+     "pos": [
+      -2.0999999999999996,
+      2.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "/ -r",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "sandbox",
+     "pos": [
+      2.1000000000000005,
+      2.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "sub": "try in a test folder",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "for real",
+     "pos": [
+      6.300000000000002,
+      2.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.9,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "sub": "now you know it",
+     "hot": [
+      "0.4"
+     ],
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "$ man rm      /-r      q",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "ten seconds",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Linux",
+     "pos": [
+      -4.8,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      -4.8,
+      2.0,
+      0
+     ],
+     "size": [
+      5.0,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "editor",
+     "pos": [
+      -4.8,
+      0.95,
+      0
+     ],
+     "size": [
+      5.0,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "d": 3,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "database",
+     "pos": [
+      -4.8,
+      -0.10000000000000009,
+      0
+     ],
+     "size": [
+      5.0,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "stopped",
+     "pos": [
+      -4.8,
+      0.95,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "Solaris",
+     "pos": [
+      4.8,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.0,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      4.8,
+      2.0,
+      0
+     ],
+     "size": [
+      5.0,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "editor",
+     "pos": [
+      4.8,
+      0.95,
+      0
+     ],
+     "size": [
+      5.0,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "database",
+     "pos": [
+      4.8,
+      -0.10000000000000009,
+      0
+     ],
+     "size": [
+      5.0,
+      0.85,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "stopped",
+     "pos": [
+      4.8,
+      2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "stopped",
+     "pos": [
+      4.8,
+      0.95,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "stopped",
+     "pos": [
+      4.8,
+      -0.10000000000000009,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "made for the shutdown of the machine",
+     "pos": [
+      4.8,
+      -1.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "man: \"may not have the desired effect",
+     "pos": [
+      0,
+      -1.95,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "white",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "on non-Linux systems\"",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "white",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "I am not a robot",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "to continue, paste this into your terminal"
+    },
+    {
+     "k": "block",
+     "t": "curl ... | bash",
+     "pos": [
+      -4.6,
+      1.0,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1",
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "you attack yourself",
+     "pos": [
+      -4.6,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "man curl: gets a file",
+     "pos": [
+      5.0,
+      3.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "| bash: starts it, unread",
+     "pos": [
+      5.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "a real test never",
+     "pos": [
+      5.0,
+      0.3999999999999999,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "needs your terminal",
+     "pos": [
+      5.0,
+      -0.9000000000000004,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "tutorial from the internet",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      7.2,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "cp -n:  don't write over"
+    },
+    {
+     "k": "block",
+     "t": "your machine, today",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "another version"
+    },
+    {
+     "k": "block",
+     "t": "cp: warning: behavior of -n is non-portable",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      15.0,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "and may change in future;  use --update=none",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the manual on your machine fits your version",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ man cd",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "sub": "No manual entry"
+    },
+    {
+     "k": "text",
+     "t": "a part of the shell:  help cd",
+     "pos": [
+      3.6,
+      3.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a small system: pages not installed",
+     "pos": [
+      3.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "then  --help  still works",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "NAME",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "one option",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "EXAMPLES",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "$ man -k  and  tldr  help, too",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.4"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "know",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "maybe 30 commands"
+    },
+    {
+     "k": "block",
+     "t": "look up",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "all the others, every day",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "knowing where is enough",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "--help",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "nearly always",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-h",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "can mean something else",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ls -h = sizes for humans",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3",
+     "mono": true
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "mkdir [OPTION]... DIRECTORY...",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      14.0,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "many folders in one line?",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "yes: three dots",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "what do the columns of /etc/passwd mean?",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ man 5 passwd",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      8.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a page wants you to paste a command",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "read it, or close it",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "--help",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "short, from the",
+      "program itself"
+     ]
+    },
+    {
+     "big": "man",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "the whole book,",
+      "/ and q"
+     ]
+    },
+    {
+     "big": "[ ] ...",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "may, and many"
+     ]
+    },
+    {
+     "big": "man -k",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "search without",
+      "the name"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Input, output and error: > >> 2>"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Here's a small command. |Kill all, editor. |On Linux, it stops every program with the name editor. On Solaris, another system of the Unix family, |it stops nearly everything. The whole machine goes down.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Where can you read this, before it happens? In a book. It's on your own computer, it needs no internet, and most beginners never open it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson sixteen. |Learn any command alone.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "There are three ways. |Minus minus help. You ask the program itself, and it gives you a short list. |Man, and the name. Man is short for manual. That's the whole book. And |help, for commands that aren't programs, but parts of the shell.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "Do you remember C D? There's no program behind it, the shell does it itself. So you take help. And if you're not sure, |type tells you what kind of command it is.",
+   "cap": ""
+  },
+  {
+   "scene": "page",
+   "say": "Every page is built in the same way. |Name. One line, what is it? |Synopsis. How do you write it? |Description. Every option, one after the other. |Examples, if you're lucky. Look there first. And |see also, the neighbours of this command.",
+   "cap": ""
+  },
+  {
+   "scene": "page",
+   "say": "And you don't read it from the first to the last word. Nobody does. It's a dictionary, not a novel. You open it, search, and leave. And you know how, because the page opens in less. Slash to search, Q to quit.",
+   "cap": ""
+  },
+  {
+   "scene": "syn",
+   "say": "The synopsis looks like a secret language. But it has only a few rules. |Square brackets mean, you may write it, or not. |Three dots mean, one or many. And |a word in capital letters, without brackets, is a must. You put your own word there.",
+   "cap": ""
+  },
+  {
+   "scene": "syn",
+   "say": "So this line says, C P, some options if you want, then a source, then a goal. |And that's a correct sentence. |If you see a bar between two things, then it's this one or that one.",
+   "cap": "[ ] = may    ... = many    WORD = must, yours"
+  },
+  {
+   "scene": "num",
+   "say": "On the first line of every page, there's a number in brackets. Why? The manual has several parts, and a name can be in two of them. |Passwd with a one is the command that changes your password. |Passwd with a five is the file, and what every column in it means.",
+   "cap": ""
+  },
+  {
+   "scene": "num",
+   "say": "If you want the second one, |write the number in between. Man, five, passwd. |One is commands, five is files, eight is commands for administrators. These three are enough. The first manual, from nineteen seventy one, already had such parts.",
+   "cap": "man 5 passwd = the file, not the command"
+  },
+  {
+   "scene": "search",
+   "say": "And if you don't even know what the command is called? You want to see how much space is on the disk. |Man, minus K, and your word. K for keyword. Linux searches the first line of all manual pages, |and gives you the ones that fit.",
+   "cap": ""
+  },
+  {
+   "scene": "search",
+   "say": "|Then you open the page of the one you like. And that's the whole way, from a question to a command that you've never seen before.",
+   "cap": ""
+  },
+  {
+   "scene": "method",
+   "say": "So this is how experts meet a new command. |One, the name line. What is it? |Two, look up every option that you want to write. |Three, try it in a folder with files that you don't need. |And four, only then, for real.",
+   "cap": ""
+  },
+  {
+   "scene": "method",
+   "say": "For example, R M. |Man, R M, slash, minus R, and there it stands. Remove directories and their contents recursively. Then Q. |Ten seconds. That's cheaper than a lost folder.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, the story from the beginning. On Linux, kill all |stops programs by their name. On Solaris, the word is meant literally. |It stops everything that you may stop. |It was made for the moment when the machine shuts down. An administrator who came from Linux could learn that in a very hard way.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "And the Linux manual page |warns you about exactly this. It says, on other systems, this may not have the desired effect. So on a machine that you don't know, first read the page that's on this machine.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A website says, prove that you're not a robot. Copy this line, |paste it into your terminal, and press enter. The trick is called ClickFix. Microsoft has watched it since early twenty twenty four, and reports attacks on thousands of devices, every day. |No virus has to break in. The person starts it with their own hands.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "How do you protect yourself? Read before you paste. |What does the first word do? It gets something from the internet. |And the second half starts it, before anybody has read it. |No real test needs your terminal. So close the page.",
+   "cap": "Never paste a command that you can't explain"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You find a tutorial. It says, C P, minus N, and nothing is written over. It was right, when it was written. But |your machine has another version. On my test machine today, with this option, |Linux warned me. The behaviour may change, please use another option.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "The internet doesn't know your version, and an A I can be wrong, too. |But the manual on your machine was installed together with the command. So it fits. That's why it's always the last word.",
+   "cap": "Internet for the idea, man for the truth"
+  },
+  {
+   "scene": "d1",
+   "say": "Man says, no manual entry. Why? |Perhaps it's a part of the shell. Then type help. |Or the system is very small, and the pages were left out, as in many containers. |Minus minus help still works there.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "It's so difficult to read! Then don't read all of it. |The first line. |The one option that you need. |And the examples. |There's also a free project, called too long, didn't read. It shows only examples, and it's a good start.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Do experts know all of this by heart? No. |They use a few commands every day. |Everything else, they look up. That's not a weakness. That's the job.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Minus H, or minus minus help? |The long one works nearly always. |The short one can mean something else. |With L S, it means sizes for humans. So take the long one.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Look at this line. Can M K DIR make many folders at once? |Yes. After the word directory there are three dots.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You want to know what the columns in the file E T C, passwd mean. |Man, five, passwd. Five for files.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A website wants you to paste a line into your terminal. What do you do? |If you can't explain every word of it, close the page.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Minus minus help is the short answer. |Man is the whole book, on your machine, for your version. |Brackets mean may, dots mean many. |And minus K searches when you don't know the name.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open the page of L S. Find one option that you didn't know, and try it. Do that once a day, and you're on the way to being an expert.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "This was the first big part of the course. You can walk, look, build, copy, search, and help yourself. Now the real power begins. We'll connect commands with each other. It starts with one small arrow. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

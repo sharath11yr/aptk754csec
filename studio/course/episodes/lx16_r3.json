@@ -1,0 +1,194 @@
+{
+ "id": "lx16_r3",
+ "title": "Read any usage line",
+ "yt": {
+  "title": "This line looks like a secret code #shorts",
+  "description": "Square brackets mean optional, three dots mean one or many, a word in capitals is yours.\n\nFull lesson: Linux for Cyber Security, lesson 16, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "man pages"
+  ]
+ },
+ "chapters": {
+  "a": "How do you read it?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "cp [OPTION]... SOURCE DEST",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      1.3,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "[  ]",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "you may, or not",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "...",
+     "pos": [
+      0,
+      0.3999999999999999,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "sub": "one, or many",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "SOURCE",
+     "pos": [
+      0,
+      -1.2000000000000002,
+      0
+     ],
+     "size": [
+      7.4,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "a must: put your word",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cp -p a.txt backup/",
+     "pos": [
+      0,
+      -3.4,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "[ ] = may",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "... = many",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Every help page starts with a line like this. How do you read it? |Square brackets. You may write it, or not. |Three dots. One, or many. |A word in capital letters without brackets is a must. You put your own word there.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So this is a correct sentence. An option, what to copy, and where. Three rules, and you can read the help of every command.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Brackets, may. Dots, many. Capital word, yours.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
