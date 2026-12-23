@@ -57,17 +57,23 @@ jobs:
         with: {name: voice, path: studio/course/v}
       - run: |
           npm ci
+          # one new browser, fetched once before the four renders start: the old one that Remotion fetches is 2.7 times slower,
+          # and four renders fetching it at the same moment crashed ("spawn ETXTBSY")
+          curl -fsSL --retry 5 -o /tmp/c.zip https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.112/linux64/chrome-headless-shell-linux64.zip
+          unzip -q /tmp/c.zip -d /tmp/chrome; B=/tmp/chrome/chrome-headless-shell-linux64/chrome-headless-shell; "$B" --version
           npx remotion bundle src/index.ts --out-dir=build --log=error
           # one browser uses only one processor core, so four browsers render four slices side by side (3 times faster)
           A=${{ matrix.p.a }}; N=$(( ${{ matrix.p.b }} - A + 1 )); mkdir -p out; pids=()
           for j in 0 1 2 3; do
-            npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=swangle --timeout=180000 --log=error & pids+=($!)
+            npx remotion render build Course3D "out/part$j.mp4" --props="v/${{ matrix.p.ep }}/props.json" --frames=$((A + N*j/4))-$((A + N*(j+1)/4 - 1)) --muted --concurrency=1 --crf=17 --gl=swangle --timeout=180000 --log=error --browser-executable="$B" > "out$j.log" 2>&1 & pids+=($!)
           done
-          for p in "${pids[@]}"; do wait "$p"; done; ls -la out
+          # stop at once if any slice fails, so a broken part never wastes hours
+          for _ in 0 1 2 3; do wait -n || { tail -c 1500 out?.log; kill "${pids[@]}" 2>/dev/null; exit 1; }; done; ls -la out
       - uses: actions/upload-artifact@v4
         with: {name: "part-${{ matrix.p.ep }}-${{ matrix.p.i }}", path: studio/course/out, retention-days: 5}
   finish:
     needs: [voice, render]
+    if: ${{ !cancelled() && needs.voice.result == 'success' }}  # one bad part must not hold back the other videos; join.py refuses incomplete ones
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:

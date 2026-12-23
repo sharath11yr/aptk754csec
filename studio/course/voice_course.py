@@ -1,8 +1,10 @@
 """Voice a 3D lesson (Kokoro) and time each "|" cue to the spoken word that follows it.
   python voice_course.py <ep.json> <public_dir> <props_out.json> [--estimate]   (--estimate: timing only, no audio)"""
-import json, subprocess, sys
+import json, re, subprocess, sys
 from pathlib import Path
 FPS = 30
+SAY = {"nginx": "ˈɛnʤən ˈɛks", "freax": "fɹˈiks"}  # names the voice would guess wrong: nginx is said "engine x", Freax like "freaks"
+speak = lambda t: re.sub(r"\b(" + "|".join(SAY) + r")\b", lambda m: f"[{m[0]}](/{SAY[m[0].lower()]}/)", t, flags=re.I)
 src, pub, out = sys.argv[1], Path(sys.argv[2]), sys.argv[3]; est = "--estimate" in sys.argv
 ep = json.load(open(src)); (pub / "audio").mkdir(parents=True, exist_ok=True)
 if not est:
@@ -20,7 +22,7 @@ for i, b in enumerate(ep["beats"]):
         d = len(text) / 14.0; times = [m / 14.0 for m in marks]
     else:
         parts, spans, t0, pos = [], [], 0.0, 0
-        for r in kp(text, voice=ep["kokoro_voice"], speed=ep["speed"]):
+        for r in kp(speak(text), voice=ep["kokoro_voice"], speed=ep["speed"]):
             a = r.audio.numpy()
             for tk in r.tokens or []:
                 w = tk.text.strip()
