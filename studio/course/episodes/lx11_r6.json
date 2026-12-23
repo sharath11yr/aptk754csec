@@ -1,0 +1,178 @@
+{
+ "id": "lx11_r6",
+ "title": "Write protected, but deleted anyway?",
+ "yt": {
+  "title": "Write protected. Deleted anyway? #shorts",
+  "description": "To delete is to write into the folder's list, not into the file.\n\nFull lesson: Linux for Cyber Security, lesson 11, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "rm command"
+  ]
+ },
+ "chapters": {
+  "a": "How is that possible?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "-r--r--r-- report",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.4,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.6,
+     "sub": "nobody may write",
+     "hot": [
+      "0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "rm report",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "gone",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "list of the folder",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.8
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "sub": "may I write here?  yes",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the folder decides",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The folder",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "decides",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "This file is write protected. Nobody may change it. You type |R M, it asks once, and |the file is gone. How is that possible?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Because to delete doesn't mean to write into the file. |It means to take a line out of the list of the folder. |So the rights of the folder decide, not the rights of the file.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Do you want to protect a file? Look at the folder, too.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

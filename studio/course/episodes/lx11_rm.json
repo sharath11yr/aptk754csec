@@ -1,0 +1,2469 @@
+{
+ "id": "lx11",
+ "title": "rm",
+ "yt": {
+  "title": "rm: Where Does a Deleted File Go? | Linux for Cyber Security 11",
+  "playlist": "Linux for Cyber Security",
+  "description": "A film studio lost most of a famous film with one short command. And old disks sold on the internet still held private files, although everybody said they were empty. Both stories come from the same command: rm.\n\nIn this lesson:\n- What rm really removes: a line in a list\n- Why the kernel calls it unlink\n- When the bytes are free, and why they are still readable\n- There is no recycle bin in the terminal\n- rm -r, rm -f and the star: three things that make it dangerous\n- A safe habit in three steps\n- Real applications: Toy Story 2, used hard disks, and a full disk that stays full\n- Four common doubts, and three practice questions\n\nCommands in this lesson: rm, rm -i, rm -r, shred, lsof +L1\n\nPlease practise only with files that you made yourself, in your own practice machine.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "DELETED",
+    "= GONE?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "$ rm",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "still there",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "rm command",
+   "delete file linux",
+   "recover deleted files",
+   "linux commands",
+   "linux for beginners",
+   "data recovery",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "rm": "What rm really removes",
+  "unlink": "The kernel calls it unlink",
+  "free": "Free does not mean clean",
+  "bin": "There is no recycle bin",
+  "danger": "Three things that make rm dangerous",
+  "safe": "A safe habit in three steps",
+  "app1": "Real application 1: the film that disappeared",
+  "app2": "Real application 2: disks that were sold empty",
+  "app3": "Real application 3: deleted, but the disk is still full",
+  "d1": "Common doubt: rm says: Is a directory",
+  "d2": "Common doubt: Can I get a deleted file back?",
+  "d3": "Common doubt: The file is write protected. Can it be deleted?",
+  "d4": "Common doubt: Why does rm say nothing?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "old disk",
+     "pos": [
+      -4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.8,
+      1.1
+     ],
+     "color": "steel",
+     "at": "0",
+     "sub": "sold on the internet"
+    },
+    {
+     "k": "text",
+     "t": "everything deleted!",
+     "pos": [
+      -4.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "photos",
+     "pos": [
+      2.4,
+      2.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "bills",
+     "pos": [
+      6.8,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "e-mails",
+     "pos": [
+      4.4,
+      1.2,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "where does a deleted file go?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "rm",
+   "n": 11,
+   "at": "0.1"
+  },
+  "rm": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "folder: films",
+     "pos": [
+      -5.0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.6,
+      0.95,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      -6.0,
+      1.7,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      1.7,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "notes",
+     "pos": [
+      -6.0,
+      0.5,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1155",
+     "pos": [
+      -3.15,
+      0.5,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       1.7,
+       0.2
+      ],
+      [
+       0,
+       2.0,
+       0.4
+      ],
+      [
+       2.4,
+       1.7,
+       0.2
+      ]
+     ],
+     "at": "0",
+     "color": "green",
+     "r": 0.07,
+     "until": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.8,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.9,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.0,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.1,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.2,
+      1.7,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "$ rm film.mp4",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.1,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "line gone",
+     "pos": [
+      -5.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "the bytes: untouched",
+     "pos": [
+      5.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "unlink": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "film.mp4",
+     "pos": [
+      -6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      2.8,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "1.1"
+    },
+    {
+     "k": "block",
+     "t": "holiday.mp4",
+     "pos": [
+      -6.0,
+      0.8,
+      0
+     ],
+     "size": [
+      4.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1188",
+     "pos": [
+      -3.15,
+      0.8,
+      0
+     ],
+     "size": [
+      1.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "card 1188",
+     "pos": [
+      1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "until": "1.1",
+     "sub": "names: 2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "card 1188",
+     "pos": [
+      1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.1",
+     "sub": "names: 1",
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "card 1188",
+     "pos": [
+      1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.2",
+     "sub": "names: 0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       2.8,
+       0
+      ],
+      [
+       -1.4,
+       2.6,
+       0.1
+      ],
+      [
+       -0.8,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07,
+     "until": "1.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       0.8,
+       0
+      ],
+      [
+       -1.4,
+       1.0,
+       0.1
+      ],
+      [
+       -0.8,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07,
+     "until": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "0 names = the place is free",
+     "pos": [
+      1.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.2"
+    }
+   ]
+  },
+  "free": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.2,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 0,
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.1,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 2,
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 4,
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.1,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 6,
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.2,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "d": 8,
+     "until": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "free",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "old bytes still inside",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "a parking place",
+     "pos": [
+      -4.6,
+      -0.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the car is still there,  only not on the list",
+     "pos": [
+      3.0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.2,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 0,
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.1,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 16,
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "d": 32,
+     "until": "1.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.2,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.1,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.1,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.2,
+      2.2,
+      0
+     ],
+     "size": [
+      0.95,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.2",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "new file: now they are really gone",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "bin": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "the desktop",
+     "pos": [
+      -4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.8,
+       2.1,
+       0.1
+      ],
+      [
+       -4.8,
+       1.7,
+       0.1
+      ],
+      [
+       -4.8,
+       1.3,
+       0.1
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "trash folder",
+     "pos": [
+      -4.8,
+      0.6,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "sub": "only a move",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the terminal",
+     "pos": [
+      4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.8,
+       2.1,
+       0.1
+      ],
+      [
+       4.8,
+       1.7,
+       0.1
+      ],
+      [
+       4.8,
+       1.3,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "no question, no way back",
+     "pos": [
+      4.8,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "rm -i",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "danger": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "-r",
+     "pos": [
+      -5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.95,
+     "sub": "the folder and all below",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-f",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.95,
+     "sub": "don't ask, don't complain",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "*",
+     "pos": [
+      5.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.95,
+     "sub": "everything here",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "rm *.txt",
+     "pos": [
+      -4.4,
+      -0.4,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "text files",
+     "pos": [
+      -4.4,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "rm * .txt",
+     "pos": [
+      4.4,
+      -0.4,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ALL files, and .txt",
+     "pos": [
+      4.4,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "safe": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  pwd",
+     "pos": [
+      -5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      4.9,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "where am I?",
+     "hot": [
+      "0.1"
+     ],
+     "h": 0.72
+    },
+    {
+     "k": "block",
+     "t": "2  ls *.txt",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.9,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "what does it hit?",
+     "hot": [
+      "0.2"
+     ],
+     "h": 0.72
+    },
+    {
+     "k": "block",
+     "t": "3  rm *.txt",
+     "pos": [
+      5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      4.9,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "sub": "same words, now delete",
+     "hot": [
+      "0.3"
+     ],
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "arrow up, and change ls to rm",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Linux protects only  /  itself",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Toy Story 2",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "Pixar, about 1998"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      1.3,
+      0
+     ],
+     "size": [
+      0.9,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.3500000000000005,
+      1.3,
+      0
+     ],
+     "size": [
+      0.9,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 2,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.300000000000001,
+      1.3,
+      0
+     ],
+     "size": [
+      0.9,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 4,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.25,
+      1.3,
+      0
+     ],
+     "size": [
+      0.9,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 6,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.2,
+      1.3,
+      0
+     ],
+     "size": [
+      0.9,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 8,
+     "until": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.1500000000000004,
+      1.3,
+      0
+     ],
+     "size": [
+      0.9,
+      1.0,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 10,
+     "until": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "about 90 % gone",
+     "pos": [
+      -4.0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "sub": "had not worked for weeks",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a copy at home",
+     "pos": [
+      4.6,
+      0.8,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a backup counts only when you have tested it",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "159 used disks, bought in 2018",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.0,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.45,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.3499999999999996,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.7999999999999998,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.75,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.3000000000000007,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8499999999999996,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.4,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.950000000000001,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      1.2,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "42 % still had private data",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "shred",
+     "pos": [
+      -4.8,
+      -1.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "sub": "write over the bytes"
+    },
+    {
+     "k": "block",
+     "t": "throw away the key",
+     "pos": [
+      4.4,
+      -1.2,
+      0
+     ],
+     "size": [
+      7.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1.2",
+     "sub": "everything was encrypted"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "disk",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "100 % full"
+    },
+    {
+     "k": "block",
+     "t": "access.log",
+     "pos": [
+      -4.6,
+      1.2,
+      0
+     ],
+     "size": [
+      6.2,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "until": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "rm: name gone",
+     "pos": [
+      -4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "still 100 % full?!",
+     "pos": [
+      -4.6,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "until": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.1",
+     "sub": "still has it open",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       2.8,
+       0.2
+      ],
+      [
+       0.6,
+       2.0,
+       0.4
+      ],
+      [
+       -1.4,
+       1.4,
+       0.2
+      ]
+     ],
+     "at": "1.1",
+     "color": "blue",
+     "r": 0.07,
+     "until": "1.3"
+    },
+    {
+     "k": "block",
+     "t": "$ lsof +L1",
+     "pos": [
+      4.8,
+      0.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.2",
+     "mono": true,
+     "sub": "open, but without a name",
+     "hot": [
+      "1.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "restart the program: space is free",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.3"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ rm old",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "Is a directory",
+     "pos": [
+      -4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "rmdir",
+     "pos": [
+      2.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "empty",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "rm -r",
+     "pos": [
+      7.0,
+      2.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "with all in it",
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "stop writing",
+     "pos": [
+      -5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "special program",
+     "pos": [
+      0.4,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "reads the free places"
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "pos": [
+      6.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "maybe, maybe, sure",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.3",
+     "d": 14
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "-r--r--r--  report",
+     "pos": [
+      -4.0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.0,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "list of the folder",
+     "pos": [
+      4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "sub": "may I write here?",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "yes: rm asks once, and then deletes",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ rm old.txt",
+     "pos": [
+      -4.4,
+      2.2,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$",
+     "pos": [
+      4.4,
+      2.2,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "sub": "no news is good news",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "rm -v   tells you every name",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "8 GB or 1 KB: which is faster?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "nearly the same",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one line in a list",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "film: 2 names",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "rm one of them",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1",
+     "until": "2.0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "the film is still there",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "block",
+     "t": "$ rm *.jpg",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "$ ls *.jpg",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      8.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "hot": [
+      "2.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "first",
+     "pos": [
+      6.0,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "red",
+   "items": [
+    {
+     "big": "rm",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "takes a name",
+      "out of the list"
+     ]
+    },
+    {
+     "big": "0",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "no name, not open:",
+      "place is free"
+     ]
+    },
+    {
+     "big": "free",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "is not clean"
+     ]
+    },
+    {
+     "big": "ls",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "look first,",
+      "then delete"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "cat, less, head, tail: look into a file"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Somebody sells an old disk on the internet. |I've deleted everything, they say. The buyer connects it, starts a small program, and |there they are again. Photos. |Bills. E-mails.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "How is this possible? If you delete something, |where does it go? The answer is simple, and after this video you'll be much more careful with your old laptop.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson eleven. |R M. It means, remove.",
+   "cap": ""
+  },
+  {
+   "scene": "rm",
+   "say": "You know the picture. A name in a list, a number, and the bytes on the disk. Now you type |R M, film. What does Linux do? |It takes the line out of the list. And that's it.",
+   "cap": ""
+  },
+  {
+   "scene": "rm",
+   "say": "R M doesn't go to the bytes. |It doesn't clean them, it doesn't write over them. In lesson ten, a move changed one line. A delete takes away one line. That's why it's so fast.",
+   "cap": "rm = take the name out of the list"
+  },
+  {
+   "scene": "unlink",
+   "say": "The kernel doesn't even call it delete. It calls it, unlink. Why? Because |a file can have more than one name. In lesson eight you saw this small number in the long list. |It counts the names.",
+   "cap": ""
+  },
+  {
+   "scene": "unlink",
+   "say": "When you type R M, |the count goes down by one. Only when |the last name is gone, Linux says, now this place on the disk is free. Somebody else may use it.",
+   "cap": ""
+  },
+  {
+   "scene": "free",
+   "say": "But |free doesn't mean clean. The old bytes are |still inside. Think of a parking place. |The guard has crossed out your number, so the place counts as free. But your car is still standing there.",
+   "cap": ""
+  },
+  {
+   "scene": "free",
+   "say": "Until another file needs the place. |Piece by piece, the new bytes come, and |only now the old film is really gone. It can happen in a second, or in a year. Nobody knows. That's why, after a mistake, you should stop using the disk at once.",
+   "cap": ""
+  },
+  {
+   "scene": "bin",
+   "say": "But I can get files back from the recycle bin! Yes, on the desktop. |There, delete is only a move. The file goes to another folder, called trash. |In the terminal, there's no such folder. R M does |what you say, at once.",
+   "cap": ""
+  },
+  {
+   "scene": "bin",
+   "say": "If you want a question before, you know the letter already. |Minus i. Ask me first.",
+   "cap": ""
+  },
+  {
+   "scene": "danger",
+   "say": "Three things make this command dangerous. |Minus r. It goes into the folder, and removes everything below. |Minus f, force. It doesn't ask, and it doesn't complain. And |the star. It means, everything here.",
+   "cap": ""
+  },
+  {
+   "scene": "danger",
+   "say": "Look at these two lines. Star dot T X T removes your text files. And now |one space, in the wrong place. Star, space, dot T X T. That's everything in this folder. One space.",
+   "cap": "Read the line again before you press Enter"
+  },
+  {
+   "scene": "safe",
+   "say": "So how do people work with it every day, without fear? With a habit. |First, P W D. Where am I? |Second, L S, with exactly the same star. Now you see what it will hit. |And third, R M, with the same words.",
+   "cap": ""
+  },
+  {
+   "scene": "safe",
+   "say": "|Press the arrow up, and only change the first word. And don't trust that Linux will stop you. |Today it refuses to remove the root of the tree. But your own folders? For them, there's no guard.",
+   "cap": "Look first with ls, then rm"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. The film Toy Story two was still in the making, when somebody at Pixar started a delete command in the wrong place. |People watched how the figures disappeared. About ninety percent was gone. No problem, there's a backup! But |the backup had not been working for some time, and nobody had noticed.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "What saved the film? |One of the leaders, Galyn Susman, had worked from home, and had a copy on the computer there. |So the lesson isn't only, be careful with R M. It's, try your backup before you need it.",
+   "cap": "No tested backup = no backup"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. The company Blancco sells tools for deleting, so they wanted to know. They bought |one hundred fifty nine used disks on the internet. All the sellers said, it's clean. |On forty two percent, there was still private data.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "How do you do it right? On an old magnetic disk, you can |write over the bytes. That's what the command shred does. On modern S S D's this isn't sure, because they move the bytes around inside. So phones do it in another way. Everything is encrypted from the first day. And when you erase an iPhone, |it throws away the key. The bytes are still there, but nobody can read them any more.",
+   "cap": "Before you sell: encrypt, or write over"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, a riddle that every engineer meets one day. The disk of a server is full. They find a giant log file, and |delete it. And the disk is |still full! How can that be?",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "You know the answer already. The name is gone. But |the web server still has the file open, and writes into it. For the kernel, that counts like a name. So the place isn't free. |With this command you find such files. Open, but without a name. |Then you restart the program, and suddenly there's space.",
+   "cap": "No name AND not open: only then it is free"
+  },
+  {
+   "scene": "d1",
+   "say": "R M says, is a directory. Alone, it doesn't touch folders. |If the folder is empty, take RM DIR. |If it's not, you need minus r. But first look what's inside.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can I get it back? Perhaps. |Stop using the disk immediately. |There are programs that search the free places for old bytes. On S S D's, there's often nothing left after a short time. |The only sure way is a backup.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "The file is write protected. Can somebody still delete it? Yes! Because to delete means to write into the list of the folder, not into the file. |If you may change the folder, |you may remove the name. R M only asks once more.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Why does R M say nothing? |Because it worked. Linux only speaks when something goes wrong. |If you want to see it, add minus v, for verbose. Then it tells you every name.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. What's faster to delete, a film with eight gigabytes, or a small note? |Nearly the same. It's one line in a list.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A file has two names. You remove one. Is the film gone? |No. One name is still there, so everything is still there.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You want to delete all pictures in a folder. What do you type first? |L S, with the same star.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |R M takes a name out of the list. |With no name left, and nobody using it, the place is free. |But free isn't clean. The old bytes wait there. |So look first with L S, and only then delete.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now make three files that you don't need, and practise it on them. Only on them.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Until now, we've only worked with names. We've never looked into a file. How do you read a text in the terminal, and what do you do when it has a million lines? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

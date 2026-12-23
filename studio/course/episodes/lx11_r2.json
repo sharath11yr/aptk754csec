@@ -1,0 +1,177 @@
+{
+ "id": "lx11_r2",
+ "title": "One space deleted everything",
+ "yt": {
+  "title": "One space. All files gone #shorts",
+  "description": "rm *.txt removes text files. rm * .txt removes all files.\n\nFull lesson: Linux for Cyber Security, lesson 11, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "rm command"
+  ]
+ },
+ "chapters": {
+  "a": "What is the difference?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "rm *.txt",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only text files",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "rm * .txt",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everything here",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "ls *.txt",
+     "pos": [
+      0,
+      -2.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.4,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "sub": "look first",
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First ls,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then rm",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "Two commands. Do you see the difference? |The first one removes your text files. |In the second one, there's a space after the star. The star alone means, |everything. The whole folder is gone.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "So do it like the professionals. |First L S, with the same star. You see what it hits. Then arrow up, and change only the first word.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Look with L S, then delete.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,203 @@
+{
+ "id": "lx11_r5",
+ "title": "Deleted 50 GB, and the disk is still full?",
+ "yt": {
+  "title": "50 GB deleted. Disk still full?! #shorts",
+  "description": "A program that still has the file open keeps its space. lsof +L1 finds such files.\n\nFull lesson: Linux for Cyber Security, lesson 11, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "rm command"
+  ]
+ },
+ "chapters": {
+  "a": "Why is it still full?",
+  "end": ""
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "disk",
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0",
+     "sub": "100 % full"
+    },
+    {
+     "k": "block",
+     "t": "access.log",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "until": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "name deleted",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "still full!",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "sub": "still has it open",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "lsof +L1",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "restart it: space is free",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.2"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No name AND",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not open",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "a",
+   "say": "The disk of a server is full. You find a giant log file, and |delete it. But the disk |is still full. Why?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Because a program still has the file open, and writes into it. The name is gone, but the place isn't free. |With this command you find such files. |Restart the program, and there's your space.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Free means, no name, and nobody uses it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
