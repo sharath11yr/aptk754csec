@@ -1,0 +1,16 @@
+name: Cyber course - hand over voice files
+# Copies the voice files of a course run to the branch course-voice (one commit, replaced each time), so a video can also be drawn outside GitHub.
+on:
+  workflow_dispatch:
+    inputs: {run: {description: "run number of the course render", required: true}}
+permissions: {contents: write, actions: read}
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - run: |
+          gh run download "${{ inputs.run }}" -R "$GITHUB_REPOSITORY" -n voice -D v && cd v && git init -q -b course-voice
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Voice files" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" course-voice
