@@ -22,7 +22,7 @@ L.scene("a", "Is this folder empty?", dict(type="stage", acc="red", items=[lap([
 END(L, "Before you believe that a folder is empty, ask for all.", "Empty?", "ls -a")
 
 L = reel(2, "Read this line in 30 seconds", "What every part of ls -l means: kind, rights, owner, size, time and name.", "This line looks scary. It is not.")
-L.scene("a", "What does this line say?", dict(type="stage", acc="amber", items=[T("-rw-r--r-- asha 1572864 film.mp4", 0, 4.5, "0", 0.4, "soft", mono=True), *[B(t, 0, 3.2 - i * 1.55, a, (7.8, 1.25, 0.8), c, mono=True, sub=u, hot=[a]) for i, (t, u, c, a) in enumerate([("-", "kind: a file.  d = a folder", "amber", "0.1"), ("rw-r--r--", "who may read, write, start", "violet", "0.2"), ("asha", "the owner", "blue", "1.0"), ("1572864", "size in bytes", "green", "1.1"), ("film.mp4", "the name", "green", "1.2")])]]),
+L.scene("a", "What does this line say?", dict(type="stage", acc="amber", items=[T("-rw-r--r-- asha 1572864 film.mp4", 0, 4.4, "0", 0.44, "white", mono=True), *[B(t, 0, 3.0 - i * 1.55, "0" if i == 0 else a, (7.8, 1.25, 0.8), c, mono=True, sub=u, hot=[a]) for i, (t, u, c, a) in enumerate([("-", "kind: a file.  d = a folder", "amber", "0.1"), ("rw-r--r--", "who may read, write, start", "violet", "0.2"), ("asha", "the owner", "blue", "1.0"), ("1572864", "size in bytes", "green", "1.1"), ("film.mp4", "the name", "green", "1.2")])]]),
   "L S, minus L, gives you lines like this. What do they say? |The first sign is the kind. Minus is a file, D is a folder. |The next nine say, who may read it, write it, or start it.",
   "|Then comes the owner. |Then the size in bytes, here one and a half megabytes. |And at the end, the name.")
 END(L, "Kind, rights, owner, size, name. Now you can read it.", "Read it from", "left to right")
