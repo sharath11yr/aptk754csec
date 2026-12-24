@@ -99,10 +99,10 @@ L.doubts(
 L.scene("practice", "Try it yourself: three questions", dict(type="stage", acc="violet", items=[
     T("the disk is 98 % full. two commands", 0, 2.8, "0", 0.7, until="1.0"), T("df -h,  then  du -sh * | sort -h", 0, 0.8, "0.1", 0.75, "green", until="1.0", mono=True),
     T("umount: target is busy", 0, 2.8, "1", 0.85, "red", until="2.0", mono=True), T("somebody is in there: maybe you.  cd ~", 0, 0.8, "1.1", 0.7, "green", until="2.0"),
-    T("a stick of a stranger, on the parking place", 0, 2.8, "2", 0.65), T("don't plug it in!", 0, 0.8, "2.1", 1.0, "red"), T("give it to the security team", 0, -0.5, "2.1", 0.5, "soft", d=14)]),
+    T("a stick of a stranger, in the car park", 0, 2.8, "2", 0.65), T("don't plug it in!", 0, 0.8, "2.1", 1.0, "red"), T("give it to the security team", 0, -0.5, "2.1", 0.5, "soft", d=14)]),
   "Your turn. Question one. The disk is nearly full. Which two commands? |D F for the disk, and D U for the folders.",
   "Question two. U mount says, busy. What do you check first? |If your own terminal is still standing in this folder. Go home first.",
-  "Question three. You find a stick on the parking place. What do you do? |Never plug it in. That's an old trick. Give it to the security team.")
+  "Question three. You find a stick in the car park. What do you do? |Never plug it in. That's an old trick. Give it to the security team.")
 L.scene("recap", "Recap", dict(type="cards", acc="green", items=[
     dict(big="mount", color="violet", at="0.1", lines=["a door", "in the tree"]), dict(big="df, du", color="blue", at="0.2", lines=["how full, and", "what fills it"]), dict(big="umount", color="red", at="0.3", lines=["first write,", "then pull"]), dict(big="LUKS", color="green", at="0.4", lines=["rights don't", "stop a thief"])]),
   "Let us put it together. |Mount gives a disk a door in your tree. |D F shows how full it is, and D U shows what fills it. |U mount first, then pull it out. |And against a thief, only encryption helps.",

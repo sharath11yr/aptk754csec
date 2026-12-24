@@ -40,9 +40,9 @@ L.scene("a", "Where is it?", dict(type="stage", acc="green", items=[row("/", 3.9
   "|This is called mount. What, and where. On a desktop, it happens by itself. Programs don't even notice that there's another disk behind the door. That's why a server can get more space, and nobody has to change anything.")
 END(L, "One tree, and every disk is a folder.", "Mount =", "a door in the tree")
 
-L = reel(5, "Never plug in a stick you found", "Unknown USB sticks can carry malware or act as a keyboard.", "A USB stick on the parking place. Plug it in?")
+L = reel(5, "Never plug in a stick you found", "Unknown USB sticks can carry malware or act as a keyboard.", "A USB stick in the car park. Plug it in?")
 L.scene("a", "What could happen?", dict(type="stage", acc="red", items=[B("USB stick: \"salaries\"", 0, 3.6, "0", (8.0, 1.4, 0.8), "amber", h=0.55), T("1  a file that wants to be opened", 0, 1.9, "0.1", 0.52, "red"), T("2  it says: I am a keyboard", 0, 0.8, "0.2", 0.55, "red"), T("and types commands, very fast", 0, 0.0, "0.2", 0.5, "red", d=14), T("don't plug it in", 0, -1.8, "1.0", 0.8, "green"), T("security team", 0, -3.2, "1.1", 0.7, "green")]),
-  "You find a stick on the parking place. On it, somebody has written, salaries. What could happen? |There may be a file that waits for your click. |Or it isn't a stick at all. It tells your computer, I'm a keyboard, and types commands, faster than you can see.",
+  "You find a stick in the car park. On it, somebody has written, salaries. What could happen? |There may be a file that waits for your click. |Or it isn't a stick at all. It tells your computer, I'm a keyboard, and types commands, faster than you can see.",
   "The name on it was chosen to make you curious. |So don't plug it in, not even for one second, to find the owner. |Give it to the security team. They have a computer that's made for this.")
 END(L, "Curious is good. Plugging in isn't.", "Found a stick?", "Don't plug it in")
 
