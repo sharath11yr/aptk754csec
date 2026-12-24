@@ -46,7 +46,7 @@ L.scene("hook", "", dict(type="stage", acc="amber", items=[
 L.scene("title", "", dict(type="title", text="Reading rwx", n=25, at="0.1"),
   "Lesson twenty five. |R, W, X. Who may do what?")
 L.scene("ten", "Ten signs, four pieces", dict(type="stage", acc="green", items=[
-    B("-", -7.4, 2.8, "0.1", (1.3, 1.5, 0.9), "steel", mono=True, h=0.9), T("kind", -7.4, 1.6, "0.1", 0.42, "soft"), *trio(-3.9, 2.8, "rwx", "0.2", "green", "owner"), *trio(1.1, 2.8, "r-x", "0.3", "blue", "group"), *trio(6.1, 2.8, "r--", "0.4", "amber", "all others"), T("always in the same order:  r  w  x", 0, 0.1, "1.0", 0.6, "soft"), T("a line = no", 0, -1.0, "1.1", 0.7, "red")]),
+    T("-rwxr-xr--", 0, 4.0, "0", 0.75, "amber", mono=True), B("-", -7.4, 2.8, "0.1", (1.3, 1.5, 0.9), "steel", mono=True, h=0.9), T("kind", -7.4, 1.6, "0.1", 0.42, "soft"), *trio(-3.9, 2.8, "rwx", "0.2", "green", "owner"), *trio(1.1, 2.8, "r-x", "0.3", "blue", "group"), *trio(6.1, 2.8, "r--", "0.4", "amber", "all others"), T("always in the same order:  r  w  x", 0, 0.1, "1.0", 0.6, "soft"), T("a line = no", 0, -1.0, "1.1", 0.7, "red")]),
   "There are ten signs. Don't read them as one word, cut them into pieces. |The first one is the kind. A line for a file, D for a folder, L for a link. |Then three signs for the owner. |Three for the group. |And three for all others.",
   ("|In every piece, the order is always the same. Read, write, execute. |If there's a line, this right is missing. So here, the owner may do everything, the group may read and start it, and the others may only read.", "1 kind + owner + group + others"))
 L.scene("file", "On a file", dict(type="stage", acc="blue", items=[
@@ -96,7 +96,7 @@ L.scene("practice", "Try it yourself: three questions", dict(type="stage", acc="
   "Question two. This is a folder. May Ravi delete a photo in it? |No. That would need the W on the folder.",
   "Question three. Everybody may read the file, but you get permission denied. Why? |A folder on the way has no X for you. Look at every door.")
 L.scene("recap", "Recap", dict(type="cards", acc="green", items=[
-    dict(big="1+3+3+3", color="green", at="0.1", lines=["kind, owner,", "group, others"]), dict(big="file", color="blue", at="0.2", lines=["read, change,", "start"]), dict(big="folder", color="violet", at="0.3", lines=["list, change it,", "the door"]), dict(big="first fit", color="amber", at="0.4", lines=["only one piece", "decides"])]),
+    dict(size=0.5, big="1+3+3+3", color="green", at="0.1", lines=["kind, owner,", "group, others"]), dict(big="file", color="blue", at="0.2", lines=["read, change,", "start"]), dict(big="folder", color="violet", at="0.3", lines=["list, change it,", "the door"]), dict(big="first fit", color="amber", at="0.4", lines=["only one piece", "decides"])]),
   "Let us put it together. |One sign for the kind, then owner, group, and others. |On a file, read, change, and start. |On a folder, the list, changing it, and the door. |And only the first piece that fits decides.",
   "Now look at your home with L S, minus L A, and read ten lines aloud. After the tenth, you won't need to think any more.")
 L.scene("end", "", dict(type="end", next="chmod: change the rights"),
