@@ -34,11 +34,11 @@
 **Inside your building**
 6. MAC addresses and Ethernet (made: nw06) 7. How a switch works (made: nw07) 8. ARP: who has this address? (made: nw08) 9. ARP spoofing, and how to stop it (made: nw09) 10. How wifi works (made: nw10) 11. Wifi security: WPA2, WPA3 and open wifi (made: nw11) 12. VLANs: one switch, many networks (made: nw12)
 **Addresses and ways**
-13. IPv4 addresses (made: nw13) 14. Subnet masks and CIDR (made: nw14) 15. Private addresses and NAT (made: nw15) 16. DHCP: how you get an address (made: nw16) 17. The gateway and routing (made: nw17) 18. BGP: how the internet finds its way (made: nw18) 19. ICMP: ping and traceroute 20. IPv6
+13. IPv4 addresses (made: nw13) 14. Subnet masks and CIDR (made: nw14) 15. Private addresses and NAT (made: nw15) 16. DHCP: how you get an address (made: nw16) 17. The gateway and routing (made: nw17) 18. BGP: how the internet finds its way (made: nw18) 19. ICMP: ping and traceroute (made: nw19) 20. IPv6 (made: nw20)
 **Doors and conversations**
-21. Ports and sockets 22. TCP: the three-way handshake 23. TCP: nothing gets lost 24. UDP and QUIC
+21. Ports and sockets (made: nw21) 22. TCP: the three-way handshake (made: nw22) 23. TCP: nothing gets lost (made: nw23) 24. UDP and QUIC (made: nw24)
 **Names, web and mail**
-25. DNS step by step 26. DNS attacks and DNS security 27. HTTP: what the browser really says 28. HTTPS and TLS 29. E-mail: SMTP, SPF, DKIM, DMARC 30. Proxies, load balancers and CDNs
+25. DNS step by step (made: nw25) 26. DNS attacks and DNS security (made: nw26) 27. HTTP: what the browser really says 28. HTTPS and TLS 29. E-mail: SMTP, SPF, DKIM, DMARC 30. Proxies, load balancers and CDNs
 **Look inside**
 31. Wireshark: your first capture 32. tcpdump on a server 33. nmap, with permission
 **Defence**

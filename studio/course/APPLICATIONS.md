@@ -134,3 +134,11 @@ Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; p
 | nw16 DHCP, lease, false server, snooping | cafe wifi full at 11 o'clock; reserved printer address; old router from home in the office | RFC 2131, own closed lab (3 of 5 wrong, with guard 0 of 5, 15 dropped); Leviathan (TunnelVision, May 2024) |
 | nw17 gateway, table, exact match, loop | laptop with cable and wifi; shop with fibre and mobile; split tunnel of a VPN | own lab with four routers (1 ping seen 47 times; /22, /24, /25 test) |
 | nw18 BGP, hijack, RPKI | Facebook 4 Oct 2021; Rogers 8 July 2022 (12 million, 14 hours to the cause); wallet attack April 2018 | RIPE NCC case study (YouTube 24 Feb 2008), engineering.fb.com, CRTC/Xona report, Internet Society, own closed lab (94 ms; ROA check rejects it) |
+| nw19 ping, traceroute, TTL | a loose cable found by ear (ping -a); whose fault is the lag (mtr); data hidden in ping | page of Mike Muuss (1983), own lab with four routers |
+| nw20 IPv6 | phones in India (about 7 of 10); firewall only for IPv4; Windows hole August 2024 (CVE-2024-38063) | Google 50 % on 28 March 2026, Internet Society Pulse, Microsoft |
+| nw21 ports and sockets | open databases January 2017; one server with three websites; beacon on port 443 | own lab (open, refused, 3 s silence; ports 56166, 56182, 56196) |
+| nw22 TCP handshake, SYN flood | Panix, 6 September 1996; four pictures of a fault; Mumbai to Virginia | Alexis Rosen (DIMACS, NANOG 1996), own closed lab (9 half greetings: 0 of 5; with SYN cookies 5 of 5) |
+| nw23 TCP reliability | Berkeley October 1986 (32 kbit/s to 40 bit/s); window over a long way (2.6 Mbit/s); bad cable with nstat | Jacobson 1988, own lab (5 million bytes with 5 % loss) |
+| nw24 UDP, QUIC, amplification | GitHub 28 February 2018 (1.35 Tbit/s); is your server a helper; YouTube on the train | US-CERT TA14-017A (54, 557, 51,000), SIGCOMM 2017 paper (15.3 and 18.0 %), own lab (951 of 1000) |
+| nw25 DNS | Amazon 20 October 2025 (empty record); moving a website with TTL; Dyn 21 October 2016 | AWS report via InfoQ and The Register, own lab with root, .example and shop (1.4 ms) |
+| nw26 attacks on DNS, DNSSEC | Sea Turtle 2017 to 2019; names of the CDC 2025 (forgotten CNAME); SolarWinds 2020 | Cisco Talos, CISA ED 19-01, Infoblox, own closed lab (SERVFAIL, "signature crypto failed") |
