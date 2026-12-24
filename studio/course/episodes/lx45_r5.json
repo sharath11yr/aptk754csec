@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you do it safely?",
-  "end": ""
+  "end": "",
+  "hook": "How do you do it safely?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -177,19 +179,181 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "sshd_config",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's do it safely",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "network settings",
+     "sub": "netplan try",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a planned way back",
+     "sub": "reboot in 10 minutes",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "You change the settings of your login, on a server that's far away. One typing mistake, and you'll never get in again. How do you do it safely? |First, let it check the file. It tells you the line with the mistake. |If it's silent, everything is right.",
+   "scene": "hook",
+   "say": "Your server is far away, and you change the settings of its only door. One typing mistake, |and you're outside for ever. |Let's do it safely.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Then load the new settings. Your open connection stays. |Keep this window open, and log in with a second one. Only if this works, close the first. These thirty seconds have saved many people a long night.",
+   "say": "|First, let it check the file. It tells you the line with the mistake. |If it's silent, everything is right.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then load the new settings. Your open connection stays. |Keep this window open, and log in with a second one. Only if this works, close the first.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is this idea used, too? |On Ubuntu, net plan try sets a new network, and goes back by itself, if you don't press enter. |And some administrators plan a restart in ten minutes. If everything works, they cancel it.",
    "cap": ""
   },
   {

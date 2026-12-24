@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why does nobody notice?",
-  "end": ""
+  "end": "",
+  "hook": "Why does nobody notice?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -184,19 +186,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "45 bytes",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look inside",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the pipe",
+     "pos": [
+      0,
+      -3.2147058823529413,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "check the size",
+     "sub": "smaller than yesterday?",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "gzip -t",
+     "sub": "is the file healthy?",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "The backup says, all right, every single night. And one day you open it, |and it's empty. How can that happen? |Let's look inside the pipe.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "A backup script packs a folder, and pipes it into G zip. The folder is missing, so the first program fails. But the line says, |all right! |And the file has forty five bytes. Why does nobody notice?",
+   "say": "A backup script packs a folder, and pipes it into G zip. The folder is missing, so the first program fails. But the line says, |all right! |And the file has forty five bytes.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Because the shell only asks the last program in the row. And that one was happy. |This line in your bash script repairs it. Now everybody is asked.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What else do careful people check? |They look at the size. Is the backup of today much smaller than the one of yesterday? Then something is missing. |And G zip, minus T, tests if the file can be opened at all.",
    "cap": ""
   },
   {

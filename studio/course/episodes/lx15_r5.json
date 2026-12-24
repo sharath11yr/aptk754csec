@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What does not belong here?",
-  "end": ""
+  "end": "",
+  "hook": "What does not belong here?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -183,19 +185,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "-perm -4000",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new server",
+     "sub": "save the list",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "every night",
+     "sub": "compare, and tell me",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Some programs run with the full rights of the administrator, |no matter who starts them. Do you know which ones are on your system? |Let's look.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Some programs work with the rights of root, no matter who starts them. This search shows them all. |Sudo, passwd, mount. These are normal.",
+   "say": "This search shows them all. |Sudo, passwd, mount. These are normal.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "But |a hidden one in slash T M P? That's not normal at all. |If you know the list of a healthy server, the wrong one stands out at once. Check only machines that are yours, or where you have permission.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do teams use it? |When a server is new and clean, they save this list. |And every night, a small job makes the list again, and compares both. If there's one line more, somebody gets a message in the morning.",
    "cap": ""
   },
   {

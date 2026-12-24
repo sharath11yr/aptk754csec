@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How can that work?",
-  "end": ""
+  "end": "",
+  "hook": "How can that work?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -227,19 +229,185 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1.10",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see what your",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "router does",
+     "pos": [
+      0,
+      -3.7078947368421056,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "what's my IP?",
+     "sub": "same on all your devices",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "game server at home",
+     "sub": "open a door in the router",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Look at the address of your computer. Your friend |has the same one! Shouldn't that be a problem? |Let's see what your router does.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Your friend has the same address as you, and nothing goes wrong. How can that work? |Some addresses are private. Everybody may use them at home, and in the internet, nobody knows them.",
+   "say": "|Some addresses are private. Everybody may use them at home, and in the internet, nobody knows them.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Your router takes your packet, |and writes its own address on it. Only this one is different, and only this one is seen by the world. So your whole family looks like one computer from outside.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you notice it? |Search the web for, what's my I P, on your phone and on your laptop. In the same wifi, it's usually the same one. |And if friends should reach a game server at your home, you must first tell the router, send this door to my computer.",
    "cap": ""
   },
   {

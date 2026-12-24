@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What does it ask you?",
-  "end": ""
+  "end": "",
+  "hook": "What does it ask you?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -157,19 +159,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "yes/no ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's read it now",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GitHub",
+     "sub": "shows its prints online",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ssh-keygen -lf",
+     "sub": "read it on the server",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "On your first visit to a server, S S H asks you something, and everybody types yes. What does it really ask? |It says, I've never seen this server. |This is its fingerprint. Is it the right one, or is somebody in the middle?",
+   "scene": "hook",
+   "say": "Are you sure you want to continue? You've typed yes a hundred times, and never read it. Me, too, |at the beginning. |Let's read it now.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Compare it with the one from your provider, or from the person who built the server. |After your yes, it's remembered. And if it's different one day, you get a loud warning. So only this first time depends on you.",
+   "say": "|It says, I've never seen this server. |This is its fingerprint. Is it the right one, or is somebody in the middle?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Compare it with the one from your provider, or from the person who built the server. |After your yes, it's remembered. And if it's different one day, you get a loud warning.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you get the right one? |GitHub has its fingerprints on an official page. |And on your own server, open the console of the provider, and let S S H key gen show you the fingerprint. Then compare.",
    "cap": ""
   },
   {

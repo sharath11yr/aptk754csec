@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How does a guard think?",
-  "end": ""
+  "end": "",
+  "hook": "How does a guard think?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -167,19 +169,212 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "412 x",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's build a guard that",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.625,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "doesn't sleep, either",
+     "pos": [
+      0,
+      -2.91875,
+      0.4
+     ],
+     "h": 0.625,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your phone",
+     "sub": "wrong PIN: wait longer",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      -2.2,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cash machine",
+     "sub": "three times, card gone",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "One address has tried four hundred and twelve passwords on your server. A guard could stop that. How does it think? In three steps. |Count the wrong passwords for every address. |Compare. Is it more than twenty? |Then close the door for this address.",
+   "scene": "hook",
+   "say": "Four hundred and twelve wrong passwords from one |address. A person would get tired. A robot doesn't. |Let's build a guard that doesn't sleep, either.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|But perhaps it was only Asha, with a forgotten password. So a good guard opens the door again after some time. |This program exists already. It's called fail to ban. On a real server, take this one. But now you know how it thinks.",
+   "say": "It thinks in three steps. |Count the wrong passwords for every address. |Compare. Is it more than twenty? |Then close the door for this address.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|But perhaps it was only Asha, with a forgotten password. So a good guard opens the door again after some time. |This program exists already. It's called fail to ban.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you know it from? |Your phone. After some wrong codes, you have to wait, longer and longer. |And a cash machine keeps your card after three mistakes.",
    "cap": ""
   },
   {

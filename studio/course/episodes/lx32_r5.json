@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you make it better?",
-  "end": ""
+  "end": "",
+  "hook": "How do you make it better?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -175,19 +177,185 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "9.0 UNSAFE",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's make it better,",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "line by line",
+     "pos": [
+      0,
+      -3.621428571428572,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "apps on a phone",
+     "sub": "each in its own room",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your browser",
+     "sub": "a room for each website",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "This command gives every service a mark, from zero to ten. Ten is the worst, and my small program got nine. How do you make it better? |The system can only be read. |The homes aren't there. |And it gets its own T M P.",
+   "scene": "hook",
+   "say": "Your service gets a mark, like at school. Nine point zero, |unsafe. That's a bad mark! |Let's make it better, line by line.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|With these, and two more lines, it went down to seven point seven. A start! |Every line makes the room smaller. If somebody breaks into this program, they're standing in a small, empty room.",
+   "say": "Zero is the best, ten is the worst. |The system can only be read. |The homes aren't there. |And it gets its own T M P.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With these, and two more lines, it went down to seven point seven. A start! |If somebody breaks into this program, they're standing in a small, empty room.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is this idea used? |On your phone, every app lives in its own small room. |And your browser puts websites into separate processes, so a bad page can't easily read the other ones.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Where do you start?",
-  "end": ""
+  "end": "",
+  "hook": "Where do you start?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -162,19 +164,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "-mtime -1",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's ask the right",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "question",
+     "pos": [
+      0,
+      -3.7078947368421056,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "after an update",
+     "sub": "what did it change?",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "lost homework",
+     "sub": "saved, but where?",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Something is wrong with a website since last night, |and it has eight thousand files. Where would you start? |Let's ask the right question.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Something strange happened on a website last night. It has eight thousand files. Where do you start? |Ask only for the files that were changed in the last twenty four hours.",
+   "say": "|Ask only for the files that were changed in the last twenty four hours.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "And |there's one. |A program in the folder for pictures? It doesn't belong there. Times can be faked, so |after that, compare everything with a clean copy.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else does it help? |After an update, you see exactly which files it has changed. |And on your own laptop. You've saved your homework an hour ago, and you don't know where. Ask for everything from the last sixty minutes, and there it is.",
    "cap": ""
   },
   {

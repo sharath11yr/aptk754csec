@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you see it?",
-  "end": ""
+  "end": "",
+  "hook": "How do you see it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -164,19 +166,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's try it, on a",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "test machine",
+     "pos": [
+      0,
+      -3.7583333333333337,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "after an attack",
+     "sub": "type -a for each tool",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "an alias",
+     "sub": "ls is often ls --color",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "What if L S isn't really L S? What |if somebody has put another program in its place? |Let's try it, on a test machine.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "On my own test machine, I made a harmless fake L S, and put its folder |at the front of the PATH. I typed L S, and |the fake one started! How do you see something like this?",
+   "say": "On my own test machine, I made a harmless fake L S, and put its folder |at the front of the PATH. I typed L S, and |the fake one started!",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Type, minus A, and the name. |It shows all programs with this name. The first line is the one that starts. |And never put a dot into your PATH, or a strange folder can do this to you.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When do you check it? |After an attack, a defender doesn't trust the tools on that machine. |And sometimes it's harmless. On Ubuntu, L S is an alias, that adds the colours. Type, minus A, shows you this, too.",
    "cap": ""
   },
   {

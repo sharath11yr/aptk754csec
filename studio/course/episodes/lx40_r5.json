@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you know it first?",
-  "end": ""
+  "end": "",
+  "hook": "How do you know it first?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -177,19 +179,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "DOWN",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's put up a guard",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a message to you",
+     "sub": "chat bot or mail",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "from another machine",
+     "sub": "a dead one can't call",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Your website is down, and your customers notice it before you. How do you know it first? |Let cron ask every five minutes. |You only need one line with curl. |F means, an error page counts as an error. And M ten, don't wait longer than ten seconds.",
+   "scene": "hook",
+   "say": "Who tells you that your website is down? An angry customer? You can be faster, |with one single line. |Let's put up a guard.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|And behind it, two lines. They mean, or else. If curl isn't happy, the alarm is sent. That's a guard that never sleeps, and it costs nothing.",
+   "say": "|Let cron ask every five minutes. |You only need one line with curl. |F means, an error page counts as an error. And M ten, don't wait longer than ten seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And behind it, two lines. They mean, or else. If curl isn't happy, the alarm is sent.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Two tips from practice. |Send the alarm to a place where you really look, for example to your phone. |And let the guard live on another machine. If your server is dead, it can't tell you that it's dead.",
    "cap": ""
   },
   {

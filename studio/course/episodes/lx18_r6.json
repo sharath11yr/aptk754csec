@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why does it not listen?",
-  "end": ""
+  "end": "",
+  "hook": "Why does it not listen?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -142,19 +144,208 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "| ls ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's find its ear",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "find ... | xargs rm",
+     "sub": "delete old files",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "xargs -P 4",
+     "sub": "four pictures at once",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "You send something into a command, and it simply ignores you. Is it rude? No, |it only listens somewhere else. |Let's find its ear.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "You pipe the name of a file into L S, and it doesn't care. It just shows the whole folder. Why does it not listen?",
+   "say": "You pipe the name of a file into L S, and it doesn't care. It just shows the whole folder.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "Many programs |never read channel zero. |They want the name behind the command. |X args is the helper. It takes what comes through the pipe, |and writes it behind the command. Done.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is X args used? |To work on many files that find has found. Test it with echo first, always. |And to be faster. With minus P, four, it starts four programs at the same time, for example to make a thousand photos smaller.",
    "cap": ""
   },
   {

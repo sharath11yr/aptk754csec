@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How often does it run?",
-  "end": ""
+  "end": "",
+  "hook": "How often does it run?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -156,19 +158,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "* 2 * * *",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's find the",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "small star",
+     "pos": [
+      0,
+      -3.4075,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "crontab.guru",
+     "sub": "shows it in words",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "flock",
+     "sub": "never two at a time",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "One backup at two o'clock. That's what they wanted. In the morning, there were sixty, |and the disk was full. |Let's find the small star.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Somebody wants one backup at two o'clock, and writes this. How often does it run? |Not once. At two, at one past two, at two past two. Sixty times!",
+   "say": "|Not once. At two, at one past two, at two past two. Sixty times!",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Because a star doesn't mean nothing. It means every one. Here, every minute in this hour. |For two o'clock sharp, you need a zero in front. Then it runs once. This mistake has filled many disks in one night.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do you avoid it? |There are pages, like cron tab dot guru, that show your line in words. At minute zero, past hour two. |And with F lock, a job doesn't start while the last one is still running. So even a mistake doesn't fill the machine.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why these letters?",
-  "end": ""
+  "end": "",
+  "hook": "Why these letters?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -208,11 +210,158 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "oldpc",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "amber",
+     "lines": [],
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look at it",
+     "pos": [
+      0,
+      -4.5,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "less",
+     "sub": "j and k, line by line",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "some websites",
+     "sub": "j: the next message",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
+  {
+   "scene": "hook",
+   "say": "H, J, K, |L. Four letters that move the cursor. But why exactly these four? The answer is a very old keyboard. |Let's look at it.",
+   "cap": ""
+  },
   {
    "scene": "a",
    "say": "In vim, you can move with H, J, K and L. |Left, down, up, right. Why these four letters? They don't stand for anything.",
@@ -221,6 +370,11 @@
   {
    "scene": "a",
    "say": "|In nineteen seventy six, Bill Joy wrote vi on an old terminal. It had no separate arrow keys. |The arrows were printed on exactly these four letters. The terminal is gone. The keys have stayed.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do these keys still work? |In less, the program that shows long texts, J goes down, and K goes up. |And even on some websites, for example in Gmail, J and K bring you to the next message. You only have to turn it on in the settings.",
    "cap": ""
   },
   {

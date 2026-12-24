@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why is that safe?",
-  "end": ""
+  "end": "",
+  "hook": "Why is that safe?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -196,19 +198,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "http://",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's check the",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "signature",
+     "pos": [
+      0,
+      -3.35,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Android apps",
+     "sub": "signed by the maker",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "red",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "NO_PUBKEY",
+     "sub": "stop, and check the key",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Look, H T T P, without the S. Anybody on the way could change the program. Why is that safe? |There's a key on your disk since the installation. |With it, A P T checks the signature of a small file. |And from there, a chain of hashes goes down to every single package.",
+   "scene": "hook",
+   "say": "Your Linux loads programs over an open line, without encryption. Is that crazy? No, |it's well thought out. |Let's check the signature.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|If only one byte is changed on the way, the hash is different, and A P T refuses it. So it doesn't matter over which line it comes. Only one signature protects tens of thousands of packages.",
+   "say": "|There's a key on your disk since the installation. |With it, A P T checks the signature of a small file. |And from there, a chain of hashes goes down to every single package.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|If only one byte is changed on the way, the hash is different, and A P T refuses it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do signatures protect you, too? |On Android, each app is signed. A fake update with another signature isn't installed. |And if A P T says, no pub key, it doesn't know the sender. Don't switch the check off. Get the right key from the official page.",
    "cap": ""
   },
   {

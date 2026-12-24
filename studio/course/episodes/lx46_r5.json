@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you know it works?",
-  "end": ""
+  "end": "",
+  "hook": "How do you know it works?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -209,19 +211,161 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 3.0,
+     "at": "0",
+     "color": "amber",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's test it",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your photos",
+     "sub": "open three old ones",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a company",
+     "sub": "a test, 4 times a year",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "You make a backup every night. How do you know that it works? You don't, until you've brought it back. |Take a fresh machine. |Unpack your copy there. |And ask your website. Does it answer?",
+   "scene": "hook",
+   "say": "You have a backup? Great. Have you ever brought it back? No? Then you don't have a backup, |you have a hope. |Let's test it.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|And look at the clock. If somebody asks you one day, how long until we're back, you don't say, I hope soon. You say, twelve minutes. That's the difference between somebody who has a backup, and somebody who can use it.",
+   "say": "|Take a fresh machine. |Unpack your copy there. |And ask your website. Does it answer?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And look at the clock. If somebody asks you one day, how long until we're back, you don't say, I hope soon. You say, twelve minutes.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Do it today, in small. |Go to the copy of your photos, and open three old ones. Do they really open? |And in a company, put it into the calendar, four times a year. One person brings everything back, with only the written page.",
    "cap": ""
   },
   {

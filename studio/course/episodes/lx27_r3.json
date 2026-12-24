@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Who decided that?",
-  "end": ""
+  "end": "",
+  "hook": "Who decided that?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -198,19 +200,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "umask 022",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look at the",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "moment of its birth",
+     "pos": [
+      0,
+      -3.1078947368421055,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "umask 027",
+     "sub": "for many servers",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "~/.bashrc",
+     "sub": "your own mask",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Nobody asked you, |and still your new file already has its rights. Who has decided that? |Let's look at the moment of its birth.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "You make a new file, and it has six four four. Who decided that? |The program asks for a lot, six six six. Reading and writing for everybody. |But then comes a mask, and takes the writing away from the group and the others. |What's left is six four four.",
+   "say": "|The program asks for a lot, six six six. Reading and writing for everybody. |But then comes a mask, and takes the writing away from the group and the others. |What's left is six four four.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Set the mask to zero seven seven, and a new file is only for you, from its first moment. The mask never gives something. It only takes away.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you set it? |On many servers, it's zero two seven. The group may read, and strangers get nothing. |And you can write your own mask into the settings of your shell. Then every new file is private from the start.",
    "cap": ""
   },
   {

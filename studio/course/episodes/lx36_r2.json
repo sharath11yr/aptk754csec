@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Where is the line?",
-  "end": ""
+  "end": "",
+  "hook": "Where is the line?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -151,19 +153,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "UTC",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "servers in 3 countries",
+     "sub": "one clock for all",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "investigator",
+     "sub": "writes: 20:40 UTC",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Something happened at ten past two. You search the log of the server, and there's nothing. Where is the line? |Many servers use U T C, the time of the world. India is five and a half hours ahead.",
+   "scene": "hook",
+   "say": "It happened at ten past two. You look into the log, |and there's nothing! Did somebody delete it? No. You're in the wrong night. |Let's see.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|So on the server, it was twenty to nine in the evening, and even the day before. You were looking in the wrong night. |This command shows which clock your machine uses. Ask this first, before you search.",
+   "say": "|Many servers use U T C, the time of the world. India is five and a half hours ahead.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So on the server, it was twenty to nine in the evening, and even the day before. |This command shows which clock your machine uses. Ask this first, before you search.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do professionals do it? |Servers in three countries all use the time of the world. So their lines fit together. |And in a report, an investigator never writes only the time. They always write the zone behind it.",
    "cap": ""
   },
   {

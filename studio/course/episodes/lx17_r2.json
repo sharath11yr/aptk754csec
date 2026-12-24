@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why is it still there?",
-  "end": ""
+  "end": "",
+  "hook": "Why is it still there?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -209,19 +211,181 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "ls > out",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "sub": "access.log and error.log",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2> /dev/null",
+     "sub": "hide the errors",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "You send everything into a file, |and the error is still on your screen. Doesn't Linux listen to you? It does. |Let's see.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "You send the output of a command into a file. But |the error is still on the screen. Why is it still there?",
+   "say": "You send the output of a command into a file. But |the error is still on the screen.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "Every program has two exits. |Channel one for results, |and channel two for errors. The arrow only turned channel one. |Write two, arrow, and one behind it, and both go into the file.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where are two exits useful? |A web server has two diaries, one for visitors, and one for errors. So you find the errors at once. |And when you search the whole disk, you get a hundred times, permission denied. Send channel two into nothing, and you only see the results.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How can that happen?",
-  "end": ""
+  "end": "",
+  "hook": "How can that happen?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -176,19 +178,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "rm -rf $1",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see what was",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "missing",
+     "pos": [
+      0,
+      -3.7583333333333337,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "holiday photos.zip",
+     "sub": "a space in a name",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ShellCheck",
+     "sub": "finds missing quotes",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "A small space in the name of a disk, |and all the music was gone. It happened to real people. |Let's see what was missing.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "In two thousand and one, the installer of iTunes erased whole disks of some people. How can that happen? |Their disk had a space in its name. |Without quotation marks, bash makes two words out of it. And then the command hits something completely different.",
+   "say": "In two thousand and one, the installer of iTunes erased whole disks. |Their disk had a space in its name. |Without quotation marks, bash makes two words out of it. And then the command hits something completely different.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|With quotation marks, it stays one name. |So a dollar always goes into quotation marks. Not only when you see a space. Always.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where will you meet it? |In every file from a normal person. Holiday photos, my report, new folder. All of them have spaces. |And there's a free helper, called shell check. It reads your script, and shows every place where the quotes are missing.",
    "cap": ""
   },
   {

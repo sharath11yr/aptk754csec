@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What is the difference?",
-  "end": ""
+  "end": "",
+  "hook": "What is the difference?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -167,19 +169,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "su / sudo",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's put them",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "side by side",
+     "pos": [
+      0,
+      -4.0075,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "team of five",
+     "sub": "sudo: a name each time",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sudo -u postgres",
+     "sub": "be the database user",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "S U and sudo. Both make you strong, |but one of them is much safer. Do you know which one? |Let's put them side by side.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "S U and sudo. Both can make you root. What's the difference? |With S U, you become another user, and you need their password. |And you stay it, until you type exit.",
+   "say": "|With S U, you become another user, and you need their password. |And you stay it, until you type exit.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|With sudo, you need only your own password. |It's for one command, and then it's over. |And there's a record with your name. If five people share the password of root, you never know who did it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When do you take which one? |In a team, always sudo. If somebody leaves, you take away one name, and no password must be changed. |And sudo can do more. With minus U, you run one command as another user, for example as the database.",
    "cap": ""
   },
   {

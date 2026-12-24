@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How does that work?",
-  "end": ""
+  "end": "",
+  "hook": "How does that work?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -157,19 +159,181 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SIGHUP",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's do it quietly",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new certificate",
+     "sub": "loaded at night",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ssh settings",
+     "sub": "reload, stay connected",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "A web server has a thousand visitors, and you change its settings. You don't have to stop it. How does that work? |You send it a signal, H U P. For a server, this means, read your settings again. |It starts new workers, and they take the new visitors.",
+   "scene": "hook",
+   "say": "A thousand visitors are on your website, |and you must change something now. Do you have to throw them all out? No! |Let's do it quietly.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|The old workers serve their visitors to the end, and then they go. Nobody notices anything. |And if there's a mistake in the new settings, the old ones stay.",
+   "say": "|You send it a signal, H U P. For a server, this means, read your settings again. |It starts new workers, and they take the new visitors.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The old workers serve their visitors to the end, and then they go. |And if there's a mistake in the new settings, the old ones stay.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When is it used? |When the certificate of a website is renewed. The new one is loaded, and no visitor is lost. |And when you change the settings of S S H. You reload, and your own connection stays.",
    "cap": ""
   },
   {

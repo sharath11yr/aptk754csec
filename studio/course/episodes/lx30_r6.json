@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Is it dangerous?",
-  "end": ""
+  "end": "",
+  "hook": "Is it dangerous?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -145,19 +147,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "1 zombie",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look it in",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the face",
+     "pos": [
+      0,
+      -3.278125,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "containers",
+     "sub": "docker run --init",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ps aux, letter Z",
+     "sub": "find its parent",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Top tells you, one zombie. Is it dangerous? |A zombie is a process that's already finished. It needs no memory, and no core. |Only its card is left, with the answer to the question, how did it end?",
+   "scene": "hook",
+   "say": "There's a zombie in your computer. Should |you be afraid? Linux really uses this word. |Let's look it in the face.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|The parent has to read this card. As long as it doesn't, the zombie stays. You can't kill it, it's dead already. |One of them does no harm. If there are a thousand, the parent has a mistake.",
+   "say": "|A zombie is a process that's already finished. It needs no memory, and no core. |Only its card is left, with the answer to the question, how did it end?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The parent has to read this card. As long as it doesn't, the zombie stays.  |One of them does no harm. If there are a thousand, the parent has a mistake.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you meet them? |Often in containers, when nobody reads the cards. Docker has the option, init, for a small helper that does it. |And in P S, they have the letter Z. Look for the parent, and restart it. Then the zombies are gone.",
    "cap": ""
   },
   {

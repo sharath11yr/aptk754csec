@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why is that?",
-  "end": ""
+  "end": "",
+  "hook": "Why is that?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -199,19 +201,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 3.0,
+     "at": "0",
+     "color": "amber",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look into",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the memory",
+     "pos": [
+      0,
+      -3.95,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      3.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "phone on a cable",
+     "sub": "the same rule",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "cpu",
+     "pos": [
+      -3.05,
+      -0.2,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Raspberry Pi",
+     "sub": "shut down, then unplug",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -4.484,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.3",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sync",
+     "sub": "write everything now",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "The computer says, ready. You pull out the stick, and at home, |half of the film is missing. Who lied to you? |Let's look into the memory.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Your computer says, the copy is ready. You pull out the stick, and half of the film is missing. Why is that? |To be fast, Linux first writes everything into the memory. |Only then, slowly, it goes onto the stick.",
+   "say": "|To be fast, Linux first writes everything into the memory. |Only then, slowly, it goes onto the stick.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|U mount, or eject, |writes the rest, and then closes the door. So when your computer says, please wait, it's really still writing.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else is it important? |With your phone or your camera on a cable. |With a small computer, like a Raspberry Pi. Shut it down first, and then pull the plug, or its card can break. |And the command, sync, tells Linux, write everything now.",
    "cap": ""
   },
   {

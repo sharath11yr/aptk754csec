@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What is different at night?",
-  "end": ""
+  "end": "",
+  "hook": "What is different at night?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -153,19 +155,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "02:00",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see what's",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "missing",
+     "pos": [
+      0,
+      -3.8781250000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "env -i sh",
+     "sub": "test it like cron does",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your ssh key",
+     "sub": "with a password? stops",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "In the evening, your script works. In the night, it doesn't. Does it need sleep? No, |it's just alone. |Let's see what's missing.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "By hand, your script works. At night, nothing happens. What's different? |Cron has a very short path. Your own tools aren't found. |It starts in your home, not in the folder where you tested. |And nobody's there to type a password.",
+   "say": "|Cron has a very short path. Your own tools aren't found. |It starts in your home, not in the folder where you tested. |And nobody's there to type a password.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|So write full paths, for everything. |And add this at the end. Then every error is written into a file, and tomorrow, you can read why it failed.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do you find it before the night? |Test your script with an empty environment, like cron has it. The command is env, minus I. |And think of your S S H key. If it asks for a password, the copy waits for ever. Use a separate key, that may do only this one job.",
    "cap": ""
   },
   {

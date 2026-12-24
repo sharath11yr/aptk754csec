@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why is that forbidden?",
-  "end": ""
+  "end": "",
+  "hook": "Why is that forbidden?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -181,19 +183,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "chown ravi",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's think like",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "a thief",
+     "pos": [
+      0,
+      -3.8781250000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Ravi copies it",
+     "sub": "the copy is his",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "chgrp team",
+     "sub": "for your own groups",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "You can delete your own file, |and you can change it. But you can't give it to a friend. That sounds strange. |Let's think like a thief.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "You want to give your own file to Ravi, and Linux says no. Why is that forbidden? |Imagine, somebody writes a bad program, |and then puts the name of Ravi on it.",
+   "say": "|Imagine, somebody writes a bad program, |and then puts the name of Ravi on it.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Then you couldn't trust the owner of any file any more. |So only root may change the owner. With sudo, it works, and then there's also a record of who did it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "So how do you share it? |Ravi can simply copy the file. The copy belongs to him. |Or you give it to a group that you're both in. That's allowed without sudo, because it's still clear who made it.",
    "cap": ""
   },
   {

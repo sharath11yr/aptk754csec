@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why are they different?",
-  "end": ""
+  "end": "",
+  "hook": "Why are they different?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -177,19 +179,199 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "+ salt",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's cook",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "LinkedIn, 2012",
+     "sub": "hashes without salt",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Linux today",
+     "sub": "salt is always there",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Two people have the same password. Should the computer |show this to a thief? No! A little salt helps. |Let's cook.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Asha and Ravi have the same password. But in the file, |their hashes are completely different. Why?",
+   "say": "Asha and Ravi have the same password. But in the file, |their hashes are completely different.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Before the grinding, Linux adds salt. Random letters, others for every user. |So a thief can't take a ready list with a billion hashes, and just look them up. Every single user has to be attacked alone. Salt isn't secret. It only has to be different.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where was it missing? |In twenty twelve, millions of password hashes were stolen from LinkedIn, and they had no salt. Very many were cracked in a few days. |Linux adds it by itself. In the file shadow, you can see it, between the second and third dollar sign.",
    "cap": ""
   },
   {

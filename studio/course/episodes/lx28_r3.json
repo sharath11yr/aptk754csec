@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why is it refused?",
-  "end": ""
+  "end": "",
+  "hook": "Why is it refused?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -170,19 +172,259 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo echo >",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see who opens",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the file",
+     "pos": [
+      0,
+      -3.1078947368421055,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      2.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "red",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sudo cat < file",
+     "sub": "the same trap",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -0.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sudo sh -c '...'",
+     "sub": "a shell of root",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -4.688000000000001,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.3",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sudoedit",
+     "sub": "for bigger changes",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Sudo stands in front, |and the answer is still no. Nearly everybody falls into this trap once. |Let's see who opens the file.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "There's sudo in front, and still, it's refused. Why? |Echo runs as root, that's true. |But the arrow doesn't belong to echo. Your shell opens the file, before anything else happens. And your shell is only you.",
+   "say": "|Echo runs as root, that's true. |But the arrow doesn't belong to echo. Your shell opens the file, before anything else happens. And your shell is only you.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Send the text through a pipe to T, and run T with sudo. T opens the file itself, as root. Now it works.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else can you fall into it? |With the other arrow, too. Here again, your own shell opens the file. |Some people start a whole shell as root, and put the arrow inside. It works, but be careful with the quotation marks. |And for bigger changes, take sudo edit.",
    "cap": ""
   },
   {

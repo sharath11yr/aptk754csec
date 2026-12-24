@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Who is it?",
-  "end": ""
+  "end": "",
+  "hook": "Who is it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -179,19 +181,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "411 x",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's count",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "web log",
+     "sub": "who calls 10,000 pages?",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "whois",
+     "sub": "whose address is it?",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Hundreds of wrong logins, and you think, hundreds of attackers. Are you sure? Perhaps it's only one, |who doesn't sleep. |Let's count.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Hundreds of wrong logins. Who is it? You don't have to read all these lines. |Take the failed ones. |Cut out only the address. |Then sort them, count the same ones, and put the biggest number on top.",
+   "say": "|Take the failed ones. |Cut out only the address. |Then sort them, count the same ones, and put the biggest number on top.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|There it is. Four hundred and eleven of them come from one address. |One robot, and not hundreds of attackers. Now you know whom to block, and which address you must search for in all other logs.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What do you do next? |Use the same line for the log of your website. Who has opened ten thousand pages in an hour? |And with the command, who is, you see which company the address belongs to. There, you can report it.",
    "cap": ""
   },
   {

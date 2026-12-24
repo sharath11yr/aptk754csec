@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What is the difference?",
-  "end": ""
+  "end": "",
+  "hook": "What is the difference?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -232,19 +234,207 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "ln / ln -s",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's delete one file,",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.6521739130434783,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and you'll never forget",
+     "pos": [
+      0,
+      -3.5500000000000003,
+      0.4
+     ],
+     "h": 0.6521739130434783,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "the difference",
+     "pos": [
+      0,
+      -4.300000000000001,
+      0.4
+     ],
+     "h": 0.6521739130434783,
+     "color": "green",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "current > v2",
+     "sub": "soft: the website version",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "sub": "hard: no second copy",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Linux has two kinds of links, |and many students mix them up. |Let's delete one file, and you'll never forget the difference.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "One file, and two kinds of links. What's the difference? |The hard link is a second name with the same number. |The soft link is a small file of its own, and in it's only a path. Like a signpost.",
+   "say": "One file, and two kinds of links. |The hard link is a second name with the same number. |The soft link is a small file of its own, and in it's only a path. Like a signpost.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "Now |delete the first name. |The hard link still shows the text. |The soft link points to nothing. The sign is still there, but the city is gone.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |Soft links are everywhere. One sign, called current, points to the newest version of a website. |Hard links are used in backups, so an unchanged photo isn't stored twice. And a soft link can point to another disk. A hard link can't.",
    "cap": ""
   },
   {

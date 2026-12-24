@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you find out?",
-  "end": ""
+  "end": "",
+  "hook": "How do you find out?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -160,19 +162,208 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "dpkg -S",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's do it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "dpkg -V",
+     "sub": "was a file changed?",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "rpm -qf",
+     "sub": "on Fedora and Red Hat",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "In U S R bin, there are hundreds of programs. How do you find out if one of them really belongs to your system? |Ask with D P K G, minus S. |L S is from the package core utils. Good.",
+   "scene": "hook",
+   "say": "Hundreds of programs are in this folder. Do they all belong there? You can ask each one, |where do you come from? |Let's do it.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|And this one? No path found. |It doesn't come from any package. Perhaps an administrator put it there by hand. Perhaps somebody else. So look who made it, and when.",
+   "say": "|Ask with D P K G, minus S. |L S is from the package core utils. Good.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And this one? No path found. |It doesn't come from any package. Perhaps an administrator put it there by hand. Perhaps somebody else.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What else can you ask? |D P K G, minus capital V, compares the files of a package with their checksums, and shows which ones were changed. |And on Fedora or Red Hat, the same question is, R P M, minus Q F.",
    "cap": ""
   },
   {

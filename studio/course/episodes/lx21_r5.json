@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do professionals do it?",
-  "end": ""
+  "end": "",
+  "hook": "How do professionals do it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -153,19 +155,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "100 servers",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "app updates",
+     "sub": "first for 1 % of people",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Ansible",
+     "sub": "same change, all servers",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "One line can repair a hundred servers. The same line can |break a hundred servers. So how do professionals sleep at night? |Let's see.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "With one line of sed, you can change the config file on a hundred servers. And with one mistake, you can break a hundred servers. How do professionals do it?",
+   "say": "They want to change one line in a config file, everywhere.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|First, only on one test server. |Then they compare the old and the new file. |Only then come all the others. |And with the ending bak, sed keeps the old file. That's the way back.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who works like this? |The makers of apps. A new version often goes to one percent of the phones first. If nothing breaks, all the others get it. |And with tools like Ansible, one description changes all servers. It also has a test run, that only shows what would happen.",
    "cap": ""
   },
   {

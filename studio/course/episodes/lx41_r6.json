@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Which line is it?",
-  "end": ""
+  "end": "",
+  "hook": "Which line is it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -179,19 +181,259 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "from 10.0.0.5",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's protect a",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "database",
+     "pos": [
+      0,
+      -3.35,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      2.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ssh",
+     "sub": "only from the office",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -1.288,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "admin page",
+     "sub": "only over the VPN",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -3.6,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.3",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "backup server",
+     "sub": "one address, one port",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "A door can be open, and still not be open for everybody. Can a firewall do that? Yes, |with one short line. |Let's protect a database.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Anywhere. The whole world may knock on your database. You can fix it with one line. Which one? |Allow, |from this one address, that's your web server, |to this door.",
+   "say": "Now, the whole world may knock on your database. |Allow, |from this one address, that's your web server, |to this door.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Then delete the old line. Look at the numbers with, status numbered, and delete it by its number. Now somebody on the street doesn't even see that there's a database.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is this used? |The login of a company server, only from the office. |The admin page of a website, only over the V P N. |And the backup server, one address, and one door. The rule is always the same. Who, and to which door?",
    "cap": ""
   },
   {

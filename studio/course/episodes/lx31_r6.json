@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why did it stop?",
-  "end": ""
+  "end": "",
+  "hook": "Why did it stop?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -172,19 +174,204 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.07499999999999996,
+      0
+     ],
+     "s": 0.7000000000000001,
+     "at": "0",
+     "color": "red",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's save it, before",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "you go home",
+     "pos": [
+      0,
+      -3.0214285714285714,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a big update",
+     "sub": "always inside tmux",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "two people",
+     "sub": "see the same screen",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Three hours of copying, |and you close your laptop after one. What happens to the copy? |Let's save it, before you go home.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "A copy on your server needs three hours. You close your laptop, and it's dead. Why did it stop? |When the connection is gone, your programs usually get a signal, hang up. It's from the time of the telephone. And most of them stop.",
+   "say": "|When the connection is gone, your programs usually get a signal, hang up. And most of them stop.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Write no hup in front, and the program ignores this signal. |Or start tmux first. That's a room on the server that stays open. You go home, you come back tomorrow, and everything is as before.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do professionals use tmux? |For every big update of a server. If the internet breaks in the middle, the update goes on. |And two people can join the same room, and see the same screen. Very good for learning together.",
    "cap": ""
   },
   {

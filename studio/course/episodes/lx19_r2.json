@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What did they look for?",
-  "end": ""
+  "end": "",
+  "hook": "What did they look for?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -168,19 +170,185 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "jndi",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look for it",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "together",
+     "pos": [
+      0,
+      -3.8147058823529414,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "update",
+     "sub": "closes the hole",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a list",
+     "sub": "which program uses it?",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Did you know that one short word made people work through the nights before Christmas, |all over the world? |Let's look for it together.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "December twenty twenty one. A library in countless Java programs has a terrible hole. |One line of text with the letters J N D I is enough. So defenders everywhere ask, |is this word in our logs?",
+   "say": "December twenty twenty one. The library Log four J has a terrible hole. |One line of text with the letters J N D I is enough. So defenders everywhere ask, |is this word in our logs?",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "But attackers wrote it |in pieces, and the simple search didn't see it. |So a hit means, somebody tried. But no hit isn't a proof that you're safe.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What did teams learn from it? |Searching isn't enough. Only the update closes the hole. |And many teams now keep a list of all the parts in their programs. So the next time, they know in five minutes if they have the bad one.",
    "cap": ""
   },
   {

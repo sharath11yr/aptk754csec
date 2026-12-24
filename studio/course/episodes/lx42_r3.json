@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What did the script do?",
-  "end": ""
+  "end": "",
+  "hook": "What did the script do?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -175,19 +177,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "34,000,000",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's read it,",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "line by line",
+     "pos": [
+      0,
+      -3.4075,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "echo first",
+     "sub": "see what it would delete",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      -2.2,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a second copy",
+     "sub": "somewhere else",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "A script at a university should only delete old log files. What did it really do? |It said, delete the old files in this folder. |But somebody replaced the script, while it was running. |So it continued in the middle of the new text, and the name of the folder was never filled. |Thirty four million files of the researchers were deleted.",
+   "scene": "hook",
+   "say": "Thirty four million files of researchers, |deleted by a script that should only clean up. How could it go so wrong? |Let's read it, line by line.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|These signs protect you. Colon, question mark. If the name is empty, the script stops at once, and tells you why. Write it wherever you delete something.",
+   "say": "|It said, delete the old files in this folder. |But somebody replaced the script, while it was running. |So it continued in the middle of the new text, and the name of the folder was never filled.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|These signs protect you. Colon, question mark. If the name is empty, the script stops at once, and tells you why.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do careful people do it? |They write echo in front, and look at the list, before they really delete. |And important files need a second copy, where this script can't reach.",
    "cap": ""
   },
   {

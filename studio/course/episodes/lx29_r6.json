@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you give it less?",
-  "end": ""
+  "end": "",
+  "hook": "How do you give it less?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -184,19 +186,212 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "ping",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see how it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "became harmless",
+     "pos": [
+      0,
+      -3.278125,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "sub": "only: port 80",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Wireshark",
+     "sub": "only: read packets",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Ping asks another computer, are you there? It needs one special packet for that. |So for many years, it had all the power of root. For one packet! How do you give it less?",
+   "scene": "hook",
+   "say": "Ping sends one small question to another computer. Why |did it need the power of root for that? |Let's see how it became harmless.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|First, the power of root was cut into small pieces, and ping got only one of them. |Today, on many systems, the kernel has a safe door for exactly this job, and ping needs nothing at all. |The same work, with less and less power. That's how good security grows.",
+   "say": "It needs one special packet for that. |So for many years, it had all the power of root. For one packet!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|First, the power of root was cut into small pieces, and ping got only one of them. |Today, on many systems, the kernel has a safe door for exactly this job, and ping needs nothing at all. |The same work, with less and less power.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who else gets only one piece? |A web server that needs port eighty, but not the rest of root. |And Wireshark. A small helper reads the packets, and the big program with the window stays a normal one.",
    "cap": ""
   },
   {

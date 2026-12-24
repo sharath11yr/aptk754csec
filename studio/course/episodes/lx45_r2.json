@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why this one?",
-  "end": ""
+  "end": "",
+  "hook": "Why this one?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -591,19 +593,161 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's go to Ghana",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      2.2,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "plug it in, copy, unplug",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a company",
+     "sub": "copies nobody can change",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "A virus deletes the most important servers of a world company, all at the same time. One in Ghana survives. Why this one? |They copied from each other, so the damage was everywhere at once. |But in Ghana, the power was out. This one was offline, and with it, they could begin again.",
+   "scene": "hook",
+   "say": "A virus deletes the servers of a world company, everywhere, at the same moment. Only one survives, |because the light was out. |Let's go to Ghana.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|That was pure luck. A copy that's always connected is deleted together with the rest. So keep three copies, and one of them offline. And try to bring it back, once a month.",
+   "say": "The company was Maersk. |They copied from each other, so the damage was everywhere at once. |But in Ghana, the power was out. This one was offline, and with it, they could begin again.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|That was pure luck. A copy that's always connected is deleted together with the rest. So keep three copies, and one of them offline.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do you do it? |At home, with a disk. Plug it in, make the copy, and take it out again. |In a company, with a storage where even an administrator can't delete the copies for some weeks.",
    "cap": ""
   },
   {

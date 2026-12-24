@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What could happen?",
-  "end": ""
+  "end": "",
+  "hook": "What could happen?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -144,19 +146,174 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 3.0,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see what's",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "inside",
+     "pos": [
+      0,
+      -3.8781250000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "public USB port",
+     "sub": "take your own charger",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "power stations",
+     "sub": "USB ports are closed",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "You find a stick in the car park. On it, somebody has written, salaries. What could happen? |There may be a file that waits for your click. |Or it isn't a stick at all. It tells your computer, I'm a keyboard, and types commands, faster than you can see.",
+   "scene": "hook",
+   "say": "You find a USB stick in the car park. On it stands, salaries. You're curious, |aren't you? That's exactly the plan. |Let's see what's inside.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "The name on it was chosen to make you curious. |So don't plug it in, not even for one second, to find the owner. |Give it to the security team. They have a computer that's made for this.",
+   "say": "|There may be a file that waits for your click. |Or it isn't a stick at all. It tells your computer, I'm a keyboard, and types commands, faster than you can see.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So don't plug it in, not even for one second, to find the owner. |Give it to the security team.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else should you be careful? |With public USB ports. Take your own charger, or a power bank. |And in important places, like power stations, many computers don't accept any stick at all.",
    "cap": ""
   },
   {

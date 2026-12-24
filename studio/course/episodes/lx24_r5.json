@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What is wrong here?",
-  "end": ""
+  "end": "",
+  "hook": "What is wrong here?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -146,19 +148,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Hello123",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see why",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "good sign",
+     "sub": "a link for a new one",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bad sign",
+     "sub": "max. 8 letters allowed",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "You click on, forgot password, |and the website sends you your old one. How nice! No. That's a big warning. |Let's see why.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "You've forgotten your password for a website, and they send you an e-mail. |Here it is, your old password. Friendly, isn't it? What's wrong here?",
+   "say": "They send you an e-mail. |Here it is, your old password.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|From a hash, nobody can get the password back. So if they can send it, |they stored the password itself. If somebody robs them, everything is open. |A good website only lets you choose a new one. Leave, and never use this password again.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do you recognise a good website? |It sends you a link, that works only for a short time, and only once. |A bad sign is a very short limit, like, at most eight letters. A hash always has the same length, so there's no good reason for this.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why not 1?",
-  "end": ""
+  "end": "",
+  "hook": "Why not 1?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -172,19 +174,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$? = 0",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's count the",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "ways to fail",
+     "pos": [
+      0,
+      -3.95,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "grep",
+     "sub": "0 found, 1 not, 2 error",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GitHub, Docker",
+     "sub": "red, if it isn't 0",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "In school, zero is the worst mark. In Linux, it's the best one. Zero means, |yes! Why did they do that? |Let's count the ways to fail.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Nearly everywhere, one means yes, and zero means no. In Linux, it's the other way round. Why? |Every program gives back a number at its end. Zero means, there was no mistake. |And every other number tells you which mistake it was.",
+   "say": "|Every program gives back a number at its end. Zero means, there was no mistake. |And every other number tells you which mistake it was.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|There's only one way to win, but there are many ways to fail. So zero is the good one. |And now you understand if. It only runs a command, and asks, did it work?",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you need it? |Grep says zero, I found it. One, it's not there. And two, something went wrong. |And big systems, like GitHub Actions, only look at this number. If it's not zero, your build becomes red.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Which ones?",
-  "end": ""
+  "end": "",
+  "hook": "Which ones?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -174,19 +176,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "9 steps",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's go through",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the list",
+     "pos": [
+      0,
+      -3.278125,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "game server",
+     "sub": "for you and your friends",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a small shop",
+     "sub": "the same nine steps",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "You have a new server in the internet. The robots will be there in minutes. Which steps make it safe? |Updates, and let them run every day. |Your own user, and only keys. No root, and no passwords. |Switch off what you don't need, and then the firewall.",
+   "scene": "hook",
+   "say": "Your new server has been on the internet for five minutes, |and the first robots are already there. What do you do first? |Let's go through the list.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Give every service only small rights. |Make copies, and keep one offline. |Send the logs to another machine. |And at the end, measure it with Lynis. One change, one test, one note. Save this list for your next server.",
+   "say": "|Updates, and let them run every day. |Your own user, and only keys. No root, and no passwords. |Switch off what you don't need, and then the firewall.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Give every service only small rights. |Make copies, and keep one offline. |Send the logs to another machine. |And at the end, measure it with Lynis. One change, one test, one note.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who needs this list? |You, if you build a game server for your friends. |And a small shop with only one server. Attackers don't ask how big you are. They take every open door.",
    "cap": ""
   },
   {

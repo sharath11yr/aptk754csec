@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How does it get useful?",
-  "end": ""
+  "end": "",
+  "hook": "How does it get useful?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -174,19 +176,172 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "99 mails",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's make it better",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "car",
+     "pos": [
+      -3.05,
+      1.6560000000000001,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a car",
+     "sub": "a lamp, only if needed",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "certificate",
+     "sub": "warn 14 days before",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "A message every morning. The first week, you read it. The second week, |you don't. And then comes the important one. |Let's make it better.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Your script tells you every morning how full the disk is. After a week, nobody reads it. How does it get useful? |Let it ask itself. Is it more than ninety? |Then, and only then, it raises the alarm.",
+   "say": "Your script tells you how full the disk is. |Let it ask itself. Is it more than ninety? |Then, and only then, it raises the alarm.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Now, no news is good news. |And this is very important in security. If a guard shouts a hundred times a day, nobody listens when it's real.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it done well? |In a car. The lamp for the oil isn't on every day. It's only on when you must stop. |And for the certificate of a website. A small script checks the date, and only speaks when there are less than fourteen days left.",
    "cap": ""
   },
   {

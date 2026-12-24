@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do companies do it?",
-  "end": ""
+  "end": "",
+  "hook": "How do companies do it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -520,19 +522,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "x 1000",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's make one",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "good one",
+     "pos": [
+      0,
+      -3.4075,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "school computers",
+     "sub": "all from one image",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "containers",
+     "sub": "one recipe, many copies",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "A company has a thousand servers. Nobody can protect them by hand. How do they do it? |They take a public checklist, with hundreds of points, and a reason for each. |They do it once, very carefully, on one machine. |And all the others are copies of it. So nobody can forget a step.",
+   "scene": "hook",
+   "say": "A thousand servers, and every one must be safe. Would you start with number one, |and be ready next year? No! |Let's make one good one.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|If somebody changes something by hand, they don't repair it. They throw the machine away, and start a new one. You can do the same in small. Write your steps into a script, and your next server is ready in minutes.",
+   "say": "|They take a public checklist, with hundreds of points, and a reason for each. |They do it once, very carefully, on one machine. |And all the others are copies of it. So nobody can forget a step.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|If somebody changes something by hand, they don't repair it. They throw the machine away, and start a new one.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you see it? |In the computer room of a school. All of them come from one image, and at night, they're made new. |And with containers. One recipe, a hundred copies, and every one is the same.",
    "cap": ""
   },
   {

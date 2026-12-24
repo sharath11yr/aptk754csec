@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you stop it?",
-  "end": ""
+  "end": "",
+  "hook": "How do you stop it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -189,19 +191,240 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "set -euo pipefail",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Let's teach it to stop",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GitHub Actions",
+     "sub": "stops at an error, too",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cd ... || exit",
+     "sub": "for a single line",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Bash has a strange habit. If a line fails, it prints an error, and goes on with the next one. How do you stop it? Look at this. |The stick isn't there, so C D fails. |And the next line deletes your pictures, in the folder where you are now!",
+   "scene": "hook",
+   "say": "Bash makes a mistake, and just goes on, |as if nothing had happened. That can cost you all your pictures. |Let's teach it to stop.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "Write this as the second line. |E, stop at the first error. |U, stop at a name that doesn't exist. |And pipe fail, if something breaks in the middle of a pipe. Now it stops, before it does something stupid.",
+   "say": "Look at this. |The stick isn't there, so C D fails. |And the next line deletes your pictures, in the folder where you are now!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "Write this as the second line. |E, stop at the first error. |U, stop at a name that doesn't exist. |And pipe fail, if something breaks in the middle of a pipe.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |In GitHub Actions, for example. A step stops as soon as a command fails. |And for a single line, you can write, or exit, behind it. So if the folder isn't there, the script ends.",
    "cap": ""
   },
   {

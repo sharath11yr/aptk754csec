@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why would they do that?",
-  "end": ""
+  "end": "",
+  "hook": "Why would they do that?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -372,19 +374,161 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see why",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      2.0980000000000003,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "fire alarm, school",
+     "sub": "practised on a quiet day",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "heli",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.8840000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "pilots",
+     "sub": "train an engine failure",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "A company pays people to switch off its own servers, on a normal working day. Are they crazy? No, |they're very clever. |Let's see why.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Netflix has a program that switches off its own servers, by chance, on a normal working day. Why would they do that? |Because everything breaks one day. |If it happens all the time, then everybody builds programs that survive it, and your film goes on.",
+   "say": "It's Netflix, and a program does it, by chance. |Because everything breaks one day. |If it happens all the time, then everybody builds programs that survive it, and your film goes on.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|And if something goes wrong at eleven in the morning, all experts are awake. At three in the night, they aren't. You can do this, too. Stop your own web server, and look how long it takes until you notice.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you know this from? |The fire alarm in your school. You practise it on a quiet day, so you know the way. |And pilots. They train, again and again, what they do if an engine fails.",
    "cap": ""
   },
   {

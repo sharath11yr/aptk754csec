@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "In which order?",
-  "end": ""
+  "end": "",
+  "hook": "In which order?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -181,19 +183,199 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "DOWN",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's stay calm",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "certificate too old",
+     "sub": "ends at midnight",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "database is gone",
+     "sub": "error 502 or 500",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Your website is down, and everybody is calling you. What do you type, and in which order? |First, ask it, on the server itself. If it answers here, the problem is on the way, or in the firewall. |Second, is the service running?",
+   "scene": "hook",
+   "say": "The website is down, the phone is ringing, |and everybody is looking at you. What do you type first? Three commands. |Let's stay calm.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Third, read its last fifty lines. The reason is nearly always there, in plain words. |And if you find nothing, look at the disk. A full disk stops nearly everything. Four commands, one minute, and no panic.",
+   "say": "|First, ask it, on the server itself. If it answers here, the problem is on the way, or in the firewall. |Second, is the service running?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Third, read its last fifty lines. The reason is nearly always there, in plain words. |And if you find nothing, look at the disk. A full disk stops nearly everything.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What is it very often? |The certificate has ended, and the browser shows a warning. |The database isn't running, so the website can only say, error. |And always ask, what was changed last? That's the best question of all.",
    "cap": ""
   },
   {

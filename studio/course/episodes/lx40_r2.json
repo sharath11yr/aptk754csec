@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How can you notice it?",
-  "end": ""
+  "end": "",
+  "hook": "How can you notice it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -182,19 +184,181 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "HandBrake",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's compare",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      2.2,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Linux image",
+     "sub": "before you install it",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sha256sum -c",
+     "sub": "Linux compares for you",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "People download a video program from the real address, and get a back door with it. How can you notice it? |Attackers had been on one of the download servers. They put another file there.",
+   "scene": "hook",
+   "say": "The right website, the right button, |and a back door in your download. Nobody made a typing mistake. How do you notice it? |Let's compare.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|So calculate the fingerprint of your file, and compare it with the one from the project. If only one byte is different, the number is a completely different one. |And take the number from a second place. Because whoever can change the file can also change a number that's next to it.",
+   "say": "|Attackers had been on one of the download servers. They put another file there.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So calculate the fingerprint of your file, and compare it with the one from the project. |And take the number from a second place. Because whoever can change the file can also change a number that's next to it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When should you do it? |Always with the image of a Linux system, before you install it. It's the ground for everything else. |And you don't have to compare with your eyes. With minus C, the command does it, and says, OK.",
    "cap": ""
   },
   {

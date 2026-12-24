@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Is it lost?",
-  "end": ""
+  "end": "",
+  "hook": "Is it lost?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -156,19 +158,221 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "Ctrl + Z",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's bring it back",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "with two letters",
+     "pos": [
+      0,
+      -3.1078947368421055,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "vim, then a test",
+     "sub": "Ctrl+Z, test, fg",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a long copy",
+     "sub": "Ctrl+Z, then bg",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "You wrote a long text in vim, pressed control Z, and it's gone. Is it lost? |No! Control Z doesn't quit. It freezes the program in the middle of its work. |Type F G, and it's back, with all your text.",
+   "scene": "hook",
+   "say": "You wrote for one hour. One wrong key, |and your text is gone. Really gone? Breathe. |Let's bring it back with two letters.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|With B G, it goes on in the background. Good for a long copy. |And jobs shows you everything that's sleeping in this terminal. Perhaps you find ten old editors there.",
+   "say": "|Control Z doesn't quit. It freezes the program in the middle of its work. |Type F G, and it's back, with all your text.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With B G, it goes on in the background. Good for a long copy. |And jobs shows you everything that's sleeping in this terminal.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do people use it? |They write in vim, freeze it, run a quick test, and go back with F G. Much faster than closing it. |And if you forgot to start a long copy in the background, freeze it, type B G, and your terminal is free again.",
    "cap": ""
   },
   {

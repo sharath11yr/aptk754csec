@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do they know?",
-  "end": ""
+  "end": "",
+  "hook": "How do they know?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -168,19 +170,199 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "09:00 09:20",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see how it knows",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      2.2,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bank card",
+     "sub": "used in two countries",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "false alarm",
+     "sub": "you use a VPN",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "You get a mail. New sign in, was it you? How do they know? A computer reads the login log, just like a detective. |At nine, you were in Mumbai. |And at twenty past nine, in Paris? Nobody flies seven thousand kilometers in twenty minutes. Somebody has your password.",
+   "scene": "hook",
+   "say": "At nine, you're in Mumbai. At twenty past nine, |in Paris. Can you fly that fast? Your bank doesn't think so. |Let's see how it knows.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|It also looks for a new device, or a strange time. |That's the whole trick of good security. If you know what's normal, then the strange thing jumps into your eye. On your own server, you can do the same.",
+   "say": "A computer reads the login log. |At nine, you were in Mumbai. |And at twenty past nine, in Paris? Nobody flies seven thousand kilometers in twenty minutes. Somebody has your password.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It also looks for a new device, or a strange time. |That's the whole trick of good security. If you know what's normal, then the strange thing jumps into your eye.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |With your bank card. If it pays in two countries within an hour, the bank stops it, and calls you. |And sometimes, it's a false alarm. With a V P N, you really seem to be in Paris.",
    "cap": ""
   },
   {

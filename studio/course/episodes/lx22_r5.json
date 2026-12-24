@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How was it found?",
-  "end": ""
+  "end": "",
+  "hook": "How was it found?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -175,19 +177,181 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "codecov",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's follow the trail",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sha256sum",
+     "sub": "check what you download",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "few keys",
+     "sub": "each job gets only its own",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Twenty twenty one. Many programmers use a small script of the company Codecov. |Somebody secretly adds one line to it. |It sends all environment variables away, with keys and tokens in them. For two months, nobody sees it. How was it found?",
+   "scene": "hook",
+   "say": "One extra line in a script, and for two months, |secret keys flew away from many companies. How was it found? |Let's follow the trail.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|One careful customer calculated the checksum of the script, |and it wasn't the same as the official one. That's all. So check what you download, and give a program only the keys that it needs.",
+   "say": "Twenty twenty one. Many programmers use a small script of the company Codecov. |Somebody secretly adds one line to it. |It sends all environment variables away, with keys and tokens in them. For two months, nobody sees it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|One careful customer calculated the checksum of the script, |and it wasn't the same as the official one.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What do we learn? |Calculate the checksum, before you start something from the internet. |And give each job only the keys it needs. If one flies away, the others are still safe.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Is it enough?",
-  "end": ""
+  "end": "",
+  "hook": "Is it enough?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -169,19 +171,242 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.07499999999999996,
+      0
+     ],
+     "s": 0.7000000000000001,
+     "at": "0",
+     "color": "red",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's think like",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the thief",
+     "pos": [
+      0,
+      -3.278125,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      3.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your phone",
+     "sub": "encrypted for years",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      -0.2,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "backup disk",
+     "sub": "encrypt it, too",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -4.688000000000001,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.3",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Windows, Mac",
+     "sub": "BitLocker, FileVault",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Your laptop is stolen, but the password is very strong. Is it enough? |No! |The thief takes out the disk, and puts it into another computer, where they are root. |And for root, all your rights are worthless.",
+   "scene": "hook",
+   "say": "Your laptop is stolen. But your password is really strong, |so your photos are safe. Are they? |Let's think like the thief.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Only encryption helps. On Linux, it's called LUKS, and you can switch it on when you install the system. Without the password, there's only noise. |Look with L S B L K. Is there a line with crypt?",
+   "say": "Is the password enough? |No! |The thief takes out the disk, and puts it into another computer, where they are root. |And for root, all your rights are worthless.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Only encryption helps. On Linux, it's called LUKS, and you can switch it on when you install the system. |Look with L S B L K. Is there a line with crypt?",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What about your other things? |Modern phones are encrypted by themselves, if you use a code. |Your backup disk isn't, so think of it. |And on Windows, it's called Bit Locker, on a Mac, File Vault. Look today if it's on.",
    "cap": ""
   },
   {

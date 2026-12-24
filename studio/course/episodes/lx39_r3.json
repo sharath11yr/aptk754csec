@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do they get in?",
-  "end": ""
+  "end": "",
+  "hook": "How do they get in?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -165,19 +167,212 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "authorized_keys",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look into one",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "small file",
+     "pos": [
+      0,
+      -3.1078947368421055,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GitHub settings",
+     "sub": "SSH keys, old laptops",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a colleague leaves",
+     "sub": "remove the key, too",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "After a break-in, you change the password. And the next night, they're back. How do they get in? |Look into this file. Every line in it's one way into your account. |This one's yours. |And this one? Nobody knows it.",
+   "scene": "hook",
+   "say": "New password, strong and long. And the next night, |the attacker is back! What did you forget? |Let's look into one small file.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|The attacker has added a key of their own. For that, they don't need your password any more. |So after a break-in, look into this file for every user, and for root, too. Every line must belong to somebody you know.",
+   "say": "|Look into this file. Every line in it's one way into your account. |This one's yours. |And this one? Nobody knows it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The attacker has added a key of their own. For that, they don't need your password any more. |So after a break-in, look into this file for every user, and for root, too.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else are there such lists? |In your GitHub settings. Is there still the key of your old laptop? |And when a colleague leaves the company, don't only lock the account. Their key may be in many of these files.",
    "cap": ""
   },
   {

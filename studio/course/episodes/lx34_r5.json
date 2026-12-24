@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Who tells you if it fails?",
-  "end": ""
+  "end": "",
+  "hook": "Who tells you if it fails?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -201,19 +203,199 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "backup ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's build an alarm",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Healthchecks",
+     "sub": "waits for your okay",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a night guard",
+     "sub": "presses a button, hourly",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Your backup runs every night. Are you sure? Really sure? In many companies, |the answer comes too late. |Let's build an alarm.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Your backup runs every night. Are you sure? Who tells you if it fails? |Cron only starts things. If the disk is full on Wednesday, nobody says a word, until the day when you need the backup.",
+   "say": "|Cron only starts things. If the disk is full on Wednesday, nobody says a word, until the day when you need the backup.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "So turn it round. |The script sends an okay, only if everything went well. |Another machine waits for this okay. |If it doesn't come, there's an alarm. Now silence isn't good news any more.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does this idea come from? |A night guard presses a button every hour. If the sign is missing, somebody goes to look. |There are small services on the internet for it, for example Health checks. Your script calls a web address, and that's the okay.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Why was it so strong?",
-  "end": ""
+  "end": "",
+  "hook": "Why was it so strong?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -181,19 +183,194 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "pkexec",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see how one letter",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.625,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "made it so dangerous",
+     "pos": [
+      0,
+      -3.5187500000000003,
+      0.4
+     ],
+     "h": 0.625,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new servers",
+     "sub": "fewer programs with S",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your Linux",
+     "sub": "install updates today",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "P K exec is a small program on nearly every big Linux system. |In two thousand nine, a mistake came into it. |And only twelve years later, a security company found it. Every normal user could become root with it! Why was it so strong?",
+   "scene": "hook",
+   "say": "A door to full power stood open on nearly every Linux, for twelve years, |and nobody noticed it. |Let's see how one letter made it so dangerous.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Because the program has an S. It runs as root, whoever starts it. So a mistake in it's a mistake with full power. |The answer was an update. And until it came, they said, take the S away.",
+   "say": "The program is called P K exec. |In two thousand nine, a mistake came into it. |And only twelve years later, a security company found it. Every normal user could become root with it!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Because the program has an S. It runs as root, whoever starts it. |The answer was an update. And until it came, they said, take the S away.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What did people learn? |Every program with an S that you don't need should lose it, or be removed. |And even old, quiet programs need updates. Yours, too.",
    "cap": ""
   },
   {

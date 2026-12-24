@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Which door is yours?",
-  "end": ""
+  "end": "",
+  "hook": "Which door is yours?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -183,19 +185,250 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": ":443",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's walk around",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the house",
+     "pos": [
+      0,
+      -3.2147058823529413,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      2.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "mail",
+     "sub": "993: read your mail",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -0.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "database",
+     "sub": "3306: only inside",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -3.6,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.3",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "name service",
+     "sub": "53: DNS",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "One computer has more than sixty five thousand doors. Which one do you use when you open a website? |The address leads to the house, |and the number behind it leads to the door. |Four hundred and forty three. There sits the web server, with encryption. Your browser knows this number.",
+   "scene": "hook",
+   "say": "Your computer has more than sixty five thousand |doors. Sixty five thousand! Which ones are open? |Let's walk around the house.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Twenty two is the remote login, eighty the web without encryption. |And if no program listens behind a door, it's closed. So a door is open only because of a program.",
+   "say": "|The address leads to the house, |and the number behind it leads to the door. |Four hundred and forty three. There sits the web server, with encryption. Your browser knows this number.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Twenty two is the remote login, eighty the web without encryption. |And if no program listens behind a door, it's closed.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Do you want to know some more? |Nine nine three. There, your mail program reads your mail. |Three three zero six, the database MySQL. It should never be open to the world. |And fifty three, D N S. Your phone needs it all day long.",
    "cap": ""
   },
   {

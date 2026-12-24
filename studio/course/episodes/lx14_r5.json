@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How does the kernel stop it?",
-  "end": ""
+  "end": "",
+  "hook": "How does the kernel stop it?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -204,19 +206,207 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "/tmp/report",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's learn how this",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "trap works, and who",
+     "pos": [
+      0,
+      -3.6625,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "stops it",
+     "pos": [
+      0,
+      -4.525,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "mktemp",
+     "sub": "a name nobody can guess",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "PrivateTmp",
+     "sub": "own /tmp per service",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "A signpost in the wrong place |can make root destroy its own file. |Let's learn how this trap works, and who stops it.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "A program of root always writes to the same name in slash T M P. But everybody may write there. So a bad user puts |a signpost with this name there first. It points to |an important file. And root's program would write over it.",
+   "say": "A program of root always writes to the same name in slash T M P. So a bad user puts |a signpost with this name there first. It points to |an important file. And root's program would write over it.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "The kernel can stop this. |It looks who made the signpost. |Not you, and not the owner of the folder? Then it doesn't follow. On Ubuntu this guard is on.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do good programs avoid it? |They use M K temp. It makes a file with a name that nobody can guess. |And many services on a server get a T M P folder of their own.",
    "cap": ""
   },
   {

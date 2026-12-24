@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Can you make it faster?",
-  "end": ""
+  "end": "",
+  "hook": "Can you make it faster?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -174,19 +176,199 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "80 ms",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's calculate",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "video sites",
+     "sub": "a copy in your city",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "video call",
+     "sub": "satellite: a long way",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
-   "scene": "a",
-   "say": "Your game says, ping eighty. Can you make it faster? |The server is six thousand kilometers away. Light in a glass cable makes about two hundred thousand kilometers in a second. |So it needs thirty milliseconds there, and thirty back.",
+   "scene": "hook",
+   "say": "Your game says, eighty milliseconds, |and you want to buy a faster router. Save your money! Physics has the answer. |Let's calculate.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|Under sixty, nobody can go. Not with a new router, not with the most expensive line. |The only way is a server that's nearer. That's why games ask for your region, and why big websites have copies near you.",
+   "say": "|The server is six thousand kilometers away. Light in a glass cable makes about two hundred thousand kilometers in a second. |So it needs thirty milliseconds there, and thirty back.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Under sixty, nobody can go. Not with a new router, not with the most expensive line. |The only way is a server that's nearer.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it matter? |Big video sites keep copies in many cities, near to you. |And a call over a satellite that's very high up has a pause that you can hear. Thirty six thousand kilometers up, and down again.",
    "cap": ""
   },
   {
