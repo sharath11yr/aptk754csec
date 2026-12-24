@@ -13,7 +13,7 @@ R = {
     say="Three real questions. |The website is down, right now. Only nginx, only the last ten minutes. |Your laptop had a problem at the start. With minus B, you only see this boot. |And you want to watch while you test? Minus F shows every new line."),
 4: dict(hook="The attacker was clever, and deleted every log. And was still caught. How? There was a second diary. Let's look for it.", pic=("rm logs", "red"),
     cut=[("An attacker is root on a server, and deletes all logs. And is caught anyway. How is that possible? |Every", "|Every")],
-    uses=[("heli", "black box", "outlives the accident", "amber"), ("rack", "rsyslog", "sends each line away", "green")],
+    uses=[("disk", "black box", "outlives the accident", "amber"), ("rack", "rsyslog", "sends each line away", "green")],
     say="Where do you know this idea from? |A plane has a black box, that survives the accident. |For servers, there are programs like R sys log. They send every line to another machine at once. And that machine only accepts new lines, nobody can delete the old ones from outside."),
 5: dict(hook="Twitter did everything right with your password. And still, it was readable, for its own people. How did that happen? Let's look one step earlier.", pic=("password=...", "red"),
     cut=[("Twenty eighteen. Twitter asks all its users to change their password. What went wrong? |The", "Twenty eighteen. Twitter asks all its users to change their password. |The")],
