@@ -1,0 +1,374 @@
+{
+ "id": "sb03_r3",
+ "title": "Hacked with a TV stick",
+ "yt": {
+  "title": "He hacked GTA 6 with a TV STICK #shorts",
+  "description": "A hotel room, September 2022.\n\nFull lesson: Security Basics, lesson 3, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "threat actors"
+  ]
+ },
+ "chapters": {
+  "a": "A hotel room",
+  "end": "",
+  "hook": "The GTA 6 hack",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -2.8,
+      2.7,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.75,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "no laptop",
+     "pos": [
+      1.9,
+      3.3,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "TV stick",
+     "pos": [
+      1.9,
+      2.3,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "+ phone",
+     "pos": [
+      1.9,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "90 clips public",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "GTA 6, unfinished",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "5 million $ damage",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "red",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "no special tools",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Not the tool.",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "The people",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "TV + phone",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Listen",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "\"is this you?\"",
+     "sub": "press no, and report it",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a legal way",
+     "sub": "bug bounty, own lab",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How was the game G T A six leaked? The attacker was a teenager in a hotel room, |without a laptop. |Listen.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A teenager lives in a cheap hotel, because the police already know him from another case. He hasn't got a laptop there. |But there's a stick for the television, a phone, and a keyboard. |And with these, he gets into the company, that makes G T A six. About ninety clips are suddenly public. The company says, the damage was five million dollars.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So the tool wasn't special. The group asked people nicely, or tired them out with login requests.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What do we learn? |A strange login request? Press no, and report it. |And for talents, there's a legal way.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "With permission, the same talent is a well paid job.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

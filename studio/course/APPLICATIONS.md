@@ -156,3 +156,11 @@ Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; p
 | nw38 segmentation, zero trust | Google BeyondCorp; Norsk Hydro March 2019; Uber September 2022 | Google Security Blog, Microsoft report on Hydro, InfoQ and Dark Reading, own lab (20 ways to 0) |
 | nw39 finding a fault | the 500-mile e-mail (Trey Harris); no printing on Tuesdays (Ubuntu 2008); an office without a name server | ibiblio.org/harris, Launchpad 255161, own lab with all four messages and the MTU of the tunnel |
 | nw40 project | British Airways 2018 (two months unnoticed); 14 days on average, Mandiant M-Trends 2026; your own project page | ICO, M-Trends 2026, CERT-In directions 2022, own recording of 6,675 packets |
+
+# Security Basics
+| Lesson | Real applications | Checked with |
+|---|---|---|
+| sb01 secret, correct, there | Strava heatmap January 2018; false AP tweet 23 April 2013 (Dow 143 points); fire at OVHcloud 10 March 2021 (3.6 million websites, backup in the same building) | NPR, CBS, Netcraft, Datacenter Dynamics; own test with sha256sum |
+| sb02 threat, weakness, risk | about 6 % of all published weaknesses ever seen attacked; Merck and its insurers 2017 to 2024; Baltimore May 2019 (76,000 asked, 18 million damage) | Cyentia/FIRST, CSO Online, SecurityWeek, The Record, Engadget; the shop table is our own estimate |
+| sb03 who attacks | Conti chats February 2022; GTA 6 clips from a hotel room 2022; Bybit February 2025 (1.5 billion dollars) | Check Point Research, Krebs, PC Gamer, FBI PSA250226, SecurityWeek |
+| sb04 steps of an attack | Irish health service 2021 (8 weeks); Change Healthcare February 2024 (9 days, no second factor); MITRE ATT&CK v19 with 15 tactics | PwC report, Irish Times, Witty testimony 1 May 2024, attack.mitre.org April 2026, Sophos |

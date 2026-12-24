@@ -1,0 +1,1352 @@
+{
+ "id": "sb02",
+ "title": "Threat, Weakness, Risk",
+ "yt": {
+  "title": "Risk Explained: What Do I Repair First? | Security Basics 02",
+  "playlist": "Security Basics",
+  "description": "A thousand things could go wrong, and you've got one afternoon. Do you begin with the scariest one? No. Professionals use a very simple sum: how often, times how bad. In this lesson we make the list of a small shop, and the result is a surprise.\n\nIn this lesson:\n- Threat, weakness, risk: three words that everybody mixes up\n- The sum: how often x how bad\n- The list of a small shop\n- Four answers to a risk\n- Why the scary thing isn't the big one\n- What's left over, and who says yes to it\n- Real applications: a study about all known weaknesses, a medicine maker and its insurance, and a city that needed months\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "REPAIR WHAT",
+    "FIRST?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "scary",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "likely",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "risk management",
+   "threat vs vulnerability vs risk",
+   "risk assessment example",
+   "cyber risk",
+   "likelihood and impact",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "words": "Three words",
+  "sum": "The sum",
+  "list": "The list of a small shop",
+  "four": "Four answers to a risk",
+  "left": "What does the repair cost?",
+  "app1": "Real application 1: six of a hundred",
+  "app2": "Real application 2: is that war?",
+  "app3": "Real application 3: the city",
+  "d1": "Common doubt: How do I know, how often?",
+  "d2": "Common doubt: Is a weakness always a risk?",
+  "d3": "Common doubt: Who decides?",
+  "d4": "Common doubt: How often do I make the list?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "A   a secret hacker group",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      12.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "B   the laptop, forgotten in the train",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      12.6,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "one afternoon. what do you do first?",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "A feels bigger. B happens",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "What Do I Repair First?",
+   "n": 2,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "words": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "THREAT",
+     "pos": [
+      -5.8,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.68,
+     "sub": "what could happen",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "WEAKNESS",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.68,
+     "sub": "why it would work",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "RISK",
+     "pos": [
+      5.8,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.68,
+     "sub": "what it means for you",
+     "subh": 0.46
+    },
+    {
+     "k": "text",
+     "t": "rain",
+     "pos": [
+      -5.8,
+      0.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a hole in the roof",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "a wet bed",
+     "pos": [
+      5.8,
+      0.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "violet",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "you can't stop the rain. you can repair the roof",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.3"
+    }
+   ]
+  },
+  "sum": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "how often?",
+     "pos": [
+      -5.4,
+      2.7,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.66
+    },
+    {
+     "k": "text",
+     "t": "x",
+     "pos": [
+      -1.55,
+      2.7,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "how bad?",
+     "pos": [
+      1.6,
+      2.7,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.66
+    },
+    {
+     "k": "text",
+     "t": "= risk",
+     "pos": [
+      6.3,
+      2.7,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "violet",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "coffee on the desk    every week x 50 rupees",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "a plane on the shop   nearly never x everything",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "don't only look at one half",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "1.3"
+    }
+   ]
+  },
+  "list": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "what                often      costs      a year",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "laptop lost         1 in 3     90,000     30,000",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "shop page away      2 a year   20,000     40,000",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "all files locked    1 in 5     600,000    120,000",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "secret hacker group 1 in 1000  2,000,000  2,000",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "our own estimate. rough is okay",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "four": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "repair it",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.66,
+     "sub": "a copy of the files, every night",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "avoid it",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.66,
+     "sub": "don't store card numbers at all",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "pass it on",
+     "pos": [
+      -4.6,
+      0.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.66,
+     "sub": "an insurance, a payment company",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "live with it",
+     "pos": [
+      4.6,
+      0.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "h": 0.66,
+     "sub": "write it down, and who said yes",
+     "subh": 0.52
+    },
+    {
+     "k": "text",
+     "t": "the 5th answer is wrong: not looking",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "left": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "files locked       before:   120,000 a year",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "backup, tested     costs:     15,000 a year",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "files locked       after:     12,000 a year",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "you win 93,000 a year",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "never a lock for 5,000 on a bicycle for 1,000",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "all published weaknesses in programs",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "100",
+     "pos": [
+      -4.2,
+      1.7,
+      0.3
+     ],
+     "h": 1.7,
+     "color": "white",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       1.7,
+       0
+      ],
+      [
+       -0.3999999999999999,
+       1.8199999999999998,
+       0.1
+      ],
+      [
+       1.6,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "about 6",
+     "pos": [
+      4.2,
+      1.7,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "were ever seen in a real attack",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "companies repair 5 to 20 % a month",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "so: first the 6, that are really used",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "June 2017: a virus hits the medicine maker Merck",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "damage: hundreds of millions of dollars",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "the insurance: \"that was war. we don't pay\"",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "two courts: \"no, that doesn't count as war\"",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "January 2024: they agree. 6 years later",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "passed on = read the small letters",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "violet",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "May 2019: the city of Baltimore",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "computers locked. no mails, no bills",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "asked for:   13 bitcoin   ~ 76,000 dollars",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "damage:                ~ 18,000,000 dollars",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "work for months",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "the ransom is never the real price",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "look back: 3 years, your branch, the news",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "or just: seldom, sometimes, often",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: an open window on the 40th floor",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "nobody can reach it. later!",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the person who has to pay for it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "you explain it. they sign",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "once a year, and after every big change",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a new shop page? a new list",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a thief. a door without a lock. an empty flat",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "threat. weakness. your risk",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "once in 4 years, 200,000 rupees",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "50,000 a year",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "protection: 80,000 a year. buy it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "no. more than the damage",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "rain",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "+ hole",
+      "= wet bed"
+     ]
+    },
+    {
+     "big": "x",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "how often",
+      "times how bad"
+     ]
+    },
+    {
+     "big": "4",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "answers",
+      "to a risk"
+     ]
+    },
+    {
+     "big": "6 %",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "are really",
+      "attacked"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Who attacks, and why?"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You've got a small shop, and you're afraid of two things. |A secret group of hackers, that attacks you at night. |And your laptop, forgotten in the train. |You've only got one afternoon. What do you do first?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Most people choose the hackers, because that's scary, like in a film. But laptops are forgotten every single day. Our feeling's a bad judge. So today, we'll count instead.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson two. |Threat, weakness, risk.",
+   "cap": ""
+  },
+  {
+   "scene": "words",
+   "say": "First, three words, that nearly everybody mixes up. |The threat's what could happen. A thief, a virus, a fire. |The weakness is, why it'd work. In books, you'll read vulnerability. |And the risk is, what it means for you, if both come together.",
+   "cap": ""
+  },
+  {
+   "scene": "words",
+   "say": "|Think of your house. The threat's the rain. |The weakness is a hole in the roof. |And the risk? A wet bed. |Now you see, what you can do. You can't stop the rain. But you can repair the roof! And if there's no hole, or no rain, then there's no wet bed. It always needs both.",
+   "cap": "Rain + hole = wet bed"
+  },
+  {
+   "scene": "sum",
+   "say": "And now the sum. It's really this short. |How often does it happen? |Times, how bad is it then? |That's the risk.",
+   "cap": ""
+  },
+  {
+   "scene": "sum",
+   "say": "Why do we need both halves? |Coffee on the desk happens every week. But it costs you fifty rupees, so nobody needs a plan for it. |A plane that falls on your shop would be terrible. But it'll probably never happen in your life. |The big risks are those, where both halves are large enough. If you only look at, how bad, you're afraid all day. And if you only look at, how often, you'll be surprised one day.",
+   "cap": "How often x how bad"
+  },
+  {
+   "scene": "list",
+   "say": "Let's do it for your shop, in rupees. |A laptop's lost, about once in three years. With the work, that costs ninety thousand. So thirty thousand a year. |The shop page doesn't work, twice a year, for twenty thousand each. That's forty thousand. |All files are locked by a virus. Perhaps once in five years, but it costs six hundred thousand. So a hundred and twenty thousand a year! |And the secret hacker group? Once in a thousand years, two million. That makes two thousand.",
+   "cap": ""
+  },
+  {
+   "scene": "list",
+   "say": "|Now you see it. The scariest thing's at the bottom of the list! And your first afternoon belongs to the files. Of course, these numbers are only our own estimate. But that's okay. You don't need to know, if it's a hundred or a hundred and thirty thousand. You only need to see, that it's not two thousand.",
+   "cap": "Rough numbers beat a feeling"
+  },
+  {
+   "scene": "four",
+   "say": "And what do you do with a risk? There are exactly four answers. |You repair it. For example, with a copy of your files, every night. |You avoid it. Do you really need the card numbers of your customers? If you don't have them, nobody can steal them. |You pass it on. To an insurance, or to a payment company, that can do it better. |Or you live with it. Yes, that's allowed! But you write it down, and also who's said yes.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "|There's only one wrong answer, and it's the most popular one. Not to look. We've always done it like that, nothing's ever happened. That isn't living with a risk. That's hoping.",
+   "cap": "Repair, avoid, pass on, accept"
+  },
+  {
+   "scene": "left",
+   "say": "And is the repair worth it? You can count that, too. |Before, the locked files cost you a hundred and twenty thousand a year. |A good backup, that you really test, costs fifteen thousand. |With it, an attack's only a bad day. Let's say, twelve thousand are left. |So you win ninety three thousand rupees, every year! With this sentence, you can convince every boss.",
+   "cap": ""
+  },
+  {
+   "scene": "left",
+   "say": "|And it also works the other way. Nobody buys a lock for five thousand, for a bicycle that's worth one thousand. If the protection's more expensive than the damage, then say so. That's not lazy, that's professional. And what's left over, those last twelve thousand, is called the residual risk.",
+   "cap": "The lock must fit the bicycle"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |Every year, tens of thousands of new weaknesses are found in programs. Researchers looked at all of them, and asked, how many are ever used in a real attack? |About six of a hundred. The others are real, but nobody's ever been seen using them. |And that's good news, because most companies can only repair five to twenty percent a month.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So a clever team doesn't begin at the top of an endless list. It first asks, which of them are used by attackers right now? There's a public list for it, and even a forecast, like for the weather. It's called E P S S. It's our sum again. How often, comes first.",
+   "cap": "First what is really attacked"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two, about passing it on. |In June twenty seventeen, a virus called NotPetya hits the medicine maker Merck. The damage's hundreds of millions of dollars. But they've got an insurance! |And the insurance says, this virus came from a state. So that was war, and we don't pay for war. |They go to court. Two courts say, no, that rule's not meant for this. And in January twenty twenty four, both sides agree. More than six years later!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So you can pass on a risk. But read the small letters, before something happens. And one thing you can never pass on. If the data of your customers is gone, they'll be angry with you, and not with your insurance.",
+   "cap": "The money yes, the trust no"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |In May twenty nineteen, the computers of the city of Baltimore are locked. Nobody can write mails, or pay a water bill. |The attackers want thirteen bitcoin. At that time, that's about seventy six thousand dollars. The mayor says no. |And the damage in the end? About eighteen million! Ten for the repair work, and eight for money, that came late, or not at all.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Now you could say, then pay! But paying doesn't clean one single computer. The work stays, and the thieves come back, because you pay. What you learn for your list is this. When you ask, how bad is it, don't write down the ransom. Write down the weeks, in which nobody can work.",
+   "cap": "Count the weeks, not the ransom"
+  },
+  {
+   "scene": "d1",
+   "say": "Where do I get the number, how often? |Look back. What's happened to you, and to others like you, in the last three years? |And if you don't know it, then take seldom, sometimes, often. That's enough.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is every weakness a risk? |No. Think of an open window, on the fortieth floor. |Nobody can reach it. You can close it later.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Who decides, that we live with a risk? |The person who'd have to pay for it. The boss, not the technician. |You explain it clearly, and they sign.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How often do I need a new list? |Once a year. And after every big change. |New shop page, new list.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A thief, a door without a lock, and an empty flat. Which word fits? |Threat, weakness, risk.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Once in four years, it costs two hundred thousand. How much is that in a year? |Fifty thousand.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A protection against it costs eighty thousand a year. Do you buy it? |No. That's more than the damage. Look for a cheaper one.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A risk needs a threat, and a weakness. |How often, times how bad. |Repair, avoid, pass on, or live with it. |And begin with that, what's really attacked.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now make your own list. Five things that could happen to your phone and your photos. Seldom, sometimes, often. And, not bad, bad, terrible. The one with often and terrible, you'll repair today.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now we know, what could happen, and how bad it is. But who are the people on the other side? A bored pupil, a company with office hours, or a state? They all want something different. And when you know what they want, you can protect yourself much better. Next, we'll meet them. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

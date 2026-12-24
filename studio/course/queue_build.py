@@ -2,7 +2,7 @@
 import json, re
 from pathlib import Path
 H = Path(__file__).parent; Q = []
-for c in ("lx", "nw"):  # Linux, Networking
+for c in ("lx", "nw", "sb"):  # Linux, Networking, Security Basics
     E = [p.stem for p in (H / "episodes").glob(c + "[0-9]*.json")]
     for n in range(1, 100):
         L = f"{c}{n:02d}"; reels = sorted((e for e in E if re.fullmatch(L + r"_r\d+", e)), key=lambda e: int(e.split("_r")[1])); long = [e for e in E if e.startswith(L) and e not in reels]

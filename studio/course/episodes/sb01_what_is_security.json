@@ -1,0 +1,1375 @@
+{
+ "id": "sb01",
+ "title": "What Is Cyber Security?",
+ "yt": {
+  "title": "What Is Cyber Security? Only Three Promises | Security Basics 01",
+  "playlist": "Security Basics",
+  "description": "Cyber security sounds like hackers, green letters and dark rooms. In truth, it's three promises: what's secret stays secret, what's correct stays correct, and it's there when you need it. In this lesson you learn to see them everywhere, from your bank app to a burning data centre.\n\nIn this lesson:\n- Your bank app, and three fears\n- Promise 1: secret\n- Promise 2: correct, with a fingerprint you can test\n- Promise 3: there when you need it\n- Why the three pull against each other\n- How a professional looks at any system\n- Real applications: a running app that showed secret army bases, one false message that shook the stock market, and a fire without any hacker\n- Four common doubts, and three practice questions\n\nCommands in this lesson: sha256sum\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "CYBER SECURITY",
+    "ONLY 3 PROMISES"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "hackers?",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "3 words",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "what is cyber security",
+   "cia triad",
+   "confidentiality integrity availability",
+   "cyber security for beginners",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "three": "Three promises",
+  "secret": "Promise 1: secret",
+  "correct": "Promise 2: correct",
+  "there": "Promise 3: there",
+  "pull": "The three pull against each other",
+  "look": "How a professional looks",
+  "app1": "Real application 1: the running app",
+  "app2": "Real application 2: one false sentence",
+  "app3": "Real application 3: the fire",
+  "d1": "Common doubt: Is cyber security only about hackers?",
+  "d2": "Common doubt: Do I need to be good at maths?",
+  "d3": "Common doubt: Can something be 100 % safe?",
+  "d4": "Common doubt: I'm nobody. Who wants my data?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.4,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "your bank app",
+     "pos": [
+      1.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "somebody else sees your money",
+     "pos": [
+      1.4,
+      1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "5,000 becomes 50",
+     "pos": [
+      1.4,
+      0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "it doesn't open, and you must pay",
+     "pos": [
+      1.4,
+      -0.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "three fears = all of cyber security",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "What Is Cyber Security?",
+   "n": 1,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "three": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SECRET",
+     "pos": [
+      -5.8,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "sub": "only the right people see it",
+     "subh": 0.42
+    },
+    {
+     "k": "block",
+     "t": "CORRECT",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.7,
+     "sub": "nobody changed it",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "THERE",
+     "pos": [
+      5.8,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.7,
+     "sub": "when you need it",
+     "subh": 0.5
+    },
+    {
+     "k": "text",
+     "t": "Confidentiality",
+     "pos": [
+      -5.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "blue",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "Integrity",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "Availability",
+     "pos": [
+      5.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.3"
+    },
+    {
+     "k": "text",
+     "t": "C  I  A",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "white",
+     "at": "1.4"
+    },
+    {
+     "k": "text",
+     "t": "not the secret service!",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "soft",
+     "at": "1.4",
+     "d": 40
+    }
+   ]
+  },
+  "secret": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      -6.6,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.7,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "your salary: you, your boss, the accounts",
+     "pos": [
+      1.6,
+      3.0,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "broken by a thief: a stolen password",
+     "pos": [
+      1.6,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "broken by a mistake: a mail to the wrong person",
+     "pos": [
+      1.6,
+      0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and you can't take it back",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "correct": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "pay 500 rupees to Asha      4cc094dd33292919...",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "pay 900 rupees to Asha      f7581dd01cedc90d...",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one digit changed. a completely new fingerprint",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "$ sha256sum order.txt",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "a wrong blood group is worse than a public one",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "there": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -6.8,
+      1.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.1,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "the safest computer: off, in a box, in the sea",
+     "pos": [
+      1.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "...and completely useless",
+     "pos": [
+      1.4,
+      2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "broken by: a flood of requests",
+     "pos": [
+      1.4,
+      0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a digger in the cable. a full disk. a fire",
+     "pos": [
+      1.4,
+      -0.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "99.9 % there = almost 9 hours a year away",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "pull": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a password with 40 signs, every 5 minutes",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "very secret. but the doctor can't get in!",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "10 copies in 10 cities",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "always there. but 10 places to steal it",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "security = the right mix, not the most",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "violet",
+     "at": "1.0"
+    }
+   ]
+  },
+  "look": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "system           secret    correct    there",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "bank app         !!!       !!!        !!",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "weather page     -         !!         !!",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "diary            !!!       !          !",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "traffic light    -         !!!        !!!",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "3 questions, 2 minutes, for any system",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.9,
+      1.5,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "Strava: a world map of all runs",
+     "pos": [
+      1.2,
+      3.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "cities: bright. deserts: dark",
+     "pos": [
+      1.2,
+      2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "...but there's a small bright circle!",
+     "pos": [
+      1.2,
+      1.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2",
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "soldiers, running around their base",
+     "pos": [
+      1.2,
+      -0.1,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no hacker. no stolen password",
+     "pos": [
+      1.2,
+      -1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "broken promise: SECRET",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "23 April 2013: the news agency AP",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "\"explosions in the White House\"",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "a real account. a false message",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the Dow Jones: 143 points down",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "minutes later: up again",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.3",
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "broken promise: CORRECT",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "10 March 2021, Strasbourg, at night",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a data centre of OVHcloud burns down",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "about 3.6 million websites: gone",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "\"we have a backup!\"",
+     "pos": [
+      -4.2,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "in the same building",
+     "pos": [
+      4.2,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "broken promise: THERE",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: mistakes, fire, broken disks, too",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "ask: which promise is broken?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "counting and thinking are enough to start",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "curious beats clever",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. never believe that word",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "make it too much work for the attacker",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a robot asks everybody",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "your account is useful: spam, tricks, money",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "marks in the school computer, changed",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "CORRECT is broken",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a photo album, open for everybody",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "SECRET is broken",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "blue",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "exam day. the exam page doesn't load",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "THERE is broken",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "secret",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "only the",
+      "right people"
+     ]
+    },
+    {
+     "big": "correct",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "nobody",
+      "changed it"
+     ]
+    },
+    {
+     "big": "there",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "when you",
+      "need it"
+     ]
+    },
+    {
+     "big": "mix",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "what hurts",
+      "the most?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Threat, weakness, risk"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Think of |your bank app. What could go wrong? |Somebody else could see, how much money you've got. |Or a five thousand becomes a fifty. |Or you're standing at the cash desk, and the app doesn't open.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|And that's it! These three fears are all of cyber security. Every attack in the world breaks one of these three things. And everything we learn in this course, protects one of them.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson one. |What's cyber security?",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "So security means, we keep three promises. |What's secret, stays secret. Only the right people can see it. |What's correct, stays correct. Nobody changes it in secret. |And it's there, when you need it.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "In books, you'll find the long words for it. |Confidentiality, that comes from confidence. I tell you something in confidence. |Integrity, that means whole, not touched. |And availability. It's available, so it's there. |The first letters are C, I, A. It has nothing to do with the secret service! But it's easy to remember.",
+   "cap": "Secret, correct, there"
+  },
+  {
+   "scene": "secret",
+   "say": "Promise one. |Secret doesn't mean, that nobody may see it. It means, only the right people. Your salary? You know it, your boss knows it, and the people in the accounts. Nobody else. |A thief can break this promise, for example with a stolen password. |But a tired worker can break it, too. One mail with the salary list, and the wrong name in the address line. That's also a security problem, although nobody wanted anything bad!",
+   "cap": ""
+  },
+  {
+   "scene": "secret",
+   "say": "|And here's the special thing about secrets. If your bicycle's stolen, you may get it back. But a secret that's out, is out. You can't make people forget it. So this promise must be kept before, not repaired after.",
+   "cap": "A secret can't be taken back"
+  },
+  {
+   "scene": "correct",
+   "say": "Promise two, correct. How do you notice, that somebody has changed something? |Look, that's a real test on my computer. A small file, pay five hundred rupees to Asha. And next to it's a fingerprint of this file. |Now I change one single digit. The five becomes a nine. And the fingerprint? |It's completely different! Not only a little bit. |The command's called S H A two fifty six sum, and it's on every Linux computer.",
+   "cap": ""
+  },
+  {
+   "scene": "correct",
+   "say": "|Many beginners only think about secrets. But think of a hospital. If a stranger reads your blood group, that's not nice. But if a stranger changes your blood group, you can die. So sometimes, correct is much more important than secret.",
+   "cap": "Correct can save a life"
+  },
+  {
+   "scene": "there",
+   "say": "Promise three, it's there. |The safest computer in the world is switched off, in a box, at the bottom of the sea. Nobody can steal anything from it. But it's useless, too! |An attacker can break this promise, with a flood of requests. But a digger can break it as well, if it hits the cable. Or a full disk. Or a fire.",
+   "cap": ""
+  },
+  {
+   "scene": "there",
+   "say": "|Companies measure this one with a number. Ninety nine point nine percent! That sounds wonderful, doesn't it? Now count. A year has eight thousand seven hundred and sixty hours. And a thousandth of that's almost nine hours, in which nothing works.",
+   "cap": "99.9 % = 9 hours away"
+  },
+  {
+   "scene": "pull",
+   "say": "And now, why is this so hard? Because the three pull against each other. |Imagine a hospital computer, that wants a password with forty signs, every five minutes. That's very secret! But a patient's dying, and the doctor can't get in. |Or you make ten copies of your data, in ten cities. Now it's always there. But there are also ten places, where somebody can steal it.",
+   "cap": ""
+  },
+  {
+   "scene": "pull",
+   "say": "|So good security isn't, as much as possible. It's the right mix. For a newspaper, correct and there are important. For a diary, secret. For a pacemaker, first of all, correct and there. Always ask, which promise hurts the most, if it breaks?",
+   "cap": "Which one hurts the most?"
+  },
+  {
+   "scene": "look",
+   "say": "Professionals make a small table. |The bank app needs all three, and especially secret and correct. |A weather page? Nothing's secret there. But it must be correct, a farmer believes it. |Your diary? It's secret, secret, secret. If it's gone for a day, nothing happens. |And a traffic light. Everybody may see it! But if it shows green to both sides, it's terrible.",
+   "cap": ""
+  },
+  {
+   "scene": "look",
+   "say": "|Three questions, in two minutes, and it works for every system. And you immediately see, where your money and your time should go. You don't need an expensive lock on a weather page.",
+   "cap": "Three questions for everything"
+  },
+  {
+   "scene": "app1",
+   "say": "Three real stories, one for each promise. |Strava's an app for runners. It published a beautiful map of the world, with all the runs of its users. |The big cities shine brightly, and the deserts are dark. But in January twenty eighteen, a student looks closely. There, in the middle of nowhere, there's a small bright circle. |Those are soldiers, who go running around their base, every day! Nobody hacked anything, and nobody stole a password.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So a secret can also be lost, when many harmless little things come together. One run says nothing. A thousand runs draw a map. So look into your own apps today. Who may see, where you're running?",
+   "cap": "Small things add up to a secret"
+  },
+  {
+   "scene": "app2",
+   "say": "Story two. |In April twenty thirteen, the big news agency A P writes on Twitter, that there've been explosions in the White House, and the president's hurt. |But nothing's happened! The account's real, but strangers are sitting in it. |And at the stock market, computers read the news, too. The Dow Jones falls by a hundred and forty three points, and only minutes later, it's up again.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Nothing secret was stolen here, and everything was working. Only one sentence was false. And for some minutes, a whole market believed it. So when the news is very big, look for a second source. That's integrity, in daily life.",
+   "cap": "Big news? A second source"
+  },
+  {
+   "scene": "app3",
+   "say": "Story three. |A night in March, twenty twenty one, in Strasbourg. A big data centre's on fire, and one building's completely destroyed. |About three point six million websites are offline. |Some customers stay calm. We've got a backup! |But one of them then learns, that the backup was in the same building. Both were burned.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So there was no hacker, no virus, no password. And still, it's a security problem. That's why a good backup's always in another place. We'll build one later in this course.",
+   "cap": "The copy lives in another house"
+  },
+  {
+   "scene": "d1",
+   "say": "Is it only about hackers? |No. Mistakes, a fire, and broken disks count, too. |Don't ask who it was. First ask, which promise is broken.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Do I have to be good at maths? |To start, no. Counting, and thinking calmly, are enough. |It's more important that you're curious, and don't stop asking.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can something be a hundred percent safe? |No. If somebody promises you that, be careful. |We make it so much work for the attacker, that it isn't worth it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I'm not important. Who'd want my data? |Nobody chooses you. A robot tries everybody. |And your account's useful, to trick your friends for example.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Which promise is broken? Question one. A pupil changes the marks in the school computer. |Correct is broken.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The link to your private photos works for everybody. |Secret is broken.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. It's exam day, and the exam page doesn't load. |It isn't there.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Secret. Only the right people see it. |Correct. Nobody's changed it. |There, when you need it. |And always the right mix, because the three pull against each other.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Today, take three apps on your phone, and make the little table. Which promise is the most important one for each of them? You'll see, after the third app, you're already thinking like a professional.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now you know, what we protect. But there are thousands of things that could go wrong, and you've only got one afternoon. What do you repair first? For that, there's a very simple sum. Next, we'll learn it. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

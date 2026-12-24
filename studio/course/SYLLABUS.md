@@ -1,7 +1,7 @@
 # Cyber security: the playlists that are really required, in order
 1. **Linux for Cyber Security** (written, being rendered and published): the system almost every server runs on
 2. **Networking for Cyber Security** (written, being rendered): IP, ports, TCP, DNS, HTTP, packets, Wireshark
-3. Security Basics: threats, risk, passwords, access, common attacks and how to stop them
+3. **Security Basics** (started): threats, risk, passwords, access, common attacks and how to stop them
 4. Cryptography: hashing, encryption, certificates, HTTPS
 5. Web Security: how websites work, then the OWASP Top 10 and the fix for each one
 6. Windows and Active Directory Security
@@ -43,6 +43,22 @@
 31. Wireshark: your first capture (made: nw31) 32. tcpdump on a server (made: nw32) 33. nmap, with permission (made: nw33)
 **Defence**
 34. Firewalls and the DMZ (made: nw34) 35. VPN and WireGuard (made: nw35) 36. Finding attacks in the network: IDS and IPS (made: nw36) 37. DDoS: how it is stopped (made: nw37) 38. Segmentation and zero trust (made: nw38) 39. Network trouble: find the fault step by step (made: nw39) 40. Project: build a small safe network, and find the attack in the recording (made: nw40)
+
+# Playlist 3: Security Basics (files sb01 ..., one topic, one video; 6 reels each)
+**The big picture**
+1. What is cyber security? Secret, correct, there when you need it (made: sb01) 2. Threat, weakness, risk: what do I repair first? (made: sb02) 3. Who attacks, and why (made: sb03) 4. How an attack goes, step by step (made: sb04) 5. The attack surface: everything that has a door
+**Passwords and logins**
+6. How passwords get lost 7. A good password: length beats tricks 8. Password managers 9. The second factor: SMS, app, key 10. Passkeys 11. One leak, many accounts: credential stuffing
+**Who may do what**
+12. Who are you, and what may you do? 13. Least privilege and roles 14. "Log in with ...": single sign-on 15. New people, leaving people, insiders
+**People**
+16. Social engineering: why clever people fall for it 17. Phishing: read a mail like a detective 18. Calls, messages, OTP and payment tricks 19. False voices and false videos
+**Attacks and how to stop them**
+20. Malware: virus, worm, trojan, spyware 21. Ransomware 22. Updates, CVE and CVSS 23. Zero-day 24. Supply chain: the attack comes through a friend 25. Doors, USB sticks and screens: physical security
+**Your devices**
+26. Phone security 27. Laptop and browser 28. Cloud accounts and shared links
+**Defence**
+29. Backups: 3-2-1 30. Defence in depth 31. The first hour after an attack 32. Law and permission: what you may do, and what not 33. Privacy: whose data is it? 34. Rules and frameworks: NIST CSF, ISO 27001 35. Project: a security check for a small shop
 
 # Upload plan (checked December 2026)
 - YouTube allows about 100 uploads a day through the API, in their own allowance. The other 10,000 credits a day pay for everything else: delete 50, change to public or schedule 50, add to a playlist 50. The day starts again at 13:30 IST (12:30 in US summer time).

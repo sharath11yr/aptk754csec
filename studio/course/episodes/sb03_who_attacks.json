@@ -1,0 +1,1430 @@
+{
+ "id": "sb03",
+ "title": "Who Attacks, and Why?",
+ "yt": {
+  "title": "Who Are the Hackers Really? Five Kinds of Attackers | Security Basics 03",
+  "playlist": "Security Basics",
+  "description": "A hood, a dark room, green letters. That's the film. In real life, many attackers have office hours, a boss and a salary. In this lesson we meet five kinds of attackers, and we ask each of them the same question: what do you want? Because the answer tells you how to protect yourself.\n\nIn this lesson:\n- The hood is a film\n- Five kinds of attackers\n- What do they want?\n- Time and money: how far does somebody go?\n- The robot that asks everybody\n- Who is really coming to you?\n- Real applications: a gang with an employee of the month, a teenager in a hotel room, and a state that needs money\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "WHO ARE",
+    "THE HACKERS?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "hood",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "office",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "who are hackers",
+   "types of hackers",
+   "threat actors",
+   "ransomware gang",
+   "script kiddie",
+   "insider threat",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "five": "Five kinds",
+  "far": "How far does somebody go?",
+  "robot": "The robot asks everybody",
+  "shop": "A crime with many small shops",
+  "you": "Who's really coming to you?",
+  "app1": "Real application 1: the gang with an office",
+  "app2": "Real application 2: the hotel room",
+  "app3": "Real application 3: a state needs money",
+  "d1": "Common doubt: Is every hacker a criminal?",
+  "d2": "Common doubt: Why aren't they all arrested?",
+  "d3": "Common doubt: Can I find out who it was?",
+  "d4": "Common doubt: How dangerous are insiders?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.6,
+      0.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.3,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "works Monday to Friday",
+     "pos": [
+      1.2,
+      3.3,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "salary on the 1st and the 15th",
+     "pos": [
+      1.2,
+      2.1,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a boss. a staff office",
+     "pos": [
+      1.2,
+      0.9,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "employee of the month!",
+     "pos": [
+      1.2,
+      -0.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the job: locking hospitals",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Who Attacks, and Why?",
+   "n": 3,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "five": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "the curious one      wants: to be seen",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "the criminal         wants: money",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "the activist         wants: attention for an idea",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "the state            wants: secrets, power",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "the insider          has: a key already",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "always ask: what do they want?",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "far": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "time and money for ONE target",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "curious",
+     "pos": [
+      -5.6,
+      2.5,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "criminal",
+     "pos": [
+      -5.6,
+      1.25,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "state",
+     "pos": [
+      -5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      5.4,
+      0.95,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.4,
+      2.5,
+      0
+     ],
+     "size": [
+      2.0,
+      0.7,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "an evening",
+     "pos": [
+      2.4,
+      2.5,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.4,
+      1.25,
+      0
+     ],
+     "size": [
+      4.0,
+      0.7,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "some days",
+     "pos": [
+      4.0,
+      1.25,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.8,
+      0.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.7,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "years",
+     "pos": [
+      7.4,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "violet",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "make it more expensive than it's worth",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "robot": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.6,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "nobody chose you",
+     "pos": [
+      1.4,
+      3.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "knock   knock   knock   knock",
+     "pos": [
+      1.6,
+      2.0,
+      0
+     ],
+     "size": [
+      10.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "the whole internet: in less than an hour",
+     "pos": [
+      1.4,
+      0.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "an old door opens? your turn",
+     "pos": [
+      1.4,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "the bicycle without a lock is stolen",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "shop": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "the finder",
+     "pos": [
+      -6.0,
+      2.9,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "sub": "sells open doors",
+     "subh": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.5,
+       2.9,
+       0
+      ],
+      [
+       -3.0,
+       3.02,
+       0.1
+      ],
+      [
+       -2.5,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "white",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the maker",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.6,
+     "sub": "rents out the virus",
+     "subh": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.5,
+       2.9,
+       0
+      ],
+      [
+       3.0,
+       3.02,
+       0.1
+      ],
+      [
+       3.5,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "white",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the user",
+     "pos": [
+      6.0,
+      2.9,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.6,
+     "sub": "does the attack",
+     "subh": 0.56
+    },
+    {
+     "k": "text",
+     "t": "they share the money",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "nobody has to be a genius any more",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "break one link, and the chain stops",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "you": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "a student       robot, criminal",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "a small shop    robot, criminal, insider",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "a newspaper     + activist, state",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "a power plant   + state, with years of time",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "the same lock isn't right for everybody",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "28 February 2022: a gang's chats are public",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "\"Conti\" locks companies and hospitals",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "5-day week    shifts, so somebody is always there",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "most earn 1,000 to 2,000 dollars a month",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "some thought: that's a normal IT company!",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a company has habits. habits can be seen",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.7,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "September 2022, a hotel in England",
+     "pos": [
+      1.3,
+      3.5,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a teenager, already known to the police",
+     "pos": [
+      1.3,
+      2.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a TV stick, a phone, a keyboard",
+     "pos": [
+      1.3,
+      1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2",
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "90 clips of an unfinished game: public",
+     "pos": [
+      1.3,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "damage: about 5 million dollars",
+     "pos": [
+      1.3,
+      -1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "no magic tools. people were tricked",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "21 February 2025: Bybit, a crypto exchange",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "about 1,500,000,000 dollars",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "not Bybit was broken first, but a helper's computer",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the screen showed the right address. it lied",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "the FBI says: North Korea",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "violet",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "so states steal money, too",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. with permission, it's a job",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the same knowledge. another contract",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "many live where nobody hands them over",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but they do travel. and then...",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "very hard. an address is not a person",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "first repair. then the police asks who",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "most of them only make a mistake",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "few keys + take them back on the last day",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the front page says: \"I was here!\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the curious one, or an activist",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "all files locked. pay in 3 days",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a criminal",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "nothing broken. for 2 years, mails were read",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "probably a state",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "violet",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "5",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "kinds of",
+      "attackers"
+     ]
+    },
+    {
+     "big": "want?",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "money, fame,",
+      "secrets"
+     ]
+    },
+    {
+     "big": "robot",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "asks",
+      "everybody"
+     ]
+    },
+    {
+     "big": "work",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "be too much",
+      "for them"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "How an attack goes"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "I'd like to introduce somebody to you. |This person works from Monday to Friday. |The salary comes twice a month. There's a boss, and an office for the staff. |And whoever works really well, becomes employee of the month.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|The job? They lock the computers of other people, also of hospitals, and ask for money. That's not a joke. We know it from their own chats. So forget the hood and the dark room. Today, we'll meet the real people.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson three. |Who attacks, and why?",
+   "cap": ""
+  },
+  {
+   "scene": "five",
+   "say": "There are five kinds, and you only need to ask each of them, what do you want? |The curious one. Often young. Wants to try something, and wants to be seen by friends. |The criminal wants money. That's the biggest group by far. |The activist wants attention, for an idea. |The state wants secrets, or power over another country. |And the insider? That's somebody from your own house, who's got a key already.",
+   "cap": ""
+  },
+  {
+   "scene": "five",
+   "say": "|Why's this question so useful? Because the wish shows you the way. Who wants money, goes where it's easy. Who wants your secret, comes back again and again. And who wants to be seen, changes your front page.",
+   "cap": "What do they want?"
+  },
+  {
+   "scene": "far",
+   "say": "The second question is, |how much time and money do they have for you? |The curious one's got an evening. Then it's boring. |The criminal's got some days. Because it's a business, it must be worth it. |And a state's got years. There, a whole team sits in the office, only for you.",
+   "cap": ""
+  },
+  {
+   "scene": "far",
+   "say": "|And now comes the good news. Nearly everybody who attacks you, is one of the first two. So you don't have to be stronger than a state. You only have to be so much work, that the criminal thinks, no, that isn't worth it. A second factor and updates are often enough for that.",
+   "cap": "Be too much work"
+  },
+  {
+   "scene": "robot",
+   "say": "But why me, you ask? |Mostly, nobody's chosen you at all. |A robot knocks at every address in the internet, one after the other. |A good scanner needs less than an hour for that, for one door at every address. And where an old, weak program answers, that's where the thief comes in.",
+   "cap": ""
+  },
+  {
+   "scene": "robot",
+   "say": "|Think of a hundred bicycles at a station. The thief doesn't hate anybody. They walk along the line, and take the one without a lock. So don't ask, am I interesting? Ask, is my bicycle locked?",
+   "cap": "Not chosen. Just open"
+  },
+  {
+   "scene": "shop",
+   "say": "And the criminals don't work alone. They work like a market. |One of them only finds open doors, and sells them. |Another one builds the virus, and rents it out. |And a third one buys the door, rents the virus, and does the attack. |In the end, they share the money. So nobody has to be a genius for this any more.",
+   "cap": ""
+  },
+  {
+   "scene": "shop",
+   "say": "|But that's also a chance for us. If the finder doesn't find a door, there's nothing to sell. If the police take the maker's servers away, a hundred users are standing there without a tool. We don't need to break the whole chain. One link's enough.",
+   "cap": "One broken link is enough"
+  },
+  {
+   "scene": "you",
+   "say": "So who's really coming to you? |To a student, the robot, and the criminal. They want accounts, and small money. |To a small shop, the same ones. And perhaps, somebody who's just lost the job there. |A newspaper has to think about activists, and about states, too, because it knows sources. |And a power plant has to live with somebody, who's got years of time.",
+   "cap": ""
+  },
+  {
+   "scene": "you",
+   "say": "|You see, that's the first half of our sum from the last lesson. How often? If you know who's coming, you can answer that. Professionals write it on one page. Who, what do they want, and how much time do they have.",
+   "cap": "One page: who, what, how long"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |At the end of February twenty twenty two, somebody publishes the chats of a gang called Conti. It's locked many companies, and also hospitals. |And what's in there? A five day week, with shifts, so that somebody's always there. Most of them earn one to two thousand dollars a month. For good work, there's a bonus, and for bad work, a fine. |And some of them even thought for a time, that it's a normal I T company!",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|For defenders, these chats were a gift. A company has habits. The same tools, the same order, the same mistakes. And if you know these habits, you can recognise them in your own network, before the last step comes.",
+   "cap": "Habits can be recognised"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two, the curious one. |September twenty twenty two, a cheap hotel in England. |A teenager's living there, because the police already know him from another case. There's no laptop. But there's a stick for the television, a phone, and a keyboard. |And with these, he gets into the company, that makes the game G T A six. About ninety clips of the unfinished game are suddenly public. The company says in court, the damage was about five million dollars.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So never say, that's only a kid. The group around him didn't use magic tools. They asked people nicely, or tired them out with login requests. And think about the other side, too. Somebody with such a talent could earn good money with it, legally. We'll talk about that in this course.",
+   "cap": "Talent needs a legal way"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |In February twenty twenty five, about one and a half billion dollars disappear from the crypto exchange Bybit. In one single transfer! |And the way there's very patient. First, they take over the computer of a developer, at another company, that makes the wallet software. Then the page shows a harmless transfer, while a different one's being signed. |Five days later, the F B I says, that was North Korea.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So the borders aren't clear any more. A state can steal like a criminal. And here you also see, what patience means. They didn't break the thick door. They went to the person, who builds the door. That's called a supply chain attack, and it'll get its own lesson.",
+   "cap": "They visit who builds the door"
+  },
+  {
+   "scene": "d1",
+   "say": "Is every hacker a criminal? |No. With permission, it's a normal job. |It's the same knowledge, only with a contract.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Why doesn't anybody arrest them? |Many live in countries, that don't hand them over. |But some of them go on holiday. And then it does happen.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can I find out, who it was? |That's very hard. An address isn't a person, and tracks can be false. |First you repair. The question who, belongs to the police.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How dangerous are people from inside? |Most of them aren't bad. They only make a mistake. |Give everybody few keys, and take them back on the last day.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Who was it? Question one. On the front page of a website, there's suddenly, I was here. |The curious one. Or an activist, if there's a slogan.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. All files are locked, and you should pay in three days. |A criminal.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Nothing's broken, but somebody's been reading the mails for two years. |Probably a state.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |There are five kinds of attackers. |Ask, what they want. |Most of the time, only a robot's knocking. |And you're safe enough, when you're too much work.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Take the page of your school or your company. Who could want something from it? What do they want, and how much time do they have? Write three lines. That's a real threat profile, and it's how every good plan begins.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "We know now, who's coming. But what do they do first, and what after that? Nobody jumps directly to the treasure. There's a way with many steps. And at each step, you can stop them. Next, we'll walk this way together, step by step. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

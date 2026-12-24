@@ -1,0 +1,355 @@
+{
+ "id": "sb01_r2",
+ "title": "One digit, a new fingerprint",
+ "yt": {
+  "title": "I changed ONE digit. Look what happens #shorts",
+  "description": "SHA-256 shows every change.\n\nFull lesson: Security Basics, lesson 1, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "cia triad"
+  ]
+ },
+ "chapters": {
+  "a": "My own test",
+  "end": "",
+  "hook": "How to notice a changed file",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "pay 500 to Asha",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8
+    },
+    {
+     "k": "text",
+     "t": "4cc094dd3329...",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "pay 900 to Asha",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "f7581dd01ced...",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "completely different",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "amber",
+     "at": "0.3",
+     "d": 70
+    },
+    {
+     "k": "block",
+     "t": "$ sha256sum order.txt",
+     "pos": [
+      0,
+      -3.2,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.62
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "New fingerprint?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Somebody touched it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "5 > 9",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Try it",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a download",
+     "sub": "compare it with the website",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a server",
+     "sub": "did a program change?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do you notice, that somebody has changed a file? You can't see it with your eyes, |but there's a trick. |Try it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Here's a small file. Pay five hundred rupees to Asha. |And my computer makes a fingerprint of it. A long number, that belongs only to this file. |Now I change one single digit. Five becomes nine. And the new fingerprint? It's not a little bit different. It's completely different!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The command's sha two fifty six sum. So write down the fingerprint today, and compare it tomorrow. If it's the same, nobody's touched the file.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |For a download, compare the number with the one on the website. |And on servers, a guard looks for changed programs.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can't see the change. But the fingerprint can.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
