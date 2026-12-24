@@ -26,7 +26,7 @@
 **Network**
 37. ip, ping and what they send (made: lx37) 38. Ports and ss (made: lx38) 39. SSH and keys (made: lx39) 40. curl and wget (made: lx40) 41. The firewall: ufw and nftables (made: lx41)
 **Scripts and security**
-42. Your first bash script (made: lx42) 43. If, loops and functions (made: lx43) 44. Reading a login attack from logs (made: lx44) 45. Hardening a Linux server step by step (made: lx45) 46. Linux project: build, protect and monitor one server
+42. Your first bash script (made: lx42) 43. If, loops and functions (made: lx43) 44. Reading a login attack from logs (made: lx44) 45. Hardening a Linux server step by step (made: lx45) 46. Linux project: build, protect and monitor one server (made: lx46)
 
 # Upload plan (checked December 2026)
 - YouTube allows about 100 uploads a day through the API, in their own allowance. The other 10,000 credits a day pay for everything else: delete 50, change to public or schedule 50, add to a playlist 50. The day starts again at 13:30 IST (12:30 in US summer time).

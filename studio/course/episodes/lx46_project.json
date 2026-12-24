@@ -1016,7 +1016,7 @@
     },
     {
      "k": "text",
-     "t": "22, 443",
+     "t": "22, 80",
      "pos": [
       -2.9,
       0.7,
@@ -1276,12 +1276,12 @@
      "k": "block",
      "t": "only keys, no root",
      "pos": [
-      -4.6,
+      -4.3,
       3.2,
       0
      ],
      "size": [
-      8.2,
+      7.9,
       1.25,
       0.9
      ],
@@ -1297,18 +1297,18 @@
      "k": "block",
      "t": "two doors",
      "pos": [
-      4.6,
+      4.3,
       3.2,
       0
      ],
      "size": [
-      8.2,
+      7.9,
       1.25,
       0.9
      ],
      "color": "amber",
      "at": "0.2",
-     "sub": "ufw deny, allow 22, 443, enable",
+     "sub": "ufw deny, allow 22 and 80, enable",
      "hot": [
       "0.2"
      ],
@@ -1318,12 +1318,12 @@
      "k": "block",
      "t": "nothing else runs",
      "pos": [
-      -4.6,
+      -4.3,
       1.6,
       0
      ],
      "size": [
-      8.2,
+      7.9,
       1.25,
       0.9
      ],
@@ -1339,12 +1339,12 @@
      "k": "block",
      "t": "the page belongs to root",
      "pos": [
-      4.6,
+      4.3,
       1.6,
       0
      ],
      "size": [
-      8.2,
+      7.9,
       1.25,
       0.9
      ],
@@ -1372,13 +1372,26 @@
     },
     {
      "k": "text",
+     "t": "later, on a real address: + 443 and a certificate",
+     "pos": [
+      0,
+      -1.35,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3",
+     "d": 100
+    },
+    {
+     "k": "text",
      "t": "now test it, from another machine",
      "pos": [
       0,
-      -1.7,
+      -2.2,
       0.3
      ],
-     "h": 0.6,
+     "h": 0.58,
      "color": "green",
      "at": "1.1"
     }
@@ -1423,7 +1436,7 @@
        "color": "green"
       },
       {
-       "t": "  https://my.site || alarm \"down\"",
+       "t": "  http://192.168.56.10 || alarm \"down\"",
        "at": "0.2",
        "d": 6,
        "color": "green"
@@ -1622,7 +1635,7 @@
     },
     {
      "k": "block",
-     "t": "5 x wrong password",
+     "t": "ssh ghost@server",
      "pos": [
       -4.7,
       0.8500000000000001,
@@ -2482,7 +2495,7 @@
   },
   {
    "scene": "protect",
-   "say": "Now protect it, with the list from the last lesson. |Only keys. |The guard, with two doors. |And look at every open door. Can you explain each of them?",
+   "say": "Now protect it, with the list from the last lesson. |Only keys. |The guard, with two doors. |And look at every open door. Can you explain each of them? On a real address in the internet, a third door comes later, four four three, with a certificate.",
    "cap": ""
   },
   {
@@ -2512,7 +2525,7 @@
   },
   {
    "scene": "break",
-   "say": "And now the best part. Break it! Of course, only your own machine. |Stop the web server. Does the alarm come after five minutes? |Make a very big file, so that the disk is nearly full. Does it notice? |Type a wrong password five times. Do you find yourself in the log?",
+   "say": "And now the best part. Break it! Of course, only your own machine. |Stop the web server. Does the alarm come after five minutes? |Make a very big file, so that the disk is nearly full. Does it notice? |Knock with a name that doesn't exist. Do you find yourself in the log?",
    "cap": ""
   },
   {
