@@ -31,6 +31,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 26 chmod with letters and numbers, big X | website uploads with 777; a download has no x; a research link that opened 38 TB for nearly 3 years | Sucuri, Wordfence, Kinsta guides; own test; Wiz 2023, Engadget, TechCrunch |
 | 27 owner, chown, umask | a container with UID 999 and a folder of UID 1000; a backup file open for everybody, umask 077 first; files without an owner, find -nouser | Docker forum, Dash0; own umask tests; CIS checklists |
 | 28 root, su, sudo, sudoers, visudo | Ubuntu has no usable root password; the sudo log says who did what; a rule for vim gives a root shell, sudoedit instead | Ubuntu RootSudo page and server docs; sudo(8), sudoers(5); own test |
+| 29 SUID, SGID on folders, sticky bit | PwnKit CVE-2021-4034, May 2009 to January 2022; first help without an update: chmod 0755 pkexec; ping from SUID to one single right | Qualys, Kudelski, CERT-EU; Fedora change page, Arch bug; own tests |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -57,3 +58,4 @@ Facts of lesson 25: owner with no rights, namei and folder rights tested on this
 Facts of lesson 26: letters, sums, X and stat tested on this machine
 Facts of lesson 27: umask 022, 027 and 077, chown refusal and cp -a tested on this machine
 Facts of lesson 28: sudo rules, vim and sudoedit tested on this machine
+Facts of lesson 29: 4755, 2775, 1777, big S and find -perm tested on this machine
