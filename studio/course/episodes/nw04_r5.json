@@ -1,0 +1,379 @@
+{
+ "id": "nw04_r5",
+ "title": "Why your apps work on wifi and on 5G",
+ "yt": {
+  "title": "Why apps don't care if it's wifi or 5G #shorts",
+  "description": "Only the lowest layer changes.\n\nFull lesson: Networking for Cyber Security, lesson 4, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "osi model"
+  ]
+ },
+ "chapters": {
+  "a": "One part is changed",
+  "end": "",
+  "hook": "One part is changed",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "browser",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.2,
+      1.15,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "TCP",
+     "pos": [
+      0,
+      2.35,
+      0
+     ],
+     "size": [
+      8.2,
+      1.15,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.62,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "IP",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.2,
+      1.15,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "cable",
+     "pos": [
+      -2.85,
+      -0.8,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.55,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "wifi",
+     "pos": [
+      0.0,
+      -0.8,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.55,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "5G",
+     "pos": [
+      2.85,
+      -0.8,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.55,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "only this one changes",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "violet",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "small parts, clear jobs",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "One layer,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "one job",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "blue",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "How's that possible?",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "satellite",
+     "sub": "same browser, new sky",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your program",
+     "sub": "small parts",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You leave the house in the middle of a video. Your phone goes from wifi to five G, |and the app doesn't care! |How's that possible?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The browser is the same, and the rules in the middle are the same. |Only the lowest layer is different. Cable, wifi, or five G. The others don't even notice it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|That's the secret of layers. Each one has one job, and doesn't care how the others do theirs. When wifi was invented, nobody had to write a new browser. Only one small part was new.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does the idea help again? |With internet from satellites. New dishes, but the same browser. |And in your own program. Make small parts, and you can exchange one, without touching the rest.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Change one layer, keep the others.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

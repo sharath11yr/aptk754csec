@@ -1,0 +1,456 @@
+{
+ "id": "nw01_r3",
+ "title": "Why a faster plan doesn't fix your lag",
+ "yt": {
+  "title": "You paid for faster internet. Still lagging? #shorts",
+  "description": "Bandwidth is lanes, latency is the length of the road.\n\nFull lesson: Networking for Cyber Security, lesson 1, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "internet"
+  ]
+ },
+ "chapters": {
+  "a": "Lanes and length",
+  "end": "",
+  "hook": "Lanes and length",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "bandwidth",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       3.0,
+       0
+      ],
+      [
+       0,
+       3.04,
+       0.1
+      ],
+      [
+       4.0,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       2.5,
+       0
+      ],
+      [
+       0,
+       2.54,
+       0.1
+      ],
+      [
+       4.0,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       2.0,
+       0
+      ],
+      [
+       0,
+       2.04,
+       0.1
+      ],
+      [
+       4.0,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       1.5,
+       0
+      ],
+      [
+       0,
+       1.54,
+       0.1
+      ],
+      [
+       4.0,
+       1.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "how many lanes",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "latency",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.0,
+       -1.5,
+       0
+      ],
+      [
+       0.0,
+       -1.38,
+       0.1
+      ],
+      [
+       4.0,
+       -1.5,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "how long is the road",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "choose a nearer server",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Lag?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "shorter road",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "ping 180",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see why",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "video call",
+     "sub": "long road = you interrupt",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "big shops",
+     "sub": "servers in every region",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You've paid for a faster plan, |and your game's still slow. Did they lie to you? No! You've bought the wrong thing. |Let's see why.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Bandwidth is the number of lanes. More lanes, and a film loads faster. |Latency is the length of the road. And even light in glass needs sixty five milliseconds for thirteen thousand kilometers. One way!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Your game sends only tiny messages. It doesn't need more lanes, it needs a shorter road. So choose a server that's near you.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who fights against this? |Everybody in a video call. If the road's long, you always speak at the same time. |And big shops. They put servers into every region, so the road is short for you.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "More lanes, same road.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

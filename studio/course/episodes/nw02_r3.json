@@ -1,0 +1,356 @@
+{
+ "id": "nw02_r3",
+ "title": "How a cafe catches your phone",
+ "yt": {
+  "title": "How does cafe wifi show a login page? #shorts",
+  "description": "Captive portals: 204 and 302.\n\nFull lesson: Networking for Cyber Security, lesson 2, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "how websites work"
+  ]
+ },
+ "chapters": {
+  "a": "A small trick",
+  "end": "",
+  "hook": "A small trick",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.3,
+       0
+      ],
+      [
+       0.02,
+       0.9,
+       0.1
+      ],
+      [
+       0,
+       0.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "test page?",
+     "pos": [
+      2.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "expected: 204, empty",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "got: 302, go to login",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "somebody stands between",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Strange wifi?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "look for https",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "It uses a small trick",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "hotel, airport",
+     "sub": "the same trick",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your password",
+     "sub": "never after a warning",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You join the wifi in a cafe, and a login page jumps up, |all by itself. How does your phone know that? |It uses a small trick.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Your phone asks a small test page. The right answer is empty, with the number two hundred and four. |But the wifi catches the question, and answers itself. Please go to my login page! The phone sees that this is wrong, and shows it to you.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And did you notice something? The owner of the wifi stands between you and the internet.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you meet it? |In every hotel, and at every airport. |And if your browser warns you there about a certificate, never type a password. Somebody could be playing the website.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In a strange wifi, look for the lock.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

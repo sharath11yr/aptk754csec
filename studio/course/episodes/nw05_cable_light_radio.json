@@ -1,0 +1,2665 @@
+{
+ "id": "nw05",
+ "title": "Cable, light and radio",
+ "yt": {
+  "title": "How Data Travels Through Cable, Light and Wifi | Networking for Cyber Security 05",
+  "playlist": "Networking for Cyber Security",
+  "description": "A computer knows only zero and one. But there is no zero in a cable, and no one in the air. In this lesson you see how a bit really travels: as a voltage, as a flash of light, and as a radio wave, and why your wifi is slow behind the kitchen.\n\nIn this lesson:\n- How a bit becomes something real\n- Copper: why the wires are twisted, and why 100 meters is the end\n- Glass: light through the sea\n- Wifi: 2.4 and 5 GHz, walls and neighbours\n- The word signal and the word noise\n- Who can listen: cable, glass, air\n- Real applications: cables on the ground of the sea and why they break, a slow wifi in a flat with many neighbours, and an open network socket in a waiting room\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip -s link, ip link, ping\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "HOW A BIT",
+    "REALLY TRAVELS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "0101",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "light",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "physical layer",
+   "fiber optic explained",
+   "ethernet cable cat6",
+   "wifi 2.4 vs 5 ghz",
+   "submarine cable",
+   "how data travels",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "A bit needs a body",
+  "copper": "Copper: the voltage",
+  "glass": "Glass: light through the sea",
+  "air": "Air: waves that are changed a little",
+  "noise": "Signal and noise",
+  "sec": "Who can listen?",
+  "app1": "Real application 1: cables under the sea",
+  "app2": "Real application 2: slow wifi in a big house",
+  "app3": "Real application 3: the socket in the waiting room",
+  "d1": "Common doubt: Is glass faster because light is faster?",
+  "d2": "Common doubt: Is wifi radiation dangerous?",
+  "d3": "Common doubt: Which cable should I buy?",
+  "d4": "Common doubt: Why do I have full bars, but slow internet?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "H",
+     "pos": [
+      -6.6,
+      2.0,
+      0.3
+     ],
+     "h": 1.8,
+     "color": "white",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "=",
+     "pos": [
+      -5.0,
+      2.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "01001000",
+     "pos": [
+      0.6,
+      2.0,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "phone",
+     "pos": [
+      7.0,
+      1.6,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "there is no 0 in the air",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "so what is really flying?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Cable, light, radio",
+   "n": 5,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "idea": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "copper",
+     "pos": [
+      -5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      4.9,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.7,
+     "sub": "voltage up, down",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "glass",
+     "pos": [
+      0.0,
+      2.2,
+      0
+     ],
+     "size": [
+      4.9,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.7,
+     "sub": "light on, off",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "air",
+     "pos": [
+      5.6,
+      2.2,
+      0
+     ],
+     "size": [
+      4.9,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.7,
+     "sub": "radio wave, changed",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "two people agree: this means 0, this means 1",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a flashlight at night is enough",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "copper": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.2,
+       1.4,
+       0
+      ],
+      [
+       -6.775,
+       1.4,
+       0.01
+      ],
+      [
+       -6.3500000000000005,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3500000000000005,
+       1.4,
+       0
+      ],
+      [
+       -6.3500000000000005,
+       1.95,
+       0.01
+      ],
+      [
+       -6.3500000000000005,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 3
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3500000000000005,
+       2.5,
+       0
+      ],
+      [
+       -5.925000000000001,
+       2.5,
+       0.01
+      ],
+      [
+       -5.5,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.5,
+       2.5,
+       0
+      ],
+      [
+       -5.5,
+       1.95,
+       0.01
+      ],
+      [
+       -5.5,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 9
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.5,
+       1.4,
+       0
+      ],
+      [
+       -5.075,
+       1.4,
+       0.01
+      ],
+      [
+       -4.65,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.65,
+       1.4,
+       0
+      ],
+      [
+       -4.65,
+       1.4,
+       0.01
+      ],
+      [
+       -4.65,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 15
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.65,
+       1.4,
+       0
+      ],
+      [
+       -4.2250000000000005,
+       1.4,
+       0.01
+      ],
+      [
+       -3.8000000000000003,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 18
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8000000000000003,
+       1.4,
+       0
+      ],
+      [
+       -3.8000000000000003,
+       1.95,
+       0.01
+      ],
+      [
+       -3.8000000000000003,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 21
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8000000000000003,
+       2.5,
+       0
+      ],
+      [
+       -3.375,
+       2.5,
+       0.01
+      ],
+      [
+       -2.95,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 24
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.95,
+       2.5,
+       0
+      ],
+      [
+       -2.95,
+       1.95,
+       0.01
+      ],
+      [
+       -2.95,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 27
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.95,
+       1.4,
+       0
+      ],
+      [
+       -2.5250000000000004,
+       1.4,
+       0.01
+      ],
+      [
+       -2.1000000000000005,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 30
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1000000000000005,
+       1.4,
+       0
+      ],
+      [
+       -2.1000000000000005,
+       1.4,
+       0.01
+      ],
+      [
+       -2.1000000000000005,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 33
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1000000000000005,
+       1.4,
+       0
+      ],
+      [
+       -1.6750000000000003,
+       1.4,
+       0.01
+      ],
+      [
+       -1.25,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 36
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.25,
+       1.4,
+       0
+      ],
+      [
+       -1.25,
+       1.4,
+       0.01
+      ],
+      [
+       -1.25,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 39
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.25,
+       1.4,
+       0
+      ],
+      [
+       -0.8250000000000002,
+       1.4,
+       0.01
+      ],
+      [
+       -0.40000000000000036,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.05,
+     "d": 42
+    },
+    {
+     "k": "text",
+     "t": "0",
+     "pos": [
+      -6.8,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "1",
+     "pos": [
+      -5.95,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "0",
+     "pos": [
+      -5.1,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "0",
+     "pos": [
+      -4.25,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "1",
+     "pos": [
+      -3.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "0",
+     "pos": [
+      -2.55,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "0",
+     "pos": [
+      -1.7000000000000002,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "0",
+     "pos": [
+      -0.8499999999999996,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 42
+    },
+    {
+     "k": "text",
+     "t": "0 0 = no change: so both need the same clock",
+     "pos": [
+      -3.8,
+      0.4,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "8 wires, 4 pairs, twisted",
+     "pos": [
+      4.8,
+      3.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       1.48,
+       0
+      ],
+      [
+       2.17,
+       1.8,
+       -0.2
+      ],
+      [
+       2.55,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.8,
+       2.12,
+       0
+      ],
+      [
+       2.17,
+       1.8,
+       0.2
+      ],
+      [
+       2.55,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.55,
+       2.12,
+       0
+      ],
+      [
+       2.92,
+       1.8,
+       -0.2
+      ],
+      [
+       3.3,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 3
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.55,
+       1.48,
+       0
+      ],
+      [
+       2.92,
+       1.8,
+       0.2
+      ],
+      [
+       3.3,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 3
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.3,
+       1.48,
+       0
+      ],
+      [
+       3.67,
+       1.8,
+       -0.2
+      ],
+      [
+       4.05,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.3,
+       2.12,
+       0
+      ],
+      [
+       3.67,
+       1.8,
+       0.2
+      ],
+      [
+       4.05,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.05,
+       2.12,
+       0
+      ],
+      [
+       4.42,
+       1.8,
+       -0.2
+      ],
+      [
+       4.8,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 9
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.05,
+       1.48,
+       0
+      ],
+      [
+       4.42,
+       1.8,
+       0.2
+      ],
+      [
+       4.8,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 9
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.8,
+       1.48,
+       0
+      ],
+      [
+       5.17,
+       1.8,
+       -0.2
+      ],
+      [
+       5.55,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.8,
+       2.12,
+       0
+      ],
+      [
+       5.17,
+       1.8,
+       0.2
+      ],
+      [
+       5.55,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.55,
+       2.12,
+       0
+      ],
+      [
+       5.92,
+       1.8,
+       -0.2
+      ],
+      [
+       6.3,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 15
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.55,
+       1.48,
+       0
+      ],
+      [
+       5.92,
+       1.8,
+       0.2
+      ],
+      [
+       6.3,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 15
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.3,
+       1.48,
+       0
+      ],
+      [
+       6.67,
+       1.8,
+       -0.2
+      ],
+      [
+       7.05,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 18
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.3,
+       2.12,
+       0
+      ],
+      [
+       6.67,
+       1.8,
+       0.2
+      ],
+      [
+       7.05,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 18
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       7.05,
+       2.12,
+       0
+      ],
+      [
+       7.42,
+       1.8,
+       -0.2
+      ],
+      [
+       7.8,
+       1.48,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.06,
+     "d": 21
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       7.05,
+       1.48,
+       0
+      ],
+      [
+       7.42,
+       1.8,
+       0.2
+      ],
+      [
+       7.8,
+       2.12,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.06,
+     "d": 21
+    },
+    {
+     "k": "text",
+     "t": "the same noise on both: subtract, gone",
+     "pos": [
+      4.8,
+      0.4,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "100 m, then the signal is too weak",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "glass": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "laser",
+     "pos": [
+      -7.0,
+      2.2,
+      0
+     ],
+     "size": [
+      2.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.6,
+       1.7,
+       0
+      ],
+      [
+       -4.9,
+       2.2,
+       0.05
+      ],
+      [
+       -4.2,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.199999999999999,
+       2.7,
+       0
+      ],
+      [
+       -3.5000000000000004,
+       2.2,
+       0.05
+      ],
+      [
+       -2.8000000000000003,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       1.7,
+       0
+      ],
+      [
+       -2.1000000000000005,
+       2.2,
+       0.05
+      ],
+      [
+       -1.4000000000000004,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.4000000000000004,
+       2.7,
+       0
+      ],
+      [
+       -0.7000000000000011,
+       2.2,
+       0.05
+      ],
+      [
+       -8.881784197001252e-16,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 15
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.0,
+       1.7,
+       0
+      ],
+      [
+       0.6999999999999993,
+       2.2,
+       0.05
+      ],
+      [
+       1.3999999999999995,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 20
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.4000000000000004,
+       2.7,
+       0
+      ],
+      [
+       2.0999999999999996,
+       2.2,
+       0.05
+      ],
+      [
+       2.8,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 25
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.799999999999999,
+       1.7,
+       0
+      ],
+      [
+       3.4999999999999982,
+       2.2,
+       0.05
+      ],
+      [
+       4.199999999999998,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 30
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.199999999999999,
+       2.7,
+       0
+      ],
+      [
+       4.899999999999999,
+       2.2,
+       0.05
+      ],
+      [
+       5.599999999999999,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 35
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.7,
+       3.0,
+       0
+      ],
+      [
+       0,
+       3.02,
+       0
+      ],
+      [
+       5.7,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.7,
+       1.4,
+       0
+      ],
+      [
+       0,
+       1.42,
+       0
+      ],
+      [
+       5.7,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.05
+    },
+    {
+     "k": "block",
+     "t": "eye",
+     "pos": [
+      7.0,
+      2.2,
+      0
+     ],
+     "size": [
+      2.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "the core: thinner than a hair",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "99% of the data between continents",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no electricity: lightning and motors don't matter",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "air": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "2.4 GHz",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "goes far, through walls",
+     "pos": [
+      -4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "slow, and full",
+     "pos": [
+      -4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "5 GHz",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "fast, more room",
+     "pos": [
+      4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "walls stop it earlier",
+     "pos": [
+      4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "wifi = only one may speak at a time",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "many devices: everybody waits",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0",
+     "d": 16
+    }
+   ]
+  },
+  "noise": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.4,
+      1.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -2.6,
+      1.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "quiet room: every word",
+     "pos": [
+      -4.5,
+      3.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "person",
+     "pos": [
+      2.4,
+      1.8,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "person",
+     "pos": [
+      6.4,
+      1.8,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.0,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "bla",
+     "pos": [
+      3.6,
+      1.5,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "bla",
+     "pos": [
+      4.4,
+      2.4,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "bla",
+     "pos": [
+      5.2,
+      1.5,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "party: please, slowly!",
+     "pos": [
+      4.5,
+      3.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "more noise = fewer bits per second",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "ip -s link      errors 0   dropped 0",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5
+    }
+   ]
+  },
+  "sec": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "air",
+     "pos": [
+      -5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.9,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.7,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "copper",
+     "pos": [
+      0.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.9,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "glass",
+     "pos": [
+      5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.9,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.7,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everybody in range",
+     "pos": [
+      -5.6,
+      1.1,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who gets to the cable",
+     "pos": [
+      0.0,
+      1.1,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "hard, but possible",
+     "pos": [
+      5.6,
+      1.1,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "never trust the way: encrypt",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.6,
+       2.2,
+       0
+      ],
+      [
+       0,
+       1.2,
+       0.1
+      ],
+      [
+       7.6,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.14
+    },
+    {
+     "k": "text",
+     "t": "India",
+     "pos": [
+      -7.2,
+      3.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Europe",
+     "pos": [
+      7.0,
+      3.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "150 to 200 faults every year",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "mostly anchors and fishing nets",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "a ship lifts it up, and joins the glass",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "traffic takes another cable meanwhile",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "flat 1",
+     "pos": [
+      -6.3,
+      3.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "flat 2",
+     "pos": [
+      -2.0999999999999996,
+      3.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "flat 3",
+     "pos": [
+      2.1000000000000005,
+      3.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "flat 4",
+     "pos": [
+      6.300000000000002,
+      3.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "20 neighbours on 2.4 GHz",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "1  router: high, in the middle",
+     "pos": [
+      -2.4,
+      0.7,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  near: use 5 GHz",
+     "pos": [
+      -2.4,
+      -0.3500000000000001,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3  TV and PC: cable",
+     "pos": [
+      -2.4,
+      -1.4000000000000001,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "free",
+     "pos": [
+      5.6,
+      -0.35,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "socket in the wall",
+     "pos": [
+      -5.2,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.55,
+     "sub": "waiting room",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       2.4,
+       0
+      ],
+      [
+       -1.0,
+       2.52,
+       0.1
+      ],
+      [
+       0.4,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "office network",
+     "pos": [
+      3.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "no password, no wifi needed",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "turn off sockets that nobody uses",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "802.1X: first say who you are",
+     "pos": [
+      0,
+      -1.65,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "d": 12
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "copper: nearly the same speed",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "glass: more bits at once, and farther",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "about 0.1 watt",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "non-ionizing: far below the limits",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Cat 5e: 1 Gbit, 100 m",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Cat 6: 10 Gbit up to about 55 m",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "at home, both are fine",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "bars = how loud you hear it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "not how many others are talking",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "150 meters to the next house. copper or glass?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "glass: copper ends at 100 m",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "behind two walls. 2.4 or 5 GHz?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "2.4: it goes farther",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "why are the wires twisted?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the noise disappears",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "Cu",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "voltage,",
+      "100 meters"
+     ]
+    },
+    {
+     "big": "glass",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "light, far,",
+      "under the sea"
+     ]
+    },
+    {
+     "big": "air",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "one speaks,",
+      "all others wait"
+     ]
+    },
+    {
+     "big": "lock",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "never trust",
+      "the way"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "MAC addresses and Ethernet"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is the letter H. |For a computer, it's eight bits. Zero, one, zero, zero, one, zero, zero, zero. |But your phone has no wire. There's no zero in the air, and no one.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|So what's really flying through your room? Today, we go down to the lowest layer. And after that, you'll know why your wifi is slow behind the kitchen, and why the whole world depends on cables that are as thick as a garden hose.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson five. |Cable, light, and radio. How a bit travels.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "A bit is only an idea. To travel, it needs a body. |In copper, it's a voltage. A bit higher, a bit lower. |In glass, it's light. On, and off. |And in the air, it's a radio wave that's changed a little.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "|The trick's always the same. Two sides agree, this means zero, and this means one. |You could do it with a flashlight, from window to window. On, off, off, on. That's a network, only a slow one. Your cable does it a billion times in a second, and more.",
+   "cap": "Zero and one are only an agreement"
+  },
+  {
+   "scene": "copper",
+   "say": "Let's begin with copper, the normal network cable. |Up is one, down is zero. That's the idea. Real cables use more steps than two, so that more fits through. |And both sides must count at the same speed. Otherwise, nobody knows if that was one zero, or two. |If you cut a cable open, you find eight thin wires, always two of them twisted around each other. Why twisted?",
+   "cap": ""
+  },
+  {
+   "scene": "copper",
+   "say": "|Because of the noise. A motor, or a lamp next to the cable disturbs both wires in the same way. The computer looks only at the difference between the two, and the noise is gone. It's so simple, and so clever. |But copper gets weaker with every meter. After one hundred meters, you need a switch that makes the signal new.",
+   "cap": "Twisted: noise hits both, and disappears"
+  },
+  {
+   "scene": "glass",
+   "say": "Now glass. |A tiny laser sends flashes of light into a very thin fiber. |The light is thrown back from the walls, again and again, and it can't get out. The core is thinner than a hair. And one fiber can carry the calls of a whole city. |About ninety nine percent of the data between the continents goes through glass, on the ground of the sea.",
+   "cap": ""
+  },
+  {
+   "scene": "glass",
+   "say": "|Glass reaches many kilometers, not only one hundred meters. And it doesn't care about motors, or lightning. So why isn't everything glass? It's harder to repair, and a phone can't carry a cable. That's why the last meters are mostly copper, or air.",
+   "cap": "Glass: far, fast, and quiet"
+  },
+  {
+   "scene": "air",
+   "say": "And in the air? Your router sends a radio wave, all the time, a little stronger, or a little shifted. In these small changes, the bits are hidden. |There are mainly two kinds. |Two point four gigahertz goes far, and through walls. But it's slow, and every neighbour uses it. |Five gigahertz is much faster, and there's more room. But every wall costs it a lot. Newer devices can use six gigahertz, too.",
+   "cap": ""
+  },
+  {
+   "scene": "air",
+   "say": "|And there's one thing that most people don't know. On one wifi channel, only one device may speak at a time! All the others have to wait. It's like a room with one microphone. The newest wifi can serve a few at once, but the idea's the same. In a cable, each one has its own line. That's why a cable feels so calm.",
+   "cap": "Wifi: one microphone for everybody"
+  },
+  {
+   "scene": "noise",
+   "say": "Two words that every technician uses. Signal, and noise. |In a quiet room, you understand every word, even if somebody speaks fast. |At a party, you say, please, slowly, and say it again! And that's exactly what your devices do.",
+   "cap": ""
+  },
+  {
+   "scene": "noise",
+   "say": "|When there's noise, they speak more slowly, or they repeat. So bad wifi often doesn't break. It only gets slow. |And you can see it. I P, minus S, link, shows you the errors of your card. On my test machine, there are zero. If this number grows all the time, look at the cable first.",
+   "cap": "Noise doesn't break it, it makes it slow"
+  },
+  {
+   "scene": "sec",
+   "say": "And now, the security question. Who can listen? |In the air, everybody near you. A radio wave doesn't stop at your door. |With copper, somebody has to get to the cable, or to a free socket in the wall. |Glass is the hardest, but even that has been done.",
+   "cap": ""
+  },
+  {
+   "scene": "sec",
+   "say": "|So a good defender never trusts the way. They say, let them listen, they won't understand a word. That's encryption. And we'll use it in nearly every lesson from here on.",
+   "cap": "Everybody may listen, nobody may understand"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. There are hundreds of cables on the ground of the sea. |And every year, about one hundred and fifty to two hundred faults happen. Is it sharks? No! Mostly it's anchors, and fishing nets. ||Then a special ship drives out, lifts the cable from the ground, joins the thin glass again, and lets it down.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And why don't you notice it? Because big networks have several cables. The packets simply take another way, only a little longer. You learned it in lesson three. The packets don't care about the way. And you saw Tonga, where there was no other one.",
+   "cap": "Many cables: one may break"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A flat in a big house. |The internet is fast on paper, but in the evening everything hangs. Twenty neighbours use the same two point four gigahertz. And the microwave oven disturbs the same waves, too. |What helps? Put the router up, in the middle of the flat, not on the floor behind the T V. |Near the router, use five gigahertz.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And everything that never moves gets a cable. The T V, the computer, the game console. Then the air is free for the phones. All of that costs nearly nothing. Try it, before you pay for a faster plan.",
+   "cap": "What never moves gets a cable"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A doctor has a very good wifi password. |But in the waiting room, behind the plants, there's an open network socket in the wall. |Whoever puts a cable in there is in the office network. No password, nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|The defence is easy. Turn off every socket that nobody needs. And good switches can ask first, who are you, before they open the line. That's called eight oh two dot one X. When you check a company, with permission, look at the walls, too. Not everything's on the screen.",
+   "cap": "Look at the walls, not only at the screen"
+  },
+  {
+   "scene": "d1",
+   "say": "Is glass faster because light's faster? |Not really. The signal in copper travels at nearly the same speed. |But glass carries far more bits at the same time, and much farther.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is wifi dangerous for my body? |A router sends with about one tenth of a watt. |That's far below the limits, and health organisations haven't found any danger at this level.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Which cable should I buy? |Category five E is enough for one gigabit, up to one hundred meters. |Category six can do ten gigabit on shorter ways. At home, both are fine.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Why do I have full bars, and it's still slow? |The bars only say, how loud you hear the router. |They don't say, how many others are talking at the same time.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The next house is one hundred and fifty meters away. Copper, or glass? |Glass. Copper ends at one hundred.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You sit behind two walls. Two point four, or five gigahertz? |Two point four. It goes farther.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Why are the wires in a cable twisted? |The noise hits both of them, and disappears.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |In copper, a bit is a voltage, and it reaches one hundred meters. |In glass, it's light, and it goes through the sea. |In the air, it's a wave, and only one may speak at a time. |And because somebody can always listen, we encrypt.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your router. Is it on the floor, behind something? Then you know what to do this evening.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now the bits are moving. But in one room, there are ten devices, and all of them hear something. How does each one know, this is for me? Every network card has a number of its own, from the factory. And your phone lies about it, on purpose! That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

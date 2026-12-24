@@ -1,0 +1,381 @@
+{
+ "id": "nw01_r2",
+ "title": "Wifi is not the internet",
+ "yt": {
+  "title": "Full wifi, but no internet. Why? #shorts",
+  "description": "Wifi ends at your router.\n\nFull lesson: Networking for Cyber Security, lesson 1, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "internet"
+  ]
+ },
+ "chapters": {
+  "a": "Two different things",
+  "end": "",
+  "hook": "Two different things",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "at": "0",
+     "s": 0.72,
+     "color": "blue"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.6,
+       0
+      ],
+      [
+       0.02,
+       1.15,
+       0.1
+      ],
+      [
+       0,
+       0.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "wifi",
+     "pos": [
+      1.7,
+      1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.8
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       -0.8,
+       0
+      ],
+      [
+       0.02,
+       -1.3,
+       0.1
+      ],
+      [
+       0,
+       -1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "cable",
+     "pos": [
+      1.7,
+      -1.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "the internet",
+     "pos": [
+      0,
+      -2.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "test: does printing work?",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Wifi",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "is not internet",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "blue",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look behind",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the box",
+     "pos": [
+      0,
+      -3.8147058823529414,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "smart TV",
+     "sub": "local films work",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a hotel",
+     "sub": "wifi yes, internet no",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your phone shows full wifi, all the bars are there, |and still no page opens. How can that be? |Let's look behind the box.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Wifi is only the last few meters, from your phone to the router. |The internet begins behind it. If the cable outside is broken, your phone still shows full wifi.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Here's a quick test. Try to print, or to open the page of your router. If that works, your wifi is fine, and the fault is outside.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you see that? |At home, a T V can still play films from your own disk. |And in a hotel, you're in the wifi at once, but the internet comes only after the login page.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Wifi ends at the router.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

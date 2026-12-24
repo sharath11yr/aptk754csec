@@ -1,0 +1,2086 @@
+{
+ "id": "nw01",
+ "title": "What is a network?",
+ "yt": {
+  "title": "What Is a Network? From Two Computers to the Whole Internet | Networking for Cyber Security 01",
+  "playlist": "Networking for Cyber Security",
+  "description": "Your message is on another continent before you have put the phone down. Who carries it? In this first lesson we start from zero, with two computers and one cable, and we build it up, step by step, until we have the whole internet.\n\nIn this lesson:\n- What a network is, and the four things that every network needs\n- The first message in 1969, and why it was only two letters\n- Client and server: who asks, who answers\n- Your home network, and the door to the internet\n- Speed and delay are not the same\n- Why attackers love networks\n- Real applications: a shop where the cooling company and the cash desks shared one network, a country with one single cable, and your printer without internet\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "WHO CARRIES",
+    "YOUR MESSAGE?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "the world",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "what is a network",
+   "lan and wan",
+   "client server",
+   "internet explained",
+   "latency vs bandwidth",
+   "networking for beginners",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "Two computers, one cable",
+  "four": "The four things that it needs",
+  "lo": "The first message: LO",
+  "cs": "Who asks, who answers?",
+  "home": "Your home, and the door",
+  "speed": "Speed and delay",
+  "sec": "And why is that cyber security?",
+  "app1": "Real application 1: the cooling company and the cash desks",
+  "app2": "Real application 2: a country with one cable",
+  "app3": "Real application 3: the printer without internet",
+  "d1": "Common doubt: Is wifi the same as the internet?",
+  "d2": "Common doubt: Is the cloud something else?",
+  "d3": "Common doubt: Who owns the internet?",
+  "d4": "Common doubt: Do I need mathematics for this course?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.2,
+      1.2,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "Hyderabad",
+     "pos": [
+      -6.2,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.8,
+       1.4,
+       0
+      ],
+      [
+       0,
+       3.6,
+       0.2
+      ],
+      [
+       4.8,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "phone",
+     "pos": [
+      6.2,
+      1.2,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "New York",
+     "pos": [
+      6.2,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "less than one second",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "who carries it?",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "What is a network?",
+   "n": 1,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "two": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -5.4,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 1.25,
+     "color": "blue"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      5.4,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 1.25,
+     "color": "blue",
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.7,
+       1.9,
+       0
+      ],
+      [
+       0.0,
+       2.02,
+       0.1
+      ],
+      [
+       3.7,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.1
+    },
+    {
+     "k": "text",
+     "t": "connected",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "a network",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "computers that can send something to each other",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "four": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "a way",
+     "pos": [
+      -6.3,
+      2.0,
+      0
+     ],
+     "size": [
+      3.8,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "cable, light, radio",
+     "h": 0.62,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "an address",
+     "pos": [
+      -2.0999999999999996,
+      2.0,
+      0
+     ],
+     "size": [
+      3.8,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "sub": "where to?",
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a language",
+     "pos": [
+      2.1000000000000005,
+      2.0,
+      0
+     ],
+     "size": [
+      3.8,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "sub": "rules for both",
+     "h": 0.62,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a message",
+     "pos": [
+      6.300000000000002,
+      2.0,
+      0
+     ],
+     "size": [
+      3.8,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "sub": "the data",
+     "h": 0.62,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "street",
+     "pos": [
+      -6.3,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "house number",
+     "pos": [
+      -2.1,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "same language",
+     "pos": [
+      2.1,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the letter",
+     "pos": [
+      6.3,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "language = protocol",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "violet",
+     "at": "1.0"
+    }
+   ]
+  },
+  "lo": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "oldpc",
+     "pos": [
+      -5.4,
+      0.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue",
+     "lines": []
+    },
+    {
+     "k": "text",
+     "t": "Los Angeles",
+     "pos": [
+      -5.4,
+      -1.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.0,
+       1.6,
+       0
+      ],
+      [
+       0.0,
+       1.7200000000000002,
+       0.1
+      ],
+      [
+       3.0,
+       1.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "oldpc",
+     "pos": [
+      5.4,
+      0.8,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.0,
+     "color": "blue",
+     "lines": []
+    },
+    {
+     "k": "text",
+     "t": "Stanford",
+     "pos": [
+      5.4,
+      -1.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "L",
+     "pos": [
+      -0.9,
+      3.0,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "O",
+     "pos": [
+      0.4,
+      3.0,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "green",
+     "at": "0.3",
+     "d": 22
+    },
+    {
+     "k": "text",
+     "t": "G",
+     "pos": [
+      1.7,
+      3.0,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "29 October 1969",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "crash",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.4",
+     "d": 12
+    }
+   ]
+  },
+  "cs": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -6.3,
+      0.9,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.7,
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "title": "",
+     "fs": 60
+    },
+    {
+     "k": "text",
+     "t": "client",
+     "pos": [
+      -6.3,
+      -1.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.7,
+       0
+      ],
+      [
+       0.20000000000000018,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       3.2,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "may I have this page?",
+     "pos": [
+      0.2,
+      3.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "rack",
+     "pos": [
+      5.4,
+      1.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.85,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "server",
+     "pos": [
+      5.4,
+      -1.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.2,
+       1.1,
+       0
+      ],
+      [
+       0.2,
+       0.95,
+       0.1
+      ],
+      [
+       -2.8,
+       1.1,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "here it is",
+     "pos": [
+      0.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3",
+     "d": 10
+    }
+   ]
+  },
+  "home": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -7.2,
+      3.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.42,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -7.2,
+      1.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.75,
+     "color": "blue",
+     "d": 6
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -7.2,
+      -1.2999999999999998,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.75,
+     "color": "blue",
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.2,
+       3.3,
+       0
+      ],
+      [
+       -4.4,
+       2.2,
+       0.1
+      ],
+      [
+       -2.9,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.2,
+       1.0999999999999996,
+       0
+      ],
+      [
+       -4.4,
+       1.3000000000000003,
+       0.1
+      ],
+      [
+       -2.9,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.07,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.2,
+       -1.1000000000000005,
+       0
+      ],
+      [
+       -4.4,
+       0.40000000000000013,
+       0.1
+      ],
+      [
+       -2.9,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      -1.1,
+      1.4,
+      0
+     ],
+     "size": [
+      3.4,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.65,
+     "sub": "the door",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "LAN",
+     "pos": [
+      -5.0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.8,
+       1.4,
+       0
+      ],
+      [
+       1.7999999999999998,
+       1.52,
+       0.1
+      ],
+      [
+       2.8,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "your provider",
+     "pos": [
+      4.9,
+      1.4,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "h": 0.52
+    },
+    {
+     "k": "rack",
+     "pos": [
+      4.0,
+      -1.2,
+      0
+     ],
+     "at": "0.4",
+     "s": 0.36,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "rack",
+     "pos": [
+      5.9,
+      -1.2,
+      0
+     ],
+     "at": "0.4",
+     "s": 0.36,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "rack",
+     "pos": [
+      7.8,
+      -1.2,
+      0
+     ],
+     "at": "0.4",
+     "s": 0.36,
+     "color": "blue",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "a network of networks",
+     "pos": [
+      5.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.4"
+    }
+   ]
+  },
+  "speed": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "bandwidth",
+     "pos": [
+      -4.6,
+      3.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.6,
+       2.4,
+       0
+      ],
+      [
+       -4.6,
+       2.44,
+       0.1
+      ],
+      [
+       -1.6,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.6,
+       1.8499999999999999,
+       0
+      ],
+      [
+       -4.6,
+       1.89,
+       0.1
+      ],
+      [
+       -1.6,
+       1.8499999999999999,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.6,
+       1.2999999999999998,
+       0
+      ],
+      [
+       -4.6,
+       1.3399999999999999,
+       0.1
+      ],
+      [
+       -1.6,
+       1.2999999999999998,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -7.6,
+       0.7499999999999998,
+       0
+      ],
+      [
+       -4.6,
+       0.7899999999999998,
+       0.1
+      ],
+      [
+       -1.6,
+       0.7499999999999998,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "how many lanes?",
+     "pos": [
+      -4.6,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "latency",
+     "pos": [
+      4.6,
+      3.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       1.8,
+       0
+      ],
+      [
+       4.6,
+       1.92,
+       0.1
+      ],
+      [
+       7.6,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "how long is the road?",
+     "pos": [
+      4.6,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "13,000 km in glass: 65 ms, one way",
+     "pos": [
+      4.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "download: lanes     game, call: road",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "sec": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "your computer",
+     "pos": [
+      -4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "alone: somebody must come to you",
+     "pos": [
+      -4.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "in a network",
+     "pos": [
+      4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "they can sit anywhere",
+     "pos": [
+      4.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "who may talk to whom?",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "what do they say?",
+     "pos": [
+      0,
+      -1.2000000000000002,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    },
+    {
+     "k": "text",
+     "t": "who listens?",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.3"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "cooling company",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.2,
+       2.6,
+       0
+      ],
+      [
+       -2.5,
+       2.72,
+       0.1
+      ],
+      [
+       -1.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "shop network",
+     "pos": [
+      0.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.3,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.55
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.3,
+       2.6,
+       0
+      ],
+      [
+       3.85,
+       2.72,
+       0.1
+      ],
+      [
+       4.4,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "cash desks",
+     "pos": [
+      6.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "Target, 2013: 40 million cards",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8,
+      2.6,
+      0.3
+     ],
+     "size": [
+      0.4,
+      2.6,
+      1.4
+     ],
+     "color": "green",
+     "at": "1.0",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a wall inside the network",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Tonga",
+     "pos": [
+      -5.8,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.75
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.5,
+       2.4,
+       0
+      ],
+      [
+       0.0,
+       2.52,
+       0.1
+      ],
+      [
+       3.5,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.1
+    },
+    {
+     "k": "block",
+     "t": "Fiji",
+     "pos": [
+      5.8,
+      2.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "one cable on the ground of the sea",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "cut",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "38 days",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "two ways are better than one",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -6.7,
+      0.9,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "title": "",
+     "fs": 60
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.9,
+       1.8,
+       0
+      ],
+      [
+       -2.95,
+       1.92,
+       0.1
+      ],
+      [
+       -2.0,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      3.6,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.7
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.0,
+       1.8,
+       0
+      ],
+      [
+       2.8,
+       1.92,
+       0.1
+      ],
+      [
+       3.6,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "printer",
+     "pos": [
+      5.8,
+      1.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.7,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "internet: off",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "printing: works",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "192.168...  = inside     everything else = outside",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "wifi: from you to the router",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "internet: behind the router",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "full wifi, no internet: possible",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the cloud = computers of somebody else",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in a big hall, reached through the network",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "nobody, as a whole",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "each network has its owner",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the rules are public: RFC",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "a little counting with 0 and 1",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "we do it together, in lesson 14",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a cable is there. what is still missing?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "address, language, message",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the film loads fast, the game is slow. why?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "many lanes, long road: latency",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "printing works, websites don't. where is the fault?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "behind the router",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "4",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "way, address,",
+      "language, data"
+     ]
+    },
+    {
+     "big": "ask",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "client asks,",
+      "server answers"
+     ]
+    },
+    {
+     "big": "LAN",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "inside, then the",
+      "router, then all"
+     ]
+    },
+    {
+     "big": "road",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "lanes are not",
+      "the length"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "What happens when you open a website?"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You write a message to a friend. |You press send, |and in less than a second, it's on the other side of the world. You haven't even put the phone down.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|But who carries it? There's no wire on your phone. Nobody told it the way. And how does it find exactly this one phone, between billions of others? That's what this whole course is about. And we start with only two computers.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Hello, and welcome to Networking for cyber security. You don't need to know anything. Lesson one. |What is a network?",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "Take two computers. Alone, each of them is an island. |Now we put a cable between them. |And that's it! That's already a network.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "|A network is nothing more than computers that can send something to each other. By cable, by light, or by radio, that doesn't matter. The internet is the same thing, only much bigger.",
+   "cap": "A network: computers that can talk"
+  },
+  {
+   "scene": "four",
+   "say": "But a cable alone isn't enough. Think of a letter. What does it need? |A way. Without a street, no postman. |An address. Otherwise, nobody knows where it goes. |A language that both understand. |And the letter itself, the message.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "|In networks, the language has a special name. Protocol. It's a list of rules. Who speaks first? What does each part mean? What do we do if something gets lost? You'll meet many of them. H T T P, D N S, T C P. Each one is only a set of rules, and somebody has written it down, for everybody to read.",
+   "cap": "Protocol = the rules that both sides know"
+  },
+  {
+   "scene": "lo",
+   "say": "Let's go back to the beginning. |On the twenty ninth of October, nineteen sixty nine, a student in Los Angeles sits in front of a big computer. |Another one stands in Stanford, more than five hundred kilometers away. The student wants to type the word login. |L. It arrives. O. It arrives. |G. And the other computer crashes!",
+   "cap": ""
+  },
+  {
+   "scene": "lo",
+   "say": "So the first message in the history of this network was, L O. An hour later, they had repaired it, and the whole word went through. That network was called the ARPA net, and the internet grew out of it.",
+   "cap": ""
+  },
+  {
+   "scene": "cs",
+   "say": "In most networks, there are two roles. |The client, and the server. It's like in a restaurant. |The guest asks. May I have this page? |And the kitchen answers. Here it is. The client always starts, and the server waits, day and night.",
+   "cap": ""
+  },
+  {
+   "scene": "cs",
+   "say": "A server isn't a special magic machine. It's a computer with a program that waits for questions. Your own laptop can be one, too, and we'll do that soon.",
+   "cap": ""
+  },
+  {
+   "scene": "home",
+   "say": "Now look at your home. |The phone, the laptop, and the T V. |All of them are connected with one small box, the router. Everything on this side is your local network, L A N, local area network. |Behind the router, there's the company that you pay, your provider. |And it's connected with other providers, with universities, and with big companies.",
+   "cap": ""
+  },
+  {
+   "scene": "home",
+   "say": "So what's the internet? Not one big computer, and not a cloud in the sky. It's thousands and thousands of networks that agreed to pass on each other's packets. Inter, that means between. Between the networks.",
+   "cap": "Internet = networks, connected with each other"
+  },
+  {
+   "scene": "speed",
+   "say": "Two words are mixed up all the time, so let's make them clear. |Bandwidth says, how much fits through at once. That's the number of lanes on a road. |Latency says, how long one car needs. That's the length of the road. |And there's a limit that nobody can beat. Light in glass travels about two hundred thousand kilometers in a second. So to a server that's thirteen thousand kilometers away, it takes at least sixty five milliseconds. One way!",
+   "cap": ""
+  },
+  {
+   "scene": "speed",
+   "say": "|For a big download, you need many lanes. But for a game, or a call, the short road is more important. So if your game is slow, a more expensive plan often doesn't help. A server that's nearer does.",
+   "cap": "More lanes don't make the road shorter"
+  },
+  {
+   "scene": "sec",
+   "say": "And why does a security person need all of that? |If your computer's alone, a thief must come into your room. |In a network, they can sit on another continent, and try all the doors at night. Nearly every attack comes through a network. And nearly every attack leaves traces there.",
+   "cap": ""
+  },
+  {
+   "scene": "sec",
+   "say": "So with everything that comes, we ask the same three questions. |Who may talk to whom? |What do they say? |And who's listening? If you can answer them, you can protect a network.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In twenty thirteen, the American shop chain Target was attacked. But not through its front door. |The attackers first stole the access of a small company that took care of cooling and heating. |With it, they got into the network of the shop. |And from there, they reached the cash desks, and forty million bank cards.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "Why could anybody get from the cooling to the cards? Because the way was open, inside. |The answer is a wall inside the network. We call that segmentation, and you'll build it yourself in this course. The first question again. Who may talk to whom?",
+   "cap": "Not everything in a network may talk to everything"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. The internet doesn't fly through the sky. |Between the continents, it lies on the ground of the sea, in cables that are often not thicker than a garden hose. |In January twenty twenty two, a volcano broke out near the islands of Tonga, and destroyed the only cable. |For thirty eight days, most of the country was offline. A ship had to repair about ninety kilometers of cable.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Satellites helped a little, but they had far fewer lanes. So whoever plans a network asks, what happens if this one cable breaks? In a hospital, or a bank, there are always two ways, and best, from two companies.",
+   "cap": "What if this one cable breaks?"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, for tonight. |You've got a laptop, a router, and a printer. |Now your internet is broken. No website opens. Can you still print? |Yes! The laptop and the printer are in the same local network. The page never leaves your home.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|That's a useful test. If the printer works, and the website doesn't, then your wifi is fine, and the fault is behind the router. You don't have to install anything new. You know already where to look. And it has a second side. Each device in your home can talk to your printer. The cheap camera, too.",
+   "cap": "Inside works, outside not? Look behind the router"
+  },
+  {
+   "scene": "d1",
+   "say": "Is wifi the same as the internet? No. |Wifi is only the last few meters, from your phone to the router. |The internet begins behind it. |So your phone can show full wifi, and still no page opens.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "And the cloud, is that something different? |The cloud is a computer that belongs to somebody else. |It stands in a big hall, and you reach it through the network.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Who owns the internet? |Nobody, as a whole. |Every network has its owner, and they've made contracts. |The rules are public. They're called R F C, and you can read every one of them for free.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Do I need a lot of mathematics? No. |A little counting with zero and one. |And we do it slowly, together.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Two computers have a cable between them. What do they still need? |An address, a common language, and a message.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Films load fast, but your game is slow. Why? |You've got many lanes, but a long road. The latency's too high.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You can print, but no website opens. Where's the fault? |Behind the router.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A network needs a way, an address, a language, and a message. |The client asks, and the server answers. |Your local network ends at the router, and behind it, all the other networks begin. |And more lanes don't make a road shorter.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now count the devices in your own home that are connected. Phones, T V, camera, printer. Most people find more than they thought.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You've got the big picture now. Next, we do something that you do a hundred times a day. You type a name, press enter, and a page appears. In this one second, seven things happen, one after the other. We'll follow all of them. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

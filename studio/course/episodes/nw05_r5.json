@@ -1,0 +1,359 @@
+{
+ "id": "nw05_r5",
+ "title": "The open socket in the waiting room",
+ "yt": {
+  "title": "This wall socket can open a whole company #shorts",
+  "description": "Network sockets and 802.1X.\n\nFull lesson: Networking for Cyber Security, lesson 5, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "how the internet works"
+  ]
+ },
+ "chapters": {
+  "a": "Behind the plant",
+  "end": "",
+  "hook": "Behind the plant",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "socket in the wall",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      8.2,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.62,
+     "subh": 0.75,
+     "sub": "waiting room",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.6,
+       0
+      ],
+      [
+       0.02,
+       2.15,
+       0.1
+      ],
+      [
+       0,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "office network",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.2,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "no password needed",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "off, if nobody needs it",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "802.1X: who are you?",
+     "pos": [
+      0,
+      -3.3,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.56,
+     "d": 24
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Not only",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the wifi",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look behind the plant",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "hotel, school",
+     "sub": "sockets in every room",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "a socket in the garden?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A doctor's office has a perfect wifi password. And still, |everybody in the waiting room could get in. Can you guess how? |Look behind the plant!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The wifi has a strong password. But behind the plant, there's an open network socket. |Whoever puts a cable in, is in the office network. No password, nothing!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The defence is easy. Turn off every socket that nobody uses. And a good switch asks first, who are you, before it opens the line. If you test a company, always with permission, look at the walls, too.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you find that? |In hotels, and in schools. There are sockets in every room. |And at home, look at the camera outside. Its cable goes straight into your network.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Look at the walls, too.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

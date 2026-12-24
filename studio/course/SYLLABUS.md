@@ -1,6 +1,6 @@
 # Cyber security: the playlists that are really required, in order
 1. **Linux for Cyber Security** (started): the system almost every server runs on
-2. Networking: IP, ports, TCP, DNS, HTTP, packets, Wireshark
+2. **Networking for Cyber Security** (started): IP, ports, TCP, DNS, HTTP, packets, Wireshark
 3. Security Basics: threats, risk, passwords, access, common attacks and how to stop them
 4. Cryptography: hashing, encryption, certificates, HTTPS
 5. Web Security: how websites work, then the OWASP Top 10 and the fix for each one
@@ -27,6 +27,22 @@
 37. ip, ping and what they send (made: lx37) 38. Ports and ss (made: lx38) 39. SSH and keys (made: lx39) 40. curl and wget (made: lx40) 41. The firewall: ufw and nftables (made: lx41)
 **Scripts and security**
 42. Your first bash script (made: lx42) 43. If, loops and functions (made: lx43) 44. Reading a login attack from logs (made: lx44) 45. Hardening a Linux server step by step (made: lx45) 46. tar, gzip and rsync (made: lx46) 47. Special permissions: ACLs and capabilities (made: lx47) 48. AppArmor and SELinux (made: lx48) 49. auditd: who touched this file? (made: lx49) 50. Containers: how Docker works inside Linux (made: lx50) 51. Kernel modules and rootkits (made: lx51) 52. Linux project: build, protect and monitor one server (made: lx52)
+
+# Playlist 2: Networking for Cyber Security (files nw01 ..., one topic, one video; 6 reels each)
+**The big picture**
+1. What is a network? (made: nw01) 2. What happens when you open a website (made: nw02) 3. Packets: why everything is cut into pieces (made: nw03) 4. Layers: OSI and TCP/IP without fear (made: nw04) 5. Cable, light and radio: how a bit travels (made: nw05)
+**Inside your building**
+6. MAC addresses and Ethernet 7. How a switch works 8. ARP: who has this address? 9. ARP spoofing, and how to stop it 10. How wifi works 11. Wifi security: WPA2, WPA3 and open wifi 12. VLANs: one switch, many networks
+**Addresses and ways**
+13. IPv4 addresses 14. Subnet masks and CIDR 15. Private addresses and NAT 16. DHCP: how you get an address 17. The gateway and routing 18. BGP: how the internet finds its way 19. ICMP: ping and traceroute 20. IPv6
+**Doors and conversations**
+21. Ports and sockets 22. TCP: the three-way handshake 23. TCP: nothing gets lost 24. UDP and QUIC
+**Names, web and mail**
+25. DNS step by step 26. DNS attacks and DNS security 27. HTTP: what the browser really says 28. HTTPS and TLS 29. E-mail: SMTP, SPF, DKIM, DMARC 30. Proxies, load balancers and CDNs
+**Look inside**
+31. Wireshark: your first capture 32. tcpdump on a server 33. nmap, with permission
+**Defence**
+34. Firewalls and the DMZ 35. VPN and WireGuard 36. Finding attacks in the network: IDS and IPS 37. DDoS: how it is stopped 38. Segmentation and zero trust 39. Network trouble: find the fault step by step 40. Project: build a small safe network, and find the attack in the recording
 
 # Upload plan (checked December 2026)
 - YouTube allows about 100 uploads a day through the API, in their own allowance. The other 10,000 credits a day pay for everything else: delete 50, change to public or schedule 50, add to a playlist 50. The day starts again at 13:30 IST (12:30 in US summer time).

@@ -1,0 +1,343 @@
+{
+ "id": "nw02_r2",
+ "title": "The day Facebook disappeared",
+ "yt": {
+  "title": "Why Facebook vanished for 6 hours #shorts",
+  "description": "4 October 2021: DNS and BGP.\n\nFull lesson: Networking for Cyber Security, lesson 2, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "how websites work"
+  ]
+ },
+ "chapters": {
+  "a": "4 October 2021",
+  "end": "",
+  "hook": "4 October 2021",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "where is Facebook?",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       0.02,
+       2.5,
+       0.1
+      ],
+      [
+       0,
+       2.1,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "DNS: no answer",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.65,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "servers: still running",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "almost 6 hours",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no number, no way",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No DNS,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "no website",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "What had happened?",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "companies",
+     "sub": "a second way in",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "you",
+     "sub": "ping works, name doesn't",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "In October twenty twenty one, |billions of people thought that their phone was broken. But it was Facebook that had disappeared! |What had happened?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A wrong command had cut the connections between the data centers. And then, their own D N S servers told the internet, don't come to us any more. |Most computers were still running. But nobody could ask for the way. |It took almost six hours.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Imagine a big shop, and all the signs in the city are gone.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What do we learn? |Companies need a second way to their own computers, that doesn't go through their own network. |And you can test it. If the number works, and the name doesn't, it's the D N S.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Without the number, there's no way.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

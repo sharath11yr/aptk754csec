@@ -15,7 +15,7 @@ def verdict(portrait: bool, dur: float, lufs, black: int, empty: list, speech: f
 
 
 def save(run: str, folder: Path) -> None:
-    new = {f.stem: {**json.loads(f.read_text()), "run": run} for f in folder.glob("lx*.json")}; p = Path("state/course_checked.json"); git = lambda *a: subprocess.run(["git", *a], check=True)
+    new = {f.stem: {**json.loads(f.read_text()), "run": run} for f in folder.glob("??[0-9]*.json")}; p = Path("state/course_checked.json"); git = lambda *a: subprocess.run(["git", *a], check=True)
     assert new, "nothing was checked"
     for i in range(6):
         try:
@@ -28,7 +28,7 @@ def save(run: str, folder: Path) -> None:
 
 
 if __name__ == "__main__":
-    save(sys.argv[1], Path(sys.argv[2])); bad = {f.stem: w for f in Path(sys.argv[2]).glob("lx*.json") if (w := json.loads(f.read_text())["why"])}
+    save(sys.argv[1], Path(sys.argv[2])); bad = {f.stem: w for f in Path(sys.argv[2]).glob("??[0-9]*.json") if (w := json.loads(f.read_text())["why"])}
     bad |= {e: ["it could not be checked"] for e in os.environ.get("EPS", "").split(",") if e and not (Path(sys.argv[2]) / f"{e}.json").exists()}
     for e, w in bad.items(): print(f"::error::{e} stays private: {'; '.join(w)}")
     raise SystemExit(bool(bad))

@@ -105,3 +105,19 @@ Facts of lesson 49: audit is off in this kernel, so the entry on the screen is m
 Facts of lesson 50: unshare container, 4 ms start, own PID 1, 50 MB limit and exit 137 tested on this machine
 Facts of lesson 51: no modules on this machine, so the lsmod screen is marked as an example; modules_disabled from the kernel docs
 Facts of lesson 52: watch script tested; port 80 for the practice machine, 443 only with a certificate
+
+
+# Networking for Cyber Security
+| Lesson | Real applications | Sources |
+|---|---|---|
+| nw01 what a network is, LAN, internet, speed and delay | Target 2013: cooling company and cash desks in one network; Tonga January 2022, one cable, 38 days; printer at home works without internet | Senate Commerce Committee report 2014, Krebs; Cloudflare, Euronews; own test |
+| nw02 the seven steps behind a click | Facebook 4 October 2021, almost six hours; login page of a cafe wifi (generate_204); a slow shop in the Network tab | engineering.fb.com, ThousandEyes; Mozilla docs, RFC 8910; browser tools |
+| nw03 packet, header, MTU, loss | VPN where only big pages hang; video call against download; what a defender sees without opening the envelope | RFC 2923; own test; own capture |
+Facts of nw01: first message LO, 29 October 1969 (UCLA, Kleinrock); light in glass about 200,000 km per second
+Facts of nw02: order of DNS, TCP, HTTP seen in an own capture; the times on the screen are marked as an example
+Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; ping 1472 passes, 1473 is refused at MTU 1500; tested on this machine
+
+| Lesson | Real applications | Sources |
+|---|---|---|
+| nw04 one packet of 137 bytes, four and seven layers | fault from the bottom to the top (ip link, ping, nc); firewall on layer 4 lets a layer 7 attack through; cable, wifi, 5G under the same browser | own capture (14+20+32+71); IEEE Spectrum on OSI |
+| nw05 copper, glass, air, signal and noise | sea cables: 150 to 200 faults a year; slow wifi in a big house; open socket in a waiting room (802.1X) | ITU, ICPC, UN News; Cat5e/Cat6 limits from cable makers |

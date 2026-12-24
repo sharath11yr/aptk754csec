@@ -1,0 +1,429 @@
+{
+ "id": "nw04_r3",
+ "title": "Find any network fault in one minute",
+ "yt": {
+  "title": "Website down? Check in THIS order #shorts",
+  "description": "From the bottom to the top.\n\nFull lesson: Networking for Cyber Security, lesson 4, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "osi model"
+  ]
+ },
+ "chapters": {
+  "a": "Bottom to top",
+  "end": "",
+  "hook": "Bottom to top",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ip link",
+     "pos": [
+      0,
+      -2.4,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ],
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "ping 10.0.0.2",
+     "pos": [
+      0,
+      -0.5999999999999999,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ],
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "nc -zv 10.0.0.2 443",
+     "pos": [
+      0,
+      1.2000000000000002,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ],
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "curl -v",
+     "pos": [
+      0,
+      3.0000000000000004,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "1.0"
+     ],
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "is the cable in?",
+     "pos": [
+      0,
+      -3.35,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "does the computer answer?",
+     "pos": [
+      0,
+      -1.55,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 32
+    },
+    {
+     "k": "text",
+     "t": "is the door open?",
+     "pos": [
+      0,
+      0.25,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "what does the program say?",
+     "pos": [
+      0,
+      2.0500000000000003,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0",
+     "d": 6
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Cable, address,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "door, program",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "no page",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "There's an order, and it's",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.5769230769230769,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "always the same",
+     "pos": [
+      0,
+      -2.8634615384615385,
+      0.4
+     ],
+     "h": 0.5769230769230769,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "cable, router, name",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a job interview",
+     "sub": "a favourite question",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A website doesn't open, and ten people have ten ideas. Restart this, |change that! Stop. |There's an order, and it's always the same.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|First, the cable. Is the connection up? Then, a ping. Does the computer answer? |Then the door. Is somebody listening on four hundred and forty three?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And only at the end, ask the program itself. Each step cuts away half of the possible reasons. If the ping works, and the door's closed, then the web server has stopped. You don't have to touch the cables any more.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it help? |At home. First the cable, then the router, then the name. |And in job interviews. How do you find a network fault? That's a favourite question, and now you've got the answer.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "From the bottom to the top.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

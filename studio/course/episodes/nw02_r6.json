@@ -1,0 +1,468 @@
+{
+ "id": "nw02_r6",
+ "title": "Find out why a website is slow",
+ "yt": {
+  "title": "Website slow? Press this key #shorts",
+  "description": "F12, Network: look where the time goes.\n\nFull lesson: Networking for Cyber Security, lesson 2, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "how websites work"
+  ]
+ },
+ "chapters": {
+  "a": "Press F12",
+  "end": "",
+  "hook": "Press F12",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "F12, then Network",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "DNS",
+     "pos": [
+      -3.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "connect",
+     "pos": [
+      -3.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "secret",
+     "pos": [
+      -3.0,
+      0.6000000000000001,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "waiting",
+     "pos": [
+      -3.0,
+      -0.3999999999999999,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.25,
+      2.6,
+      0
+     ],
+     "size": [
+      0.3,
+      0.6,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.9000000000000001,
+      1.6,
+      0
+     ],
+     "size": [
+      0.4,
+      0.6,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.44999999999999996,
+      0.6000000000000001,
+      0
+     ],
+     "size": [
+      0.5,
+      0.6,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.0,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      4.4,
+      0.6,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "1.8 seconds",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "the server thinks",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "not your wifi",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Don't guess",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "measure",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "F12",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "There's a key on your",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.6521739130434783,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "keyboard that tells you",
+     "pos": [
+      0,
+      -2.95,
+      0.4
+     ],
+     "h": 0.6521739130434783,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your project",
+     "sub": "one picture with 12 MB",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a shop",
+     "sub": "database too slow",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A website is terribly slow, |and everybody blames the wifi. But is it really the wifi? |There's a key on your keyboard that tells you.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Choose network, load the page again, and click on the first line. Here's an example. The number, the connection, the secret, all fast. |But then, waiting, one point eight seconds! The server has your question, and thinks.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So it isn't your wifi, and not the cable. Now you can tell the right person.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What do people find with it? |In their own project, one single picture with twelve megabytes. |And in a shop, a data base that needs two seconds for each question.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Don't guess, look where the time goes.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

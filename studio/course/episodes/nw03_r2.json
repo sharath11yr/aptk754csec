@@ -1,0 +1,349 @@
+{
+ "id": "nw03_r2",
+ "title": "What is written on a packet?",
+ "yt": {
+  "title": "What's written on every internet packet? #shorts",
+  "description": "The header: from, to, port, number.\n\nFull lesson: Networking for Cyber Security, lesson 3, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "network packets"
+  ]
+ },
+ "chapters": {
+  "a": "The envelope",
+  "end": "",
+  "hook": "The envelope",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "from, to",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "subh": 0.75,
+     "sub": "10.0.0.2 -> 10.0.0.1",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "which door",
+     "pos": [
+      0,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      8.4,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6,
+     "subh": 0.75,
+     "sub": "80 = website",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "which piece",
+     "pos": [
+      0,
+      0.20000000000000018,
+      0
+     ],
+     "size": [
+      8.4,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.6,
+     "subh": 0.75,
+     "sub": "number 412",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the piece itself",
+     "pos": [
+      0,
+      -1.4999999999999996,
+      0
+     ],
+     "size": [
+      8.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.6,
+     "subh": 0.75,
+     "sub": "up to 1448 bytes",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "header outside, payload inside",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Header",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "plus payload",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "packet",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Come, we catch one",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "firewall",
+     "sub": "reads the outside",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "sub": "reads only: to",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Every second, |thousands of small envelopes fly through your room. Have you ever wondered what's written on them? |Come, we catch one.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|First, who sends it, and who gets it. Then, for which door it is, on the computer. |Then the number of the piece, so that the other side can put them in order. And inside, there's the piece itself.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The outside is called the header, the inside is the payload. And even if the inside is encrypted, the outside can be read by everybody on the way.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who reads the envelope? |A firewall. It looks at from, to, and door, and says yes or no. |And a router. It mostly needs only one thing, where should it go?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Every packet has its own envelope.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
