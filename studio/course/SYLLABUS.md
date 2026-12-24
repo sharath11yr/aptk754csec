@@ -24,7 +24,7 @@
 **Programs and the system**
 30. What is a process? ps and top (made: lx30) 31. Signals: kill, Ctrl C, Ctrl Z (made: lx31) 32. Services and systemd (made: lx32) 33. Installing software: apt and packages (made: lx33) 34. cron: jobs at a fixed time (made: lx34) 35. Disks, mount and df (made: lx35) 36. Logs and journalctl (made: lx36)
 **Network**
-37. ip, ping and what they send (made: lx37) 38. Ports and ss (made: lx38) 39. SSH and keys (made: lx39) 40. curl and wget 41. The firewall: ufw and nftables
+37. ip, ping and what they send (made: lx37) 38. Ports and ss (made: lx38) 39. SSH and keys (made: lx39) 40. curl and wget (made: lx40) 41. The firewall: ufw and nftables
 **Scripts and security**
 42. Your first bash script 43. If, loops and functions 44. Reading a login attack from logs 45. Hardening a Linux server step by step 46. Linux project: build, protect and monitor one server
 
