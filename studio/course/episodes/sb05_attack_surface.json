@@ -1,0 +1,1348 @@
+{
+ "id": "sb05",
+ "title": "The Attack Surface",
+ "yt": {
+  "title": "Attack Surface Explained: Count Your Doors Before Somebody Else Does | Security Basics 05",
+  "playlist": "Security Basics",
+  "description": "You lock the front door every evening. But what about the cellar window, the garage, and the key under the flower pot? In the computer world, all these places together are called the attack surface. In this lesson we count the doors of a small company, and we make the number smaller.\n\nIn this lesson:\n- The house with eleven doors\n- Three kinds: outside, inside, people\n- The list: what do we have?\n- The four questions for every door\n- Make it smaller: from 11 to 4\n- Why the forgotten door is the worst\n- Real applications: a phone company and a door that nobody used any more, a password that travelled home, and a public list that shows every company's names\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "HOW MANY",
+    "DOORS?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "11",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "4",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "attack surface",
+   "attack surface management",
+   "attack surface reduction",
+   "shadow it",
+   "asset inventory",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "what": "What is it?",
+  "list": "The list of a small company",
+  "ask": "Four questions for every door",
+  "small": "Make it smaller",
+  "forgot": "Why the forgotten door is the worst",
+  "app1": "Real application 1: a door nobody used",
+  "app2": "Real application 2: a password goes home",
+  "app3": "Real application 3: the public list",
+  "d1": "Common doubt: Is a small surface always better?",
+  "d2": "Common doubt: How do I find forgotten doors?",
+  "d3": "Common doubt: Can I hide a door?",
+  "d4": "Common doubt: What if I close the wrong one?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "front door",
+     "pos": [
+      -5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "3 locks",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "cellar window",
+     "pos": [
+      5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.62,
+     "sub": "open since summer",
+     "subh": 0.6
+    },
+    {
+     "k": "text",
+     "t": "where does the thief go in?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "nobody attacks your best lock",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "The Attack Surface",
+   "n": 5,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "what": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "attack surface = every place",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "where somebody could try to get in",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "outside",
+     "pos": [
+      -5.8,
+      0.3,
+      0
+     ],
+     "size": [
+      5.2,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.62,
+     "sub": "website, mail, wifi",
+     "subh": 0.56
+    },
+    {
+     "k": "block",
+     "t": "inside",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      5.2,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.62,
+     "sub": "USB, printer, old PC",
+     "subh": 0.56
+    },
+    {
+     "k": "block",
+     "t": "people",
+     "pos": [
+      5.8,
+      0.3,
+      0
+     ],
+     "size": [
+      5.2,
+      1.8,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "h": 0.62,
+     "sub": "phone, desk, helpers",
+     "subh": 0.56
+    },
+    {
+     "k": "text",
+     "t": "every door is useful for somebody. that's why it's there",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "list": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "website            shop page         test page",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "mail login         remote work       old remote work",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "office wifi        guest wifi        camera",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "the helper's login            printer on the internet",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "11 doors. the boss thought: 3",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "you can only protect what's on the list",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ask": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  who needs it?            nobody: close it",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "2  who must reach it?       only us: not public",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "3  how is it locked?        + second factor",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "4  who looks after it?      one name",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "no name = nobody updates it",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "small": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "11",
+     "pos": [
+      -6.4,
+      2.4,
+      0.3
+     ],
+     "h": 1.9,
+     "color": "red",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.9,
+       2.4,
+       0
+      ],
+      [
+       -4.15,
+       2.52,
+       0.1
+      ],
+      [
+       -3.4,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "white",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "closed: test page, old remote page",
+     "pos": [
+      2.6,
+      3.3,
+      0
+     ],
+     "size": [
+      11.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "not public: printer, camera, shop admin",
+     "pos": [
+      2.6,
+      2.1,
+      0
+     ],
+     "size": [
+      11.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "moved together: 2 logins behind 1",
+     "pos": [
+      2.6,
+      0.9,
+      0
+     ],
+     "size": [
+      11.2,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "doors to the internet: 4",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "closing costs nothing. every tool costs money",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "forgot": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "the website         updated every week",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "the old test page   last update: 2 years ago",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the same database behind both!",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "new doors appear every week",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so count again: every 3 months",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0",
+     "d": 60
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Optus, Australia, September 2022",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "more than 9.5 million people",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "an old door to the customer data. not used",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "a mistake in the program had weakened its lock",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "not used = nobody looks = nobody notices",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Okta, October 2023: a company for logins",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "work laptop",
+     "pos": [
+      -5.6,
+      2.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.58
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.0,
+       0
+      ],
+      [
+       0.0,
+       2.12,
+       0.1
+      ],
+      [
+       2.8,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "private account",
+     "pos": [
+      5.6,
+      2.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "the browser saves the password, in the wrong place",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "files of 134 customers were opened",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "your surface doesn't end at the office door",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "every public certificate stands in a public list",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "www.shop.example",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      10.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "mail.shop.example",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      10.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "test-2023.shop.example",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      10.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "oh! that still exists?",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "they look there. so look first",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes. but people must be able to work",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "close what nobody misses",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "ask 3 people. read the bills",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who still pays for which server?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "a strange address is not a lock",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a robot finds it anyway",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "first off for 2 weeks. then delete",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "if somebody shouts: open again",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a camera you can open from everywhere",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "question 2: who must reach it?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "an app: 3 years not used, with your card",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "question 1: delete the account",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "\"I think somebody updates that\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "question 4: which name?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "list",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "first count",
+      "all doors"
+     ]
+    },
+    {
+     "big": "4",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "questions",
+      "per door"
+     ]
+    },
+    {
+     "big": "close",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "cheapest",
+      "protection"
+     ]
+    },
+    {
+     "big": "again",
+     "color": "violet",
+     "at": "0.4",
+     "lines": [
+      "every",
+      "3 months"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "How passwords get lost"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your front door |has three good locks. You're proud of them. |But the cellar window's been open since the summer. |So where does the thief go in?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Nobody attacks your best lock. They look for the place that you've forgotten. So before we buy a fourth lock for the front door, we do something much more useful. We walk around the house once, and count.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson five. |Count your doors.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "What does the word mean? |The attack surface is every place, where somebody could try to get in. |There are doors to the outside. The website, the mail, the wifi. |There are doors inside. A U S B port, the printer, the old computer in the corner. |And there are people. Whoever answers the phone, sits at the desk, or comes in to repair something.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "|And please don't misunderstand me. A door isn't a mistake! A house without any door is safe, but nobody can live in it. Every door was useful for somebody once. The question's only, does somebody still need it today?",
+   "cap": "A door is not a mistake"
+  },
+  {
+   "scene": "list",
+   "say": "Let's visit a small company with ten people, and make the list. |There's the website, the shop, and a test page, that somebody built two years ago. |The login for the mail, the page for remote work, and also the old page for remote work. |The wifi of the office, the wifi for guests, and a camera at the gate. |The login of the outside helper. And a printer, that you can reach from the whole internet. Oh! |So that's eleven doors. The boss thought it was three.",
+   "cap": ""
+  },
+  {
+   "scene": "list",
+   "say": "|That's completely normal. In nearly every company, the list's longer than people think. And you can only protect, what's on the list. That's why it's the first point in all the big security rules. Not a firewall. A list.",
+   "cap": "First the list"
+  },
+  {
+   "scene": "ask",
+   "say": "Now we go from door to door, and ask four questions. |One. Who needs it? If nobody says, me, then close it. |Two. Who has to reach it? If it's only our own people, then it doesn't belong on the open internet. |Three. How is it locked? Is a password enough, or does it need a second factor? |And four, who looks after it?",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "|Question four sounds boring, but it's the most important one. If there's no name next to a door, then nobody feels responsible. Nobody updates it, nobody notices, that it's broken. A door without a name is a cellar window.",
+   "cap": "Every door has a name"
+  },
+  {
+   "scene": "small",
+   "say": "And now comes the best part. From eleven, |we take away the test page, and the old page for remote work. Nobody needs them any more. |The printer, the camera, and the admin page of the shop may only be reached from inside. |And the logins stand behind one single door, with a second factor. |In the end, only four doors are open to the internet.",
+   "cap": ""
+  },
+  {
+   "scene": "small",
+   "say": "|And what did it cost? One afternoon. We haven't bought anything! Closing a door is the cheapest protection there is. It never needs an update, it never has a weak password, and it never sleeps badly.",
+   "cap": "A closed door needs no update"
+  },
+  {
+   "scene": "forgot",
+   "say": "Why's the forgotten door the worst one? |The website's updated every week. Everybody looks at it. |The old test page? The last update was two years ago. And the password's, test. |But behind both of them, there's the same database, with the real customers!",
+   "cap": ""
+  },
+  {
+   "scene": "forgot",
+   "say": "|And the list gets old, too. A colleague quickly sets up a new page. Somebody brings a wifi box from home, because the signal's bad. There's a word for this, shadow I T. Not because people are bad, but because they want to work. So count again, every three months. And make it easy to ask.",
+   "cap": "The list gets old, too"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |Optus is one of the biggest phone companies in Australia. In September twenty twenty two, somebody gets the data of more than nine and a half million people. |The authority there says in court, there was a door to the customer data, open to the internet, that hadn't been used for a long time. |And a mistake in a program had made its lock weak. At another place, the same mistake had already been found, and repaired. But not here.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|You see our four questions again. Who needs it? Nobody. Who looks after it? Nobody. A door that nobody needs, can only do one thing. It can hurt you. So if you repair something, always ask, where else do we have the same thing?",
+   "cap": "Where else do we have that?"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Okta's a company that looks after the logins of other companies. In October twenty twenty three, somebody gets into its system for customer support. How? |Okta's own report says, an employee was logged in to a private Google account, in the browser of the work laptop. |And so the password of a service was saved there, in the private account. Probably, that account or a private device was then broken. |Files of a hundred and thirty four customers were opened.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Nobody would've written that on the list. A private account, at home! But the surface doesn't end at the office door. It goes as far as your passwords travel. So keep the two worlds apart. One browser profile for work, and one for you.",
+   "cap": "Work and private: two profiles"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. How do attackers find your forgotten doors? Sometimes, they only need to read. |Every website with a lock has got a certificate. And all these certificates stand in a public list, so that nobody can make a false one in secret. That's a very good thing! |But with it, you can also read the names. The website, the mail. |And what's that? Test, twenty twenty three? Does that still exist?",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Attackers look at this list, and so do good defenders. They look at their own name once a week. When there's a new one, that nobody knows, they ask. You can look at your own company's name today, for example with the page C R T dot S H. Reading's allowed. Trying the doors isn't, without permission.",
+   "cap": "Read your own names first"
+  },
+  {
+   "scene": "d1",
+   "say": "Is smaller always better? |Yes, as long as people can still do their work. |Close, what nobody misses.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "How do I find doors, that everybody's forgotten? |Ask three people who've been there for long. And read the bills! |For which server do we still pay?",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can't I simply hide a door, with a strange address? |Hiding isn't locking. |A robot tries all of them, and finds it anyway.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "And if I close the wrong door? |Switch it off for two weeks first, and delete it later. |If somebody shouts, you open it again.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Which of the four questions helps here? Question one. You can open the camera in the yard from everywhere in the world. |Who has to reach it? Only you.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. An app, that you haven't used for three years, still knows your bank card. |Who needs it? Nobody. Delete the account.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Somebody says, I think, somebody updates that. |Who looks after it? Ask for a name.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |First the list. All the doors. |Who needs it, who reaches it, how's it locked, who looks after it. |Close, what nobody needs. |And count again, every three months.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now your own house. Open your phone, and go through the apps. Which one haven't you opened for half a year? Delete the account, and then the app. That's your attack surface, and it gets smaller tonight.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now the house has only four doors left. And at nearly every one of them, there's the same lock. A password. So next, we'll look at it very closely. How do passwords really get lost? It's not how you think. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

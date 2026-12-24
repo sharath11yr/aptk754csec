@@ -1,0 +1,435 @@
+{
+ "id": "sb05_r4",
+ "title": "A password travels home",
+ "yt": {
+  "title": "Your BROWSER took the password home #shorts",
+  "description": "Okta, October 2023.\n\nFull lesson: Security Basics, lesson 5, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "attack surface"
+  ]
+ },
+ "chapters": {
+  "a": "October 2023",
+  "end": "",
+  "hook": "Saved passwords and work",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "work laptop",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.78
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.6,
+       0
+      ],
+      [
+       0.02,
+       2.15,
+       0.1
+      ],
+      [
+       0,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "\"save password?\"",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.5,
+       0
+      ],
+      [
+       0.02,
+       0.04999999999999999,
+       0.1
+      ],
+      [
+       0,
+       -0.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "private account",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.78,
+     "d": 44
+    },
+    {
+     "k": "text",
+     "t": "134 customers",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "two browser profiles!",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Work and private:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "two profiles",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "save ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Here's why",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "work laptop",
+     "sub": "a work profile only",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "shared tablet",
+     "sub": "never save there",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Should you save work passwords in your browser? In twenty twenty three, |one saved password became a big problem. |Here's why.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Okta looks after the logins of other companies. On a work laptop, an employee's logged in to a private Google account. |The browser asks, save the password? And so the password of a service lands in the private account, at home. |Later, somebody uses exactly this password. Files of a hundred and thirty four customers are opened.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Nobody had that on a list. But your attack surface goes as far, as your passwords travel. So use two browser profiles. One for work, and one for you.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where should you look? |On the work laptop, use only the work profile. |And on a shared tablet, never save a password.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "It takes one minute to set up.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
