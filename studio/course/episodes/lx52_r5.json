@@ -1,0 +1,381 @@
+{
+ "id": "lx52_r5",
+ "title": "Your backup is only a hope",
+ "yt": {
+  "title": "You have a backup. Are you sure? #shorts",
+  "description": "Test the restore and measure the time.\n\nFull lesson: Linux for Cyber Security, lesson 52, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux project"
+  ]
+ },
+ "chapters": {
+  "a": "How do you know it works?",
+  "end": "",
+  "hook": "How do you know it works?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "tar -czf site.tgz /var/www",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "a backup? only a hope",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "a fresh machine",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      7.4,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.55
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.5,
+       0.1
+      ],
+      [
+       0,
+       0.2,
+       0.1
+      ],
+      [
+       0,
+       -0.1,
+       0.1
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "unpack",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      7.4,
+      1.1,
+      0.8
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.55
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       -1.3,
+       0.1
+      ],
+      [
+       0,
+       -1.6,
+       0.1
+      ],
+      [
+       0,
+       -1.9,
+       0.1
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "block",
+     "t": "curl: 200 OK?",
+     "pos": [
+      0,
+      -2.5,
+      0
+     ],
+     "size": [
+      7.4,
+      1.1,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "12 minutes. now you know it",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Bring it back,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "once a month",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 3.0,
+     "at": "0",
+     "color": "amber",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's test it",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your photos",
+     "sub": "open three old ones",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a company",
+     "sub": "a test, 4 times a year",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You have a backup? Great. Have you ever brought it back? No? Then you don't have a backup, |you have a hope. |Let's test it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Take a fresh machine. |Unpack your copy there. |And ask your website. Does it answer?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And look at the clock. If somebody asks you one day, how long until we're back, you don't say, I hope soon. You say, twelve minutes.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Do it today, in small. |Go to the copy of your photos, and open three old ones. Do they really open? |And in a company, put it into the calendar, four times a year. One person brings everything back, with only the written page.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Only a restore proves a backup.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,368 @@
+{
+ "id": "lx50_r6",
+ "title": "But it works on my machine!",
+ "yt": {
+  "title": "\"But it works on my machine!\" #shorts",
+  "description": "An image brings its own files.\n\nFull lesson: Linux for Cyber Security, lesson 50, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "docker"
+  ]
+ },
+ "chapters": {
+  "a": "Three machines",
+  "end": "",
+  "hook": "Three machines",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "asha: Python 3.12",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.15,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "ravi: Python 3.8",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      8.2,
+      1.15,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "server: Python 3.10",
+     "pos": [
+      0,
+      0.8000000000000003,
+      0
+     ],
+     "size": [
+      8.2,
+      1.15,
+      0.8
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "docker run team/app:1.4",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the same box, everywhere",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "a fixed version, not latest",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Same box,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "same result",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.07499999999999996,
+      0
+     ],
+     "s": 0.7000000000000001,
+     "at": "0",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "There's a way out",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "companies",
+     "sub": "tested box = real box",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "school lab",
+     "sub": "ready in one line",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "On my laptop, the project runs. On yours, there's an error. And tomorrow, |you must show it in class! Do you know this feeling? |There's a way out.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Three machines, three versions of Python. No wonder! |With an image, the program brings its own files along. The same box runs on all three.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|One tip. Always write the version, one point four, and not, latest. Otherwise, next month, two people have two different boxes again, and the quarrel starts from the beginning.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who works like this? |Companies. The box that was tested is exactly the box that goes to the customers. |And teachers. The whole class starts the same box, with one line.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Bring your own files.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

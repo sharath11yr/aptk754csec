@@ -1,0 +1,353 @@
+{
+ "id": "lx47_r3",
+ "title": "On the list, and still denied",
+ "yt": {
+  "title": "He is on the list, but still DENIED #shorts",
+  "description": "chmod changes the ACL mask.\n\nFull lesson: Linux for Cyber Security, lesson 47, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux permissions"
+  ]
+ },
+ "chapters": {
+  "a": "The mask",
+  "end": "",
+  "hook": "The mask",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "chmod 600 report",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "user:ravi:r--",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "#effective:---",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "mask::---",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.75,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the most that",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "an entry can get",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0",
+     "d": 6
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "With a +",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "check the mask",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "What's happened?",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "scripts",
+     "sub": "chmod every night",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      -2.2,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "sub": "cp loses the list",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Yesterday, Ravi could open the report. Today, |it's denied. And the name is still on the list! |What's happened?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Somebody had typed C H mod, six hundred, after that. |The name is still there. But look at the word effective. Nothing! |The reason is the mask.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It says how much every entry of the list can get at most. And on a file with such a list, C H mod changes the mask. So set the right again with set F A C L, and it's repaired.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it happen? |With a script that sets all rights at night, and in the morning, half of the team is locked out. |And with backups. A normal copy loses the list.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "After C H mod, check the mask.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

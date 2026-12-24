@@ -108,7 +108,7 @@ L.scene("practice", "Try it yourself: three questions", dict(type="stage", acc="
 L.scene("recap", "Recap", dict(type="cards", acc="green", items=[
     dict(big="less", color="green", at="0.1", lines=["software, doors,", "rights"]), dict(big="keys", color="red", at="0.2", lines=["no root,", "no passwords"]), dict(big="3-2-1", color="blue", at="0.3", lines=["copies, and", "one offline"]), dict(big="watch", color="violet", at="0.4", lines=["logs, alarms,", "every month"])]),
   "Let us put it together. |Less software, less doors, less rights. |Only keys, and no login for root. |Three copies, and one of them offline. |And watch it, again and again.",
-  "Take a virtual machine, and do all nine steps. Write down every command. You'll need this list in the next lesson.")
-L.scene("end", "", dict(type="end", next="Linux project: build, protect and monitor one server"),
-  "One lesson is left. No new commands. You'll build a real server, from nothing. You protect it, you watch it, and then, we try to break it. At the end, you have something that you can show. That's the last video of this course. See you there.")
+  "Take a virtual machine, and do all nine steps. Write down every command. You'll need this list for the project at the end.")
+L.scene("end", "", dict(type="end", next="tar, gzip and rsync: archives and backups"),
+  "Now you've got a safe server. In the next lessons, we go deeper, into the tools that professionals use on it. And we begin with the one that saves you when everything else has failed. How do you pack a thousand files into one, and how do you copy only what's new? That's the next video. See you there.")
 L.save()

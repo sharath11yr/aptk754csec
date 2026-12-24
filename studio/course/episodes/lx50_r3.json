@@ -1,0 +1,394 @@
+{
+ "id": "lx50_r3",
+ "title": "exit 137: who killed my container?",
+ "yt": {
+  "title": "Exit code 137. What does it mean? #shorts",
+  "description": "Memory limit and the OOM killer.\n\nFull lesson: Linux for Cyber Security, lesson 50, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "docker"
+  ]
+ },
+ "chapters": {
+  "a": "137",
+  "end": "",
+  "hook": "137",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "limit: 50 MB",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      2.4,
+      0.9,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "wanted: 200 MB",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      9.0,
+      0.9,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "Killed",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "137 = 128 + 9",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "9 = the kill signal",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "137?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "check memory",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "137",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "What does it want to",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "tell you?",
+     "pos": [
+      0,
+      -3.0625,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a shop at night",
+     "sub": "restarts every hour",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your project",
+     "sub": "database needs more",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your container was running fine, |and suddenly it's gone. There's only a number. One hundred and thirty seven. |What does it want to tell you?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|I gave my container fifty megabytes, and the program in it wanted two hundred. |The kernel ended it, at once. The rest of the machine didn't feel anything.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And the number? One hundred and twenty eight, plus nine. Nine is the kill signal that you know. So with one three seven, look at the memory first, and then at the program.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it happen? |In a shop that restarts every hour, because a program takes more and more memory. |And in your own project, when a database gets too little.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One three seven, look at memory.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

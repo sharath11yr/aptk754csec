@@ -1,0 +1,2356 @@
+{
+ "id": "lx47",
+ "title": "ACLs and capabilities",
+ "yt": {
+  "title": "ACLs and Capabilities: Give One Right, Not All of Them | Linux for Cyber Security 47",
+  "playlist": "Linux for Cyber Security",
+  "description": "Owner, group, others: three boxes for the whole world. But what if exactly one more person may read a file? And what if a program needs only one small piece of the power of root? Linux has an answer for both, and attackers know them, too.\n\nIn this lesson:\n- The plus sign behind rw-r-----\n- setfacl and getfacl: one more name on the list\n- The mask: why chmod can switch all of it off\n- Root, cut into 41 pieces\n- setcap: port 80 without root\n- getcap -r: find every hidden power\n- Real applications: how your log group may read the journal, why root in a container is not the real root, and a Python with too much power\n- Four common doubts, and three practice questions\n\nCommands in this lesson: getfacl, setfacl -m, setfacl -x, setfacl -b, getcap -r /, setcap\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHAT DOES",
+    "THE + MEAN?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "rw-r-----",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "rw-r-----+",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "linux acl",
+   "setfacl",
+   "getfacl",
+   "linux capabilities",
+   "setcap",
+   "getcap",
+   "cap_net_bind_service",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "acl": "One more name on the list",
+  "mask": "The mask: a trap",
+  "def": "For a whole folder, and away again",
+  "cap": "Root, cut into pieces",
+  "set": "Port 80 without root",
+  "find": "Find every hidden power",
+  "app1": "Real application 1: who may read the journal?",
+  "app2": "Real application 2: the root that isn't root",
+  "app3": "Real application 3: the hidden door",
+  "d1": "Common doubt: ACL or simply a group?",
+  "d2": "Common doubt: Does the ACL travel with my file?",
+  "d3": "Common doubt: setcap or SUID?",
+  "d4": "Common doubt: Are capabilities safe by themselves?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rw-r-----  asha asha  report",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.6,
+      0.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.2,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "asha",
+     "pos": [
+      -5.6,
+      -1.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "person",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.2,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "ravi: must read it",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "person",
+     "pos": [
+      5.6,
+      0.2,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.2,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "eve: must not",
+     "pos": [
+      5.6,
+      -1.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "ACLs and capabilities",
+   "n": 47,
+   "at": "0.1"
+  },
+  "acl": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "setfacl -m u:ravi:r report",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "getfacl report",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "user::rw-",
+       "at": "1.0",
+       "d": 18,
+       "color": "soft"
+      },
+      {
+       "t": "user:ravi:r--",
+       "at": "1.0",
+       "d": 24,
+       "color": "green",
+       "hl": "1.0"
+      },
+      {
+       "t": "group::r--",
+       "at": "1.0",
+       "d": 30,
+       "color": "soft"
+      },
+      {
+       "t": "other::---",
+       "at": "1.0",
+       "d": 36,
+       "color": "soft"
+      },
+      {
+       "t": "ls -l report",
+       "p": "$",
+       "at": "1.1",
+       "type": true
+      },
+      {
+       "t": "-rw-r-----+ asha asha report",
+       "at": "1.1",
+       "d": 18,
+       "color": "amber",
+       "hl": "1.1"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ACL",
+     "pos": [
+      5.8,
+      3.0,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "access control list",
+     "pos": [
+      5.8,
+      1.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "m = modify",
+     "pos": [
+      5.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "u : ravi : r",
+     "pos": [
+      5.8,
+      0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "the + says: there is more",
+     "pos": [
+      5.8,
+      -1.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "mask": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ chmod 600 report",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "user:ravi:r--     #effective:---",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "mask::---",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "ravi is on the list, and gets nothing",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "mask = the most that a list entry can get",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "def": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ setfacl -m d:g:audit:rx /srv/reports",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "d = default: every new file gets this entry",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "$ setfacl -x u:ravi report",
+     "pos": [
+      -4.2,
+      0.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "take ravi away",
+     "pos": [
+      -4.2,
+      -0.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "$ setfacl -b report",
+     "pos": [
+      4.6,
+      0.4,
+      0
+     ],
+     "size": [
+      7.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "delete the whole list",
+     "pos": [
+      4.6,
+      -0.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "cap": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.6,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.84,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.08,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.319999999999999,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.56,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.8,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.039999999999999,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.2799999999999994,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.5199999999999996,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.7599999999999998,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.7599999999999998,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.5200000000000014,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.280000000000001,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.040000000000001,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8000000000000007,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.5600000000000005,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.32,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.08,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.84,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      7.6,
+      3.5,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.6,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.84,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.08,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.319999999999999,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.56,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.8,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.039999999999999,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.2799999999999994,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.5199999999999996,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.7599999999999998,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.0,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.7599999999999998,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.5200000000000014,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.280000000000001,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.040000000000001,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.8000000000000007,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      4.5600000000000005,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.32,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.08,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.84,
+      2.7,
+      0
+     ],
+     "size": [
+      0.64,
+      0.64,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "41 capabilities",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "violet",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "NET_BIND_SERVICE",
+     "pos": [
+      -5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "doors below 1024",
+     "h": 0.44,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "NET_RAW",
+     "pos": [
+      0.0,
+      0.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "sub": "build own packets",
+     "h": 0.44,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "SYS_ADMIN",
+     "pos": [
+      5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "sub": "nearly everything",
+     "h": 0.44,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "give one piece, not the whole",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "set": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 42,
+     "lines": [
+      {
+       "t": "./web",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "bind: Permission denied",
+       "at": "0.1",
+       "d": 20,
+       "color": "red",
+       "hl": "0.1"
+      },
+      {
+       "t": "sudo setcap cap_net_bind_service=ep web",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "./web",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "listening on 80",
+       "at": "0.3",
+       "d": 16,
+       "color": "green",
+       "hl": "0.3"
+      },
+      {
+       "t": "getcap web",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "web cap_net_bind_service=ep",
+       "at": "1.0",
+       "d": 16,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "port 80",
+     "pos": [
+      6.2,
+      3.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "still user asha",
+     "pos": [
+      6.2,
+      1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "e = effective",
+     "pos": [
+      6.2,
+      0.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "p = permitted",
+     "pos": [
+      6.2,
+      -0.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "a copy loses it",
+     "pos": [
+      6.2,
+      -1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "find": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ getcap -r / 2>/dev/null",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      10,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/ping cap_net_raw=ep",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "known, normal",
+     "pos": [
+      7.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.36,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "/usr/bin/python3.12 cap_setuid=ep",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "alarm!",
+     "pos": [
+      7.4,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "find -perm -4000 doesn't see this",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "two lists: SUID, and capabilities",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "/var/log/journal",
+     "pos": [
+      -4.8,
+      3.0,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "sub": "group: systemd-journal"
+    },
+    {
+     "k": "block",
+     "t": "group:adm:r-x",
+     "pos": [
+      -4.8,
+      1.0,
+      0
+     ],
+     "size": [
+      6.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      3.4,
+      2.4,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.1,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "admin, in the group adm",
+     "pos": [
+      3.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "reads all logs, changes nothing",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no root needed, no chmod 777",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "container",
+     "pos": [
+      -4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.0,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "sub": "uid 0 = root",
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "14 of 41",
+     "pos": [
+      4.4,
+      3.0,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "pieces, as Docker starts it",
+     "pos": [
+      4.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "load a kernel module: no",
+     "pos": [
+      -4.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "set the clock: no",
+     "pos": [
+      -4.6,
+      0.09999999999999998,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "change the network: no",
+     "pos": [
+      -4.6,
+      -0.7000000000000001,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "--cap-drop=ALL --cap-add=...",
+     "pos": [
+      4.4,
+      0.1,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "after a break-in",
+     "pos": [
+      -5.4,
+      3.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "new password",
+     "pos": [
+      -5.4,
+      2.2,
+      0
+     ],
+     "size": [
+      6.4,
+      0.95,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "no strange user",
+     "pos": [
+      -5.4,
+      1.0500000000000003,
+      0
+     ],
+     "size": [
+      6.4,
+      0.95,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "no new S program",
+     "pos": [
+      -5.4,
+      -0.09999999999999964,
+      0
+     ],
+     "size": [
+      6.4,
+      0.95,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "python3 + setuid",
+     "pos": [
+      4.2,
+      2.2,
+      0
+     ],
+     "size": [
+      6.8,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "sub": "nobody looks here",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      4.2,
+      -0.4,
+      0
+     ],
+     "at": "0.3",
+     "s": 0.95,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "root again, every night",
+     "pos": [
+      4.2,
+      -2.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "watch for: setcap",
+     "pos": [
+      -4.6,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "many people, for a long time: group",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one person, one exception: ACL",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "cp file copy",
+     "pos": [
+      -4.2,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "the list is gone",
+     "pos": [
+      -4.2,
+      1.6,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "cp -p    rsync -A",
+     "pos": [
+      4.2,
+      2.8,
+      0
+     ],
+     "size": [
+      7.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "the list comes along",
+     "pos": [
+      4.2,
+      1.6,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "SUID: all 41 pieces",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "setcap: one piece",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "best: the service manager gives it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "cap_setuid, cap_sys_admin, cap_dac_override",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "= nearly root",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "small on paper, big in real life",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "only eve may also read plan.txt",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "setfacl -m u:eve:r plan.txt",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "-rw-r-----+    what does the + say?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "there is a list: getfacl",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "/usr/bin/perl cap_setuid=ep",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "alarm: everybody can become root",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "+",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "there is a list",
+      "behind the file"
+     ]
+    },
+    {
+     "big": "mask",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "the most an",
+      "entry can get"
+     ]
+    },
+    {
+     "big": "cap",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "one piece",
+      "of root"
+     ]
+    },
+    {
+     "big": "-r /",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "find every",
+      "hidden power"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "AppArmor and SELinux: rules even for root"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Asha has a report. Only Asha may read it. |Now Ravi needs it, too. Only Ravi. |Not the whole group, and never Eve. Which number do you give to C H mod?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "There is none! Owner, group, others, that's all it can say. Today, you get a finer tool. And in the second half, we do the same with the power of root. We cut it into pieces.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty seven. |A C Ls, and capabilities.",
+   "cap": ""
+  },
+  {
+   "scene": "acl",
+   "say": "Think of a party. Family, friends, and all others. That's C H mod. |But the man at the door also has a list with single names. That's an A C L, an access control list. |Set F A C L, M for modify. U, a user, Ravi, may read. I tested it. Ravi reads the file, and Eve still gets, permission denied.",
+   "cap": ""
+  },
+  {
+   "scene": "acl",
+   "say": "|With get F A C L, you see the whole list, and there's Ravi. |And L S gives you only a small hint. A plus sign at the end. It means, careful, there's more than you see here.",
+   "cap": "+ = there is a list behind it"
+  },
+  {
+   "scene": "mask",
+   "say": "Now a trap, that costs people hours. The next day, somebody types C H mod, |six hundred, on this file. |And Ravi can't read it any more. But the name is still on the list! Look at the small word, effective. Nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "mask",
+   "say": "|That's the mask. It says, how much an entry of the list can get at most. If a file has a list, the middle number of C H mod doesn't change the group, it changes the mask. So with a plus sign, always look with get F A C L first.",
+   "cap": "With a +, chmod changes the mask"
+  },
+  {
+   "scene": "def",
+   "say": "It works for folders, too. |With a D in front, for default, every new file in this folder gets the entry by itself. Here, the group audit may read all reports, today, and next year.",
+   "cap": ""
+  },
+  {
+   "scene": "def",
+   "say": "|And when the work is done, take the name away again, with X. |Or with B, the whole list. Write down who's on such lists, and why. If you forget it, somebody keeps a right for years, that nobody sees at first sight.",
+   "cap": "Rights must also end"
+  },
+  {
+   "scene": "cap",
+   "say": "Now the second half. Root may do everything. For a long time, there was only all, or nothing. |Today, the kernel has cut this power into pieces. They're called capabilities. My test machine has forty one of them. |One piece, for example, opens the doors below one thousand and twenty four. |Another one builds special network packets. That's the one that ping got. |And one is so big that people call it the new root.",
+   "cap": ""
+  },
+  {
+   "scene": "cap",
+   "say": "|So a program can get exactly the piece that it needs. If somebody breaks into it, they've got this one piece, and not the whole machine.",
+   "cap": "Capabilities: root, in small pieces"
+  },
+  {
+   "scene": "set",
+   "say": "Let's try it. This is a small web server that I wrote for a test. It wants port eighty. |Asha starts it, and the kernel says no. Doors below one thousand twenty four are for root. |Now we give the program one single piece, net bind service. |And it works! Asha is still a normal user, and the program has only this one right.",
+   "cap": ""
+  },
+  {
+   "scene": "set",
+   "say": "|With get cap, you see it. |By the way, I copied the program, and the copy didn't have the right any more. That's good. Otherwise, everybody could make a copy, and change it.",
+   "cap": "One right, for one file"
+  },
+  {
+   "scene": "find",
+   "say": "And now you as a defender. |This line goes through all folders, and shows every program with such a piece. |Ping, that's normal. |But this one? Python, with the right to become any user? Then everybody who can start Python can become root.",
+   "cap": ""
+  },
+  {
+   "scene": "find",
+   "say": "|The search for the S from lesson twenty nine doesn't see it. There's no S! |So you need both lists. Save them today, and compare them, once a week.",
+   "cap": "getcap -r / belongs to every check"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. It's already on many Linux systems. The journal, with all messages of the system, |belongs to its own group. But administrators are in another group, called A D M. |So a second entry was added, with an A C L. |Now they can read all logs, but they can't change them.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The manual of the journal service even shows this line. Nobody had to change the owner, and nobody needs root, only to read. One more name on the list, that's all.",
+   "cap": "Read the logs, without root"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. In a Docker container, you're often root. I D says zero. Is that the real root? |No. |Docker takes most of the pieces away before it starts. Only fourteen are left. |So this root can't load a kernel module, can't set the clock, and can't change the network of the machine.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And good teams go further. They drop all of them, and add only what's really needed. Mostly, that's nothing, or one. If you see such a line in a real project, you can read it now.",
+   "cap": "Drop all, add one"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. After a break-in, a team cleans the server. |New passwords, no strange users, no new program with an S. All good? |But the attacker has given one small piece to a program that was already there. The right to change the user. |And with this, they're root again, every time they want.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "Security companies have a rule for that. |If somebody uses set cap, and gives exactly this right, an alarm goes off. On a normal server, this nearly never happens. So the alarm is quiet, until it counts. How do you build such an alarm? That's lesson forty nine.",
+   "cap": "setcap on a server: ask who, and why"
+  },
+  {
+   "scene": "d1",
+   "say": "Should I take a group, or an A C L? |If it's a team, and for a long time, take a group. It's easier to see. |An A C L is for the exception, for one more person.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does the list travel with my file? |With a normal copy, no. |With C P, minus P, or R sync with a big A, yes. Think of that in your backups.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Is it better than an S? |The S gives everything. |A capability gives one piece. |And for a service, it's even better to write it into the file of system D. Then only this service gets it, and not everybody who starts the program.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "So is every capability harmless? No. |With some of them, you can become root in a second step. |Small on paper, but big in real life. So ask the manual, what this piece can do, before you give it away.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Only Eve may also read this plan. |Set F A C L, M, user, Eve, read.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. What does the plus sign tell you? |There's a list behind it. Look with get F A C L.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You find this on a server. Normal? |No! With it, everybody could become root. Save the traces, and tell the team.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A plus sign means, there's a list with more names. |The mask says how much they can get. |A capability is one small piece of root. |And with get cap, you find all of them.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type get cap on your own machine, and look who's there. For every line, ask, does it need this?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Until now, one thing was always true. Whoever is root may do everything. But what if there were a rule that even root's programs can't break? There is one, and it's running on your phone right now. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,2548 @@
+{
+ "id": "lx49",
+ "title": "auditd: who touched this file?",
+ "yt": {
+  "title": "auditd: Who Opened This File, and When? | Linux for Cyber Security 49",
+  "playlist": "Linux for Cyber Security",
+  "description": "A salary list was read at three in the night. By whom? The normal logs do not say it. Linux has a witness inside the kernel, who sees every access that you ask for. In this lesson you learn to give this witness orders, and to read what was written down.\n\nIn this lesson:\n- What normal logs cannot tell you\n- The witness: auditd, and the kernel\n- Your first rule: -w, -p, -k\n- How to read an entry\n- auid: the name that stays, even after sudo\n- How to protect the witness\n- Real applications: a bank card rule that asks for 12 months of logs, a web server that suddenly starts a shell, and an admin team that shares sudo\n- Four common doubts, and three practice questions\n\nCommands in this lesson: auditctl -w, auditctl -l, ausearch -k, ausearch -i, aureport, augenrules --load\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHO READ",
+    "THIS FILE?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "03:12",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "auid=ravi",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "auditd",
+   "ausearch",
+   "auditctl",
+   "linux audit",
+   "file monitoring",
+   "auid",
+   "pci dss logging",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "where": "Where does the witness stand?",
+  "rule": "The first rule",
+  "read": "Read what was written",
+  "auid": "The name that stays",
+  "noise": "Ask for little, and protect the witness",
+  "app1": "Real application 1: twelve months of memory",
+  "app2": "Real application 2: why does the website start a shell?",
+  "app3": "Real application 3: five admins, one root",
+  "d1": "Common doubt: Is it already on my Linux?",
+  "d2": "Common doubt: journald or auditd?",
+  "d3": "Common doubt: Can I watch my colleagues with it?",
+  "d4": "Common doubt: Does it make the server slow?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "salaries.csv",
+     "pos": [
+      -4.6,
+      2.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 0.62,
+     "sub": "for two people only"
+    },
+    {
+     "k": "text",
+     "t": "03:12",
+     "pos": [
+      4.6,
+      2.6,
+      0.3
+     ],
+     "h": 1.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "somebody has read it",
+     "pos": [
+      4.6,
+      1.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "$ grep salaries /var/log/*",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      11,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "nothing",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "0.2",
+     "d": 22
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "auditd",
+   "n": 49,
+   "at": "0.1"
+  },
+  "where": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "cat",
+     "pos": [
+      -6.6,
+      3.2,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "nginx",
+     "pos": [
+      -6.6,
+      1.8000000000000003,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "bash",
+     "pos": [
+      -6.6,
+      0.40000000000000036,
+      0
+     ],
+     "size": [
+      3.6,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       3.2,
+       0
+      ],
+      [
+       -3.5999999999999996,
+       3.3200000000000003,
+       0.1
+      ],
+      [
+       -2.6,
+       3.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       1.8000000000000003,
+       0
+      ],
+      [
+       -3.5999999999999996,
+       1.9200000000000004,
+       0.1
+      ],
+      [
+       -2.6,
+       1.8000000000000003,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       0.40000000000000036,
+       0
+      ],
+      [
+       -3.5999999999999996,
+       0.5200000000000004,
+       0.1
+      ],
+      [
+       -2.6,
+       0.40000000000000036,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "the kernel",
+     "pos": [
+      -0.2,
+      1.8,
+      0
+     ],
+     "size": [
+      4.2,
+      4.2,
+      1.0
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "every open, every start"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.0,
+       1.8,
+       0
+      ],
+      [
+       2.9,
+       1.92,
+       0.1
+      ],
+      [
+       3.8,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "auditd",
+     "pos": [
+      6.0,
+      1.8,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.75,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "/var/log/audit/audit.log",
+     "pos": [
+      5.4,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "nobody can go around the kernel",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "rule": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "auditctl -w /etc/passwd -p wa -k passwd_changes",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-w",
+     "pos": [
+      -5.7,
+      1.3,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "watch: this file",
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-p wa",
+     "pos": [
+      0.0,
+      1.3,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "sub": "write, attributes",
+     "h": 0.6,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "-k",
+     "pos": [
+      5.7,
+      1.3,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "sub": "a name, to find it",
+     "h": 0.6,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "r read   w write   x execute   a attributes",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "/etc/audit/rules.d/my.rules",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5
+    }
+   ]
+  },
+  "read": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "example",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "sudo ausearch -i -k passwd_changes",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "type=PATH name=/etc/passwd",
+       "at": "0.2",
+       "color": "soft"
+      },
+      {
+       "t": "type=SYSCALL success=yes",
+       "at": "0.2",
+       "d": 8,
+       "color": "soft"
+      },
+      {
+       "t": "  auid=ravi  uid=root",
+       "at": "0.3",
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": "  comm=vim  exe=/usr/bin/vim",
+       "at": "0.4",
+       "color": "green",
+       "hl": "0.4"
+      },
+      {
+       "t": "  key=passwd_changes",
+       "at": "0.4",
+       "d": 10,
+       "color": "soft"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "which file?",
+     "pos": [
+      5.9,
+      3.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "did it work?",
+     "pos": [
+      5.9,
+      2.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "who really?",
+     "pos": [
+      5.9,
+      1.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "with which program?",
+     "pos": [
+      5.9,
+      0.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "-i = in words, not numbers",
+     "pos": [
+      5.9,
+      -1.4,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "auid": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "ravi",
+     "pos": [
+      -5.8,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "sub": "logs in with ssh"
+    },
+    {
+     "k": "block",
+     "t": "sudo -i",
+     "pos": [
+      0.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.6,
+     "sub": "becomes root"
+    },
+    {
+     "k": "block",
+     "t": "rm report",
+     "pos": [
+      5.8,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.6,
+     "sub": "as root"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.3,
+       2.4,
+       0
+      ],
+      [
+       -2.9,
+       2.52,
+       0.1
+      ],
+      [
+       -2.5,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.5,
+       2.4,
+       0
+      ],
+      [
+       2.9,
+       2.52,
+       0.1
+      ],
+      [
+       3.3,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "uid=ravi",
+     "pos": [
+      -5.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "uid=root",
+     "pos": [
+      0.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "uid=root",
+     "pos": [
+      5.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "auid=ravi",
+     "pos": [
+      -5.8,
+      -0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "auid=ravi",
+     "pos": [
+      0.0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "auid=ravi",
+     "pos": [
+      5.8,
+      -0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "auid = the audit user id, set at login",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "noise": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "watch everything?",
+     "pos": [
+      -4.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.7,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.300000000000001,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6000000000000005,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9000000000000004,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.200000000000001,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.500000000000001,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8000000000000007,
+      2.3,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.7,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.300000000000001,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6000000000000005,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9000000000000004,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.200000000000001,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.500000000000001,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8000000000000007,
+      1.6999999999999997,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.7,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.300000000000001,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6000000000000005,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9000000000000004,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.200000000000001,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.500000000000001,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8000000000000007,
+      1.0999999999999999,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.7,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.0,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 29
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.300000000000001,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.6000000000000005,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 31
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.9000000000000004,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.200000000000001,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 33
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.500000000000001,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 34
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8000000000000007,
+      0.5,
+      0
+     ],
+     "size": [
+      0.6,
+      0.45,
+      0.5
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "d": 35
+    },
+    {
+     "k": "text",
+     "t": "millions of lines",
+     "pos": [
+      -4.6,
+      -0.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "better: a few important things",
+     "pos": [
+      4.4,
+      3.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "/etc/passwd /etc/shadow",
+     "pos": [
+      4.4,
+      2.2,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "/etc/sudoers.d",
+     "pos": [
+      4.4,
+      1.2500000000000002,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.42,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "/etc/ssh/sshd_config",
+     "pos": [
+      4.4,
+      0.30000000000000027,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.42,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "~/.ssh/authorized_keys",
+     "pos": [
+      4.4,
+      -0.6499999999999995,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.42,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "send the log to a second server",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "card payments",
+     "pos": [
+      -5.2,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "sub": "PCI DSS"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.8,
+      3.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.7,
+      3.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.2,
+      3.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.7,
+      3.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.7,
+      3.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -0.8,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0.7,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      2.2,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      3.7,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      5.2,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      6.7,
+      2.0,
+      0
+     ],
+     "size": [
+      1.3,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 22
+    },
+    {
+     "k": "text",
+     "t": "12 months kept",
+     "pos": [
+      2.9,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "the last 3: ready at once",
+     "pos": [
+      2.9,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "an attack is often found months later",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "nginx, php",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "sub": "user www-data, 33"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.4,
+       2.6,
+       0
+      ],
+      [
+       -2.5,
+       2.72,
+       0.1
+      ],
+      [
+       -1.6,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "bash",
+     "pos": [
+      0.4,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.4,
+       2.6,
+       0
+      ],
+      [
+       3.2,
+       2.72,
+       0.1
+      ],
+      [
+       4.0,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "alarm",
+     "pos": [
+      5.8,
+      2.6,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "-a always,exit -F arch=b64 -S execve -F euid=33 -k www_exec",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      16.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "each program that www-data starts",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -7.2,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.95,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.95,
+     "color": "green",
+     "d": 4
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.8000000000000003,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.95,
+     "color": "amber",
+     "d": 8
+    },
+    {
+     "k": "person",
+     "pos": [
+      -2.1000000000000005,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.95,
+     "color": "violet",
+     "d": 12
+    },
+    {
+     "k": "person",
+     "pos": [
+      -0.40000000000000036,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.95,
+     "color": "steel",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "all of them may use sudo",
+     "pos": [
+      -3.8,
+      -0.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "the firewall is off",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.55,
+     "sub": "since 14:20"
+    },
+    {
+     "k": "block",
+     "t": "auid=meera  comm=ufw",
+     "pos": [
+      4.6,
+      0.7,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not to blame, but to ask: what did you need?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "Red Hat, Fedora: mostly yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Ubuntu:",
+     "pos": [
+      -4.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "sudo apt install auditd",
+     "pos": [
+      2.0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "journal: what programs tell",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "audit: what the kernel sees",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "you need both",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "watch the systems, not the people",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "say openly what is written down, and why",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a few rules: nothing to feel",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "every open of every program: slow",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "who READS /srv/salaries.csv ? write the rule",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "auditctl -w /srv/salaries.csv -p r -k salaries",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "uid=root  auid=ravi    who was it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "ravi, with sudo",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the audit log ends at 02:00. why?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "look at once: the witness is silent",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "kernel",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "nobody can",
+      "go around it"
+     ]
+    },
+    {
+     "big": "-w -p -k",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "what, which kind,",
+      "which name"
+     ]
+    },
+    {
+     "big": "auid",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "the person",
+      "behind root"
+     ]
+    },
+    {
+     "big": "away",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "send the log to",
+      "a second server"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Containers: how Docker works inside Linux"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "On a server, there's a list with all salaries. Two people may read it. |This morning, the numbers are in a chat group. Somebody has read the list, at twelve past three in the night. |You search in all logs. And you find, nothing. Nobody has written down who opened a file.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Today, you'll change that. There's a witness, deep in the kernel, who sees everything. But they only write down what you ask for. Let's give our first order.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty nine. |Audit D, the witness in the kernel.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "You remember system calls. |Every program that opens a file, or starts another program, must ask the kernel. |So that's the best place for a witness. The kernel looks at your rules, and gives each hit to audit D, |and this service writes it into its own log.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "|A normal program writes its own log, if it wants to. And if it's a bad program, it doesn't. But nobody can open a file without the kernel. That's the difference between a diary, and a witness.",
+   "cap": "A log is a diary. This is a witness"
+  },
+  {
+   "scene": "rule",
+   "say": "Here's an order for the witness. |Audit C T L. |Minus W, watch. This file, please. You can also give a whole folder. |Minus P, what's interesting? W, if somebody writes. A, if somebody changes the owner or the rights. For our salaries, you'd take the R, for reading. |And minus K, a key. That's a name that you choose, so that you find it again.",
+   "cap": ""
+  },
+  {
+   "scene": "rule",
+   "say": "|After a restart, this rule is gone. So write the same line, without the word audit C T L, into a file in this folder. Then it's loaded on every start.",
+   "cap": "Rules in a file stay after a restart"
+  },
+  {
+   "scene": "read",
+   "say": "Now somebody changes this file, and you ask. |A U search, with your key. |In the raw log, an entry looks terrible, so I show you only the important parts. The file, and if it worked. |Who it was. |And with which program. Here, it was the editor vim.",
+   "cap": ""
+  },
+  {
+   "scene": "read",
+   "say": "|The I translates numbers into names. And on your own machine, don't be afraid of the long lines. You've got four questions. What, did it work, who, and with what. The rest you can leave out at first.",
+   "cap": "Four questions for every entry"
+  },
+  {
+   "scene": "auid",
+   "say": "And now the most beautiful thing. |Ravi logs in. |Then comes sudo, minus I, and now it's root. |A report is deleted. In a normal log you'd read, it was root. But who's root? Five people know how to become root!",
+   "cap": ""
+  },
+  {
+   "scene": "auid",
+   "say": "|The witness has a second number. A U I D, the audit user I D. It's written down at the login, and it stays, through sudo, and through S U. So here, you still read, Ravi. |If it says unset, then no person had logged in. Then it was a service, or a job at night.",
+   "cap": "uid may change, auid stays"
+  },
+  {
+   "scene": "noise",
+   "say": "Shall we watch everything? |No! Then you get millions of lines, the disk is full, and nobody reads it. |Take a few things that nearly never change. The users, the sudo rules, the S S H settings, and the keys. If something happens there, you want to know it.",
+   "cap": ""
+  },
+  {
+   "scene": "noise",
+   "say": "|And think like an attacker. What would they do first? They'd kill the witness, or clean the log. So send each line to a second server at once. What's there can't be deleted from here. And if the witness goes silent, that's an alarm, too.",
+   "cap": "A silent witness is an alarm"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |Every shop that works with card numbers must follow a list of rules. It's called P C I D S S. |And there it stands. The audit logs must be kept for twelve months. |And the last three must be ready at once.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Why so long? Because a break-in is often found only after months. And then you ask, when did it begin? If your logs are only two weeks old, nobody can tell you. So this rule was made from many bad stories.",
+   "cap": "Logs must be older than the attack"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two, one of the best rules that exist. |A web server sends pages. Its user has the number thirty three on Ubuntu. |Why should this user ever start a shell? On most servers, never. If it happens, somebody has probably found a hole in the website. |So that's an alarm.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The rule looks long, but you can read it. Always write it down, when a program is started, execve, and the user is thirty three. |Security products use the same idea, and you can find such rules open on the internet. First watch for a week what's normal on your server, then switch the alarm on.",
+   "cap": "What should never happen is the best alarm"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A team of five. |All may become root. |At twenty past two, the firewall is off, and the website is open. Who was it? All of them say, not me. |The witness knows it. Meera had tested something, and forgot to switch it on again.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And please, use this well. It isn't there to punish somebody. You go to Meera, and ask, what did you need? Then you open one door in the right way. A good log makes the talk shorter, and fairer. Because the other four are free of suspicion, too.",
+   "cap": "A log also proves who it was not"
+  },
+  {
+   "scene": "d1",
+   "say": "Is it already on my Linux? |On Red Hat and Fedora, mostly yes. |On Ubuntu, you install it with one line.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What's the difference to the journal? |In the journal, programs tell their own story. |In the audit log, the kernel tells what they really did. |For a good picture, you need both.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "May I watch my colleagues with it? |You watch systems, not people. In many countries, there are strict laws. |So tell everybody openly what's written down, and why. Then it's fair, and it even works better.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Does it make the server slow? |With a few good rules, you feel nothing. |If you write down every access of every program, yes, a lot.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You want to know who reads the salaries. Which rule? |Watch this file, P, R for read, and a key.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. U I D root, A U I D Ravi. Who was it? |Ravi, who had become root.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The log ends at two in the night. What do you do? |Look at once! Either the disk is full, or somebody has silenced the witness.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The witness stands in the kernel, and nobody can go around it. |A rule has three parts. What, which kind of access, and a name. |The A U I D shows you the person behind root. |And the log belongs on a second server.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now try it on your own machine. Watch one file, open it, and find yourself in the log.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You've met many walls now. Users, namespaces, limits, guards. What happens if you build all of them around one single program? Then you've got a container. And we'll build one by hand, without Docker. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

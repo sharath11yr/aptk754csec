@@ -1,0 +1,3324 @@
+{
+ "id": "lx46",
+ "title": "tar, gzip and rsync",
+ "yt": {
+  "title": "tar, gzip and rsync: Archives and Backups That Really Work | Linux for Cyber Security 46",
+  "playlist": "Linux for Cyber Security",
+  "description": "Three hundred files, six megabytes. One of them has changed. How much must be sent to the backup? With rsync, it was only 24 kilobytes in my test. In this lesson you learn to pack many files into one, to press them, and to copy only what is new.\n\nIn this lesson:\n- Why Linux has two tools for one zip file\n- tar: c, x, t, and the f that everybody forgets\n- gzip: when pressing helps, and when it makes a file bigger\n- rsync: copy only what is new\n- The small slash that changes everything\n- --delete, and why a mirror is not a backup\n- Real applications: how Debian fills its mirrors around the world, what a Docker image is made of, and three terabytes of a government office on an open rsync server\n- Four common doubts, and three practice questions\n\nCommands in this lesson: tar -czf, tar -tzf, tar -xzf, gzip, rsync -av, rsync -avn --delete\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "SEND ONLY",
+    "WHAT IS NEW"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "6 MB",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "24 KB",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "tar",
+   "gzip",
+   "rsync",
+   "linux backup",
+   "tar.gz",
+   "incremental backup",
+   "docker image layers",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "Two tools for two jobs",
+  "tar": "tar: c, x, t and f",
+  "gz": "When does pressing help?",
+  "rs": "rsync: only what is new",
+  "slash": "The small slash",
+  "del": "A mirror is not a backup",
+  "app1": "Real application 1: how Debian fills its mirrors",
+  "app2": "Real application 2: a Docker image is a pile of tar files",
+  "app3": "Real application 3: three terabytes on an open door",
+  "d1": "Common doubt: Why not simply zip?",
+  "d2": "Common doubt: Can a tar file from a stranger be dangerous?",
+  "d3": "Common doubt: rsync looks only at size and time?",
+  "d4": "Common doubt: How do I know that my archive is healthy?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.78,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.16,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.540000000000001,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 1
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.92,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.300000000000001,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.6800000000000006,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0600000000000005,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 3
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4400000000000004,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8200000000000003,
+      3.6,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.78,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.16,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.540000000000001,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.92,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.300000000000001,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.6800000000000006,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0600000000000005,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4400000000000004,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8200000000000003,
+      2.98,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 9
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.78,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.16,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.540000000000001,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.92,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.300000000000001,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.6800000000000006,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0600000000000005,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "red",
+     "at": "0",
+     "d": 13
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4400000000000004,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8200000000000003,
+      2.3600000000000003,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.78,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.16,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.540000000000001,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.92,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.300000000000001,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 17
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.6800000000000006,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0600000000000005,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4400000000000004,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8200000000000003,
+      1.7400000000000002,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 19
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.78,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.16,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.540000000000001,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.92,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.300000000000001,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 22
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.6800000000000006,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0600000000000005,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 23
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4400000000000004,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8200000000000003,
+      1.12,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.4,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.78,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.16,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.540000000000001,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.92,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.300000000000001,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 27
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.6800000000000006,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -3.0600000000000005,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -2.4400000000000004,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 29
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.8200000000000003,
+      0.5,
+      0
+     ],
+     "size": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "color": "blue",
+     "at": "0",
+     "d": 29
+    },
+    {
+     "k": "text",
+     "t": "300 files, 6 MB",
+     "pos": [
+      -4.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "disk",
+     "pos": [
+      5.6,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.5,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "the backup",
+     "pos": [
+      5.6,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -0.9,
+       2.0,
+       0
+      ],
+      [
+       1.05,
+       2.12,
+       0.1
+      ],
+      [
+       3.0,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "one file has changed",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "sent: 24 KB",
+     "pos": [
+      4.6,
+      -0.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "tar, gzip and rsync",
+   "n": 46,
+   "at": "0.1"
+  },
+  "two": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.6,
+      3.5,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.699999999999999,
+      3.5,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 2
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.8,
+      3.5,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.6,
+      2.6,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.699999999999999,
+      2.6,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -7.6,
+      1.7,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -6.699999999999999,
+      1.7,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.8,
+      1.7,
+      0
+     ],
+     "size": [
+      0.7,
+      0.7,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "many files",
+     "pos": [
+      -6.7,
+      0.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.9,
+       2.6,
+       0
+      ],
+      [
+       -4.1,
+       2.72,
+       0.1
+      ],
+      [
+       -3.3,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "tar",
+     "pos": [
+      -0.9,
+      2.6,
+      0
+     ],
+     "size": [
+      4.2,
+      2.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "sub": "puts them into one box",
+     "h": 0.95,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.4,
+       2.6,
+       0
+      ],
+      [
+       2.3,
+       2.72,
+       0.1
+      ],
+      [
+       3.2,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "gzip",
+     "pos": [
+      5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      4.2,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "sub": "presses the box",
+     "h": 0.95,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "tar = tape archive",
+     "pos": [
+      -0.9,
+      0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "backup.tar.gz",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "tar": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "tar -czf photos.tar.gz photos",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "",
+       "at": "0.1"
+      },
+      {
+       "t": "tar -tzf photos.tar.gz",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "photos/",
+       "at": "1.0",
+       "d": 20,
+       "color": "soft"
+      },
+      {
+       "t": "photos/img.jpg",
+       "at": "1.0",
+       "d": 26,
+       "color": "soft"
+      },
+      {
+       "t": "photos/log1.txt",
+       "at": "1.0",
+       "d": 32,
+       "color": "soft"
+      },
+      {
+       "t": "tar -xzf photos.tar.gz",
+       "p": "$",
+       "at": "1.1",
+       "type": true
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "c",
+     "pos": [
+      5.0,
+      3.3,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "z",
+     "pos": [
+      5.0,
+      2.3499999999999996,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "f",
+     "pos": [
+      5.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.4",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "t",
+     "pos": [
+      5.0,
+      0.4500000000000002,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "x",
+     "pos": [
+      5.0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "violet",
+     "at": "1.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "create",
+     "pos": [
+      7.0,
+      3.3,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "gzip",
+     "pos": [
+      7.0,
+      2.3499999999999996,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "file name",
+     "pos": [
+      7.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "list",
+     "pos": [
+      7.0,
+      0.4500000000000002,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "extract",
+     "pos": [
+      7.0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "gz": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "text",
+     "pos": [
+      -7.2,
+      3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.9,
+      3.3,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "1,989 KB",
+     "pos": [
+      4.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -4.45,
+      2.2,
+      0
+     ],
+     "size": [
+      2.5,
+      0.8,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "641 KB",
+     "pos": [
+      -1.4,
+      2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "random",
+     "pos": [
+      -7.2,
+      0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.9,
+      0.6,
+      0
+     ],
+     "size": [
+      7.6,
+      0.8,
+      0.7
+     ],
+     "color": "blue",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "20,000 bytes",
+     "pos": [
+      4.9,
+      0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -1.88,
+      -0.5,
+      0
+     ],
+     "size": [
+      7.66,
+      0.8,
+      0.7
+     ],
+     "color": "red",
+     "at": "1.1",
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "20,026 bytes",
+     "pos": [
+      4.9,
+      -0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "jpg, mp4, zip: already pressed",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.2"
+    }
+   ]
+  },
+  "rs": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your folder",
+     "pos": [
+      -5.6,
+      3.2,
+      0
+     ],
+     "size": [
+      5.2,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "the copy",
+     "pos": [
+      5.6,
+      3.2,
+      0
+     ],
+     "size": [
+      5.2,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "f6  20000  Mon 09:10",
+     "pos": [
+      -5.6,
+      1.9,
+      0
+     ],
+     "size": [
+      5.2,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "f7  20002  Tue 18:02",
+     "pos": [
+      -5.6,
+      0.95,
+      0
+     ],
+     "size": [
+      5.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "f8  20000  Mon 09:10",
+     "pos": [
+      -5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      5.2,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.4,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "f6  20000  Mon 09:10",
+     "pos": [
+      5.6,
+      1.9,
+      0
+     ],
+     "size": [
+      5.2,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.4,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "f7  20000  Mon 09:10",
+     "pos": [
+      5.6,
+      0.95,
+      0
+     ],
+     "size": [
+      5.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.4,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "f8  20000  Mon 09:10",
+     "pos": [
+      5.6,
+      0.0,
+      0
+     ],
+     "size": [
+      5.2,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.4,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "=",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       0.95,
+       0
+      ],
+      [
+       0.0,
+       1.0699999999999998,
+       0.1
+      ],
+      [
+       2.8,
+       0.95,
+       0
+      ]
+     ],
+     "at": "1.0",
+     "color": "green",
+     "r": 0.1
+    },
+    {
+     "k": "text",
+     "t": "=",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "$ rsync -av photos/ /backup/photos/",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      13,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "slash": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "rsync -a photos /backup",
+     "pos": [
+      -4.5,
+      3.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "rsync -a photos/ /backup",
+     "pos": [
+      4.5,
+      3.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "/backup/photos/img.jpg",
+     "pos": [
+      -4.5,
+      1.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "/backup/img.jpg",
+     "pos": [
+      4.5,
+      1.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "the folder itself",
+     "pos": [
+      -4.5,
+      0.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "what is in it",
+     "pos": [
+      4.5,
+      0.2,
+      0
+     ],
+     "size": [
+      6.6,
+      1.1,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.5,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "$ rsync -avn ...",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      7.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "del": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "your folder",
+     "pos": [
+      -5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "mirror",
+     "pos": [
+      5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.6,
+     "sub": "--delete"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.6,
+       3.0,
+       0
+      ],
+      [
+       0.0,
+       3.12,
+       0.1
+      ],
+      [
+       2.6,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "deleted here",
+     "pos": [
+      -5.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       1.5,
+       0
+      ],
+      [
+       0.0,
+       1.62,
+       0.1
+      ],
+      [
+       2.8,
+       1.5,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "deleted there, too",
+     "pos": [
+      5.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "Monday",
+     "pos": [
+      -5.4,
+      -0.5,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "h": 0.6,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "Tuesday",
+     "pos": [
+      0.0,
+      -0.5,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "h": 0.6,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "Wednesday",
+     "pos": [
+      5.4,
+      -0.5,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "h": 0.6,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "several days, one of them offline",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -6.4,
+      1.9,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "Debian",
+     "pos": [
+      -6.4,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.0,
+       2.2,
+       0
+      ],
+      [
+       -2.6,
+       3.0,
+       0.1
+      ],
+      [
+       -0.6,
+       3.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.0,
+       2.2,
+       0
+      ],
+      [
+       -2.6,
+       2.2,
+       0.1
+      ],
+      [
+       -0.6,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.0,
+       2.2,
+       0
+      ],
+      [
+       -2.6,
+       1.4000000000000001,
+       0.1
+      ],
+      [
+       -0.6,
+       0.8000000000000003,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "mirror",
+     "pos": [
+      1.4,
+      3.6,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "mirror",
+     "pos": [
+      1.4,
+      2.2,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.5,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "mirror",
+     "pos": [
+      1.4,
+      0.8000000000000003,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.5,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       3.6,
+       0
+      ],
+      [
+       4.2,
+       3.72,
+       0.1
+      ],
+      [
+       5.0,
+       3.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       2.2,
+       0
+      ],
+      [
+       4.2,
+       2.3200000000000003,
+       0.1
+      ],
+      [
+       5.0,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.07,
+     "d": 5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       0.8000000000000003,
+       0
+      ],
+      [
+       4.2,
+       0.9200000000000003,
+       0.1
+      ],
+      [
+       5.0,
+       0.8000000000000003,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.07,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "you",
+     "pos": [
+      6.4,
+      2.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "round 1: the packages    round 2: the list",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "layer 1: a small Ubuntu",
+     "pos": [
+      -4.2,
+      -0.6,
+      0
+     ],
+     "size": [
+      7.2,
+      1.05,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "layer 2: Python",
+     "pos": [
+      -4.2,
+      0.65,
+      0
+     ],
+     "size": [
+      7.2,
+      1.05,
+      1.0
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "layer 3: your program",
+     "pos": [
+      -4.2,
+      1.9,
+      0
+     ],
+     "size": [
+      7.2,
+      1.05,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "layer.tar.gz",
+     "pos": [
+      4.6,
+      3.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "only layer 3 is new?",
+     "pos": [
+      4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only layer 3 is sent",
+     "pos": [
+      4.6,
+      0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -5.8,
+      1.9,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "rsync, port 873, no password",
+     "pos": [
+      -3.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "3 TB",
+     "pos": [
+      4.2,
+      3.0,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "millions of files of a state office",
+     "pos": [
+      4.2,
+      1.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "open since at least 30 November",
+     "pos": [
+      4.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "closed on 8 December 2018",
+     "pos": [
+      4.2,
+      -0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "0.3",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "rsync -av -e ssh photos/ asha@backup:/data/",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      14,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": ".zip",
+     "pos": [
+      -4.4,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "good for Windows friends",
+     "pos": [
+      -4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": ".tar.gz",
+     "pos": [
+      4.4,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "keeps owner and rights",
+     "pos": [
+      4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "tar -tzf strange.tar.gz",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "look first",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "mkdir test; tar -xzf strange.tar.gz -C test",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "size + time: fast",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "rsync -avc",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "reads and compares everything: slow, exact",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "gzip -t backup.tar.gz",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "silent = healthy",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "but only a restore is a real proof",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "look into backup.tar.gz, change nothing",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "block",
+     "t": "tar -tzf backup.tar.gz",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      10,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7,
+     "until": "1.0",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "rsync -a docs /backup    where is a.txt?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "/backup/docs/a.txt",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a folder with 500 videos: tar -czf or tar -cf?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "-cf   videos are pressed already",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "tar",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "many files,",
+      "one box"
+     ]
+    },
+    {
+     "big": "gzip",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "presses what",
+      "repeats"
+     ]
+    },
+    {
+     "big": "rsync",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "sends only",
+      "what is new"
+     ]
+    },
+    {
+     "big": "-n",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "first look,",
+      "then do it"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Special permissions: ACLs and capabilities"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Three hundred files, together six megabytes. Yesterday, you've copied all of them to your backup disk. |Today, only one file has changed. |So how much must travel to the disk tonight?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "I tried it on my test machine. |Twenty four kilobytes. Not six megabytes. How does the computer know what's new, and can you trust it? That's what we learn today.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty six. |Tar, G zip, and R sync.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "On Windows, a zip file does two things at once. Linux has a tool for each job. |You've got many files. |Tar puts them into one box, with their names, owners, and rights. It doesn't make them smaller. |And G zip presses this box together.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "|The name tar comes from tape. In nineteen seventy nine, backups were written on big magnetic tapes, one file behind the other. Today there's no tape, but the box is the same. |So now you can read this name. First tar, then G zip. A box that was pressed.",
+   "cap": "tar packs, gzip presses"
+  },
+  {
+   "scene": "tar",
+   "say": "This line frightens many people. But it's only four small words. |Tar, minus, |C, create a new box. |Z, press it with G zip. |F, and now comes the name of the file. That's why the F must stand at the end, directly in front of the name.",
+   "cap": ""
+  },
+  {
+   "scene": "tar",
+   "say": "|With a T, for list, you look into the box, and change nothing. Always do this first, when a box comes from a stranger. |And with X, for extract, you unpack it, in the folder where you are now. C, T, X. Create, look, unpack. That's all you need, ninety nine days out of a hundred.",
+   "cap": "c = create, t = look, x = unpack"
+  },
+  {
+   "scene": "gz",
+   "say": "How much does G zip save? I tested it. |A text of nearly two megabytes. |After G zip, only a third is left. In a text, many things come again and again, so it can write them in a shorter way.",
+   "cap": ""
+  },
+  {
+   "scene": "gz",
+   "say": "But a file full of random bytes? Twenty thousand before. |And twenty thousand and twenty six after it. It got bigger! There's nothing that repeats. |It's nearly the same with photos, videos, and zip files. They're pressed already. So for a folder with videos, leave the Z out. It only costs time.",
+   "cap": "Pressing helps where something repeats"
+  },
+  {
+   "scene": "rs",
+   "say": "Now to R sync, sync from synchronize. It compares two folders. |For each file, it looks at two things. The size, and the time of the last change. |And it asks the other side, what do you have? |The same size, the same time? Then it's the same file, and nothing is sent.",
+   "cap": ""
+  },
+  {
+   "scene": "rs",
+   "say": "|Only file seven is different, so only file seven travels. |That's the line. A, for archive, keeps the times, the rights, and the owners. V shows you what it does. And it works over the network, too. Write a server name in front of the folder, and it goes through S S H, encrypted.",
+   "cap": "Same size, same time: nothing to do"
+  },
+  {
+   "scene": "slash",
+   "say": "One sign makes the difference here. Look at the end of the name. |Without a slash, R sync takes the folder itself. In the backup, there's a folder photos. |With a slash, it takes only what's in the folder. The pictures lie directly in the backup.",
+   "cap": ""
+  },
+  {
+   "scene": "slash",
+   "say": "|You don't have to be sure. Add an N, for dry run. Then it shows you everything that it would do, and touches nothing. Read it, take the N away, and press enter.",
+   "cap": "Not sure? First with -n"
+  },
+  {
+   "scene": "del",
+   "say": "There's one more option that you must understand. Delete. With it, the copy becomes an exact mirror. |You delete a photo by mistake. |Tonight, the mirror deletes it, too. If a virus encrypts your files, the mirror copies the encrypted ones.",
+   "cap": ""
+  },
+  {
+   "scene": "del",
+   "say": "So a mirror is good for moving to a new disk. But a backup needs the past. |Keep several days. You know the trick with hard links from lesson fourteen, R sync can do it with one option. |And you know the rule. Three copies, two kinds, one of them outside.",
+   "cap": "A mirror copies your mistakes, too"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Where does A P T get its packages from? From a computer near you. |The project Debian has one source. |And many mirrors around the world, at universities and companies. They fetch the changes with R sync. |So you load from the machine next door, and not all from one server.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And there's a clever detail. They copy in two rounds. First, all new packages. And only then the list, in which they stand. Can you see why? If the list came first, you could order a package that hasn't arrived yet.",
+   "cap": "First the goods, then the catalogue"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. You've heard of Docker. We'll open it in lesson fifty. But what's in such an image? Tar files! |The first box is a small Linux. |On top of it, a box with Python. |And on top of that, your own program. Each layer is a tar file, mostly pressed with G zip.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|You change your program? Then only the top box is new, and only this one is sent. The others are there already. It's the same idea as R sync, never send twice what the other side has.",
+   "cap": "An image = tar files, one on top of the other"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, a warning. R sync can also run as a server, with its own door, eight hundred and seventy three. |In December twenty eighteen, researchers of the company Up Guard found such a server in Oklahoma. No password. |Three terabytes of a state office, millions of files, with years of investigations. |It had been open for at least a week. They reported it, and it was closed on the next day.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "So how do you do it right? |Go through S S H, with your key, like here. Then there's no extra door at all. And look at your own server with S S. Do you see eight seven three, open to everybody? Then close it today.",
+   "cap": "rsync through ssh, no open door"
+  },
+  {
+   "scene": "d1",
+   "say": "Why not simply use zip? |You can, if you send files to a friend with Windows. |For Linux systems, take tar. It keeps the owner, the rights, and the links, and that's what a server needs.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can a tar file from a stranger be dangerous? It can write over your files, if the names are the same. |So look first, with T. |And unpack it in an empty folder, never as root. With a big C, you say where.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What if a file has changed, but the size and the time are the same? |That's very rare, and R sync wouldn't see it. |With a C, for checksum, it reads every file, and compares. That's slow, but good for a check once a month.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How do I know if my archive is healthy? |G zip, minus T, tests it. If it's silent, the file is complete. |But the real test is always the same. Unpack it somewhere, and open some files.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You want to look into this box, and change nothing. |Tar, T, Z, F.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. No slash at the end of docs. Where's the file in the backup? |In a folder docs. Without the slash, the folder itself is copied.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Five hundred videos in one box. With Z, or without? |Without. They're pressed already.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Tar puts many files into one box. |G zip presses it, if something repeats. |R sync sends only what's new. |And with N, you look first, before you do it.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now take your own folder with photos or documents, and make a backup with R sync, two times. Look at the second run. How many bytes were sent?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Your files are safe now. But who may read them? You know owner, group, and others. What if exactly one more person may read this file, and nobody else? And what if a program needs only one small piece of root? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

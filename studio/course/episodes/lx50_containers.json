@@ -1,0 +1,1842 @@
+{
+ "id": "lx50",
+ "title": "Containers: Docker inside Linux",
+ "yt": {
+  "title": "Containers: How Docker Really Works Inside Linux | Linux for Cyber Security 50",
+  "playlist": "Linux for Cyber Security",
+  "description": "A container starts in a few milliseconds. A virtual machine needs half a minute. Why? Because a container is not a small computer. It is a normal process with a wall around it. In this lesson we build one by hand, without Docker, with tools that you already know.\n\nIn this lesson:\n- A container is a process, not a computer\n- Building block 1: namespaces, what it can see\n- Building block 2: cgroups, how much it may use\n- Building block 3: its own folder, from an image\n- We build a container with one command\n- Five rules for safe containers\n- Real applications: two billion containers a week at Google, a car maker with an open control panel, and the same program on every laptop of a team\n- Four common doubts, and three practice questions\n\nCommands in this lesson: unshare, chroot, ls -l /proc/self/ns, docker run --user --memory --cap-drop, docker ps\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "NOT A SMALL",
+    "COMPUTER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "container",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "a process!",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "docker",
+   "containers",
+   "namespaces",
+   "cgroups",
+   "docker explained",
+   "unshare",
+   "container security",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "what": "A house, or a flat?",
+  "ns": "Building block 1: what can it see?",
+  "cg": "Building block 2: how much may it use?",
+  "img": "Building block 3: its own files",
+  "build": "We build one by hand",
+  "safe": "Five rules for safe containers",
+  "app1": "Real application 1: two billion a week",
+  "app2": "Real application 2: an open control panel",
+  "app3": "Real application 3: it works on my machine",
+  "d1": "Common doubt: Is a container as safe as a virtual machine?",
+  "d2": "Common doubt: How does Docker work on Windows and Mac?",
+  "d3": "Common doubt: Can I trust an image from the internet?",
+  "d4": "Common doubt: Must I learn Docker for cyber security?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "virtual machine",
+     "pos": [
+      -4.8,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "half a minute",
+     "pos": [
+      -4.8,
+      1.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "container",
+     "pos": [
+      4.8,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "0.004 seconds",
+     "pos": [
+      4.8,
+      1.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.75,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "how can a computer start in 4 milliseconds?",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "it can't",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Containers",
+   "n": 50,
+   "at": "0.1"
+  },
+  "what": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "virtual machine = a house",
+     "pos": [
+      -4.7,
+      3.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "program",
+     "pos": [
+      -4.7,
+      2.5,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "its own kernel",
+     "pos": [
+      -4.7,
+      1.45,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "a computer that is only played",
+     "pos": [
+      -4.7,
+      0.3999999999999999,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "your kernel",
+     "pos": [
+      -4.7,
+      -0.6500000000000004,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.42,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "container = a flat",
+     "pos": [
+      4.7,
+      3.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "program",
+     "pos": [
+      4.7,
+      2.5,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "a wall",
+     "pos": [
+      4.7,
+      1.45,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "your kernel",
+     "pos": [
+      4.7,
+      0.3999999999999999,
+      0
+     ],
+     "size": [
+      6.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "one kernel for all containers",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ns": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "ls /proc/self/ns",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "cgroup  ipc  mnt  net",
+       "at": "0.1",
+       "d": 16,
+       "color": "violet"
+      },
+      {
+       "t": "pid  time  user  uts",
+       "at": "0.1",
+       "d": 22,
+       "color": "violet"
+      },
+      {
+       "t": "",
+       "at": "0"
+      },
+      {
+       "t": "inside the container:",
+       "at": "0.3",
+       "color": "soft"
+      },
+      {
+       "t": "ps",
+       "p": "$",
+       "at": "0.3",
+       "type": true,
+       "d": 6
+      },
+      {
+       "t": "PID 1   sh",
+       "at": "0.3",
+       "d": 16,
+       "color": "green",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "pid: its own processes",
+     "pos": [
+      5.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "net: its own network",
+     "pos": [
+      5.6,
+      2.3000000000000003,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "mnt: its own folders",
+     "pos": [
+      5.6,
+      1.4000000000000001,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "uts: its own name",
+     "pos": [
+      5.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "violet",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "glasses, not a wall of stone",
+     "pos": [
+      5.6,
+      -1.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cg": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "limit: 50 MB",
+     "pos": [
+      -5.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      -5.4,
+      1.2,
+      0
+     ],
+     "size": [
+      4.6,
+      2.6,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "the program wants 200 MB",
+     "pos": [
+      1.2,
+      1.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.44
+    },
+    {
+     "k": "text",
+     "t": "Killed",
+     "pos": [
+      6.4,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "exit 137",
+     "pos": [
+      6.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "memory, CPU time, number of processes",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "img": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "a small Linux: /bin /lib",
+     "pos": [
+      -4.6,
+      -0.7,
+      0
+     ],
+     "size": [
+      6.8,
+      0.98,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.46,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Python",
+     "pos": [
+      -4.6,
+      0.44999999999999996,
+      0
+     ],
+     "size": [
+      6.8,
+      0.98,
+      1.0
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your program",
+     "pos": [
+      -4.6,
+      1.5999999999999999,
+      0
+     ],
+     "size": [
+      6.8,
+      0.98,
+      1.0
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a thin layer to write on",
+     "pos": [
+      -4.6,
+      2.75,
+      0
+     ],
+     "size": [
+      6.8,
+      0.98,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.46,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "image: read only",
+     "pos": [
+      4.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "container: writes on top",
+     "pos": [
+      4.4,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "container deleted? top layer gone",
+     "pos": [
+      4.4,
+      -0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so: data into a volume",
+     "pos": [
+      4.4,
+      -1.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "1.0",
+     "d": 16
+    }
+   ]
+  },
+  "build": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "sudo unshare --pid --fork --mount --uts --net chroot box /bin/sh",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      17,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -2.0,
+      0
+     ],
+     "s": 1.0,
+     "at": "0",
+     "title": "inside box",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "hostname box",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "ps",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "1  sh",
+       "at": "0.3",
+       "d": 12,
+       "color": "green",
+       "hl": "0.3"
+      },
+      {
+       "t": "ls /",
+       "p": "$",
+       "at": "0.4",
+       "type": true
+      },
+      {
+       "t": "bin  proc",
+       "at": "0.4",
+       "d": 12,
+       "color": "green",
+       "hl": "0.4"
+      },
+      {
+       "t": "ip link",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "lo",
+       "at": "1.0",
+       "d": 12,
+       "color": "amber",
+       "hl": "1.0"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "new glasses",
+     "pos": [
+      5.4,
+      1.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a new root folder",
+     "pos": [
+      5.4,
+      1.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the real machine: name unchanged",
+     "pos": [
+      5.4,
+      -0.4,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Docker does this for you",
+     "pos": [
+      5.4,
+      -1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "safe": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "--user 1000",
+     "pos": [
+      -3.4,
+      3.3,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "--memory 256m --pids-limit 100",
+     "pos": [
+      -3.4,
+      2.3,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "--cap-drop=ALL",
+     "pos": [
+      -3.4,
+      1.2999999999999998,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "never --privileged",
+     "pos": [
+      -3.4,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "never mount /var/run/docker.sock",
+     "pos": [
+      -3.4,
+      -0.7000000000000002,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.5"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not root",
+     "pos": [
+      5.6,
+      3.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "limits",
+     "pos": [
+      5.6,
+      2.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "no pieces of root",
+     "pos": [
+      5.6,
+      1.2999999999999998,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "takes the wall away",
+     "pos": [
+      5.6,
+      0.2999999999999998,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "gives the key of the house",
+     "pos": [
+      5.6,
+      -0.7000000000000002,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "+ update the kernel: it is shared",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "2,000,000,000",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 1.7,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "containers started per week, Google, 2014",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "more than 3,000 in every second",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "search, mail, videos: each in a small box",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "control panel",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "no password",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       2.6,
+       0
+      ],
+      [
+       -1.6,
+       2.72,
+       0.1
+      ],
+      [
+       -0.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "app",
+     "pos": [
+      1.2,
+      3.2,
+      0
+     ],
+     "size": [
+      2.3,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "app",
+     "pos": [
+      3.8,
+      3.2,
+      0
+     ],
+     "size": [
+      2.3,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "app",
+     "pos": [
+      6.4,
+      3.2,
+      0
+     ],
+     "size": [
+      2.3,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "app",
+     "pos": [
+      1.2,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      2.3,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "mining",
+     "pos": [
+      3.8,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      2.3,
+      1.0,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "mining",
+     "pos": [
+      6.4,
+      1.9000000000000001,
+      0
+     ],
+     "size": [
+      2.3,
+      1.0,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.42,
+     "d": 25
+    },
+    {
+     "k": "text",
+     "t": "Tesla, found by RedLock, February 2018",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and in a container: keys for the cloud",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "password. closed network. few rights",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.0,
+      1.7,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      0.0,
+      1.7,
+      0
+     ],
+     "at": "0.2",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.0,
+      1.7,
+      0
+     ],
+     "at": "0.3",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "Asha: Python 3.12",
+     "pos": [
+      -6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Ravi: Python 3.8",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "server: Python 3.10",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "docker run team/app:1.4",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the same box, everywhere",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "VM: its own kernel, thicker wall",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "container: shared kernel, thinner wall",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "strange software? both: containers in a VM",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "Windows, Mac",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      12,
+      3.6,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.01
+    },
+    {
+     "k": "text",
+     "t": "Windows, Mac",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "a small Linux VM",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8,
+      2.2,
+      1.0
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "in it: your containers",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "official, or from a known team",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a fixed version, not latest",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "scan it for old holes",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: most servers use containers",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but Linux first, and you have it now",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "does a container have its own kernel?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no. it shares yours",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "exit 137. what has happened?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "killed: often too much memory",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "-v /var/run/docker.sock:/var/run/docker.sock",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the key for the whole house",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "process",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "not a small",
+      "computer"
+     ]
+    },
+    {
+     "big": "see",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "namespaces:",
+      "the glasses"
+     ]
+    },
+    {
+     "big": "use",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "cgroups:",
+      "the limits"
+     ]
+    },
+    {
+     "big": "files",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "an image in",
+      "layers"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Kernel modules and rootkits"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A virtual machine needs about half a minute to start. |For this lesson, I built a container by hand. It started in four thousandths of a second. ||With its own name, its own processes, and its own files. How can a whole computer start so fast?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|It can't! Because a container isn't a computer. It's something that you've known for a long time. Let's open it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fifty. |Containers, and how Docker works inside Linux.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "Think of living. |A virtual machine is a house. It has its own ground, its own heating, and here, its own kernel. That's heavy, but well separated. |A container is a flat in a big house. It has its own door and its own rooms. But the heating, that's the kernel, is the same one for everybody.",
+   "cap": ""
+  },
+  {
+   "scene": "what",
+   "say": "|I checked it. In my container, and outside, the kernel had exactly the same version. So nothing has to start. The kernel is running already. Only one more process begins, and that's why it's so fast.",
+   "cap": "A container is a process with a wall"
+  },
+  {
+   "scene": "ns",
+   "say": "Building block one, namespaces. |Every process has eight of them. You can see them in the folder proc. |They're like special glasses. They decide what a process can see. |With its own P I D glasses, it sees only itself, and it thinks that it's number one. |It gets its own network, its own folders, and its own computer name.",
+   "cap": ""
+  },
+  {
+   "scene": "ns",
+   "say": "|But from outside, you see everything. Type P S on the real machine, and there it is, a normal process, with a normal number. Remember that. For you as a defender, a container isn't a black box.",
+   "cap": "Namespaces decide what it can see"
+  },
+  {
+   "scene": "cg",
+   "say": "Building block two, control groups, or C groups. You've met them in lesson thirty four. |They decide how much a group of processes may use. I gave my container fifty megabytes of memory. |Then a program in it wanted two hundred. |And the kernel ended it. Only this one. The rest of the machine didn't feel anything.",
+   "cap": ""
+  },
+  {
+   "scene": "cg",
+   "say": "|You can limit the memory, the processor, and how many processes there may be. So one bad neighbour can't take the water of the whole house.",
+   "cap": "cgroups decide how much it may use"
+  },
+  {
+   "scene": "img",
+   "say": "Building block three, its own files. |At the bottom, there's a small Linux, but only the files, no kernel. |On top of it come Python, and your program. That's the image, the pile of tar files from lesson forty six, and nobody changes it. |When the container starts, it gets one thin layer on top, and only there it can write.",
+   "cap": ""
+  },
+  {
+   "scene": "img",
+   "say": "|So what happens if you delete the container? The thin layer is gone, with everything in it. That's a famous mistake of beginners, a data base in a container, without a volume. A volume is a folder of the real machine, and it stays.",
+   "cap": "Delete the container, lose its writing"
+  },
+  {
+   "scene": "build",
+   "say": "And now we build one, without Docker. |Unshare gives a process new glasses, for processes, folders, name, and network. And C H root gives it a new root folder, here it's called box. |Inside, I change the name of the computer. Outside, nothing happens. |P S shows only one process. |And in the root folder, there are only two folders, the ones that I put there.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "|There's no network, only the loop to itself. |That's a container! Docker does the same, but with more care. It fetches the image, connects the network, takes away most of the pieces of root, and cleans up at the end. It's comfortable, but it isn't magic.",
+   "cap": "unshare + chroot = a small container"
+  },
+  {
+   "scene": "safe",
+   "say": "The walls of a flat are thinner than those of a house. So here are five rules. |Don't run as root inside. |Set limits. |Take away the pieces of root. |Never use privileged, it takes the wall away. |And never give a container the socket of Docker. Whoever has it can start new containers, with all rights. That's the key for the whole house.",
+   "cap": ""
+  },
+  {
+   "scene": "safe",
+   "say": "|And update the kernel of the real machine. All flats share it. One hole there, and all walls are open.",
+   "cap": "Shared kernel: keep it fresh"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In twenty fourteen, an engineer of Google said on a stage, everything at Google runs in a container. |And they start more than two billion of them, every week. |Let's calculate. That's more than three thousand in every second!",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|With virtual machines, nobody could do that. And do you know who built the first version of control groups? Engineers of Google, many years before. They needed many programs on one machine, without a fight. So this tool on your laptop comes from the biggest computer centers of the world.",
+   "cap": "From the big data centers to your laptop"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. If you've got thousands of containers, you need a control panel. The best known one is Kubernetes. |In February twenty eighteen, researchers found such a panel on the internet, without a password. It belonged to the car maker Tesla. |Strangers had been there before, and had started their own containers, to earn coins with the electricity of others. |And in one container, there were keys to the cloud of the company.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|No clever trick. An open door. So the panel belongs in a closed network, with a password, and a container gets only the keys that it needs. You see, the old rules from lesson one are still true in the newest technology.",
+   "cap": "New technology, old mistake"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is from every student team. |On Asha's laptop, the project works. |On Ravi's laptop, there's an error, because of an old Python. |And on the server, there's a third version. You've heard the sentence, but it works on my machine!",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|With an image, the program brings its own files along. The same box runs on Asha's laptop, on Ravi's, and on the server. That's the real reason why containers became so popular. Not speed. No more quarrels.",
+   "cap": "The program brings its own files"
+  },
+  {
+   "scene": "d1",
+   "say": "Is a container as safe as a virtual machine? |A virtual machine has its own kernel, so the wall's thicker. |In a container, all share one. |Many clouds use both, containers inside of virtual machines.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "|And how does it work on Windows, or on a Mac? They have no Linux kernel! |Right. So Docker starts a small Linux in a virtual machine there, and your containers run in it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can I trust an image from the internet? It's like a program from a stranger. |Take official ones. |Take a fixed version. |And let a scanner look for old holes in it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Do I need Docker for cyber security? |Yes, you'll meet it nearly everywhere. |But the base is Linux, and that's what you already know. The rest is a few commands.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Does a container have its own kernel? |No, it uses the one of the machine.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A container ends with one hundred and thirty seven. Why? |It was killed, nearly always because of too much memory.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You find this in the settings of a container. Good? |No! With this socket, it can control the whole machine.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A container is a process with a wall. |Namespaces decide what it can see. |C groups decide how much it may use. |And the image brings its files.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look into the folder proc, self, N S, on your own machine. These glasses, you're wearing them all the time.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Everything today trusted one thing, the kernel. It builds the walls, it's the guard, and it's the witness. But what if somebody gets into the kernel itself, and teaches it to lie? That's the deepest attack of all, and you'll learn how it's found. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

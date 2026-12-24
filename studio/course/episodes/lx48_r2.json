@@ -1,0 +1,324 @@
+{
+ "id": "lx48_r2",
+ "title": "The wall behind every Android app",
+ "yt": {
+  "title": "Your phone runs this secret guard #shorts",
+  "description": "SELinux is enforced since Android 5.\n\nFull lesson: Linux for Cyber Security, lesson 48, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "selinux"
+  ]
+ },
+ "chapters": {
+  "a": "Step by step",
+  "end": "",
+  "hook": "Step by step",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "4.3  only writes it down",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4.4  a few parts",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "5.0  everything",
+     "pos": [
+      0,
+      -2.9,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "each part has only its own job",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First watch,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then enforce",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "green",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's meet it",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new firewall rules",
+     "sub": "log first, then block",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "school filter",
+     "sub": "test it for a week",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Right now, while you're watching this on Android, a guard checks every step of every app. It's called S E Linux, |and nearly nobody knows it. |Let's meet it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It came step by step. In Android four point three, it only wrote down what it would have stopped. |Then it stopped a few parts, and since version five, it's on for everything.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So if somebody breaks into the part that plays videos, this part can still only play videos. It can't simply read your messages.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "And you can copy this plan. |New rules for a firewall? First only write down, then block. |A new filter at school? Test it for a week. Otherwise, on the first morning, nothing works.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First watch, then stop.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

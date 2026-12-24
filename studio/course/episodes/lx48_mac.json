@@ -1,0 +1,1694 @@
+{
+ "id": "lx48",
+ "title": "AppArmor and SELinux",
+ "yt": {
+  "title": "AppArmor and SELinux: Rules That Even Root Can't Break | Linux for Cyber Security 48",
+  "playlist": "Linux for Cyber Security",
+  "description": "Somebody breaks into your web server, and becomes root. Game over? Not if there is a second guard, who does not ask who you are, but which program you are. In this lesson you learn how AppArmor and SELinux think, how to read them, and why you should never switch them off.\n\nIn this lesson:\n- Two guards: who are you, and which program are you?\n- AppArmor on Ubuntu: a list of paths\n- enforce and complain\n- SELinux on Red Hat, Fedora and Android: labels\n- The classic error 403, and how to repair it\n- Why nobody should type setenforce 0\n- Real applications: every app on an Android phone, a container escape in 2019 that was stopped, and a website that got its label back\n- Four common doubts, and three practice questions\n\nCommands in this lesson: aa-status, aa-complain, aa-enforce, getenforce, ls -Z, restorecon, ausearch -m avc\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "EVEN ROOT",
+    "MUST OBEY"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "DENIED",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "apparmor",
+   "selinux",
+   "mandatory access control",
+   "restorecon",
+   "aa-status",
+   "getenforce",
+   "android security",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "Two guards",
+  "aa": "AppArmor: a list of paths",
+  "modes": "enforce and complain",
+  "se": "SELinux: labels",
+  "off": "Never switch it off",
+  "app1": "Real application 1: in your pocket",
+  "app2": "Real application 2: the escape that failed",
+  "app3": "Real application 3: the website with the wrong label",
+  "d1": "Common doubt: AppArmor or SELinux: which one is better?",
+  "d2": "Common doubt: Does it make my computer slow?",
+  "d3": "Common doubt: Can root switch it off?",
+  "d4": "Common doubt: Must I write such rules myself?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.2,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 1.3,
+     "color": "red"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.8,
+       2.0,
+       0
+      ],
+      [
+       -3.9,
+       2.12,
+       0.1
+      ],
+      [
+       -3.0,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "pos": [
+      -0.4,
+      2.2,
+      0
+     ],
+     "size": [
+      5.0,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "sub": "taken over, runs as root",
+     "h": 0.65
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.3,
+       2.2,
+       0
+      ],
+      [
+       3.15,
+       2.3200000000000003,
+       0.1
+      ],
+      [
+       4.0,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "/etc/shadow",
+     "pos": [
+      6.4,
+      2.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "Permission denied",
+     "pos": [
+      4.6,
+      0.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "but it is root!",
+     "pos": [
+      -0.4,
+      -1.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "AppArmor, SELinux",
+   "n": 48,
+   "at": "0.1"
+  },
+  "two": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.4,
+      1.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.2,
+     "color": "steel"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.2,
+       1.8,
+       0
+      ],
+      [
+       -4.6,
+       1.92,
+       0.1
+      ],
+      [
+       -4.0,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "guard 1",
+     "pos": [
+      -1.8,
+      2.0,
+      0
+     ],
+     "size": [
+      4.0,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "sub": "who are you?",
+     "h": 0.75,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.4,
+       1.8,
+       0
+      ],
+      [
+       1.0,
+       1.92,
+       0.1
+      ],
+      [
+       1.6,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "guard 2",
+     "pos": [
+      3.8,
+      2.0,
+      0
+     ],
+     "size": [
+      4.0,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "sub": "which program?",
+     "h": 0.75,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.0,
+       1.8,
+       0
+      ],
+      [
+       6.6,
+       1.92,
+       0.1
+      ],
+      [
+       7.2,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "lock",
+     "pos": [
+      8.0,
+      1.6,
+      0
+     ],
+     "at": "0.3",
+     "s": 0.9,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "owner, group, others",
+     "pos": [
+      -1.8,
+      0.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a rule for each program",
+     "pos": [
+      3.8,
+      0.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "both must say yes",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "aa": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "/etc/apparmor.d",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "profile web /usr/sbin/nginx {",
+       "at": "0.1",
+       "color": "blue"
+      },
+      {
+       "t": "  /var/www/**      r,",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "  /var/log/nginx/* w,",
+       "at": "0.3",
+       "color": "green",
+       "hl": "0.3"
+      },
+      {
+       "t": "  /etc/nginx/**    r,",
+       "at": "0.3",
+       "d": 8,
+       "color": "green"
+      },
+      {
+       "t": "}",
+       "at": "0.3",
+       "d": 14,
+       "color": "blue"
+      },
+      {
+       "t": "",
+       "at": "0"
+      },
+      {
+       "t": "/etc/shadow   ?",
+       "at": "1.0",
+       "color": "red",
+       "hl": "1.0"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Ubuntu, Debian",
+     "pos": [
+      5.9,
+      3.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "read the website: yes",
+     "pos": [
+      5.9,
+      1.7,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "write the log: yes",
+     "pos": [
+      5.9,
+      0.9,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "shadow: not written here",
+     "pos": [
+      5.9,
+      -0.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so: no",
+     "pos": [
+      5.9,
+      -1.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "modes": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo aa-status",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      7.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "enforce",
+     "pos": [
+      -4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "stops it, and writes it down",
+     "pos": [
+      -4.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "complain",
+     "pos": [
+      4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "only writes it down",
+     "pos": [
+      4.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "apparmor=\"DENIED\" operation=\"open\" name=\"/etc/shadow\"",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "sudo journalctl -k | grep DENIED",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "se": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Red Hat, Fedora, Android",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "nginx",
+     "pos": [
+      -5.6,
+      2.3,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "sub": "httpd_t",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "index.html",
+     "pos": [
+      1.2,
+      2.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "sub": "httpd_sys_content_t",
+     "h": 0.55
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.2,
+       2.3,
+       0
+      ],
+      [
+       -2.6,
+       2.42,
+       0.1
+      ],
+      [
+       -2.0,
+       2.3,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "yes",
+     "pos": [
+      6.0,
+      2.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "shadow",
+     "pos": [
+      1.2,
+      0.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "sub": "shadow_t",
+     "h": 0.55,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.0,
+       1.5,
+       0
+      ],
+      [
+       -3.6,
+       0.5,
+       0.1
+      ],
+      [
+       -2.0,
+       0.3,
+       0
+      ]
+     ],
+     "at": "0.4",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      6.0,
+      0.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "block",
+     "t": "$ ls -Z     $ ps -Z     $ getenforce",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      12,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52
+    }
+   ]
+  },
+  "off": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ sudo setenforce 0",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "\"now it works!\"",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "yes. for the attacker, too",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "1. read",
+     "pos": [
+      -5.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "sub": "what was denied?",
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2. repair",
+     "pos": [
+      0.0,
+      -0.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.1",
+     "sub": "label, or profile",
+     "h": 0.5,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3. test",
+     "pos": [
+      5.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.2",
+     "sub": "guard stays on",
+     "h": 0.5,
+     "hot": [
+      "1.2"
+     ]
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.0,
+      1.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.15,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "Android 4.3: only writes it down",
+     "pos": [
+      1.6,
+      3.4,
+      0
+     ],
+     "size": [
+      8.0,
+      1.05,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Android 4.4: stops a few parts",
+     "pos": [
+      1.6,
+      2.0999999999999996,
+      0
+     ],
+     "size": [
+      8.0,
+      1.05,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Android 5.0: everything",
+     "pos": [
+      1.6,
+      0.7999999999999998,
+      0
+     ],
+     "size": [
+      8.0,
+      1.05,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "even a system part has only its own job",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "container",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "sub": "a bad image",
+     "h": 0.65
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.6,
+       2.6,
+       0
+      ],
+      [
+       -0.8,
+       2.9,
+       0.1
+      ],
+      [
+       0.9,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      1.5,
+      2.6,
+      0
+     ],
+     "size": [
+      0.6,
+      2.8,
+      1.4
+     ],
+     "color": "green",
+     "at": "0.3",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "runc",
+     "pos": [
+      5.2,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "sub": "on the real machine, root",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "February 2019, CVE-2019-5736",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "container file label  x  system file label = no",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and then: the update",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 43,
+     "lines": [
+      {
+       "t": "mv ~/index.html /var/www/html/",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "curl -I localhost",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "HTTP/1.1 403 Forbidden",
+       "at": "0.2",
+       "d": 18,
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "ls -Z /var/www/html",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "user_home_t   index.html",
+       "at": "0.3",
+       "d": 18,
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": "sudo restorecon -Rv /var/www/html",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "httpd_sys_content_t",
+       "at": "1.0",
+       "d": 20,
+       "color": "green",
+       "hl": "1.0"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "rights: 644",
+     "pos": [
+      6.1,
+      2.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "and still 403",
+     "pos": [
+      6.1,
+      2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "label: from home",
+     "pos": [
+      6.1,
+      0.6,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "200 OK",
+     "pos": [
+      6.1,
+      -1.0,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Ubuntu: AppArmor",
+     "pos": [
+      -4.4,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "paths, easier to read",
+     "pos": [
+      -4.4,
+      1.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Red Hat: SELinux",
+     "pos": [
+      4.4,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "labels, more exact",
+     "pos": [
+      4.4,
+      1.7,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "best: the one that is on",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "you will not feel it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one more question for each access",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 12
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: a real administrator can",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but the program in its cage can't",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "so: alarm, if somebody switches it off",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "mostly not: they come with the package",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "aa-genprof     audit2allow",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "for your own program: watch first",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 12
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "root reads a file, and gets: denied. why?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "guard 2: not this program's job",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "complain mode: is the program stopped?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no. only written down",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "Fedora: page moved with mv, error 403",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "2"
+    },
+    {
+     "k": "block",
+     "t": "sudo restorecon -Rv /var/www/html",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "2.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "2.1"
+     ]
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "2",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "guards: who,",
+      "and which program"
+     ]
+    },
+    {
+     "big": "paths",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "AppArmor",
+      "on Ubuntu"
+     ]
+    },
+    {
+     "big": "labels",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "SELinux on",
+      "Red Hat, Android"
+     ]
+    },
+    {
+     "big": "DENIED",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "read, repair,",
+      "leave it on"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "auditd: who touched this file?"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "An attacker takes over a web server, and it even runs as root. |Now they want the file with all passwords. Root may read everything, that's what you've learned. |And the answer is, permission denied. How can that be?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "Because there's a second guard in the kernel. The first one asks, who are you? The second one asks, which program are you, and is this your job? Today, we meet this second guard.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty eight. |App Armor, and S E Linux.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "Think of a hospital. |At the entrance, somebody looks at your name. That's guard one, the rights that you know. |But at the medicine room, there's another one. And this guard asks, are you a doctor, and is it your job to be here? |The director of the hospital has the strongest name. But the medicine room stays closed, for them, too.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "|Every access must pass both guards. The first one can be changed by the owner of a file. The second one can't. Its rules come from the administrator, and they're the same for all. That's called mandatory access control.",
+   "cap": "Mandatory: nobody can choose"
+  },
+  {
+   "scene": "aa",
+   "say": "There are two well known second guards. On Ubuntu, it's App Armor. |For a program, there can be a small text file, a profile. This is a short example. |The web server may read the website. |It may write its log, and read its settings.",
+   "cap": ""
+  },
+  {
+   "scene": "aa",
+   "say": "|And the file shadow? It isn't in the list, so the answer's no. It doesn't matter if the program runs as root. Do you see the idea? It's the same one as with the firewall. Everything is closed, and you open only what's needed.",
+   "cap": "Not in the list? Then no"
+  },
+  {
+   "scene": "modes",
+   "say": "This command shows you which profiles are on. A profile has two ways to work. |Enforce. It stops the program, and writes it down. |And complain. It lets everything through, and only writes it down. That's for learning. You run a new profile for one week, and look what the program really needs.",
+   "cap": ""
+  },
+  {
+   "scene": "modes",
+   "say": "|If something is stopped, there's a line in the log of the kernel. Denied, which program, and which file. |So when a program acts strangely, and the normal rights are fine, search for the word denied. That's the first thing to do, not switching it off.",
+   "cap": "Something doesn't work? Search for DENIED"
+  },
+  {
+   "scene": "se",
+   "say": "The other guard is S E Linux. It was started by the N S A, a secret service, and it's been open and part of the Linux kernel for more than twenty years. It thinks in another way. |Every program gets a label. |Every file gets a label, too. |And a rule says, this kind of program may read this kind of file. |Every other pair? No.",
+   "cap": ""
+  },
+  {
+   "scene": "se",
+   "say": "|You can see the labels. With a big Z, for L S, and for P S. And get enforce tells you if the guard is awake. The names look long, but you only need the part in the middle. H T T P D, that's the web server. Shadow, that's the passwords. They don't fit together.",
+   "cap": "Program label + file label = yes or no"
+  },
+  {
+   "scene": "off",
+   "say": "In many forums, there's the same advice. |Set enforce, zero. Now it works! |Yes, but you've sent the guard home, for all programs, only because one file had the wrong label.",
+   "cap": ""
+  },
+  {
+   "scene": "off",
+   "say": "Do it like this. |Read what was denied. |Repair the label, or the profile. |And test it, while the guard is on. It takes ten minutes more, and it can save your company.",
+   "cap": "Don't send the guard home"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one is in your pocket. |Android has S E Linux inside. And it came step by step, just as you've learned it. |In version four point three, it only wrote things down. In four point four, it stopped a few important parts. |And since version five, it's on for everything, in more than sixty areas.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|You know that every app has its own user. This is the second wall behind it. If somebody breaks into the part that plays your videos, this part still may only play videos. It can't simply read your messages.",
+   "cap": "First watch, then enforce: also in your phone"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. February twenty nineteen. |A bad container can break out. |It writes over the program that starts all containers, and next time, it runs as root on the real machine. That was a very serious hole, in nearly all container systems. |But on Red Hat systems with S E Linux switched on, it failed. A program with a container label may not write to a system file. The rule was already there, long before anybody knew the hole.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|That's the beauty of the second guard. It doesn't have to know the attack. It only knows, this isn't your job. The update was needed anyway. But it came to a machine that was still healthy.",
+   "cap": "It doesn't know the attack. It knows the job"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. This happens to administrators every day. You make a page in your home, and move it to the website. |Then you ask for it. |Forbidden! The rights are six four four, everything looks fine. |But look at the label. It says, user home. With M V, the file has kept its old label, and the web server may not read things from homes.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Restore con, restore the context. It gives every file the label that belongs to this place. |And the page is there. One line, and the guard has never been off. If you copy with C P, the new file gets the right label at once.",
+   "cap": "restorecon: the right label for this place"
+  },
+  {
+   "scene": "d1",
+   "say": "Which one's better? |App Armor works with paths, and is easier to read. |S E Linux works with labels, and is more exact. |Take the one that your system brings, and leave it on.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does it make my computer slow? |The kernel asks one more question for every access. In daily work, you won't feel that. Your phone does it all the time.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "But can't root simply switch it off? |A real administrator can. |But a program that sits in its cage can't, even with the number zero. |And if somebody switches it off, that should be an alarm for you.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Do I have to write all these rules by myself? |Mostly not. They come with the system. |For your own program, there are helpers. They watch it for a while, and suggest the rules. But read them, before you say yes.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A program runs as root, and still gets, denied. Why? |The second guard says, that isn't your job.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A profile is in complain mode. Does it stop anything? |No, it only writes it down.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. On Fedora, you moved a page with M V, and get forbidden. |Restore con. Not, set enforce zero.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |There are two guards. The second one asks, which program are you? |App Armor has a list of paths. |S E Linux compares labels. |And if something is denied, read it, repair it, and leave the guard on.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own Linux. On Ubuntu, type A A status. How many profiles are in enforce mode?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The guard says no, and writes it down. But what about all the things that were allowed? Who has read the salary list yesterday? Who changed this file at three in the night? For that, Linux has a witness who never sleeps. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

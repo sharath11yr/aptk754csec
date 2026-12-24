@@ -1,0 +1,344 @@
+{
+ "id": "lx51_r6",
+ "title": "What lives in your kernel right now?",
+ "yt": {
+  "title": "See what's inside your kernel right now #shorts",
+  "description": "lsmod and modinfo.\n\nFull lesson: Linux for Cyber Security, lesson 51, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "rootkit"
+  ]
+ },
+ "chapters": {
+  "a": "Look inside",
+  "end": "",
+  "hook": "Look inside",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "s": 1.15,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 62,
+     "lines": [
+      {
+       "t": "lsmod",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "btusb        77824",
+       "at": "0.1",
+       "d": 12,
+       "color": "soft"
+      },
+      {
+       "t": "snd_hda     200704",
+       "at": "0.1",
+       "d": 18,
+       "color": "soft"
+      },
+      {
+       "t": "usb_storage  90112",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "modinfo usb_storage",
+       "p": "$",
+       "at": "1.0",
+       "type": true
+      },
+      {
+       "t": "signer: Build key",
+       "at": "1.0",
+       "d": 16,
+       "color": "amber",
+       "hl": "1.0"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "put in a USB stick",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "and look again",
+     "pos": [
+      0,
+      -3.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2",
+     "d": 8
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "lsmod",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then modinfo",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "cpu",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.125,
+     "at": "0",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's do it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "wifi doesn't work",
+     "sub": "is its module there?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "security check",
+     "sub": "a name nobody knows",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Right now, |dozens of small guests live in the heart of your Linux. Have you ever looked who they are? It takes one word. |Let's do it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Type L S mod. These are modules, small parts of the kernel. Bluetooth, sound, and so on. |Now put in a U S B stick, and type it again. There's a new line! Your kernel has just grown, without a restart.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And mod info tells you more about it, for example, who has signed it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When does it help you? |If the wifi doesn't work on a new laptop. Look if its module is there. |And in a security check. A name that nobody in the team knows, that's a good question.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Know who lives in your kernel.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

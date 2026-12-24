@@ -1,9 +1,9 @@
-"""Linux 46 - Linux project: build, protect and monitor one server."""
+"""Linux 52 - Linux project: build, protect and monitor one server."""
 from lesson import Lesson
-L = Lesson(__file__, "lx46", "Linux project: one server", dict(
-  title="Linux Project: Build, Protect and Monitor Your Own Server | Linux for Cyber Security 46",
+L = Lesson(__file__, "lx52", "Linux project: one server", dict(
+  title="Linux Project: Build, Protect and Monitor Your Own Server | Linux for Cyber Security 52",
   playlist="Linux for Cyber Security",
-  description="""The last lesson of the course. No new command. You take everything that you have learned in 45 lessons, and build one real server: a small website that is protected, watched, and saved. Then we break it on purpose, and see if you notice.
+  description="""The last lesson of the course. No new command. You take everything that you have learned in 51 lessons, and build one real server: a small website that is protected, watched, and saved. Then we break it on purpose, and see if you notice.
 
 In this lesson:
 - The plan, before the first command
@@ -46,11 +46,11 @@ def go(x0, x1, y, at="0", c="amber", **k): return W([[x0, y, 0], [(x0 + x1) / 2,
 
 
 L.scene("hook", "", dict(type="stage", acc="green", items=[
-    *[B(str(i + 1), -7.4 + (i % 15) * 1.06, 3.6 - (i // 15) * 1.0, "0", (0.9, 0.8, 0.7), ["blue", "violet", "amber", "green"][i // 12], h=0.4, d=i) for i in range(45)], T("45 lessons", 0, 0.3, "0", 0.6, "soft", d=40), go(-2.6, 0.4, -1.4, "0.1", "green"), T("one server", 3.2, -1.4, "0.1", 0.9, "green")]),
-  "Forty five lessons. You know files, rights, processes, networks, logs, and scripts. |But knowing the parts isn't the same as building something. Today, all of them become one server. Your server.",
+    *[B(str(i + 1), -7.6 + (i % 17) * 0.95, 3.6 - (i // 17) * 1.0, "0", (0.82, 0.8, 0.7), ["blue", "violet", "amber", "green"][i // 13], h=0.4, d=i) for i in range(51)], T("51 lessons", 0, 0.3, "0", 0.6, "soft", d=40), go(-2.6, 0.4, -1.4, "0.1", "green"), T("one server", 3.2, -1.4, "0.1", 0.9, "green")]),
+  "Fifty one lessons. You know files, rights, processes, networks, logs, and scripts. |But knowing the parts isn't the same as building something. Today, all of them become one server. Your server.",
   "There's no new command in this lesson. You'll see that you can already do it. And at the end, we'll try to break it.")
-L.scene("title", "", dict(type="title", text="Project: one server", n=46, at="0.1"),
-  "Lesson forty six. |The project. Build, protect, and monitor one server.")
+L.scene("title", "", dict(type="title", text="Project: one server", n=52, at="0.1"),
+  "Lesson fifty two. |The project. Build, protect, and monitor one server.")
 L.scene("plan", "Before the first command: the plan", dict(type="stage", acc="blue", items=[
     B("visitor", -6.6, 2.7, "0.1", (3.2, 1.3, 0.9), "steel"), go(-4.8, -3.4, 2.7, "0.1", "green"), dict(k="block", t="", pos=[-2.9, 2.5, 0], size=[0.5, 2.8, 1.3], color="red", at="0.2"), T("22, 80", -2.9, 0.7, "0.2", 0.45, "red"), go(-2.4, -1.2, 2.7, "0.2", "green"), B("nginx", 0.8, 2.7, "0.1", (3.6, 1.3, 0.9), "green", mono=True, sub="the website"), go(2.8, 4.2, 3.2, "0.3", "violet"), B("watcher", 6.2, 3.5, "0.3", (3.8, 1.1, 0.9), "violet", h=0.5), go(2.8, 4.2, 2.0, "0.4", "blue"), B("copy", 6.2, 1.7, "0.4", (3.8, 1.1, 0.9), "blue", sub="on another machine", h=0.5), T("what does it do?  who may in?  what if it breaks?", 0, -0.8, "1.0", 0.6, "amber")]),
   "Don't type yet. First, draw it. |A visitor, and a web server with one small page. |In front of it, the guard, with two open doors. |A script that watches. |And a copy, on another machine.",
@@ -61,7 +61,7 @@ L.scene("build", "Build", dict(type="stage", acc="green", items=[
   ("|But never believe that alone. Ask it like a visitor. Two hundred, okay. Now put your own page into it, with your name. And look at every step, which lesson was it? You're not copying commands any more. You know why each of them is there.", "Running isn't enough. Ask it"))
 L.scene("protect", "Protect", dict(type="stage", acc="red", items=[
     *[B(t, -4.3 + (i % 2) * 8.6, 3.2 - (i // 2) * 1.6, a, (7.9, 1.25, 0.9), c, sub=u, hot=[a], h=0.48) for i, (t, u, a, c) in enumerate([("only keys, no root", "sshd_config, sshd -t", "0.1", "red"), ("two doors", "ufw deny, allow 22 and 80, enable", "0.2", "amber"), ("nothing else runs", "ss -tulpn, line by line", "0.3", "blue"), ("the page belongs to root", "nginx may read it, not change it", "1.0", "violet")])], T("$ ls -l /var/www/html      -rw-r--r-- root root", 0, -0.4, "1.0", 0.5, "soft", mono=True, d=14), T("later, on a real address: + 443 and a certificate", 0, -1.35, "0.3", 0.42, "soft", d=100), T("now test it, from another machine", 0, -2.2, "1.1", 0.58, "green")]),
-  "Now protect it, with the list from the last lesson. |Only keys. |The guard, with two doors. |And look at every open door. Can you explain each of them? On a real address in the internet, a third door comes later, four four three, with a certificate.",
+  "Now protect it, with the list from lesson forty five. |Only keys. |The guard, with two doors. |And look at every open door. Can you explain each of them? On a real address in the internet, a third door comes later, four four three, with a certificate.",
   ("|And here's a fine one. The page belongs to root, and the web server may only read it. So if somebody breaks into the web server, they still can't change your page. |Then go to another machine, and knock. Only what you see from outside is true.", "The web server reads. It doesn't own"))
 L.scene("watch", "Watch", dict(type="stage", acc="violet", items=[
     lap([line("#!/bin/bash", "0.1", color="soft"), line("set -uo pipefail", "0.1", d=4, color="soft"), line("alarm() { logger -t watch \"$1\"; }", "0.1", d=8, color="red"), line("curl -fsS -m 10 -o /dev/null \\", "0.2", color="green"), line("  http://192.168.56.10 || alarm \"down\"", "0.2", d=6, color="green"), line("used=$(df / | awk 'NR==2{print $5+0}')", "0.3", color="amber"), line("(( used > 90 )) && alarm \"disk $used\"", "0.3", d=6, color="amber")], x=-2.9, s=1.28, fs=40), T("does it answer?", 6.3, 2.0, "0.2", 0.46, "green"), T("disk full soon?", 6.3, 1.0, "0.3", 0.46, "amber"), T("*/5 * * * *", 6.3, -0.2, "1.0", 0.5, "violet", mono=True), T("better: from another machine", 5.6, -1.4, "1.1", 0.36, "soft")]),

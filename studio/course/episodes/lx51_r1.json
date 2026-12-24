@@ -1,0 +1,436 @@
+{
+ "id": "lx51_r1",
+ "title": "When your own computer lies to you",
+ "yt": {
+  "title": "Your computer can lie to you #shorts",
+  "description": "A rootkit filters the answers of the kernel.\n\nFull lesson: Linux for Cyber Security, lesson 51, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "rootkit"
+  ]
+ },
+ "chapters": {
+  "a": "Who is lying?",
+  "end": "",
+  "hook": "Who is lying?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "ps",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.85,
+     "mono": true
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.1,
+       0
+      ],
+      [
+       0.02,
+       2.75,
+       0.1
+      ],
+      [
+       0,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the filter",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      6.8,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.9,
+       0
+      ],
+      [
+       0.02,
+       0.55,
+       0.1
+      ],
+      [
+       0,
+       0.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the kernel",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.4,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "977 strange",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "taken out of the answer",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "d": 16
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Look from inside",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and outside",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "all clean",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Let's open the kernel",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "servers",
+     "sub": "compare with the router",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "spy apps",
+     "sub": "hidden in the list, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You ask your server, is there a strange program? It says, |no. But it's lying! How can a computer lie to its owner? |Let's open the kernel.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The tool P S asks the kernel, and shows you the answer. |But a rootkit sits in between, like a corrupt secretary, who reads every letter. One line is taken out, and nobody notices it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So P S isn't lying. It was lied to. That's why you need a second view, from outside. The attacker had to be root before, so your updates are the first wall.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is that important? |On servers, so companies always collect the view of the network, too. |And on phones. Some spy apps hide from the list of apps, but not from the use of battery and data.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Don't trust only one view.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,340 @@
+{
+ "id": "lx51_r2",
+ "title": "How to find what hides",
+ "yt": {
+  "title": "How defenders catch a hidden hacker #shorts",
+  "description": "Compare the view from inside with one from outside.\n\nFull lesson: Linux for Cyber Security, lesson 51, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "rootkit"
+  ]
+ },
+ "chapters": {
+  "a": "Two views",
+  "end": "",
+  "hook": "Two views",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "server says",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "sub": "no connection"
+    },
+    {
+     "k": "block",
+     "t": "router says",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.6,
+     "sub": "2 GB sent tonight",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not the same",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "start from a clean USB stick",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "look at the disk again",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "don't clean: install new",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Two views,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "one truth",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      0,
+      1.5125,
+      0
+     ],
+     "s": 1.875,
+     "at": "0",
+     "color": "amber",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.6875000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.5125,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Think of a detective, who",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "asks two witnesses",
+     "pos": [
+      0,
+      -3.49,
+      0.4
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "electricity",
+     "sub": "meter against bill",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "rescue system",
+     "sub": "from a USB stick",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A program is hiding so well, that even the kernel says, |there's nothing. So how do you find it? |Think of a detective, who asks two witnesses.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Ask the server. It says, no connection. |Then ask somebody else, the router outside. It has seen two gigabytes tonight! |Or start the machine from a clean U S B stick, and look at its disk. Now the filter isn't running, and it can't hide anything.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And if you find something, save the evidence, and install the system new.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "You can use this idea everywhere. |The bill says one number, and your electricity meter another one. |And at many hosting companies, you can start a rescue system from outside with one click.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Compare inside and outside.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

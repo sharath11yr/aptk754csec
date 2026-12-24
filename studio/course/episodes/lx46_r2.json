@@ -1,334 +1,174 @@
 {
  "id": "lx46_r2",
- "title": "Netflix switches off its own servers",
+ "title": "tar -xzf: what do the letters mean?",
  "yt": {
-  "title": "Netflix breaks its own servers. On purpose #shorts",
-  "description": "Chaos Monkey terminates instances in working hours.\n\nFull lesson: Linux for Cyber Security, lesson 46, on this channel.\n\n#shorts #linux #cybersecurity",
+  "title": "tar -xzf explained in 50 seconds #shorts",
+  "description": "c create, t list, x extract, z gzip, f file.\n\nFull lesson: Linux for Cyber Security, lesson 46, on this channel.\n\n#shorts #linux #cybersecurity",
   "tags": [
    "linux",
    "linux shorts",
    "cyber security",
    "linux for beginners",
    "learn linux",
-   "linux project"
+   "rsync"
   ]
  },
  "chapters": {
-  "a": "Why would they do that?",
+  "a": "Four letters",
   "end": "",
-  "hook": "Why would they do that?",
+  "hook": "Four letters",
   "uses": "Where is it used?"
  },
  "sets": {
   "a": {
    "type": "stage",
-   "acc": "red",
+   "acc": "amber",
    "items": [
     {
-     "k": "block",
-     "t": "Chaos Monkey",
+     "k": "text",
+     "t": "c",
      "pos": [
-      0,
-      3.7,
-      0
+      -2.9,
+      3.6,
+      0.3
      ],
-     "size": [
-      7.6,
-      1.2,
-      0.8
-     ],
-     "color": "red",
-     "at": "0",
-     "h": 0.65
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -3.4,
-      2.0,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
+     "h": 1.25,
      "color": "green",
-     "at": "0",
-     "d": 0
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -2.27,
-      2.0,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 2
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -1.1400000000000001,
-      2.0,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 4
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -0.010000000000000231,
-      2.0,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 6
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      1.1199999999999997,
-      2.0,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 8,
-     "until": "0.1"
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      2.2499999999999996,
-      2.0,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 10
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      3.3799999999999994,
-      2.0,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 12
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -3.4,
-      1.2,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 14
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -2.27,
-      1.2,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 16
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -1.1400000000000001,
-      1.2,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 18,
-     "until": "0.1"
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      -0.010000000000000231,
-      1.2,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 20
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      1.1199999999999997,
-      1.2,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 22
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      2.2499999999999996,
-      1.2,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 24
-    },
-    {
-     "k": "block",
-     "t": "",
-     "pos": [
-      3.3799999999999994,
-      1.2,
-      0
-     ],
-     "size": [
-      0.9,
-      0.55,
-      0.6
-     ],
-     "color": "green",
-     "at": "0",
-     "d": 26
+     "at": "0.1",
+     "mono": true
     },
     {
      "k": "text",
-     "t": "a server is gone. at any minute",
+     "t": "t",
      "pos": [
-      0,
-      0.0,
+      -2.9,
+      2.35,
       0.3
      ],
-     "h": 0.56,
+     "h": 1.25,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "x",
+     "pos": [
+      -2.9,
+      1.1,
+      0.3
+     ],
+     "h": 1.25,
+     "color": "violet",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "z",
+     "pos": [
+      -2.9,
+      -0.1499999999999999,
+      0.3
+     ],
+     "h": 1.25,
+     "color": "blue",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "f",
+     "pos": [
+      -2.9,
+      -1.4,
+      0.3
+     ],
+     "h": 1.25,
      "color": "red",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "create",
+     "pos": [
+      1.2,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
      "at": "0.1"
     },
     {
      "k": "text",
-     "t": "the film goes on",
+     "t": "look inside",
      "pos": [
-      0,
-      -1.2,
+      1.2,
+      2.35,
       0.3
      ],
-     "h": 0.75,
-     "color": "green",
+     "h": 0.7,
+     "color": "soft",
      "at": "0.2"
     },
     {
      "k": "text",
-     "t": "11:00: everybody is awake",
+     "t": "unpack",
      "pos": [
-      0,
-      -2.8,
+      1.2,
+      1.1,
       0.3
      ],
-     "h": 0.55,
-     "color": "green",
-     "at": "1.0"
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.2"
     },
     {
      "k": "text",
-     "t": "03:00: nobody is",
+     "t": "press",
      "pos": [
-      0,
-      -3.7,
+      1.2,
+      -0.1499999999999999,
       0.3
      ],
-     "h": 0.55,
-     "color": "red",
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "file name next",
+     "pos": [
+      1.2,
+      -1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "tar -tzf strange.tar.gz",
+     "pos": [
+      0,
+      -3.2,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
      "at": "1.0",
-     "d": 12
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "1.0"
+     ]
     }
    ]
   },
@@ -349,7 +189,7 @@
     },
     {
      "k": "text",
-     "t": "Break it",
+     "t": "c, t, x",
      "pos": [
       0,
       1.6,
@@ -362,7 +202,7 @@
     },
     {
      "k": "text",
-     "t": "while you're awake",
+     "t": "that's all",
      "pos": [
       0,
       0.1,
@@ -377,24 +217,35 @@
   },
   "hook": {
    "type": "stage",
-   "acc": "red",
+   "acc": "amber",
    "items": [
     {
-     "k": "rack",
+     "k": "block",
+     "t": "tar -xzf",
      "pos": [
       0,
-      1.7,
+      1.9,
       0
      ],
-     "s": 1.25,
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
      "at": "0",
-     "color": "red",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
      "to": [
       {
        "at": "0",
        "pos": [
         0,
-        -0.5000000000000002,
+        -0.30000000000000027,
         3.0
        ],
        "len": 40
@@ -403,7 +254,7 @@
        "at": "0.2",
        "pos": [
         0,
-        1.7,
+        1.9,
         0.8
        ],
        "len": 24
@@ -412,13 +263,13 @@
     },
     {
      "k": "text",
-     "t": "Let's see why",
+     "t": "Come, we read them",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 1.05,
+     "h": 0.8333333333333334,
      "color": "green",
      "at": "0.2",
      "d": 6
@@ -427,18 +278,27 @@
   },
   "uses": {
    "type": "stage",
-   "acc": "red",
+   "acc": "amber",
    "items": [
     {
-     "k": "mon",
+     "k": "laptop",
      "pos": [
       -3.05,
-      1.112,
+      2.316,
       0
      ],
-     "s": 1.1560000000000001,
+     "s": 0.3808000000000001,
      "at": "0.1",
-     "color": "amber",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
      "rot": [
       0,
       0.25,
@@ -447,12 +307,12 @@
     },
     {
      "k": "block",
-     "t": "fire alarm, school",
-     "sub": "practised on a quiet day",
+     "t": "programs",
+     "sub": "source code comes so",
      "subh": 0.68,
      "pos": [
       1.35,
-      2.2,
+      3.2,
       0
      ],
      "size": [
@@ -460,7 +320,7 @@
       2.5,
       0.9
      ],
-     "color": "amber",
+     "color": "blue",
      "at": "0.1",
      "d": 5,
      "h": 0.68,
@@ -469,15 +329,15 @@
      ]
     },
     {
-     "k": "person",
+     "k": "rack",
      "pos": [
       -3.05,
-      -2.302,
+      -0.2,
       0
      ],
-     "s": 1.02,
+     "s": 0.68,
      "at": "0.2",
-     "color": "blue",
+     "color": "violet",
      "rot": [
       0,
       0.25,
@@ -486,12 +346,12 @@
     },
     {
      "k": "block",
-     "t": "pilots",
-     "sub": "train an engine failure",
+     "t": "Docker images",
+     "sub": "are piles of tar files",
      "subh": 0.68,
      "pos": [
       1.35,
-      -2.2,
+      -0.2,
       0
      ],
      "size": [
@@ -499,12 +359,51 @@
       2.5,
       0.9
      ],
-     "color": "blue",
+     "color": "violet",
      "at": "0.2",
      "d": 5,
      "h": 0.68,
      "hot": [
       "0.2"
+     ]
+    },
+    {
+     "k": "disk",
+     "pos": [
+      -3.1999999999999997,
+      -3.6,
+      0
+     ],
+     "s": 1.248,
+     "at": "0.3",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "backups",
+     "sub": "one box for a folder",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
      ]
     }
    ]
@@ -515,27 +414,27 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "A company pays people to switch off its own servers, on a normal working day. Are they crazy? No, |they're very clever. |Let's see why.",
+   "say": "Every Linux user has copied this line from |the internet. But who knows what the letters say? |Come, we read them.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "It's Netflix, and a program does it, by chance. |Because everything breaks one day. |If it happens all the time, then everybody builds programs that survive it, and your film goes on.",
+   "say": "|C, create a new box. |T, look what's in it. X, unpack it. |Z means, press it with G zip. And F says, now comes the name of the file. So the F stands at the end.",
    "cap": ""
   },
   {
    "scene": "a",
-   "say": "|And if something goes wrong at eleven in the morning, all experts are awake. At three in the night, they aren't. You can do this, too. Stop your own web server, and look how long it takes until you notice.",
+   "say": "|And if a box comes from a stranger, always start with the T. Look first, then unpack.",
    "cap": ""
   },
   {
    "scene": "uses",
-   "say": "Where do you know this from? |The fire alarm in your school. You practise it on a quiet day, so you know the way. |And pilots. They train, again and again, what they do if an engine fails.",
+   "say": "Where will you meet it? |The source code of many programs comes in such a box. |A Docker image is a pile of tar files. |And your backup of a whole folder becomes one single file.",
    "cap": ""
   },
   {
    "scene": "end",
-   "say": "Break it while you're awake.",
+   "say": "Create, look, unpack.",
    "cap": ""
   }
  ],

@@ -1,0 +1,349 @@
+{
+ "id": "lx49_r6",
+ "title": "Diary or witness?",
+ "yt": {
+  "title": "Your logs don't tell the whole truth #shorts",
+  "description": "journald is what programs say, auditd what the kernel sees.\n\nFull lesson: Linux for Cyber Security, lesson 49, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "auditd"
+  ]
+ },
+ "chapters": {
+  "a": "The difference",
+  "end": "",
+  "hook": "The difference",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "journal",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.8,
+     "sub": "what programs tell"
+    },
+    {
+     "k": "text",
+     "t": "a bad program tells nothing",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "audit log",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      8.2,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.8,
+     "sub": "what the kernel sees",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nobody goes around it",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "you need both",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Diary",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "plus witness",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "disk",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 3.0,
+     "at": "0",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's compare two",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "kinds of logs",
+     "pos": [
+      0,
+      -3.2147058823529413,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a chat app",
+     "sub": "says: last seen",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the router",
+     "sub": "sees every connection",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your computer writes down thousands of lines every day. |But do they tell you the truth? Not always! |Let's compare two kinds of logs.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The normal logs are like a diary. Each program writes its own story, if it wants to. A bad program simply writes nothing. |But audit D gets its lines from the kernel. And no program can open a file without the kernel.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The diary tells you why. The witness tells you what really happened. You need both.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "You know that from daily life. |A chat app says, I was last seen at ten. That's the diary. |But the router has seen a connection at midnight. That's the witness.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A log is what somebody says.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

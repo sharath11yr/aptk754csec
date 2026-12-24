@@ -1,0 +1,342 @@
+{
+ "id": "lx51_r5",
+ "title": "One switch that even root can't undo",
+ "yt": {
+  "title": "Even root can't undo this Linux switch #shorts",
+  "description": "sysctl kernel.modules_disabled=1\n\nFull lesson: Linux for Cyber Security, lesson 51, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "rootkit"
+  ]
+ },
+ "chapters": {
+  "a": "The switch",
+  "end": "",
+  "hook": "The switch",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "sysctl kernel.modules_disabled=1",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      9.3,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no new modules",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "sysctl kernel.modules_disabled=0",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      9.3,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "text",
+     "t": "Invalid argument",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "only a restart",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "server: yes   laptop: no",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Start, load,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then lock",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Would you dare to",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "press it?",
+     "pos": [
+      0,
+      -3.8147058823529414,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "web server",
+     "sub": "the hardware never changes",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "machine in a shop",
+     "sub": "no strange USB stick",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Root can do everything. Really everything? There's one switch |in the kernel that even root can't turn back. |Would you dare to press it?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With this one, the kernel takes no new module any more. So a rootkit that comes as a module stays outside. |And you can't set it back. Not even as root! Only a restart does it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Perfect for a server that never gets a new device. But on your laptop, the next U S B stick may not work. So think first.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it fit? |On a web server. Its hardware never changes. |And on a machine in a shop, where people could put in a strange U S B stick.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Close the door after the start.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

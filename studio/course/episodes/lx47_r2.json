@@ -1,0 +1,345 @@
+{
+ "id": "lx47_r2",
+ "title": "Give one person access, not everybody",
+ "yt": {
+  "title": "Stop using chmod 777. Do this #shorts",
+  "description": "setfacl -m u:ravi:r file instead of chmod 777.\n\nFull lesson: Linux for Cyber Security, lesson 47, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "linux permissions"
+  ]
+ },
+ "chapters": {
+  "a": "One name",
+  "end": "",
+  "hook": "One name",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "chmod 777 report",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "the whole world",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "setfacl -m u:ravi:r report",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.53,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -2.3,
+      -1.4,
+      0
+     ],
+     "at": "0.3",
+     "s": 1.1,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "ravi: yes",
+     "pos": [
+      -2.3,
+      -3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "person",
+     "pos": [
+      2.3,
+      -1.4,
+      0
+     ],
+     "at": "0.3",
+     "s": 1.1,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "eve: denied",
+     "pos": [
+      2.3,
+      -3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "One name",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not 777",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      0,
+      1.5125,
+      0
+     ],
+     "s": 1.875,
+     "at": "0",
+     "color": "green",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.6875000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.5125,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "There is none",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "school project",
+     "sub": "one partner may write",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "audit",
+     "sub": "read for two weeks",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your colleague needs one file. Only this one, |and only to read. So which number do you give to C H mod? |There is none!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Many people type seven, seven, seven. Then the whole world may read and change it. |Better, set F A C L. M for modify, a user, Ravi, may read. |I tested it. Ravi can open the file, and Eve still gets, permission denied.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "And when the work is done, you take the name away again, with X.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it useful? |In a project at school. One partner may write into your folder. |And in a company, if somebody from outside must read some files for two weeks.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One name, not the whole world.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

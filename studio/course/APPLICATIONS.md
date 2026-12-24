@@ -48,7 +48,13 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 43 if, exit code 0, tests, for, while read, functions | a disk guard for all servers; a small guard like fail2ban; 19 July 2024, one update for more than 8 million computers at once | CrowdStrike report; Microsoft blog; own tests |
 | 44 count, from where, against whom, Accepted, what then, the story | password spraying, found by Microsoft in January 2024; a honeypot with about 20 million tries in about 100 days; new sign-in mails and impossible travel | Microsoft blog 25 January 2024; SANS Internet Storm Center; own example log |
 | 45 nine steps: updates, user, keys, services, firewall, rights, copies, logs, measure | Mirai 2016, factory passwords on about 600,000 devices; Maersk June 2017, the one server in Ghana; CIS checklist and hardened images | USENIX Mirai paper, Cloudflare; Wired; cisecurity.org, Ubuntu |
-| 46 plan, build, protect, watch, save and restore, break it | Netflix Chaos Monkey in working hours; a runbook; a project page for interviews | Netflix tech blog, ACM Queue, ITPro; own test |
+| 46 tar, gzip, rsync, slash, dry run, mirror and backup | Debian mirrors are filled with rsync in two rounds; Docker image layers are tar files; open rsync server of a state office in Oklahoma, 3 TB, December 2018 | debian.org mirror guide, OCI image spec, UpGuard |
+| 47 ACL, mask, capabilities, setcap, getcap | group adm may read the journal; Docker leaves 14 capabilities; python with cap_setuid as a hidden way back | systemd-journald man page, Docker docs, Elastic detection rule |
+| 48 two guards, AppArmor paths, SELinux labels, DENIED | Android 4.3, 4.4, 5.0; runc CVE-2019-5736 stopped by SELinux; moved web page with the wrong label | source.android.com, Red Hat, Red Hat SELinux guide |
+| 49 kernel as witness, watch rule, ausearch, auid | PCI DSS 12 months of logs; www-data starts a shell; five admins share root | PCI DSS 10.5.1, Sigma and Datadog rules, auditctl man page |
+| 50 process with a wall: namespaces, cgroups, image | Google 2 billion containers a week, 2014; Tesla Kubernetes console, February 2018; same image for a team | Joe Beda GlueCon 2014, RedLock, own tests |
+| 51 modules, how a rootkit filters answers, signatures, two views | kernel.org August 2011, 17 days; refused graphics driver with Secure Boot; Drovorub report August 2020 | kernel.org and LWN, Ubuntu, NSA and FBI |
+| 52 plan, build, protect, watch, save and restore, break it | Netflix Chaos Monkey in working hours; a runbook; a project page for interviews | Netflix tech blog, ACM Queue, ITPro; own test |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -92,4 +98,10 @@ Facts of lesson 42: all scripts tested on this machine
 Facts of lesson 43: 0 means yes, the file named 3 and the loops tested on this machine
 Facts of lesson 44: own log of 419 lines, all commands tested on it
 Facts of lesson 45: sshd -t and the order of steps checked
-Facts of lesson 46: watch script tested; port 80 for the practice machine, 443 only with a certificate
+Facts of lesson 46: 300 files 6 MB, one change 24 KB, gzip sizes, slash and -n tested on this machine
+Facts of lesson 47: ACL, mask, default entry, cp and cp -p, port 80 with setcap tested on this machine
+Facts of lesson 48: not testable here (no AppArmor or SELinux in this kernel); commands and labels from the Ubuntu and Red Hat docs
+Facts of lesson 49: audit is off in this kernel, so the entry on the screen is marked as an example; options from the man pages
+Facts of lesson 50: unshare container, 4 ms start, own PID 1, 50 MB limit and exit 137 tested on this machine
+Facts of lesson 51: no modules on this machine, so the lsmod screen is marked as an example; modules_disabled from the kernel docs
+Facts of lesson 52: watch script tested; port 80 for the practice machine, 443 only with a certificate

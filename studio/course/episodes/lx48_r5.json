@@ -1,0 +1,351 @@
+{
+ "id": "lx48_r5",
+ "title": "The escape that failed in 2019",
+ "yt": {
+  "title": "Hackers escaped Docker. But not here #shorts",
+  "description": "runc CVE-2019-5736 and SELinux.\n\nFull lesson: Linux for Cyber Security, lesson 48, on this channel.\n\n#shorts #linux #cybersecurity",
+  "tags": [
+   "linux",
+   "linux shorts",
+   "cyber security",
+   "linux for beginners",
+   "learn linux",
+   "selinux"
+  ]
+ },
+ "chapters": {
+  "a": "Why not here?",
+  "end": "",
+  "hook": "Why not here?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "bad container",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.65
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.8,
+       0
+      ],
+      [
+       0.02,
+       2.2,
+       0.1
+      ],
+      [
+       0,
+       1.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.6,
+      0.5,
+      1.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "runc, on the real machine",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "container label + system file",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "= no",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "CVE-2019-5736",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "It knows",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "your job",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "green",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Why?",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "banks",
+     "sub": "the guard is always on",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your phone",
+     "sub": "the same idea",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "In February twenty nineteen, containers all over the world had a hole. Attackers could break out. But on some machines, |they failed. |Why?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A bad container could write over the program that starts all containers. Then it was root on the real machine. |But with S E Linux on, a program with a container label may not write to a system file. So the attack failed.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The rule was there before anybody knew the hole. The update was needed anyway, but the machine was still healthy.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who builds on that? |Companies with important data. For them, a server with the guard switched off isn't allowed. |And your phone. An attack needs not one hole, but two or three.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "It knows the job, not the attack.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

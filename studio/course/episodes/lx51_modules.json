@@ -1,0 +1,1660 @@
+{
+ "id": "lx51",
+ "title": "Kernel modules and rootkits",
+ "yt": {
+  "title": "Kernel Modules and Rootkits: When the Kernel Lies | Linux for Cyber Security 51",
+  "playlist": "Linux for Cyber Security",
+  "description": "You type ps, and there is no strange program. You type ls, and there is no strange file. But what if the kernel itself is lying? In this lesson you learn what kernel modules are, how a rootkit misuses them, and how defenders find it anyway. No attack code, only understanding and defence.\n\nIn this lesson:\n- What a kernel module is, and why you need it\n- lsmod and modinfo\n- How a rootkit hides: it changes the answer\n- Signatures and Secure Boot: who may come in?\n- How defenders find it: compare two views\n- Found one? Why cleaning is not enough\n- Real applications: the break-in at kernel.org in 2011, a graphics driver that is refused, and Drovorub, a rootkit that two agencies made public\n- Four common doubts, and three practice questions\n\nCommands in this lesson: lsmod, modinfo, modprobe, cat /proc/sys/kernel/tainted, mokutil --sb-state, sysctl kernel.modules_disabled\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "thumb": {
+   "lines": [
+    "WHEN THE",
+    "KERNEL LIES"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "ps: nothing",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "rootkit",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400
+    }
+   ]
+  },
+  "tags": [
+   "linux",
+   "rootkit",
+   "kernel module",
+   "lsmod",
+   "secure boot",
+   "linux rootkit detection",
+   "kernel.org hack",
+   "drovorub",
+   "linux security",
+   "learn linux",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "mod": "What is a kernel module?",
+  "ls": "Look who is inside",
+  "lie": "How a rootkit hides",
+  "sig": "Who may come in?",
+  "find": "How to find what hides",
+  "app1": "Real application 1: kernel.org, 2011",
+  "app2": "Real application 2: the driver that is refused",
+  "app3": "Real application 3: Drovorub",
+  "d1": "Common doubt: I found a rootkit. Can I delete it?",
+  "d2": "Common doubt: Can my laptop have one?",
+  "d3": "Common doubt: Does an antivirus find it?",
+  "d4": "Common doubt: Is it forbidden to write a module?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.24,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 50,
+     "lines": [
+      {
+       "t": "ps aux | grep strange",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "(nothing)",
+       "at": "0.1",
+       "d": 20,
+       "color": "green"
+      },
+      {
+       "t": "ls /tmp/.hidden",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "No such file or directory",
+       "at": "0.2",
+       "d": 18,
+       "color": "green"
+      },
+      {
+       "t": "ss -tnp",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "(nothing)",
+       "at": "0.3",
+       "d": 16,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "all clean?",
+     "pos": [
+      5.8,
+      2.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your router:",
+     "pos": [
+      5.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "2 GB sent tonight",
+     "pos": [
+      5.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.4"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Modules and rootkits",
+   "n": 51,
+   "at": "0.1"
+  },
+  "mod": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "the kernel",
+     "pos": [
+      -1.0,
+      1.6,
+      0
+     ],
+     "size": [
+      5.6,
+      3.0,
+      1.0
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.75
+    },
+    {
+     "k": "block",
+     "t": "wifi",
+     "pos": [
+      5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "usb stick",
+     "pos": [
+      5.4,
+      1.7,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "graphics",
+     "pos": [
+      5.4,
+      0.3999999999999999,
+      0
+     ],
+     "size": [
+      3.8,
+      1.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       3.0,
+       0
+      ],
+      [
+       2.65,
+       3.12,
+       0.1
+      ],
+      [
+       1.9,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       1.7,
+       0
+      ],
+      [
+       2.65,
+       1.8199999999999998,
+       0.1
+      ],
+      [
+       1.9,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       0.3999999999999999,
+       0
+      ],
+      [
+       2.65,
+       0.5199999999999999,
+       0.1
+      ],
+      [
+       1.9,
+       0.3999999999999999,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "part of the kernel, while it runs",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the same power as the kernel",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ls": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.24,
+     "at": "0",
+     "title": "example",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "lsmod",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "Module        Size  Used by",
+       "at": "0.1",
+       "d": 14,
+       "color": "soft"
+      },
+      {
+       "t": "usb_storage  90112  1 uas",
+       "at": "0.1",
+       "d": 20
+      },
+      {
+       "t": "btusb        77824  0",
+       "at": "0.1",
+       "d": 26
+      },
+      {
+       "t": "modinfo usb_storage",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "license:  GPL",
+       "at": "0.2",
+       "d": 16,
+       "color": "green"
+      },
+      {
+       "t": "signer:   Build time key",
+       "at": "0.2",
+       "d": 22,
+       "color": "green",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "modprobe = load",
+     "pos": [
+      5.9,
+      3.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "modprobe -r = take out",
+     "pos": [
+      5.9,
+      2.2,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "blue",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "only root",
+     "pos": [
+      5.9,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "signed? by whom?",
+     "pos": [
+      5.9,
+      -0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "lie": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "ps",
+     "pos": [
+      -6.4,
+      2.6,
+      0
+     ],
+     "size": [
+      2.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.9,
+       2.9,
+       0
+      ],
+      [
+       -4.050000000000001,
+       3.02,
+       0.1
+      ],
+      [
+       -3.2,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the kernel",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      6.0,
+      2.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "the filter",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      4.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "812 nginx",
+     "pos": [
+      6.4,
+      3.2,
+      0
+     ],
+     "size": [
+      4.0,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "900 sshd",
+     "pos": [
+      6.4,
+      2.25,
+      0
+     ],
+     "size": [
+      4.0,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "977 strange",
+     "pos": [
+      6.4,
+      1.3000000000000003,
+      0
+     ],
+     "size": [
+      4.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.42,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "977 is taken out of the answer",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "ps isn't lying. it was lied to",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "sig": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "signature",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.55,
+     "sub": "who built it?",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Secure Boot",
+     "pos": [
+      0.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.55,
+     "sub": "checks from the start",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "lock",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.7,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.55,
+     "sub": "no new modules",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "since kernel 3.7",
+     "pos": [
+      -5.8,
+      1.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "mokutil --sb-state",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "until the next restart",
+     "pos": [
+      5.8,
+      1.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "sudo sysctl kernel.modules_disabled=1",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "this one can't be taken back while it runs",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "find": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "view from inside",
+     "pos": [
+      -4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.52,
+     "sub": "ps, ss, ls"
+    },
+    {
+     "k": "block",
+     "t": "view from outside",
+     "pos": [
+      4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.52,
+     "sub": "router, other server, clean USB stick"
+    },
+    {
+     "k": "text",
+     "t": "not the same? then somebody is lying",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "cat /proc/sys/kernel/tainted",
+     "pos": [
+      -3.6,
+      0.0,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "0 = clean",
+     "pos": [
+      4.6,
+      0.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "rkhunter, chkrootkit: a help, not a proof",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "kernel.org",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "sub": "the home of Linux"
+    },
+    {
+     "k": "text",
+     "t": "17 days",
+     "pos": [
+      3.6,
+      2.9,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "until somebody noticed it",
+     "pos": [
+      3.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the hint: a message from a program",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "that nobody had installed",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "git: every change has a fingerprint",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.24,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 48,
+     "lines": [
+      {
+       "t": "sudo modprobe nvidia",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "Key was rejected by service",
+       "at": "0.1",
+       "d": 20,
+       "color": "red",
+       "hl": "0.1"
+      },
+      {
+       "t": "mokutil --sb-state",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "SecureBoot enabled",
+       "at": "0.2",
+       "d": 18,
+       "color": "green",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no bug!",
+     "pos": [
+      5.8,
+      3.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the guard is doing",
+     "pos": [
+      5.8,
+      2.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "its job",
+     "pos": [
+      5.8,
+      1.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "sign the driver",
+     "pos": [
+      5.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "say yes at the restart",
+     "pos": [
+      5.8,
+      -0.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "amber",
+     "at": "1.0",
+     "d": 12
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "NSA + FBI",
+     "pos": [
+      -5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      5.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "August 2020"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       2.8,
+       0
+      ],
+      [
+       -1.5,
+       2.92,
+       0.1
+      ],
+      [
+       -0.6,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "a public report, for everybody",
+     "pos": [
+      4.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "hides files",
+     "pos": [
+      -5.2,
+      0.7,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.48,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "hides processes",
+     "pos": [
+      0.0,
+      0.7,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.48,
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "hides connections",
+     "pos": [
+      5.2,
+      0.7,
+      0
+     ],
+     "size": [
+      4.8,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.48,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "advice: kernel 3.7 or newer, signed modules only",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Secure Boot: full or thorough",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "cut the network, keep the evidence",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then: install new, from a clean source",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "new passwords, new keys",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "possible, but rare",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it needs root first",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "updates + no strange sudo scripts",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.3"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "known ones: often",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "new ones: often not",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "it asks the same kernel",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: drivers are written like this every day",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in a VM of your own",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "hiding on strange machines: a crime",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "why can a module do more than a program of root?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "it is part of the kernel",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ss: no connection.   router: 2 GB sent",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "believe the view from outside",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "Key was rejected by service",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "sign the module, leave Secure Boot on",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "module",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "a new part of",
+      "the kernel"
+     ]
+    },
+    {
+     "big": "rootkit",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "changes the",
+      "answer"
+     ]
+    },
+    {
+     "big": "signed",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "and Secure",
+      "Boot on"
+     ]
+    },
+    {
+     "big": "2 views",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "inside and",
+      "outside"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Linux project: build, protect and monitor one server"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You check your server. |Is there a strange process? No. |A strange file? No. |A strange connection? No. All clean! |But the router outside says, this server has sent two gigabytes tonight.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "One of them is lying. And today you learn how it can be the server itself. We'll look at the deepest hiding place in Linux. Don't worry, we build no weapon. We learn how defenders find it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fifty one. |Kernel modules, and rootkits.",
+   "cap": ""
+  },
+  {
+   "scene": "mod",
+   "say": "First, the good side. The kernel must know thousands of devices. Should all of this be in memory all the time? No. |So there are modules, small parts that are loaded when you need them. |You switch on the wifi, and its module comes in. |You put in a U S B stick, and there's the next one. No restart.",
+   "cap": ""
+  },
+  {
+   "scene": "mod",
+   "say": "|But a module isn't a normal program, that has to ask the kernel. It becomes a part of the kernel. It can read everything, and change everything. There's no guard above it. So the big question is, who may bring in a module?",
+   "cap": "A module has the full power of the kernel"
+  },
+  {
+   "scene": "ls",
+   "say": "Who's in your kernel right now? |L S mod shows you all of them, with their size, and who's using them. |Mod info tells you more about one. What is it for, which license, and very important, who signed it. |And with mod probe, root can load one, or take it out.",
+   "cap": ""
+  },
+  {
+   "scene": "ls",
+   "say": "|Try it at home, with a U S B stick. L S mod, then put it in, and L S mod again. You can watch your kernel grow.",
+   "cap": "lsmod: who is in the kernel?"
+  },
+  {
+   "scene": "lie",
+   "say": "Now the dark side. |When you type P S, the program asks the kernel for the list of processes, and shows you the answer. |A rootkit is a module that sits in between. Like a corrupt secretary, who reads every letter before it reaches the boss. |One line is taken out, and nobody notices it.",
+   "cap": ""
+  },
+  {
+   "scene": "lie",
+   "say": "|P S hasn't been changed. It shows honestly what it was told. The same goes for files, for connections, and even for the module itself. It isn't in the list of L S mod. That's why it's called a rootkit, a kit to stay root, unseen. But note, the attacker had to be root before. It's never the first step.",
+   "cap": "It doesn't change the tool, it changes the answer"
+  },
+  {
+   "scene": "sig",
+   "say": "How do we keep such a guest out? There are three locks. |A signature. The people who built your kernel sign their modules, and the kernel can check it. |Secure Boot. Then already the first step of the start is checked, and with it on, most distributions refuse modules without a signature. |And the hardest one. After the start, you say, no more modules at all.",
+   "cap": ""
+  },
+  {
+   "scene": "sig",
+   "say": "|This switch can't be set back, not even by root. Only a restart does it. For a server that never gets a new device, that's great. On your laptop, the next U S B stick wouldn't work. So think before you use it.",
+   "cap": "Signed, checked, or locked"
+  },
+  {
+   "scene": "find",
+   "say": "But if it's already in, how do you find it? You can't trust the machine any more. |So you compare two views. The first one from inside, what the server tells about itself. |And one from outside. What does the router see? What do you find on the disk, if you start from a clean U S B stick? |If the two don't fit, somebody is lying. That's exactly our story from the beginning.",
+   "cap": ""
+  },
+  {
+   "scene": "find",
+   "say": "|There's also a small hint. The kernel remembers if it ever got a strange module. Zero means clean. But a graphics driver from another company changes this number, too, so ask why, before you panic. |And there are programs that search for known rootkits. If they find something, that's important. If they find nothing, it isn't a proof.",
+   "cap": "Compare inside and outside"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. It happened to the best ones of all. |In August twenty eleven, attackers got into kernel dot org, the home of Linux itself. They put a rootkit on several servers. |It took seventeen days until somebody noticed it. |And how? By a small thing. In the log, there was an error of a program that wasn't even installed there.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And was the source of Linux changed? No. It's stored in git, and there every version has a fingerprint, a hash. Thousands of developers have a copy. If one letter had been changed, it would've been seen at once. Four hundred and forty eight people had to get new passwords and keys, though.",
+   "cap": "A strange small error is a hint"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Maybe you'll see this on your own laptop. You install a graphics driver, and get a strange message. |Key was rejected by service. Many people think, that's a bug. |But look, Secure Boot is on. The driver was built on your laptop, and the kernel doesn't know who signed it.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The good way isn't to switch Secure Boot off. Ubuntu makes a key for you, asks you for a password, and at the next restart, there's a blue window. There you say, yes, I trust this key. You've got to stand in front of the machine for that. And that's the point. An attacker far away can't press this button.",
+   "cap": "Only somebody in front of the machine can agree"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |In August twenty twenty, two American agencies published a long report, about a Linux rootkit with the name Drovorub. |It had a kernel module that hid files, processes, and connections, just as you've seen it. They said that a secret service of Russia was behind it.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And what was their advice? No expensive product. Take a kernel that can check signatures, that's three point seven or newer. Allow only signed modules. And switch on Secure Boot. You know all three of them. That's why reading such reports is a good habit. They're free, and you understand them now.",
+   "cap": "The advice: signatures and Secure Boot"
+  },
+  {
+   "scene": "d1",
+   "say": "I've found a rootkit. Can I simply delete it? No. You can't trust this machine any more, not even its answer that it's clean. |Take it from the network, and save the evidence. |Then install it new. |And change all passwords and keys.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can my laptop have one? |It's possible, but rare. |An attacker needs root first. |So with updates, and without strange scripts that want sudo, you've closed the most important door.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Does an antivirus find it? |Known ones, often. |New ones, often not, because it asks the same kernel that's lying. That's why the view from outside is so important.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "May I write a module myself? |Of course. Every driver is written like that, and it's a wonderful way to learn. |Do it in a virtual machine, because one mistake stops the whole system. |But to hide something on somebody else's computer, that's a crime.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Why can a module do more than a normal program of root? |It doesn't have to ask the kernel. It's a part of it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The server says, no connection. The router says, two gigabytes. Whom do you believe? |The view from outside.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your driver is refused. What do you do? |Sign it, and leave Secure Boot on.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A module becomes a part of the kernel. |A rootkit misuses that, and changes the answers. |Signatures and Secure Boot keep it out. |And if you've got a doubt, compare the view from inside with the one from outside.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type L S mod on your own machine, pick one name that you don't know, and ask mod info what it does.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One lesson is left. No new commands. You'll build a real server, from nothing. You protect it, you watch it, you save it, and then we break it on purpose. That's the big project, and the last video of this course. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
