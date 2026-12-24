@@ -4,7 +4,7 @@ queue.json lists the checked episodes in order. When no course render is busy, e
 import datetime as dt, json, os, pathlib, subprocess, time
 H = pathlib.Path(__file__).parent; REPO = f"repos/{os.environ['GITHUB_REPOSITORY']}"
 api = lambda *a: subprocess.run(["gh", "api", *a], capture_output=True, text=True, check=True).stdout
-Q = json.loads((H / "queue.json").read_text()); UP = {k: v for k, v in json.loads((H / "../../state/course_uploads.json").read_text()).items() if not v.get("redo")}  # "redo": made again, the old copy stays private
+Q = json.loads((H / "queue.json").read_text()); UP = {k: v for k, v in json.loads((H / "../../state/course_uploads.json").read_text()).items() if not v.get("redo")} | (json.loads(W.read_text()) if (W := H / "../../state/course_waiting.json").exists() else {})  # finished videos that only wait for their upload count as made; "redo": made again, the old copy stays private
 
 
 def retry(runs, uploads, queue):

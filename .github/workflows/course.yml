@@ -116,7 +116,7 @@ jobs:
           source ci.sh; apt ffmpeg; try 120 pip install -q numpy
           python3 join.py "$EP"; python3 course_empty.py "$EP.mp4"
       - uses: actions/upload-artifact@v4
-        with: {name: "video-${{ matrix.ep }}", path: "studio/course/${{ matrix.ep }}.mp4", retention-days: 90}
+        with: {name: "video-${{ matrix.ep }}", path: "studio/course/${{ matrix.ep }}.mp4\nstudio/course/thumb.jpg", retention-days: 90}
       - if: inputs.upload == 'yes'
         working-directory: .
         env:
@@ -126,10 +126,7 @@ jobs:
           FORCE: "${{ inputs.force == 'yes' && '1' || '' }}"
         run: |
           source studio/course/ci.sh; try 120 pip install -q google-api-python-client google-auth
-          python -m pipeline.course_upload "$EP" "studio/course/$EP.mp4" studio/course/thumb.jpg "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/course_uploads.json && git commit -qm "Course: $EP uploaded private [skip ci]" || exit 0
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; sleep $((i*5)); done; exit 1
+          set -o pipefail; python -m pipeline.course_upload "$EP" "studio/course/$EP.mp4" studio/course/thumb.jpg "$GITHUB_RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
   next:  # GitHub sends no "run finished" signal for a run that a workflow started, so every render calls the production line itself
     needs: [voice, render, finish]
     if: ${{ !cancelled() }}

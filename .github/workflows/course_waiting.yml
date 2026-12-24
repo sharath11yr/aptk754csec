@@ -1,0 +1,28 @@
+name: Cyber course - upload finished videos that wait
+# YouTube takes only about 100 uploads a day. Finished videos over that limit wait in state/course_waiting.json and go up here, PRIVATE, from their saved files.
+on:
+  schedule: [{cron: "8 * * * *"}]
+  workflow_dispatch: {}
+concurrency: {group: course-waiting, cancel-in-progress: false}
+permissions: {contents: write, actions: read}
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - id: w
+        run: python3 -c "import json; print('n=%d' % len(json.load(open('state/course_waiting.json'))))" >> "$GITHUB_OUTPUT"
+      - if: steps.w.outputs.n != '0'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - if: steps.w.outputs.n != '0'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          source studio/course/ci.sh; try 120 pip install -q google-api-python-client google-auth
+          python -m pipeline.course_upload --waiting | tee -a "$GITHUB_STEP_SUMMARY"
