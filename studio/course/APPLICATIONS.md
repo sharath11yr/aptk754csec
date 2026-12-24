@@ -28,6 +28,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 23 users, UID, groups, usermod -aG | Android gives every app its own UID; the docker group has root rights; a second account with UID 0 | source.android.com; Docker docs; own tests |
 | 24 hash, salt, slow hash, shadow fields | LinkedIn 2012, fast hash without salt; Pwned Passwords asks with only 5 signs of the hash; locked accounts, SSH keys and the empty field | press reports (the 90 % in 72 hours is the claim of LeakedSource); HIBP API docs; own measurements |
 | 25 ten signs, file and folder, first fit decides | SSH refuses a key that others can read; Ubuntu home folders closed since 21.04; a shared web folder with x but without r | OpenSSH message (Red Hat, Baeldung); Ubuntu blog February 2021; own tests |
+| 26 chmod with letters and numbers, big X | website uploads with 777; a download has no x; a research link that opened 38 TB for nearly 3 years | Sucuri, Wordfence, Kinsta guides; own test; Wiz 2023, Engadget, TechCrunch |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -51,3 +52,4 @@ Facts of lesson 22: fake ls, export and quotes tested on this machine
 Facts of lesson 23: seven columns, UID ranges and usermod without -a tested on this machine
 Facts of lesson 24: guesses per second (575,000, about 200, about 7) measured on this machine
 Facts of lesson 25: owner with no rights, namei and folder rights tested on this machine
+Facts of lesson 26: letters, sums, X and stat tested on this machine
