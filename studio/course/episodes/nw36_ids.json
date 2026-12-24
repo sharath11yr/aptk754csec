@@ -1,0 +1,1465 @@
+{
+ "id": "nw36",
+ "title": "Finding Attacks: IDS and IPS",
+ "yt": {
+  "title": "IDS and IPS Explained: I Let Suricata Read My Own Attack | Networking for Cyber Security 36",
+  "playlist": "Networking for Cyber Security",
+  "description": "In the last lessons I scanned my own lab, sent a password without a lock, and called home every second. Now I give these recordings to an alarm system. 1,075 packets go in, four alerts come out. Will it find everything? And what happens if it shouts at the wrong moment, or if it's blind?\n\nIn this lesson:\n- A camera at the door: IDS and IPS\n- 1,075 packets, four alerts\n- One rule, word by word\n- Known pattern or strange behaviour\n- Two ways to be wrong\n- Where does the camera stand?\n- Real applications: a hacker found because of 75 cents, an alarm box that was blind for months, and an update that shot the wrong file\n- Four common doubts, and three practice questions\n\nCommands in this lesson: suricata -r file.pcap -S my.rules, fast.log, eve.json\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "1,075 PACKETS",
+    "4 ALERTS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "attack",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "found",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "ids explained",
+   "ips explained",
+   "suricata",
+   "snort rules",
+   "intrusion detection",
+   "false positive",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "The camera and the guard",
+  "four": "Four alerts",
+  "rule": "One rule, word by word",
+  "beh": "Pattern, or behaviour?",
+  "err": "Two ways to be wrong",
+  "where": "Where does the camera stand?",
+  "app1": "Real application 1: 75 cents",
+  "app2": "Real application 2: the blind box",
+  "app3": "Real application 3: the wrong victim",
+  "d1": "Common doubt: Isn't that a firewall?",
+  "d2": "Common doubt: Snort, Suricata, Zeek?",
+  "d3": "Common doubt: Can I try it at home?",
+  "d4": "Common doubt: Who looks at the alerts?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "1,075 packets",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "a password. a scan. a ping",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "it was me. does anybody notice?",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "4 alerts",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "in less than a blink",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "IDS and IPS",
+   "n": 36,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "two": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "IDS",
+     "pos": [
+      -4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.85,
+     "sub": "a camera: it sees, and shouts",
+     "subh": 0.5
+    },
+    {
+     "k": "text",
+     "t": "gets a copy of the packets",
+     "pos": [
+      -4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "IPS",
+     "pos": [
+      4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.85,
+     "sub": "a guard: he stops it",
+     "subh": 0.5
+    },
+    {
+     "k": "text",
+     "t": "stands in the middle of the way",
+     "pos": [
+      4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the camera is wrong?  one mail too many",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the guard is wrong?  a customer stays outside",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "first the camera. later the guard",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "four": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ suricata -r a.pcap -S my.rules",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "LAB password in plain text       1 x",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "LAB scan: 100 hellos in 1 s      1 x",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "LAB ping seen                    2 x",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "500 doors, and only ONE alert for it",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "an alarm that rings 500 times is switched off",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0",
+     "d": 50
+    }
+   ]
+  },
+  "rule": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "alert http any any -> any any",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "shout, if there's web traffic, from anybody to anybody",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "content:\"pw=\"; http_client_body;",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "and the visitor sends \"pw=\"",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "msg:\"LAB password in plain text\"; sid:2;",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "30,000 and more such rules: free, new ones daily",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "beh": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "known pattern",
+     "pos": [
+      -4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "like a photo of a thief",
+     "pos": [
+      -4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "a new thief? it sees nothing",
+     "pos": [
+      -4.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 70
+    },
+    {
+     "k": "block",
+     "t": "strange behaviour",
+     "pos": [
+      4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "why is he here at 3 a.m.?",
+     "pos": [
+      4.6,
+      1.7,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "finds new things, shouts more often",
+     "pos": [
+      4.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "d": 70
+    },
+    {
+     "k": "block",
+     "t": "ok.gif   5 times in 60 s, always the same",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "my beacon: the picture is harmless, the clock isn't",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "err": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "shouts for nothing",
+     "pos": [
+      -4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "\"false positive\"",
+     "pos": [
+      -4.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "says nothing",
+     "pos": [
+      4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "\"false negative\"",
+     "pos": [
+      4.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "10,000 packets a second, wrong 1 time in a million",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "864 false alarms. every day",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "so: clean up the rules, or nobody looks any more",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "where": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "outside the firewall     everybody knocks. noise",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "behind it, at the DMZ    who came through?",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "inside                   who walks around here?",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the switch copies the packets for it (mirror port)",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "soft",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "https: it can't read the letter. only the envelope",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "so also look ON the computers (EDR)",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "1.0",
+     "d": 60
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Berkeley, 1986: a computer centre",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the bill is wrong by 75 cents",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "9 seconds of computer time. paid by nobody",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "Cliff Stoll looks closer: a stranger is in",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "he watches, and lays out false secret papers",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "a small thing that doesn't fit: that is the alarm",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Equifax, USA, 2017: 147 million people",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "they HAD a box that looks into the traffic",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "its certificate had run out, months before",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "so it let everything through, unread",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "29 July: new certificate. alarm at once!",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "who checks that the camera is running?",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "21 April 2010: a virus scanner gets new patterns",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "svchost.exe  =  virus!",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "it's a part of Windows itself",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "locked away. computers restart, again and again",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.2",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "no network any more, so no repair from far away",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "try a blocking rule on a few computers first",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "firewall: who may go through which door",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "IDS: what are they doing there?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Snort, Suricata: rules",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Zeek: writes a diary of everything",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "violet",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: free, and with your own recording",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "suricata -r my.pcap",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the SOC: people, day and night",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "often the first job in cyber security",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "new rule. alert or block?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "first alert. watch. then maybe block",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no alert for 3 weeks. good?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "or dead? test it!",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a brand new attack. what finds it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "behaviour, not a pattern",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "IDS",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "shouts.",
+      "IPS stops"
+     ]
+    },
+    {
+     "big": "2",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "ways: pattern,",
+      "behaviour"
+     ]
+    },
+    {
+     "big": "864",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "false alarms:",
+      "clean up!"
+     ]
+    },
+    {
+     "big": "test",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "is it still",
+      "alive?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "DDoS: how it is stopped"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You remember my recording, from the lesson about Wireshark. |One thousand and seventy five packets. |In it, there's a password without a lock, a port scan, and a few pings. That was me. But would anybody have noticed it?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Today, I give this file to an alarm system. And it says, four alerts! Nobody had to read a thousand lines. So let's look, how it does that. And also, when it's wrong, and when it's blind.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty six. |Finding attacks. I D S, and I P S.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "There are two kinds. |The I D S is a camera. It gets a copy of all the packets, looks at them, and shouts, if there's something wrong. |The I P S is a guard. It stands in the middle of the way, and can stop a packet. |So what if they're wrong? The camera only sends one message too many. But the guard sends an honest customer home!",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "|That's why you nearly always start with the camera. You look for some weeks, what it shouts about. And only for rules that are really always right, you make it a guard.",
+   "cap": "IDS shouts. IPS stops"
+  },
+  {
+   "scene": "four",
+   "say": "Now it gets exciting. |I take Suricata, a free program, and give it my recording, and five little rules of my own. |First alert. Password in plain text. Right, that was my login without a lock. |Second. A scan, one hundred hellos in one second. Right, that was my Nmap. |And two pings.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "|And look at the scan. I knocked at five hundred doors, but there's only one alert for it. That's on purpose! Imagine, your phone rings five hundred times. After ten minutes, you'd switch it off. A good alarm rings once, and says everything.",
+   "cap": "One attack, one alert"
+  },
+  {
+   "scene": "rule",
+   "say": "How does it know that? Because of a rule, and you can read it. |Alert, H T T P, from anybody, to anybody. So, shout, if there's web traffic. |Then, content, p w equals, in what the visitor sends. That's exactly what's in my login. |And at the end, what it should shout, and a number.",
+   "cap": ""
+  },
+  {
+   "scene": "rule",
+   "say": "|You don't have to write them all yourself. There are free collections with tens of thousands of rules, and new ones come every day. When there's a new hole in the news, there's often a rule for it on the same day. Even before you've got the update.",
+   "cap": "Who, what, and what to shout"
+  },
+  {
+   "scene": "beh",
+   "say": "There are two ways to find somebody. |The first one is a photo of the thief. We know this pattern, there it is! That's very sure. But a new thief, without a photo, just walks in. |The second one is behaviour. This person's never here at three in the morning. Why today? So you also find new things. But it also shouts more often for nothing. |And in my second recording, there was a program, that called home every second.",
+   "cap": ""
+  },
+  {
+   "scene": "beh",
+   "say": "|The picture that it loaded was completely harmless. No photo in the world would help here! Only the behaviour gives it away. Five times in one minute, always the same. And exactly for that, I've written a rule, and it found it.",
+   "cap": "Photo of the thief, or strange behaviour"
+  },
+  {
+   "scene": "err",
+   "say": "An alarm can be wrong in two ways. |It shouts, and there's nothing. That's a false positive. |Or there's something, and it says nothing. That's a false negative. |The second one sounds worse. But let's calculate the first one. Ten thousand packets a second, and it's only wrong one time in a million. That sounds perfect! But it's eight hundred and sixty four false alarms, every single day.",
+   "cap": ""
+  },
+  {
+   "scene": "err",
+   "say": "|And after a week, nobody looks any more. And exactly then, the real one comes. So the main work with an I D S isn't switching it on. It's cleaning up. Which rule has shouted a hundred times for nothing? Make it better, or take it out.",
+   "cap": "Too many alarms = no alarm"
+  },
+  {
+   "scene": "where",
+   "say": "And where do you put this camera? |Outside, in front of the firewall? There, it shouts all day, because the whole internet's knocking. |Better, behind it, at the D M Z. Who's really come through? |And inside, who's walking around here? Remember the intruder, that knocked at two thousand doors. The switch simply sends the camera a copy of everything.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "|But there's one big problem. Today, nearly everything's encrypted. The camera sees the envelope, who, when, and how much, but not the letter. My password alert wouldn't work with H T T P S. So you also need a guard on the computers themselves. That's called E D R.",
+   "cap": "Encrypted: only the envelope"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. The most beautiful alarm in history. |Nineteen eighty six, in Berkeley. An astronomer, Cliff Stoll, works in a computer centre. |And the bill's wrong, by seventy five cents. Somebody's used nine seconds of computer time, and not paid for it. |Everybody would've said, never mind. Stoll looks closer, and finds a stranger in the system. He doesn't throw him out. He watches, and lays out false secret papers, so that the stranger stays longer.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|In the end, it leads to a hacker in Germany, who's selling what he finds to the K G B. All that, because of seventy five cents! That's the idea of every alarm system. A small thing that doesn't fit. And somebody who asks, why?",
+   "cap": "75 cents that didn't fit"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Equifax, a big company in the U S, that knows how people pay their bills. In twenty seventeen, the data of a hundred and forty seven million people gets stolen. |And the sad thing is, they had an alarm box, that could look into encrypted traffic! But its certificate had run out, many months before. So it let everything through, without reading it. And nobody noticed. |At the end of July, somebody puts in a new certificate. And at once, the box sees strange traffic.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The attackers had been inside for seventy six days. So an alarm that says nothing can mean two things. All is well, or it's dead. Test it! Once a week, make a harmless attack yourself. Does it ring?",
+   "cap": "Silence: all well, or dead?"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Why you should be careful with the guard. |In April twenty ten, the virus scanner of McAfee gets its new patterns, like every day. |And one of them says, S V C host is a virus. But that's a part of Windows itself! So the scanner locks it away. And in companies all over the world, Windows X P computers restart, again and again. |And they've lost their network. So nobody could repair them from far away.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|That's what a false alarm does, when it's allowed to act. So a new rule that blocks goes to a few computers first. Then you wait. And only then, it goes to all.",
+   "cap": "Blocking rules: a few computers first"
+  },
+  {
+   "scene": "d1",
+   "say": "Isn't that the same as a firewall? |A firewall asks, who may go through which door? |An I D S asks, and what are they doing there?",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Snort, Suricata, Zeek. Which one? |Snort and Suricata work with rules, and they look very similar. |Zeek writes a diary, who talked with whom. Many use both.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can I try that at home? |Yes! It's free, and you can use your own recording from Wireshark. |Minus r, and the name of your file.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "And who looks at all these alerts? |The S O C. That's a team that looks at them, day and night. |And for many people, that's the first job in cyber security.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You've got a new rule. Should it only shout, or block, too? |First, only shout. Watch it. And later, maybe block.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. For three weeks, there wasn't one single alert. Is that good? |Maybe. Or it's dead. Test it!",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. An attack that's brand new. What finds it? |The behaviour. There's no photo of it yet.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |An I D S shouts, an I P S stops. |They find you by a pattern, or by your behaviour. |Too many false alarms, and nobody looks any more. |And test it, if it's still alive.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Take your own recording from the Wireshark lesson, and give it to Suricata. And then write one rule of your own. It's only one line!",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "An alarm finds the one who sneaks in quietly. But what about those who come very loudly? Not one, but a million, all at the same moment. They don't want to steal anything. They only want, that nobody else gets in. Next, D DoS. And how it's stopped. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

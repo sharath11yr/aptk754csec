@@ -1,0 +1,360 @@
+{
+ "id": "nw36_r2",
+ "title": "1,075 packets, 4 alerts",
+ "yt": {
+  "title": "I attacked MYSELF. Did it notice? #shorts",
+  "description": "Suricata reads my own recording.\n\nFull lesson: Networking for Cyber Security, lesson 36, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "ids"
+  ]
+ },
+ "chapters": {
+  "a": "My own recording",
+  "end": "",
+  "hook": "Suricata finds an attack",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "suricata -r a.pcap",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "1,075 packets",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "password, no lock",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "scan: 500 doors",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "ping   2 x",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.7,
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "500 doors, 1 alert",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "on purpose!",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Found me,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "in a moment",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "1,075 ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "learning",
+     "sub": "recordings of real attacks",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a new rule",
+     "sub": "test it on old packets",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Can an alarm system find an attack in recorded packets? I've tried it with Suricata, |and I was the attacker. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|I take Suricata, a free program, and give it my own recording. One thousand and seventy five packets, and five little rules. |First alert. A password without a lock. Right, that was my login. |Second. A port scan. Right, that was my Nmap. And two pings.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And look at the scan. I knocked at five hundred doors, but there's only one alert. That's on purpose! If your phone rings five hundred times, you switch it off. A good alarm rings once, and says everything.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |For learning. There are free recordings of real attacks. |And every new rule gets tested on old packets first.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Four alerts, and nobody had to read a thousand lines.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

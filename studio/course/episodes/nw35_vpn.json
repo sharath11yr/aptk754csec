@@ -1,0 +1,1334 @@
+{
+ "id": "nw35",
+ "title": "VPN and WireGuard",
+ "yt": {
+  "title": "VPN Explained With WireGuard: A Letter Inside a Letter | Networking for Cyber Security 35",
+  "playlist": "Networking for Cyber Security",
+  "description": "The advertising says: a VPN makes you invisible. That's not true. In this lesson I build a real tunnel with WireGuard in my lab, and record it twice: once inside, once outside. Inside you see a ping to the database. Outside only confusion. And then we talk honestly about what a VPN does, and what it doesn't.\n\nIn this lesson:\n- The idea: a letter in a letter\n- My tunnel, recorded on both sides\n- Seven lines of WireGuard\n- What goes through the tunnel, and what doesn't\n- The server that doesn't answer strangers\n- The truth about VPN advertising\n- Real applications: a fuel pipeline that stood still because of one old VPN account, two offices that feel like one, and the hotel wifi\n- Four common doubts, and three practice questions\n\nCommands in this lesson: wg genkey, wg show, wg-quick up wg0, UDP port 51820\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "VPN",
+    "THE TRUTH"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "invisible?",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "a tunnel",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "vpn explained",
+   "wireguard",
+   "how vpn works",
+   "split tunnel",
+   "colonial pipeline vpn",
+   "site to site vpn",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "idea": "A letter inside a letter",
+  "rec": "Recorded on both sides",
+  "wg": "Seven lines",
+  "split": "What goes through it?",
+  "quiet": "The server that says nothing",
+  "app1": "Real application 1: one old account",
+  "app2": "Real application 2: two offices, one network",
+  "app3": "Real application 3: the hotel, honestly",
+  "d1": "Common doubt: Is it slower?",
+  "d2": "Common doubt: If there's HTTPS, why a VPN?",
+  "d3": "Common doubt: WireGuard, OpenVPN, IPsec?",
+  "d4": "Common doubt: Can I build one at home?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "\"with our VPN, you are INVISIBLE!\"",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "no.",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a VPN is a tunnel. what does it do, really?",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "I'll look into it, from both sides",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "VPN and WireGuard",
+   "n": 35,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "idea": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "10.8.0.2  ->  10.0.2.10     \"database, please\"",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      13.0,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "private addresses. they'd be lost in the internet",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.7  ->  198.51.100.1     %8f§k2&x0(9q...",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      15.0,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the first letter is locked, and put into a second one",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "VPN server: open it, and send the inner one on",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "rec": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "inside",
+     "pos": [
+      -7.2,
+      3.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "10.8.0.2 -> 10.0.2.10   ICMP  Echo (ping) request",
+     "pos": [
+      1.2,
+      3.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "10.0.2.10 -> 10.8.0.2   ICMP  Echo (ping) reply",
+     "pos": [
+      1.2,
+      2.4,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.44,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "outside",
+     "pos": [
+      -7.2,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.7 -> 198.51.100.1   WireGuard   170 bytes",
+     "pos": [
+      1.2,
+      0.9,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.1 -> 198.51.100.7   WireGuard   170 bytes",
+     "pos": [
+      1.2,
+      0.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "visible: with whom, how much, when",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "hidden: it was a ping, and the database behind it",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "wg": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "wg0.conf",
+     "fs": 42,
+     "lines": [
+      {
+       "t": "[Interface]",
+       "at": "0.1",
+       "color": "blue"
+      },
+      {
+       "t": "PrivateKey = (secret!)",
+       "at": "0.1",
+       "d": 20,
+       "color": "red"
+      },
+      {
+       "t": "Address = 10.8.0.2/24",
+       "at": "0.1",
+       "d": 40
+      },
+      {
+       "t": "[Peer]",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "PublicKey = lHhh54aw...",
+       "at": "0.2",
+       "d": 20
+      },
+      {
+       "t": "AllowedIPs = 10.0.2.0/24",
+       "at": "0.2",
+       "d": 40,
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": "Endpoint = vpn...:51820",
+       "at": "0.2",
+       "d": 60
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "me",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the other",
+     "pos": [
+      6.0,
+      0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "0.7 ms",
+     "pos": [
+      6.0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "handshake",
+     "pos": [
+      6.0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "split": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "10.0.2.10     dev wg0      into the tunnel",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "10.0.1.80     dev eth0     past the tunnel!",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "AllowedIPs = 10.0.2.0/24      only the company",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "AllowedIPs = 0.0.0.0/0        everything",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "split: fast        full: protected in a hotel",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ip route get 10.0.2.10",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "d": 36
+    }
+   ]
+  },
+  "quiet": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ nmap -sU -p 51820 vpn-server",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "51820/udp   open|filtered   unknown",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "\"I don't know if anybody is there\"",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "no right key? no answer. not even a no",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "what you can't find, you can't attack so easily",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "May 2021: Colonial Pipeline, USA",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "fuel for the East Coast: stopped for days",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "red",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the way in: an old VPN account",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "not used any more. but still active",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "one password. no second factor",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a tunnel is also a tunnel for the thief",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Delhi",
+     "pos": [
+      -6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.66,
+     "sub": "10.1.0.0/16",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "Mumbai",
+     "pos": [
+      6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.66,
+     "sub": "10.2.0.0/16",
+     "subh": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.7,
+       2.6,
+       0
+      ],
+      [
+       3.7,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.22,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "router to router",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "violet",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "nobody clicks on anything. it's simply there",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "instead of an expensive line of your own",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "also: your company and its cloud",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "hotel, provider      sees names  ->  sees only the VPN",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "the VPN company      nothing     ->  sees the names now",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Google, Instagram    knows you   ->  still knows you",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "false link, virus    dangerous   ->  still dangerous",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "you don't become invisible. you change who sees you",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "a little: a longer way, a bigger envelope",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "mtu 1420 instead of 1500",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "HTTPS: one website",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "VPN: everything, and into closed rooms",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the same idea, three builders",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "WireGuard: small and new. IPsec: in every router",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes! many routers have it inside",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then your camera needs no open door",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the hotel records your tunnel. it sees?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "with whom, how much, when",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "AllowedIPs = 10.0.2.0/24. your film?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "goes past the tunnel",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a colleague leaves the company",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "delete the key TODAY",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "2",
+     "color": "violet",
+     "at": "0.1",
+     "lines": [
+      "envelopes: one",
+      "in the other"
+     ]
+    },
+    {
+     "big": "split",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "or full?",
+      "look!"
+     ]
+    },
+    {
+     "big": "2FA",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "and delete",
+      "old accounts"
+     ]
+    },
+    {
+     "big": "who",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "sees you? only",
+      "that changes"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "IDS and IPS: the alarm"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You know this advertising. |With our V P N, you're invisible, and nobody can hack you! |No. That's simply not true. |A V P N is a tunnel, and that's very, very useful. But for something else.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Let's do it like this. I'll build a real tunnel in my lab. And then I'll record it two times. Once inside the tunnel, and once outside, where the hotel, or the provider, can listen. And afterwards, you can judge every advertising yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty five. |V P N. A tunnel, with WireGuard.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "The idea's very old. |You write a letter to somebody in your company. Inside, there's a private address, that nobody outside knows. |So you lock this letter, and put it into a second envelope. On this one, there's the public address of your company. |The post carries it there, and has no idea what's in it.",
+   "cap": ""
+  },
+  {
+   "scene": "idea",
+   "say": "|In the company, the V P N server takes it out, opens the lock, and brings the inner letter to the database. And the database thinks, that you're sitting in the next room. That's all! A packet, inside a packet.",
+   "cap": "A packet inside a packet"
+  },
+  {
+   "scene": "rec",
+   "say": "And here's the proof. The same moment, recorded two times. |Inside the tunnel, I can read everything. A ping to the database, and the answer. |And outside? Only, computer A sends WireGuard to computer B. A hundred and seventy bytes. |The hotel still sees something. With whom you've got a tunnel, how much runs through it, and when.",
+   "cap": ""
+  },
+  {
+   "scene": "rec",
+   "say": "|But they don't see that it was a ping. They don't see that there's a database behind it, or which address it has. For them, there's only one single, long conversation with one single server.",
+   "cap": "Outside: with whom, how much, when"
+  },
+  {
+   "scene": "wg",
+   "say": "WireGuard is one of the newest V P Ns, and the smallest. The whole file has seven lines. |On top, that's me. My private key, that never leaves this computer, and my address in the tunnel. |Below, that's the other side. Its public key, and where I can find it. |And one line that we'll need in a moment. Allowed I Ps.",
+   "cap": ""
+  },
+  {
+   "scene": "wg",
+   "say": "|No user name, and no password! Each side only knows the public key of the other one. Like with S S H. In my recording, the hello took less than a millisecond. One question, one answer, and the tunnel stands.",
+   "cap": "Two keys instead of a password"
+  },
+  {
+   "scene": "split",
+   "say": "Now a question that many people never ask. What goes through the tunnel at all? |I ask my computer. For the database, it says, device W G. Into the tunnel. |And for the website, E T H zero. Past the tunnel! Everybody on the way can see it. |This one line decides it. If there's only the company in it, then only that goes into the tunnel. If there's zero dot zero dot zero dot zero, slash zero, then everything does.",
+   "cap": ""
+  },
+  {
+   "scene": "split",
+   "say": "|The first one is called split tunnel. It's faster, because your film doesn't go through the company. The second one protects you in a strange wifi. Both are right. But you must know, which one you have. Ask with I P route get.",
+   "cap": "Split or full: look, don't guess"
+  },
+  {
+   "scene": "quiet",
+   "say": "And something beautiful. |I knock at my V P N server from outside, as a stranger. |And Nmap says, open, or filtered. That means, I've got no idea, if there's anybody at all! |WireGuard only answers, if somebody shows the right key. A stranger doesn't even get a no. Only silence.",
+   "cap": ""
+  },
+  {
+   "scene": "quiet",
+   "say": "|Compare that with other V P N boxes. They show the whole world a login page, and everybody can try passwords there, day and night. And with every hole in this page, they're in danger. What nobody can find is much harder to attack.",
+   "cap": "No key, no answer"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, for everybody who believes that a V P N is always safe. |May twenty twenty one. The largest fuel pipeline in the U S stands still, for days. People are queuing at the petrol stations. |How did the attackers get in? Through the V P N! With an old account, that nobody used any more, but that was still active. |They had the password, and there was no second factor. That was enough.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So a tunnel's also a tunnel for the thief, if they've got the key. So three things. A second factor, always. Delete old accounts on the day when somebody leaves. And behind the tunnel, the wall goes on. A V P N user only gets what they need.",
+   "cap": "Second factor, delete old accounts"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |A company has got two offices, in Delhi, and in Mumbai. |The two routers build a tunnel with each other, and it's always there. |Nobody has to click on anything. The printer in Mumbai can be reached from Delhi, as if it was in the next room. In the past, you had to rent an expensive line for that.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|That's called site to site. And that's also how companies connect their own rooms with the cloud. So most of the V P Ns in the world have nothing to do with hiding. They only connect.",
+   "cap": "Site to site: router to router"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You're sitting in a hotel, and switch on a V P N from the advertising. What changes? |The hotel, and its provider, saw the names of the websites. Now they only see the V P N. That's good. |But now, the V P N company sees these names. So you must trust them more than the hotel. |And Google and Instagram still know you, because you're logged in. And a false link is just as dangerous as before.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So you don't become invisible. You only change, who sees you. Sometimes, that's exactly right, in a strange wifi, or in a country with censorship. But if it's free, then ask yourself, what are they living on?",
+   "cap": "A VPN changes who sees you"
+  },
+  {
+   "scene": "d1",
+   "say": "Does it get slower? |A little. The way is longer, and the second envelope needs space. |That's why only fourteen hundred and twenty bytes fit in, and not fifteen hundred.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "If I've got H T T P S, why do I need a V P N? |H T T P S protects one website. |A V P N takes everything, and brings you into rooms that aren't open for others.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "WireGuard, Open V P N, I P sec, what's the difference? |The same idea, by three builders. |WireGuard is small and new. I P sec is built into nearly every router.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can I have one at home? |Yes, many routers can already do it. |Then you reach your camera from everywhere, and no door has to be open.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The hotel records your tunnel. What does it see? |With whom, how much, and when. But not what.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Only the network of the company is in the allowed I Ps. Where does your film go? |Past the tunnel. That's split.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A colleague leaves the company. What do you do with their V P N? |Delete the key. Today, not next month.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A packet inside a packet. |Split, or full. Look what goes through it. |A second factor, and delete old accounts. |And you don't become invisible, you only change who sees you.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own V P N, if you've got one. Open a page that shows your address, once with it, and once without it. And then read, who's the company behind it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The wall stands, and the tunnel's locked. But what if somebody's still got in? Who notices it? In the next video, we build an alarm system for the network. And I'll give it my own recordings to read. Will it find me? Next, I D S, and I P S. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

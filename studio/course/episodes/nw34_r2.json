@@ -1,0 +1,362 @@
+{
+ "id": "nw34_r2",
+ "title": "The intruder finds one door",
+ "yt": {
+  "title": "They're IN. What can they reach? #shorts",
+  "description": "Before and after, own lab.\n\nFull lesson: Networking for Cyber Security, lesson 34, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "firewall"
+  ]
+ },
+ "chapters": {
+  "a": "I play the intruder",
+  "end": "",
+  "hook": "Why a firewall inside?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "I'm on the web server",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "no walls",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.8,
+      1.7,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "sub": "6 open doors, 0.1 seconds",
+     "subh": 0.72
+    },
+    {
+     "k": "block",
+     "t": "with a DMZ",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.8,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.8,
+     "sub": "1 open door, 9 seconds",
+     "subh": 0.72
+    },
+    {
+     "k": "text",
+     "t": "2,000 knocks at closed doors",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "= a loud alarm",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "amber",
+     "at": "1.0",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "10 ways  >  5 ways",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "One door,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not the house",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "intruder",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I've tried it in my",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "lab, without walls,",
+     "pos": [
+      0,
+      -3.7078947368421056,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "and with them",
+     "pos": [
+      0,
+      -4.61578947368421,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a security test",
+     "sub": "\"assume we are in\"",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ransomware",
+     "sub": "stops at the wall",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does a firewall help, |if the attacker is already in? Very much! |I've tried it in my lab, without walls, and with them.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|I'm sitting on the broken web server, in my own lab, and look around with Nmap. |Without walls, I find six open doors, in a tenth of a second. A paradise! |And now with a D M Z. One single door, the database. Everything else is silent.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And while I'm looking, I knock about two thousand times at closed doors. A web server that suddenly does that, that's a loud alarm! |Of ten ways, only five are left. And they're exactly the ones that somebody needs.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it help? |In a security test, they often start inside on purpose. |And ransomware stops at the wall, instead of taking everything.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You can't stop every break-in. But you can make it small.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

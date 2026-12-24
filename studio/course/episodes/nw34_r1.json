@@ -1,0 +1,412 @@
+{
+ "id": "nw34_r1",
+ "title": "The street, the counter, the vault",
+ "yt": {
+  "title": "DMZ? Think of a BANK #shorts",
+  "description": "What is a DMZ?\n\nFull lesson: Networking for Cyber Security, lesson 34, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "firewall"
+  ]
+ },
+ "chapters": {
+  "a": "Three zones",
+  "end": "",
+  "hook": "What is a DMZ?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "the street",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.75,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.8,
+     "sub": "outside: everybody",
+     "subh": 0.72,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the counter hall",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.75,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.8,
+     "sub": "DMZ: website, mail",
+     "subh": 0.72,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the vault",
+     "pos": [
+      0,
+      -0.6000000000000001,
+      0
+     ],
+     "size": [
+      8.9,
+      1.75,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.8,
+     "sub": "inside: database, people",
+     "subh": 0.72,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "strangers must reach it?",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "then it doesn't live inside",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "1.0",
+     "d": 24
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Reachable?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Then the DMZ",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "DMZ",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "But think of a bank, and",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.625,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "it's very easy",
+     "pos": [
+      0,
+      -2.91875,
+      0.4
+     ],
+     "h": 0.625,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "guest wifi for lamp and TV",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in the cloud",
+     "sub": "public and private subnet",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What is a D M Z in a network? It sounds like the army, |and it comes from there. |But think of a bank, and it's very easy.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Outside, there's the street. Everybody walks there. |Then comes the hall with the counter. Strangers may come in here. In a network, that's the D M Z, with the website, and the mail server. |And behind another door, there's the vault. The database, and the computers of the people.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Whoever must be reached from outside must not live inside. Because one day, somebody will break into the website. And then they're standing in the counter hall, and not in the vault.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |At home, with a guest wifi, for the lamp, and the T V. |And in the cloud, it's called a public, and a private subnet.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The name comes from the military.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

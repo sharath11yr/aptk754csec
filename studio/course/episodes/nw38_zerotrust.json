@@ -1,0 +1,1417 @@
+{
+ "id": "nw38",
+ "title": "Segmentation and Zero Trust",
+ "yt": {
+  "title": "Zero Trust Explained: Why Your Own Office Network Is Not a Friend | Networking for Cyber Security 38",
+  "playlist": "Networking for Cyber Security",
+  "description": "For thirty years we built castles: a thick wall outside, and inside everybody trusts everybody. Then one single mail with a false attachment is enough. In this lesson I take away the ways between five office computers, 20 become 0, and nobody notices it at work. And then I build a door that asks three questions, every time.\n\nIn this lesson:\n- The castle and its mistake\n- Small rooms: 20 ways become 0\n- Three questions at every door\n- Five visitors at my door\n- Only what you need, only as long as you need it\n- Where do I start?\n- Real applications: a company that threw away the idea of the inner network, an aluminium giant that worked with paper, and a phone that asked again and again\n- Four common doubts, and three practice questions\n\nCommands in this lesson: bridge link set dev eth1 isolated on, client certificates, 401 and 403\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "INSIDE =",
+    "GOOD?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "trust",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "ask",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "zero trust explained",
+   "network segmentation",
+   "lateral movement",
+   "microsegmentation",
+   "beyondcorp",
+   "least privilege",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "castle": "The castle",
+  "seg": "Small rooms: 20 become 0",
+  "three": "Three questions, every time",
+  "door": "Five visitors at my door",
+  "least": "Only what you need",
+  "app1": "Real application 1: no more inner network",
+  "app2": "Real application 2: paper and pencil",
+  "app3": "Real application 3: the phone that asks again",
+  "d1": "Common doubt: Can I buy zero trust?",
+  "d2": "Common doubt: Do I still need a firewall?",
+  "d3": "Common doubt: Isn't that annoying for people?",
+  "d4": "Common doubt: And at home?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.6,
+      2.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.9,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "one false attachment. one click",
+     "pos": [
+      1.2,
+      3.2,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one computer is lost. okay",
+     "pos": [
+      1.2,
+      2.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "one hour later: 400",
+     "pos": [
+      1.2,
+      0.7,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "why did 399 computers open the door?",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "because \"it comes from inside\"",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Zero Trust",
+   "n": 38,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "castle": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "the old idea",
+     "pos": [
+      -4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.8,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.64
+    },
+    {
+     "k": "text",
+     "t": "a thick wall outside",
+     "pos": [
+      -4.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "inside, all doors are open",
+     "pos": [
+      -4.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "today",
+     "pos": [
+      4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.8,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.64
+    },
+    {
+     "k": "text",
+     "t": "people work at home",
+     "pos": [
+      4.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "the programs are in the cloud",
+     "pos": [
+      4.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "so where is \"inside\"?",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a hotel: the front door is open. every room has a lock",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "seg": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "PC 1",
+     "pos": [
+      -7.0,
+      3.0,
+      0
+     ],
+     "size": [
+      2.1,
+      0.95,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "PC 2",
+     "pos": [
+      -4.5,
+      3.0,
+      0
+     ],
+     "size": [
+      2.1,
+      0.95,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "PC 3",
+     "pos": [
+      -2.0,
+      3.0,
+      0
+     ],
+     "size": [
+      2.1,
+      0.95,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "PC 4",
+     "pos": [
+      0.5,
+      3.0,
+      0
+     ],
+     "size": [
+      2.1,
+      0.95,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "PC 5",
+     "pos": [
+      3.0,
+      3.0,
+      0
+     ],
+     "size": [
+      2.1,
+      0.95,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      6.6,
+      3.0,
+      0
+     ],
+     "size": [
+      3.2,
+      0.95,
+      0.8
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "ways from PC to PC",
+     "pos": [
+      -4.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "20 of 20",
+     "pos": [
+      3.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "bridge link set dev eth1 isolated on",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "PC to PC: 0 of 20        PC to server: 5 of 5",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "and nobody at work notices anything",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "three": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  which device?",
+     "pos": [
+      -5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.54,
+     "sub": "ours? up to date?",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "2  who is it?",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.56,
+     "sub": "password + 2nd factor",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "3  may they?",
+     "pos": [
+      5.8,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56,
+     "sub": "only this page",
+     "subh": 0.52
+    },
+    {
+     "k": "text",
+     "t": "NOT asked: from which network?",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "office, train, cafe: the same three questions",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "zero trust = don't believe. check",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "door": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "unknown laptop, Asha      /mail      403 unknown device",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "our laptop, nobody        /mail      401 who are you?",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "our laptop, Asha          /mail      200 welcome",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "our laptop, Asha          /salary    403 not your page",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "our laptop, Ravi          /salary    200 welcome",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "a stolen password alone: worth nothing",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "least": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "rights only grow. nobody ever gives one back",
+     "pos": [
+      0,
+      3.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "admin rights:  always",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "admin rights:  for 1 hour, with a reason",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "after a new job: new rights, and the OLD ones away",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "programs, too: the camera needs only the recorder",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "2009: attackers are inside Google's network",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "new idea: \"our office network is as strange as a cafe\"",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "every program is on the internet. with a strict door",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "device known?   person?   right?",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "work from anywhere, without a VPN",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "it took years. program after program",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "March 2019: Norsk Hydro, aluminium",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a normal account. then an admin account. then all",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "factories in many countries: back to paper",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "they don't pay. they speak openly. backups",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "about 40 million dollars, in the first week",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "between office and oven: a wall",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "September 2022: Uber",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a password of a helper, bought by a criminal",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "Is this you?  Is this you?  Is this you?",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "in the end: YES",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.2",
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "better: type the number you see. or a security key",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and behind this door: another door",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. it's a way, not a box",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "many products help with one piece",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes! more small walls, not fewer",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one more layer, if one fails",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "one login for all. in the background: checks",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "if it annoys, people walk around it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "three rooms: people, visitors, things",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the lamp doesn't need your photos",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "10 PCs, no isolation. how many ways?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "10 x 9 = 90",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "right password, unknown laptop",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no. 403",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "where do I begin?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the most precious thing gets its own room",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "0",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "ways from",
+      "PC to PC"
+     ]
+    },
+    {
+     "big": "3",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "questions,",
+      "every time"
+     ]
+    },
+    {
+     "big": "1 h",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "admin, then",
+      "it ends"
+     ]
+    },
+    {
+     "big": "cafe",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "= your own",
+      "network"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Find the fault"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Monday morning, in an office. |Somebody opens a false attachment. One click, one computer's lost. That can happen. |But one hour later, it's four hundred.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Now the interesting question isn't, why did this one person click? It's, why did three hundred and ninety nine computers open their door? And the answer is, because the knock came from inside. And inside, everybody's a friend. That's the mistake we repair today.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty eight. |Small rooms, and zero trust.",
+   "cap": ""
+  },
+  {
+   "scene": "castle",
+   "say": "For thirty years, we've built networks like castles. |A thick wall outside, and one gate. And who's in, is good. All the inner doors are open. |But today, people work at home, and the programs are somewhere in the cloud. |So where's inside? It doesn't exist any more!",
+   "cap": ""
+  },
+  {
+   "scene": "castle",
+   "say": "|Think of a hotel instead. Everybody can walk into the hall. That's no problem at all. Because every room has its own lock, and your card only opens your own room. And only until Sunday. That's the whole idea of this lesson.",
+   "cap": "Not a castle. A hotel"
+  },
+  {
+   "scene": "seg",
+   "say": "First step, small rooms. |In my lab, there are five office computers, and one server, all at the same switch. |Can the computers reach each other? I've tried every way. Twenty of twenty. So a worm would have a very nice day. |And now, one setting at the switch, for each computer. Isolated, on. |I try it again. From computer to computer, zero of twenty. And to the server? Still five of five!",
+   "cap": ""
+  },
+  {
+   "scene": "seg",
+   "say": "|So ask yourself, why should the computer of Asha ever talk to the computer of Ravi? They both need the server, the printer, the internet. But not each other. In one minute, the best way for a worm's gone. On many switches it's called port isolation, or private V LAN.",
+   "cap": "PCs don't need each other"
+  },
+  {
+   "scene": "three",
+   "say": "Second step, the door. Zero trust means, it asks three questions, every time. |Which device's that? Is it one of ours, and is it up to date? |Who's sitting in front of it? With a password, and a second factor. |And may this person do exactly this? Not, are they allowed in. But, may they see this one page? |And there's one question that it doesn't ask any more. Where do you come from? In the office, in the train, in a cafe, it's always the same three.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "|The name sounds a bit unfriendly. Zero trust. But it's not about people. We don't say, you're bad. We only say, the network doesn't prove anything. So we check.",
+   "cap": "Device, person, right"
+  },
+  {
+   "scene": "door",
+   "say": "I've built such a door in my lab, with a certificate for each laptop. And now five visitors come. |Asha's name, but an unknown laptop. No! That could be a thief with her password. |Our laptop, but nobody's logged in. Who are you, please? |Our laptop, and Asha. Welcome, here's your mail. |The same laptop, the same Asha, but now the page with the salaries. No. That's not your page. |And Ravi from the accounts may see it.",
+   "cap": ""
+  },
+  {
+   "scene": "door",
+   "say": "|Look at the first line again. The right name isn't enough, it needs the right device, too. So a stolen password alone is worth nothing. And look at line four. Even if somebody takes over Asha's laptop, they get Asha's mail. Not the whole company.",
+   "cap": "Every request is checked again"
+  },
+  {
+   "scene": "least",
+   "say": "Third step, only what you need. |In every company, rights only grow. You help in another team for a week, and get a key. And nobody ever takes it back. After ten years, you can open everything! And whoever takes over your account can do that, too. |So be careful, especially with admin rights. Not always, but for one hour, and with a reason. Then they go away by themselves. |And if somebody gets a new job, they get the new rights, and lose the old ones.",
+   "cap": ""
+  },
+  {
+   "scene": "least",
+   "say": "|And that's also true for programs. The camera only needs the recorder. The website only needs one table in the database, and not all of them. If you give little, there's little to lose.",
+   "cap": "Rights that end by themselves"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |In two thousand and nine, attackers get into Google's own network. And Google asks itself, what's our wall still worth? |They have a crazy idea. From today, our own office network's just as strange to us as the wifi in a cafe. We don't trust it. And for that, every program gets a strict door of its own. |Is the device known? Who is it? May they? And so, people can work from everywhere, without a V P N.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|They called it Beyond Corp. But be patient. It took them years, and they did it program after program. So nobody buys zero trust in a box. It's a way, and not a product.",
+   "cap": "The own network = a cafe"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |March twenty nineteen, Norsk Hydro in Norway, one of the big makers of aluminium. |First, the attackers have one normal account. Then they get the rights of an administrator. And with these, they reach computers in many countries, all in one night. In the factories, people work with paper and pencil again. |The company doesn't pay. It speaks openly about it, every day, and builds everything up again from its backups. Still, the first week alone costs about forty million dollars.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And here, you see why small rooms are worth it. A mail in the office must never reach the oven in the factory. If there's a wall between them, then it's a bad day for the office. But the factory goes on.",
+   "cap": "One bad day, not all of it"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |Uber, in September twenty twenty two. An attacker's got the password of an outside helper, probably bought. |But there's a second factor! The phone asks, is this you? No. It asks again. And again, and again. And in the end, the helper presses yes. And the attacker's in. |That's called M F A fatigue. It's better, if you have to type in a number that's on the screen. Or if you use a real security key.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And then comes the second lesson. Behind this one door, there must be more doors. If one yes opens the whole house, then the door wasn't the problem, but the house.",
+   "cap": "A strange request? No, and report it"
+  },
+  {
+   "scene": "d1",
+   "say": "Can I buy zero trust? |No, whatever the advertising says. It's a way, not a box. |Many products help you with one piece of it.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Do I still need a firewall then? |Yes! You need more small walls, not fewer. |If one of them fails, there's the next one.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Isn't it annoying, to be checked all the time? |If it's built well, you log in once, and the rest happens in the background. |If it annoys people, they walk around it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Does it make sense at home? |Yes. Three rooms. For you, for visitors, and for things. |The lamp doesn't need your photos.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Ten computers at one switch, without isolation. How many ways are there? |Ten times nine. That's ninety!",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The password's right, but the laptop's unknown. What does the door say? |No.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You can't change everything at once. Where do you begin? |With the most precious thing. It gets its own room.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Computers don't need each other. Take these ways away. |Device, person, right. Every time. |Big rights end by themselves. |And your own network's just as strange as a cafe.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own accounts. Which app can still see your photos, although you haven't used it for a year? Take its right away. That's zero trust, in one minute.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "So many walls, doors, and rules! And one morning, somebody calls. It doesn't work. And now? Is it the cable, the D N S, the firewall, or the program? Next, I'll show you a way, that finds nearly every fault. Step by step, and without guessing. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

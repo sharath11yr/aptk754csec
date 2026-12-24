@@ -1,0 +1,1361 @@
+{
+ "id": "nw34",
+ "title": "Firewalls and the DMZ",
+ "yt": {
+  "title": "Firewall and DMZ Explained: One Broken Door Must Not Open the Whole House | Networking for Cyber Security 34",
+  "playlist": "Networking for Cyber Security",
+  "description": "Your web server will be broken into one day. What does the attacker see then? In my lab I built a small company, first without walls: ten ways, all open. Then with three zones and five rules. I stand on the web server like an intruder, look around with Nmap, and find exactly one door.\n\nIn this lesson:\n- A company without walls: 10 of 10 open\n- Three zones: outside, DMZ, inside\n- Five rules, read aloud\n- The intruder looks around: one door\n- Answers come in by themselves: stateful\n- The forgotten direction: out\n- Real applications: a central bank without a firewall that lost 81 million dollars, a hole in the wall itself, and the rule named \"temporary\"\n- Four common doubts, and three practice questions\n\nCommands in this lesson: nft, ufw, the rules of your router, security groups in the cloud\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "THEY ARE IN",
+    "AND NOW?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "6 doors",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "1 door",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "firewall explained",
+   "dmz network",
+   "stateful firewall",
+   "network zones",
+   "firewall rules",
+   "nftables",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "flat": "A company without walls",
+  "zone": "Three zones",
+  "rules": "Five rules, read aloud",
+  "intr": "The intruder looks around",
+  "state": "Why do the answers come in?",
+  "app1": "Real application 1: a bank without a wall",
+  "app2": "Real application 2: a hole in the wall itself",
+  "app3": "Real application 3: the rule \"temporary\"",
+  "d1": "Common doubt: Isn't my router a firewall?",
+  "d2": "Common doubt: Does it see viruses?",
+  "d3": "Common doubt: Computer firewall AND network firewall?",
+  "d4": "Common doubt: I've locked myself out!",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -6.2,
+      1.8,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "the web server is broken into",
+     "pos": [
+      1.6,
+      3.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "bad, but it can happen",
+     "pos": [
+      1.6,
+      2.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the real question:",
+     "pos": [
+      1.6,
+      0.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "what can they reach FROM THERE?",
+     "pos": [
+      1.6,
+      -0.1,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "everything ... or one single door",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Firewall and DMZ",
+   "n": 34,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "flat": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "internet  ->  web 443  22      database 3306   PC 3389",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "web       ->  database 3306   PC 445        internet",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "office    ->  web 443  22      internet",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "10 ways tested. 10 open",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "everything works! and nobody notices the danger",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "zone": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "OUTSIDE",
+     "pos": [
+      -6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "everybody",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "DMZ",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.75,
+     "sub": "website, mail",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "INSIDE",
+     "pos": [
+      6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.62,
+     "sub": "database, people",
+     "subh": 0.6
+    },
+    {
+     "k": "text",
+     "t": "like a bank: street, counter hall, vault",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "whoever must be reached from outside",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "must not live inside",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0",
+     "d": 16
+    }
+   ]
+  },
+  "rules": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "outside  ->  web        443          yes",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "web      ->  database   3306         yes",
+     "pos": [
+      0,
+      2.45,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "inside   ->  outside    443          yes",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "inside   ->  web        443, 22      yes",
+     "pos": [
+      0,
+      0.34999999999999964,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "everything else                      NO",
+     "pos": [
+      0,
+      -0.7000000000000002,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "the last line is the most important one",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "intr": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "I am on the web server now",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "before",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      6.4,
+      0.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "2 computers, 6 open doors",
+     "pos": [
+      -4.6,
+      1.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "0.1 seconds",
+     "pos": [
+      -4.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "with the DMZ",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      6.4,
+      0.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "3306/tcp open",
+     "pos": [
+      4.6,
+      1.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.3",
+     "d": 20,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "nothing else. 9.3 seconds",
+     "pos": [
+      4.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.3",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "open ways: 10 of 10  ->  5 of 10",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "and 2,003 knocks were heard",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.1"
+    }
+   ]
+  },
+  "state": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "inside -> website    \"give me the page\"",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "website -> inside    \"here it is\"",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "nobody has allowed that ... or?",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "ct state established,related accept",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "it remembers who has asked",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "my lab: 26 packets by this rule, 5 by the others",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "February 2016: the central bank of Bangladesh",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "81 million dollars, gone",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "no firewall. used switches for 10 dollars",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the payment computers: not in a room of their own",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "and the cheap boxes had written nothing down",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the vault needs its own wall",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "April 2024: a firewall used all over the world",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "CVE-2024-3400      10.0 of 10",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "commands on the firewall, without a password",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the wall is a computer, too",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "update it first. its admin page: never outside",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "and watch what IT does",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "rule 214   any -> 10.0.2.10 : any   \"temporary, test\"",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "written 6 years ago. by whom?",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "counter packets 0",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "used 0 times in 3 months: away with it",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "every rule: who, why, until when",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "in the cloud: 0.0.0.0/0 is the same mistake",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes, a simple one: nobody comes in",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but all your devices are in ONE zone",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "a simple one: only address and port",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "\"next generation\": it looks inside, too",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "both",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one falls? the other one stands",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "happens to everybody. once",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "set a timer: undo it in 5 minutes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a new mail server. which zone?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "DMZ: strangers must reach it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "may the web server surf the internet?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no! only where its updates come from",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "database: from 0.0.0.0/0",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the whole world. only from the web!",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "3",
+     "color": "violet",
+     "at": "0.1",
+     "lines": [
+      "zones: out,",
+      "DMZ, in"
+     ]
+    },
+    {
+     "big": "NO",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "is the last",
+      "rule"
+     ]
+    },
+    {
+     "big": "out",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "needs rules,",
+      "too"
+     ]
+    },
+    {
+     "big": "who?",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "why? until",
+      "when?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "VPN and WireGuard"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Here's the web server of a small company. |And one night, somebody breaks in. A forgotten update, that can happen to the best. |But now comes the question that really matters. Where can they go from there?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|To the database? To the computer of the boss? To the backups? Or is there a wall, and in this wall, only one single door? That's what a firewall's really for. Not only to keep people out. But that one broken door doesn't open the whole house.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty four. |Firewalls, and the D M Z.",
+   "cap": ""
+  },
+  {
+   "scene": "flat",
+   "say": "I've built this company in my lab. First, all in one, without any rule. |From the internet, I can reach the website. Good. But also its S S H, the database, and the remote desktop of the boss! |And from the web server, I can go everywhere, too. |I've tested ten ways. Ten of ten are open.",
+   "cap": ""
+  },
+  {
+   "scene": "flat",
+   "say": "|And the dangerous thing is, nobody complains. Everything works, perfectly! An open firewall never makes an error message. You only notice it, when it's too late. So don't ask, does it work? Ask, what works, that shouldn't work?",
+   "cap": "Ask: what works that shouldn't?"
+  },
+  {
+   "scene": "zone",
+   "say": "So we make three zones. |Outside, that's the internet. Everybody's there, also the bad ones. |In the middle, there's the D M Z. The website lives here, everything that strangers may touch. |And inside, there's the database, and the people's computers. |It's like a bank. The street, the hall with the counter, and the vault.",
+   "cap": ""
+  },
+  {
+   "scene": "zone",
+   "say": "|The rule is very simple. Whoever must be reached from outside must not live inside. Because one day, it'll be broken into. The name comes from the military, by the way, demilitarized zone. A strip of land, between two borders.",
+   "cap": "Reachable from outside? Then into the DMZ"
+  },
+  {
+   "scene": "rules",
+   "say": "And now the rules. Read them aloud, like a sentence. |From outside to the website, only port four hundred and forty three. |From the website to the database, only this one, and only on its port. |From inside to the internet, encrypted websites. |From inside to the web server, the website, and S S H, for the administrator. |And everything else, no.",
+   "cap": ""
+  },
+  {
+   "scene": "rules",
+   "say": "|The last line is the most important one. You don't forbid the bad things, because you'd always forget one. You forbid everything, and only allow what somebody really needs. That's called default deny. And behind every yes, there must be a name, who needs that?",
+   "cap": "Forbid everything, allow what is needed"
+  },
+  {
+   "scene": "intr",
+   "say": "And now I'm the intruder, in my own lab. |I'm sitting on the web server, and look around with Nmap. |Before. Two computers, three open doors each. Database, file sharing, remote desktop. It took a tenth of a second. A paradise! |And now with the D M Z. One single door, the database. Everything else is silent. And it needed nine seconds, instead of a tenth.",
+   "cap": ""
+  },
+  {
+   "scene": "intr",
+   "say": "|Of my ten ways, only five are left, and they're exactly the five that somebody needs. |And there's a second gift. While I was looking, I knocked about two thousand times at closed doors. A web server that suddenly knocks at doors inside, that's an alarm! In a flat network, nobody would've heard anything.",
+   "cap": "One door left, and a loud intruder"
+  },
+  {
+   "scene": "state",
+   "say": "A small riddle. |You're inside, and ask for a website. That's allowed. |But the answer comes from outside to inside. And no rule allows that! So why does it arrive? |Because of one small line at the top. The firewall remembers every conversation. Has somebody inside asked before? Then the answer may come in.",
+   "cap": ""
+  },
+  {
+   "scene": "state",
+   "say": "|That's called stateful. In my lab, twenty six packets came through this one line, and only five through all the others, the first hello of each conversation. So you only have to write, who may begin. The rest comes by itself.",
+   "cap": "Stateful: you only allow who may begin"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |February twenty sixteen. Attackers want to steal nearly one billion dollars from the central bank of Bangladesh. |Eighty one million are gone, before somebody stops it. |And the police investigators say, there was no firewall. And there were used switches, for ten dollars each. The computers for the big payments weren't separated from the rest.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And there's something else. These cheap boxes had hardly written anything down. So it was very hard to find out, where the attackers had come from. |The most precious thing needs its own wall. Not only at a bank. Where's your vault? The customer data? The backups?",
+   "cap": "The most precious thing: its own zone"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |April twenty twenty four. A firewall, that very many big companies use, has a hole. |It gets the highest number that there is, ten of ten. From outside, somebody can give it commands, without any password. And it's already being used by attackers. |We often forget that. A firewall's only a computer, with a program, and with mistakes.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And it stands right at the front, everybody can touch it. So when there's an update, the firewall comes first, on the same day. Its admin page must never be open to the internet. And its own logbook must go to another computer, where an intruder can't delete it.",
+   "cap": "The firewall needs updates first"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, from every bigger company. |You go through the firewall, and find rule two hundred and fourteen. From everywhere, to the database, all ports. And next to it, there's written, temporary, test. It's six years old, and the person who wrote it isn't there any more. |So you switch the counter on. How often is it used? Zero times in three months? Then away with it. |And from today, every rule has three things. Who needs it, why, and until when.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|In the cloud, it's called security group, but it's exactly the same. If you see zero dot zero dot zero dot zero, slash zero, then that means, the whole world. On a website, okay. On a database, never!",
+   "cap": "Every rule: who, why, until when"
+  },
+  {
+   "scene": "d1",
+   "say": "Isn't my router at home a firewall, too? |Yes, a simple one. From outside, nobody comes in. |But behind it, all your devices are in one room. Use the guest wifi for the lamp and the T V.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does a firewall see viruses? |A simple one doesn't. It only sees the address, and the port. |The newer ones also look inside. But if it's encrypted, they don't see much either.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Do I need one on every computer, and one in the network? |Both. |If one of them has a hole, or somebody makes a mistake, the other one still stands.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I've written a rule, and now I can't get in any more! |That happens to everybody, once. |So before you change something far away, set a timer, that undoes it after five minutes.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You get a new mail server. In which zone does it live? |In the D M Z. Strangers must be able to reach it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. May the web server surf in the internet? |No. An intruder would load their tools that way, and send your data out. It may only go to where its updates come from.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. On a database, there's, from zero dot zero dot zero dot zero, slash zero. What's wrong? |That's the whole world. Only the web server may come here.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Three zones, outside, D M Z, inside. |The last rule is no. |The way out needs rules, too. |And every rule has a name, a reason, and an end.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now draw your own home. What's outside, what's inside, and what should be in the middle? The lamp, the camera, the visitors. And then look, if your router has a guest wifi.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now the wall stands, and nobody comes in. But what about you? You're sitting in a hotel, and need a file from inside. You can't open the wall for that! You need a tunnel, that only you can use. Next, V P N. We build one, and look inside. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

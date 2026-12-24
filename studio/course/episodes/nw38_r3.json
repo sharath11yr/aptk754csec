@@ -1,0 +1,425 @@
+{
+ "id": "nw38_r3",
+ "title": "Five visitors at my door",
+ "yt": {
+  "title": "Right password. Still NO. Why? #shorts",
+  "description": "Device, person, right.\n\nFull lesson: Networking for Cyber Security, lesson 38, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "zerotrust"
+  ]
+ },
+ "chapters": {
+  "a": "My own door",
+  "end": "",
+  "hook": "Zero trust in action",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "Asha, strange laptop",
+     "pos": [
+      -1.1,
+      3.5,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "403",
+     "pos": [
+      3.6,
+      3.5,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1",
+     "d": 20,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "our laptop, nobody",
+     "pos": [
+      -1.1,
+      1.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "401",
+     "pos": [
+      3.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "Asha, our laptop",
+     "pos": [
+      -1.1,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "200",
+     "pos": [
+      3.6,
+      0.2999999999999998,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.3",
+     "d": 20,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "Asha > salaries",
+     "pos": [
+      -1.1,
+      -1.3000000000000007,
+      0
+     ],
+     "size": [
+      6.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.4",
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "403",
+     "pos": [
+      3.6,
+      -1.3000000000000007,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.4",
+     "d": 20,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "a stolen password alone:",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "worth nothing",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Device, person,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and right",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "401 | 403",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a new laptop",
+     "sub": "gets a certificate first",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "lost phone",
+     "sub": "take out one device",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does a zero trust door say to a stolen password? I've built one in my lab, |and four visitors come. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The first visitor. Asha's name, and the right password, but a strange laptop. No! That could be a thief. |The second. Our laptop, but nobody's logged in. Who are you, please? |The third. Our laptop, and Asha. Welcome, here's your mail. |And then she wants to see the salaries. No, that's not your page.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So a stolen password alone is worth nothing. And even if somebody takes over Asha's laptop, they only get Asha's mail. Not the whole company.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |In companies, a new laptop gets a certificate first. |And if it's lost? You take out this one device, and that's all.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Every single request is checked again.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

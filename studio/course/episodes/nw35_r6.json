@@ -1,0 +1,375 @@
+{
+ "id": "nw35_r6",
+ "title": "The server that says nothing",
+ "yt": {
+  "title": "This server IGNORES strangers. Perfect #shorts",
+  "description": "WireGuard and strangers.\n\nFull lesson: Networking for Cyber Security, lesson 35, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "vpn"
+  ]
+ },
+ "chapters": {
+  "a": "I knock as a stranger",
+  "end": "",
+  "hook": "WireGuard: a silent server",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "nmap -sU -p 51820",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "open|filtered",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.8
+    },
+    {
+     "k": "text",
+     "t": "\"is there anybody?\"",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "wrong key?",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "not even a \"no\"",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "a login page:",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "everybody can try",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No key,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "no answer",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "...",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I've knocked at mine",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your own router",
+     "sub": "many have WireGuard inside",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your camera",
+     "sub": "no open door needed",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does a WireGuard server say to a stranger? |Nothing at all! And that's one of its best ideas. |I've knocked at mine.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|I knock at my WireGuard server from outside, as a stranger. |And Nmap says, open, or filtered. That means, I've got no idea. |WireGuard only answers, if somebody shows the right key. Everybody else gets nothing. Not even a no, only silence.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Compare that with other V P N boxes. They show the whole world a login page. So everybody can try passwords there, day and night. What nobody can find is much harder to attack.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where can you use it? |Many routers at home have WireGuard inside. |Then you can see your camera from everywhere, and no door has to be open.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In my lab, the hello took less than a millisecond.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

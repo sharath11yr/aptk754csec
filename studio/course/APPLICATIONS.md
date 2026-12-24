@@ -149,3 +149,8 @@ Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; p
 | nw31 Wireshark | slow network or slow program; beacon every second; Google Street View wifi 2008 to 2010 | Attorney General press releases 2013, wireshark.org, own recording of 1,075 packets |
 | nw32 tcpdump | Heartbleed April 2014 and stored packets; before and behind a firewall; error at 02:14 | study of 2014 (Computerworld), tcpdump README, own lab |
 | nw33 Nmap | two testers arrested in Iowa September 2019; Aliquippa waterworks November 2023; new door on Tuesday | Krebs, SC World, CISA AA23-335A, own lab |
+| nw34 firewall, DMZ | Bangladesh Bank February 2016; CVE-2024-3400 in firewalls, April 2024; the rule "temporary" | news of the investigation, Palo Alto advisory, own lab with three zones |
+| nw35 VPN, WireGuard | Colonial Pipeline May 2021 (old account); two offices, router to router; the hotel, honestly | hearing reports 2021, wireguard.com, own tunnel recorded on both sides |
+| nw36 IDS, IPS | Cliff Stoll, 75 cents, 1986; Equifax 2017, the certificate of the inspection box; McAfee DAT 5958, April 2010 | House report 2018, CISA alert 2010, own recording in Suricata |
+| nw37 DDoS | Estonia 2007; 7.3 Tbit/s in May 2025; HTTP/2 Rapid Reset 2023; PowerOFF 2024 | Cloudflare, Google, NCA, CFR, own lab with a limit |
+| nw38 segmentation, zero trust | Google BeyondCorp; Norsk Hydro March 2019; Uber September 2022 | Google Security Blog, Microsoft report on Hydro, InfoQ and Dark Reading, own lab (20 ways to 0) |

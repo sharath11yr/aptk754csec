@@ -42,7 +42,7 @@
 **Look inside**
 31. Wireshark: your first capture (made: nw31) 32. tcpdump on a server (made: nw32) 33. nmap, with permission (made: nw33)
 **Defence**
-34. Firewalls and the DMZ 35. VPN and WireGuard 36. Finding attacks in the network: IDS and IPS 37. DDoS: how it is stopped 38. Segmentation and zero trust 39. Network trouble: find the fault step by step 40. Project: build a small safe network, and find the attack in the recording
+34. Firewalls and the DMZ (made: nw34) 35. VPN and WireGuard (made: nw35) 36. Finding attacks in the network: IDS and IPS (made: nw36) 37. DDoS: how it is stopped (made: nw37) 38. Segmentation and zero trust (made: nw38) 39. Network trouble: find the fault step by step 40. Project: build a small safe network, and find the attack in the recording
 
 # Upload plan (checked December 2026)
 - YouTube allows about 100 uploads a day through the API, in their own allowance. The other 10,000 credits a day pay for everything else: delete 50, change to public or schedule 50, add to a playlist 50. The day starts again at 13:30 IST (12:30 in US summer time).

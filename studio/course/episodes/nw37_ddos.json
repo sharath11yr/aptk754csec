@@ -1,0 +1,1460 @@
+{
+ "id": "nw37",
+ "title": "DDoS: How It Is Stopped",
+ "yt": {
+  "title": "DDoS Explained: How Do You Stop a Million Visitors Who Are Not Real? | Networking for Cyber Security 37",
+  "playlist": "Networking for Cyber Security",
+  "description": "Nobody breaks in. Nothing is stolen. And still, everything stands still. A DDoS attack only makes sure that nobody else gets in. We look at the three places where a server can be full, and at the defence for each one. In my own lab I put one simple rule in front of the web server and test it.\n\nIn this lesson:\n- A shop full of people who buy nothing\n- Three places where it can be full\n- The pipe: spread it over the world\n- The list: don't write down strangers\n- The kitchen: limits, copies, small tests\n- My lab: 300 knocks, 20 get in\n- Real applications: a whole country that went offline, 37 terabytes in 45 seconds, and the attack that always changed its mind\n- Four common doubts, and three practice questions\n\nCommands in this lesson: nftables limit, nginx limit_req, status 429, CDN in front\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "DDoS",
+    "HOW TO STOP IT"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "1 million",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "standing",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "ddos explained",
+   "how ddos is stopped",
+   "rate limiting",
+   "anycast",
+   "syn flood",
+   "http2 rapid reset",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ddos": "What do the letters mean?",
+  "three": "Three places to be full",
+  "pipe": "1  The street",
+  "list": "2  The reception",
+  "kitchen": "3  The kitchen",
+  "lab": "My lab: 300 knocks",
+  "app1": "Real application 1: a country goes offline",
+  "app2": "Real application 2: 45 seconds",
+  "app3": "Real application 3: order, cancel, order",
+  "d1": "Common doubt: Is my data stolen?",
+  "d2": "Common doubt: May I test my own website like that?",
+  "d3": "Common doubt: You can rent that, can't you?",
+  "d4": "Common doubt: My game always kicks me out. DDoS?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -8.0,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "red"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -6.3,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "red"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -4.6,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "red"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -2.9000000000000004,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "red"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -1.2000000000000002,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "red"
+    },
+    {
+     "k": "person",
+     "pos": [
+      0.5,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "red"
+    },
+    {
+     "k": "person",
+     "pos": [
+      2.1999999999999993,
+      2.2,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "red"
+    },
+    {
+     "k": "person",
+     "pos": [
+      6.6,
+      2.2,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.8,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "they buy nothing. they only stand there",
+     "pos": [
+      -2.6,
+      0.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "a real customer",
+     "pos": [
+      6.4,
+      0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "no door is broken. and still: closed",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "DDoS, stopped",
+   "n": 37,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "ddos": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "Denial of Service",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      9.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "nobody gets served any more",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "Distributed",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      9.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "from very many places at the same time",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "cameras, routers, TV boxes. their owners don't know",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "three": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  the street",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      12.6,
+      1.35,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.66,
+     "sub": "too many bits: the line is full",
+     "subh": 0.54
+    },
+    {
+     "k": "block",
+     "t": "2  the reception",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      12.6,
+      1.35,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.66,
+     "sub": "too many half hellos: the list is full",
+     "subh": 0.54
+    },
+    {
+     "k": "block",
+     "t": "3  the kitchen",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      12.6,
+      1.35,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.66,
+     "sub": "too many hard questions: the program is tired",
+     "subh": 0.54
+    },
+    {
+     "k": "text",
+     "t": "first ask: WHERE is it full?",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "pipe": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "your line: 1 Gbit/s.  the attack: 100 Gbit/s",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "your firewall can't help. the street is before it",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "Delhi",
+     "pos": [
+      -6.6,
+      0.7,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.52,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "Paris",
+     "pos": [
+      -2.1999999999999993,
+      0.7,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.52,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "Tokyo",
+     "pos": [
+      2.200000000000001,
+      0.7,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.52,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "New York",
+     "pos": [
+      6.600000000000001,
+      0.7,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.52,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "the same address, in hundreds of cities: anycast",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "everybody lands at the nearest one. it gets divided",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "dirty in, clean out: a washing centre",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "list": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "SYN  hello!      SYN  hello!      SYN  hello!",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "each one gets a line in the list. nobody comes back",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "SYN,ACK  +  a secret number        list: empty",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "\"come back with this number, then I write you down\"",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "SYN cookies. built into Linux",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "kitchen": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "/search?q=a     /search?q=b     /search?q=c ...",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "looks like normal visitors. that's the hard one",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "a copy: answer without cooking        (cache)",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "a limit: 5 per second, then 429",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "a small test: is there a real browser?",
+     "pos": [
+      0,
+      -1.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "and expensive things only after the login",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "lab": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ip saddr limit rate over 20/second  drop",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "without",
+     "pos": [
+      -4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.6,
+     "sub": "102 of 300 got in",
+     "subh": 0.56
+    },
+    {
+     "k": "block",
+     "t": "with the rule",
+     "pos": [
+      4.6,
+      1.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.6,
+     "sub": "20 of 300 got in",
+     "subh": 0.56
+    },
+    {
+     "k": "text",
+     "t": "280 hellos thrown away",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "and the other visitor? got in at once",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "but from 10,000 addresses, this alone is not enough",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "Estonia, April and May 2007",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "ministries, newspapers, banks: for three weeks",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "people can't pay with their card for bread",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the help: close the door to foreign countries",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "it works. but nobody abroad reaches the bank",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "and a phone list: who can stop it at the source?",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "May 2025: 7.3 terabits per second",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "37 terabytes in 45 seconds",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "122,000 addresses, 161 countries",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "in 45 seconds you haven't even found your phone",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "only a machine is quick enough",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "end of 2025: already 31.4",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "2023: \"Rapid Reset\", a trick in HTTP/2",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "order!  cancel!  order!  cancel!  order!",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "a table has 100 places. a cancelled one doesn't count",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "but the kitchen has already begun to cook",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "0.2",
+     "d": 100
+    },
+    {
+     "k": "text",
+     "t": "398 million questions a second",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "too many cancelled? hang up the whole call",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. but maybe it's a trick to distract you",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "look at the logs of the other servers, too",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "your own lab: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "over the internet: other people's lines. no",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "a crime. December 2024: 27 sites closed",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the police got the customers, too",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "mostly only your wifi",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "really? restart the router: often a new address",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the line is 100 % full. more servers?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no. the street is full: call the provider",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "few packets, processor at 100 %",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the kitchen: copies and limits",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a flood of [S], nothing after it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the reception: SYN cookies",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "1",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "street:",
+      "divide it"
+     ]
+    },
+    {
+     "big": "2",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "reception:",
+      "cookies"
+     ]
+    },
+    {
+     "big": "3",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "kitchen: copy,",
+      "limit, test"
+     ]
+    },
+    {
+     "big": "before",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "the day,",
+      "not on it"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Zero Trust: trust nobody"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Imagine a small shop. |One morning, a thousand people come in. They don't steal anything, and they don't buy anything. They only stand there, and ask, what does this cost? |And outside, there's a real customer, who can't get in.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|No door's broken, and nothing's been stolen. And still, the shop's closed. That's a D DoS attack. And the difficult question isn't, how do I throw somebody out. It's, how do I know, who's real?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty seven. |D DoS. And how it's stopped.",
+   "cap": ""
+  },
+  {
+   "scene": "ddos",
+   "say": "First, the word. |Denial of service. Nobody gets served any more. |And the first D means distributed. It doesn't come from one computer. That would be easy, you'd simply block it. It comes from tens of thousands of places, at the same moment.",
+   "cap": ""
+  },
+  {
+   "scene": "ddos",
+   "say": "|And most of these computers don't belong to bad people. They're cameras, routers, and T V boxes, with an old hole, or the password from the factory. Their owners have no idea. So your own router could be one of them. Keep it up to date!",
+   "cap": "Many small devices, one target"
+  },
+  {
+   "scene": "three",
+   "say": "Now comes the most important picture of this lesson. Think of a restaurant. It can be full in three places. |First, the street in front of it. So many cars, that nobody even gets to the door. That's your line, too many bits. |Second, the reception. Everybody says hello, and then doesn't answer. The list of open hellos is full. |And third, the kitchen. Only a few guests, but everyone orders the most difficult dish.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "|Each place needs a different defence. More cooks don't help, if the street's full. And a wide street doesn't help, if the kitchen's tired. So the first question's always, where is it full?",
+   "cap": "Street, reception, kitchen"
+  },
+  {
+   "scene": "pipe",
+   "say": "Number one, the street. |Your line can carry one gigabit. And now a hundred are coming. Your firewall could throw everything away, perfectly. It doesn't help! The street in front of it's already full. |So somebody must help, who's got a much wider street. The big protection companies have the same address in hundreds of cities, at the same time. That's called anycast. |Every camera lands at the city that's nearest. So the big wave becomes hundreds of small ones.",
+   "cap": ""
+  },
+  {
+   "scene": "pipe",
+   "say": "|There, the rubbish gets taken out, and only the clean rest comes to you. You can imagine a washing centre. And that's why you can't fight a really big attack alone. You need this helper before, not on the day.",
+   "cap": "Too big for one? Divide it"
+  },
+  {
+   "scene": "list",
+   "say": "Number two, the reception. You remember the handshake. |Somebody says hello, and the server answers, and writes them down on a list. But they never come back. And after some thousand of them, the list's full. |The trick against it's beautiful. The server doesn't write anything down! It puts a secret number into its answer, and forgets the guest at once. Only somebody who really comes back with this number gets a table.",
+   "cap": ""
+  },
+  {
+   "scene": "list",
+   "say": "|A false sender never gets the answer, so they can't bring the number. That's called a S Y N cookie. And it's built into Linux, and switches itself on, when the list gets full. So this old attack hardly hurts a good server any more.",
+   "cap": "Write down only who comes back"
+  },
+  {
+   "scene": "kitchen",
+   "say": "Number three, the kitchen. |Here, there aren't many packets. But every one asks for the most expensive page, for example the search. And they look like quite normal visitors. That's the hardest one! |First help, copies. A page that's already cooked costs nothing. |Second, limits. Five questions a second, and then, four two nine, slow down. |And third, a small test, that a real browser solves by itself. A simple robot can't.",
+   "cap": ""
+  },
+  {
+   "scene": "kitchen",
+   "say": "|And think about it when you build something. What's the most expensive button on my page? Maybe it should only be there after the login. Because one single visitor, who can make your server work for ten seconds, is already a danger.",
+   "cap": "Copy, limit, test"
+  },
+  {
+   "scene": "lab",
+   "say": "And now I test it myself, in my own closed lab, and only there. |In front of my web server, there's one single rule. More than twenty new hellos a second, from the same address? Throw them away. |First, without it. I knock three hundred times at once, and about a hundred are connected, till my tiny web server's queue is full. |And now with the rule. Only twenty. The other two hundred and eighty are thrown away.",
+   "cap": ""
+  },
+  {
+   "scene": "lab",
+   "say": "|And at the same moment, another visitor comes, from another address. And gets in at once! That's what it's about. |But be honest. If it comes from ten thousand addresses, twenty each, then this rule alone isn't enough. That's why you need several layers.",
+   "cap": "A limit for each address"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |Estonia, in spring two thousand and seven. A small country, where already nearly everything's online. And for three weeks, there are waves of attacks. Ministries, newspapers, banks. |People stand in the shop, and can't pay for their bread with their card. |So the defenders do something hard. For some time, they close the door to all foreign countries. Inside, it works again. But an Estonian on holiday can't reach their bank.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And something else helped. People, who knew each other. They wrote to network operators all over the world, please stop these addresses at your place. Who was behind it has never been really proven. But since then, every country has a plan for such a day.",
+   "cap": "Close, sort, and call for help"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |In May twenty twenty five, the company Cloudflare stops an attack with seven point three terabits per second. |Thirty seven terabytes, in forty five seconds. From more than a hundred and twenty thousand addresses, in a hundred and sixty one countries. |Now think about that. Forty five seconds! Until your phone's rung, and you've opened the computer, it's over. No human can do anything there. Only a machine, that recognizes it by itself.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And at the end of the same year, there was one with thirty one terabits, more than four times as big. So the defence must already stand, before it begins. On the day itself, it's too late.",
+   "cap": "45 seconds: only a machine helps"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. My favourite, because it's so clever. |In twenty twenty three, somebody finds a trick in H T T P two. |You remember, in one connection, there can be many questions at the same time, about a hundred. So the attacker orders, and cancels at once. Orders, and cancels. A cancelled order doesn't count any more, so there's always space. But the kitchen's already begun to cook! |Google saw three hundred and ninety eight million questions a second. In two minutes, that was more than all the articles that people read on Wikipedia, in that whole month.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|The repair? You count the cancelled ones, too. And who cancels too much gets hung up on. The big companies found it together, and warned everybody on the same day. So keep your web server up to date. This hole's only closed, if you've got the update.",
+   "cap": "Count the cancelled ones, too"
+  },
+  {
+   "scene": "d1",
+   "say": "Is my data stolen in such an attack? |No, it's only blocked. |But sometimes, it should only distract you. So look at your other servers, too.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "May I try that with my own website? |In your closed lab, yes. |Over the internet, no. The lines between belong to other people. For a load test, ask your provider first.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I've heard, that you can rent something like that? |That's a crime. In December twenty twenty four, the police of fifteen countries closed twenty seven such sites. |And they found hundreds of customers, too.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "My game kicks me out. Is that a D DoS? |Mostly, it's only your wifi. |And if not, restart your router. You'll often get a new address.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The line's a hundred percent full. Do more servers help? |No. The street's full. Call your provider.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Only a few packets, but the processor's at a hundred percent. Where is it full? |In the kitchen. Copies, and limits.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Thousands of hellos, and nobody comes back. |The reception. There, S Y N cookies help.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The street's full? Divide it over the world. |The reception? Don't write down strangers. |The kitchen? Copies, limits, and small tests. |And prepare it before, not on the day.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "And a small plan for your own website. Who do I call? What can I switch off? And is there somebody in front of me? Write these three things on paper. If it happens, you can't look them up online.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now we've got walls, tunnels, alarms, and a wide street. But there's one old idea in it, that's wrong. That everything inside is good. What if we trust nobody? Not even the computer on the next desk? Next, segmentation, and zero trust. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,397 @@
+{
+ "id": "nw36_r3",
+ "title": "One rule, word by word",
+ "yt": {
+  "title": "Read this alarm rule in 40 SECONDS #shorts",
+  "description": "Read a Suricata rule.\n\nFull lesson: Networking for Cyber Security, lesson 36, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "ids"
+  ]
+ },
+ "chapters": {
+  "a": "Word by word",
+  "end": "",
+  "hook": "Read a Suricata rule",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "alert http",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.85
+    },
+    {
+     "k": "text",
+     "t": "shout, if it's web traffic",
+     "pos": [
+      0,
+      2.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "any any -> any any",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "from anybody, to anybody",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "content:\"pw=\"",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.82,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "and \"pw=\" is in it",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "tens of thousands",
+     "pos": [
+      0,
+      -3.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "of rules, free, new ones daily",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Who, what,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and shout!",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "alert",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's do it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Snort, Suricata",
+     "sub": "nearly the same language",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your company",
+     "sub": "\"nobody here uses telnet\"",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How does an alarm system know what an attack looks like? Somebody has written a rule, |and you can read it. |Let's do it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Alert, H T T P. So, shout, if there's web traffic. |Then, any, any, arrow, any, any. From anybody, to anybody. |And then the heart of it. Content, p w equals. If that's in the packet, somebody's sending a password without a lock.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And you don't have to write them all yourself. There are tens of thousands of rules for free, and new ones come every day. When there's a new hole in the news, there's often a rule for it on the same day.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you need it? |Snort and Suricata speak nearly the same language. |And you can write rules for your own house. Nobody here uses telnet, for example.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now you can read them all.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
