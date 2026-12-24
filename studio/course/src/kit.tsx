@@ -4,7 +4,7 @@ import React from "react";
 import { BIN, Ball, Box, Cam, Clock, D3 as D3raw, DEC, HEX, Lbl, OCT, RED, Tile, V3, WHITE, Wire, mix, pop } from "./engine";
 import { Cpu, Disk, Laptop, Mon, MODELS, OldPC, Keys, Phone, Ram, TLine } from "./models";
 // the 3D font draws a capital W with a fold in it, so words with W use the flat letters
-const D3: typeof D3raw = (q) => (/W/.test(q.t) ? <Lbl t={q.t} pos={q.pos || [0, 0, 0]} h={(q.size || 1) * 1.42} color={q.color} s={q.s} weight={600} /> : <D3raw {...q} />);
+const D3: typeof D3raw = (q) => (/[WZ]/.test(q.t) ? <Lbl t={q.t} pos={q.pos || [0, 0, 0]} h={(q.size || 1) * 1.42} color={q.color} s={q.s} weight={600} /> : <D3raw {...q} />);
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const COL: Record<string, string> = { amber: DEC, green: BIN, blue: OCT, violet: HEX, red: RED, white: WHITE, soft: "#a9b6c6", steel: "#5d6a7a", dark: "#1b232e" };
 export const col = (c?: string) => (c && COL[c]) || c || WHITE;

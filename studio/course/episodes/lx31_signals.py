@@ -86,7 +86,7 @@ L.doubts(
     ("Even minus nine doesn't help. How can that be? |If P S shows a D, it's waiting deep in the kernel, mostly for a broken disk or network. |And if it shows a Z, it's a zombie. You can't kill what's already dead.", "")),
   ("May I kill the processes of others?", [B("your own: yes", -4.6, 2.6, "0.1", (6.0, 1.4, 0.9), "green"), B("others: no", 4.6, 2.6, "0.2", (6.0, 1.4, 0.9), "red", sub="only root"), T("the same user number decides", 0, 0.7, "0.2", 0.5, "soft", d=12)], "blue",
     ("Can I stop the processes of other users? |Only your own. |For the others, you need root. It's the same number again that decides about files, too.", "")),
-  ("How do I stop a program in a loop?", [T("Ctrl C", 0, 3.0, "0.1", 0.8, "green"), T("Ctrl \\\\", 0, 1.8, "0.2", 0.8, "amber"), T("a second terminal: pkill", 0, 0.6, "0.3", 0.65, "blue")], "green",
+  ("How do I stop a program in a loop?", [T("Ctrl C", 0, 3.0, "0.1", 0.8, "green"), T("Ctrl \\", 0, 1.8, "0.2", 0.8, "amber"), T("a second terminal: pkill", 0, 0.6, "0.3", 0.65, "blue")], "green",
     ("My program runs in a loop, what do I press? |First, control C. |If it ignores that, control and backslash, that's a stronger one. |And if this doesn't help, a second terminal, and P kill.", "")),
   ("Why do attackers care about signals?", [B("security agent", -4.8, 2.6, "0.1", (6.0, 1.4, 0.9), "green"), go(-1.5, 1.2, 2.6, "0.1", "red"), B("kill", 3.4, 2.6, "0.1", (4.0, 1.4, 0.9), "red", mono=True, d=10), T("a silent watchman is an alarm", 0, 0.6, "0.2", 0.6, "amber")], "violet",
     ("What has this got to do with security? |The first thing that many attackers do is to stop the program that watches. |So a good company also gets an alarm when a watchman becomes silent.", "")))
@@ -98,7 +98,7 @@ L.scene("practice", "Try it yourself: three questions", dict(type="stage", acc="
   "Question two. A database hangs. What do you type first? |Kill, without minus nine, and give it time to save.",
   "Question three. A container ended with one hundred and thirty seven. What happened? |Signal nine. Mostly the memory was full, or it was too slow to say goodbye.")
 L.scene("recap", "Recap", dict(type="cards", acc="green", items=[
-    dict(big="signal", color="amber", at="0.1", lines=["a tap with", "a number"]), dict(big="Ctrl C, Z", color="blue", at="0.2", lines=["stop, or", "freeze"]), dict(big="TERM 15", color="green", at="0.3", lines=["asks: finish", "your work"]), dict(big="KILL 9", color="red", at="0.4", lines=["doesn't ask,", "saves nothing"])]),
+    dict(big="signal", color="amber", at="0.1", lines=["a tap with", "a number"]), dict(size=0.56, big="Ctrl C, Z", color="blue", at="0.2", lines=["stop, or", "freeze"]), dict(big="TERM 15", color="green", at="0.3", lines=["asks: finish", "your work"]), dict(big="KILL 9", color="red", at="0.4", lines=["doesn't ask,", "saves nothing"])]),
   "Let us put it together. |A signal is a tap on the shoulder. |Control C asks to stop, and control Z freezes. |Kill asks politely, and gives time to save. |And minus nine takes the process away. Keep it for the end.",
   "Now start sleep, one thousand, freeze it, bring it back, send it to the background, and stop it with kill. Then you've used everything.")
 L.scene("end", "", dict(type="end", next="Services and systemd"),
