@@ -48,7 +48,7 @@
 **The big picture**
 1. What is cyber security? Secret, correct, there when you need it (made: sb01) 2. Threat, weakness, risk: what do I repair first? (made: sb02) 3. Who attacks, and why (made: sb03) 4. How an attack goes, step by step (made: sb04) 5. The attack surface: everything that has a door (made: sb05)
 **Passwords and logins**
-6. How passwords get lost (made: sb06) 7. A good password: length beats tricks (made: sb07) 8. Password managers (made: sb08) 9. The second factor: SMS, app, key 10. Passkeys 11. One leak, many accounts: credential stuffing
+6. How passwords get lost (made: sb06) 7. A good password: length beats tricks (made: sb07) 8. Password managers (made: sb08) 9. The second factor: SMS, app, key (made: sb09) 10. Passkeys (made: sb10) 11. One leak, many accounts: credential stuffing (made: sb11)
 **Who may do what**
 12. Who are you, and what may you do? 13. Least privilege and roles 14. "Log in with ...": single sign-on 15. New people, leaving people, insiders
 **People**

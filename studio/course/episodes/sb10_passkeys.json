@@ -1,0 +1,1444 @@
+{
+ "id": "sb10",
+ "title": "Passkeys",
+ "yt": {
+  "title": "Passkeys Explained: How a Login Works Without Any Password | Security Basics 10",
+  "playlist": "Security Basics",
+  "description": "No password that you can forget. Nothing that you can type into a false page. Nothing useful that a page can lose. That sounds like advertising, doesn't it? In this lesson we look inside, step by step, and you'll see why it really works, and also where the weak points are.\n\nIn this lesson:\n- The problem with every secret that travels\n- Two keys that belong together\n- Making a passkey\n- The login: a riddle, not a secret\n- Why a false page gets nothing\n- Where are they, and what if the phone's gone?\n- Real applications: a marketplace in Japan that got four times faster, a big company that switches off the SMS, and billions of passkeys in daily use\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "LOGIN WITHOUT",
+    "PASSWORD?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "password",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "passkey",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "passkeys",
+   "passkey explained",
+   "fido2",
+   "webauthn",
+   "passwordless login",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "prob": "The problem with every secret that travels",
+  "pair": "Two keys that belong together",
+  "make": "Making a passkey",
+  "login": "The login: a riddle, not a secret",
+  "false": "Why a false page gets nothing",
+  "where": "Where are they, and what if the phone's gone?",
+  "app1": "Real application 1: four times faster",
+  "app2": "Real application 2: the SMS is switched off",
+  "app3": "Real application 3: already everywhere",
+  "d1": "Common doubt: What if somebody steals my phone?",
+  "d2": "Common doubt: Can I log in on a strange computer?",
+  "d3": "Common doubt: Is a passkey one factor, or two?",
+  "d4": "Common doubt: Do I still need a password manager?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "forget it?                   not possible       ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "type it into a false page?   not possible       ",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "the page loses it?           useless for thieves",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "sounds like advertising?",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "then let's look inside",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Passkeys",
+   "n": 10,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "prob": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.2,
+      2.8,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.7
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.1,
+       2.8,
+       0
+      ],
+      [
+       -0.24999999999999978,
+       2.92,
+       0.1
+      ],
+      [
+       3.6,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "password",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "the page",
+     "pos": [
+      6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "both sides know the same secret",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "so it can be lost on both sides, and between",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "what if only you had a secret?",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "pair": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "private key",
+     "pos": [
+      -4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.76,
+     "sub": "stays in your device",
+     "subh": 0.58
+    },
+    {
+     "k": "block",
+     "t": "public key",
+     "pos": [
+      4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.76,
+     "sub": "the page may have it",
+     "subh": 0.58
+    },
+    {
+     "k": "text",
+     "t": "signs",
+     "pos": [
+      -4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "checks the signature",
+     "pos": [
+      4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "blue",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "like a stamp, and a picture of the stamp",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "from the public one, nobody can make the private one",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "make": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   you're logged in: \"create a passkey\"        ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "2   your finger, your face, or the PIN            ",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "3   the device makes a pair, only for shop.example",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "4   only the public key goes to the page          ",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "a new pair for every page",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "login": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "the page",
+     "pos": [
+      5.8,
+      3.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "your device",
+     "pos": [
+      -5.8,
+      3.0,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.66
+    },
+    {
+     "k": "block",
+     "t": "\"sign this number: 83 02 57 19\"",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "your finger: yes",
+     "pos": [
+      -5.8,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "signature: 9f 4c a1 7e",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "the public key says: it's real. come in",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "next time: another number",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "false": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop.example         here's my signature",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "shop-login.example   no key for this    ",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the browser compares, not your tired eyes",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "stolen list          only public keys   ",
+     "pos": [
+      0,
+      -1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "weak point: the old password beside it",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "where": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "in the cloud of your phone",
+     "pos": [
+      -4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.56,
+     "sub": "or in a password manager",
+     "subh": 0.54
+    },
+    {
+     "k": "text",
+     "t": "new phone? they're back",
+     "pos": [
+      -4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "so protect this account best",
+     "pos": [
+      -4.8,
+      0.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "only in a small key",
+     "pos": [
+      4.8,
+      2.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.62,
+     "sub": "never leaves it",
+     "subh": 0.54
+    },
+    {
+     "k": "text",
+     "t": "lost? then it's gone",
+     "pos": [
+      4.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "so have two",
+     "pos": [
+      4.8,
+      0.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.4",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "on every important page: 2 passkeys",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Mercari, a marketplace in Japan",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "kind        code by SMS   passkey",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "soft",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "time        17 s          4.4 s  ",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "it worked   67.7 %        82.5 % ",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "its crypto shop: no phishing case, 2023 to 2024",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "safer and easier. that's rare",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "Microsoft, company accounts",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "September 2026    asks people to make a passkey",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "1 February 2027   its own SMS codes end        ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "only had SMS? then a passkey is needed",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "your job: help the others in time",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the FIDO Alliance counts, 2026",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "5,000,000,000 passkeys",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "(an estimate, May 2026)",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "a login: 27 seconds faster on average",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "at companies that took part in the report",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "look in your phone. perhaps you've got one",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "they still need your finger or PIN",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a 4-digit PIN is weak. take 6 or more",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes. scan the picture with your phone",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the key stays in your phone",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "two: you have the device,",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and you are it, or know the PIN",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes, for all the pages without passkeys",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and many managers keep passkeys, too",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the shop's list is stolen. what's in it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "public keys. useless for a login",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "somebody recorded your last login",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the next number is another one",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "mail: \"a new passkey was added\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "not you? remove it, log out all",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "private",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "signs, stays",
+      "with you"
+     ]
+    },
+    {
+     "big": "public",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "checks, may",
+      "be lost"
+     ]
+    },
+    {
+     "big": "address",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "false page?",
+      "no key"
+     ]
+    },
+    {
+     "big": "2",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "passkeys on",
+      "each page"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "One leak, many accounts"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Imagine a login, that |you can't forget. |That you can't type into a false page. |And if the page loses its list, the thieves can't do anything with it. |That sounds like advertising, doesn't it?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|I thought so, too. So we won't believe it, we'll look inside. It's one simple idea, and when you've understood it, you've understood half of modern cryptography.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson ten. |Passkeys.",
+   "cap": ""
+  },
+  {
+   "scene": "prob",
+   "say": "What's the real problem with passwords? You know something, |and you send it to the page, at every single login. |So both sides have to know the same secret. |And so it can be lost with you, on the way, and on the side of the page. The codes from the app have the same problem. There's a secret in two places.",
+   "cap": ""
+  },
+  {
+   "scene": "prob",
+   "say": "|So clever people asked, could I prove that I have a secret, without ever showing it? That sounds impossible. But it works, and you'll see it in a minute.",
+   "cap": "Prove it, without showing it"
+  },
+  {
+   "scene": "pair",
+   "say": "The trick is, two keys that belong together. |The private key. It stays in your device, and never leaves it openly. |And the public key. Everybody may have it, the page, too. |The private one can sign something. The public one can only check, whether the signature's real. |Think of a stamp. Only you have the stamp. The page has a picture of what it prints. It can compare, but it can't stamp.",
+   "cap": ""
+  },
+  {
+   "scene": "pair",
+   "say": "|And here's the important thing. From the public key, nobody can calculate the private one, not even with all the computers in the world of today. You know such a pair already, by the way. In the Linux playlist, we used one for S S H.",
+   "cap": "The page can check, but not sign"
+  },
+  {
+   "scene": "make",
+   "say": "So how do you get one? |You're logged in on a page, and go to the settings. There it says, create a passkey. |Your phone wants to see your finger, your face, or the PIN of the device. |Now it makes a pair of keys, and writes the address of the page on it. |And only the public key goes to the page. Finished. That took ten seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "make",
+   "say": "|For every page, there's a new pair. So the pages can't see, that you're the same person somewhere else. And what happened to your fingerprint? Nothing. It only unlocked your phone. The page never sees it.",
+   "cap": "One pair per page"
+  },
+  {
+   "scene": "login",
+   "say": "And now the login. No secret's sent here, but a kind of riddle. |The page says, please sign this number. It's completely new, and made by chance. |Your phone asks you, and you put your finger on it. |Then the private key signs the number, and only this signature goes back. |The page checks it with the public key. It fits. Come in!",
+   "cap": ""
+  },
+  {
+   "scene": "login",
+   "say": "|If somebody was listening, they've got one signature, for one number. At the next login, there's a different number. So what they've heard is worthless. You've proved that you have the key, and you've never shown it.",
+   "cap": "A new number every time"
+  },
+  {
+   "scene": "false",
+   "say": "Now let's attack it. You're on the real page. |The device finds the key for this address, and signs. |And on a false page? For this address, there's no key. Nothing happens. |The browser compares the address, not your tired eyes. You couldn't even give it away, if you wanted to. |And if somebody steals the whole list from the page? There are only public keys in it. Pictures of stamps.",
+   "cap": ""
+  },
+  {
+   "scene": "false",
+   "say": "|Is it perfect? No. Many pages still keep the old password beside it, and the way back by S M S. Then the attacker simply takes the old door. So if a page lets you remove the password, and you have two passkeys, then do it.",
+   "cap": "Close the old door, too"
+  },
+  {
+   "scene": "where",
+   "say": "Where are all these keys? There are two kinds. |Most of them are in the cloud of your phone, or in your password manager, and they're locked there. |You buy a new phone, log in, and they're all back. That's comfortable. But then, this one account must be protected best of all. |The other kind's only in a small key. It never leaves it. |That's stronger, but if you lose it, it's gone.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "|So on every important page, make two. One on the phone, and one on the laptop, or on a small key. Then you can lose one, and nothing happens. It's the same as with the key for your flat.",
+   "cap": "Always two, like with the flat"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |Mercari is a big marketplace in Japan, where people sell used things. |With a code by S M S, the login took seventeen seconds. With a passkey, four point four. |With the code, it worked for sixty eight out of a hundred tries. With the passkey, for more than eighty two. |And its crypto shop, where passkeys were needed from the beginning, reported no phishing case, from March twenty twenty three until the end of twenty twenty four.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|That's rare in our field. Usually, safer means more work. Here it's safer, and easier. By the way, they also learned something. Attackers who'd already got in with a password, tried to add their own passkey! So if you get a mail, a new passkey was added, and it wasn't you, then act at once.",
+   "cap": "\"New passkey added\"? Was it you?"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Millions of people log in at work with an account from Microsoft. |Since September twenty twenty six, whoever still uses S M S, is asked to make a passkey. |And on the first of February twenty twenty seven, Microsoft stops sending these codes itself. |Whoever had only the S M S, then needs a passkey, before they can go on.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Why am I telling you this? Because perhaps you'll work in such a team one day. Then it's not enough, that the technology's good. Somebody has to explain to three hundred people, what's going to happen, and why. If you can explain it like today, you're worth a lot.",
+   "cap": "Technology needs people who explain it"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Is that still the future? No! |The FIDO Alliance is the group of companies, that makes the rules for passkeys. |In May twenty twenty six, it estimated five billion passkeys, all over the world. |And in October, its report says, a login with a passkey is twenty seven seconds faster on average, with the companies that took part.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Of course, they want to show their own idea in a good light, so read such numbers with a cool head. But look into your phone, in the settings under passwords. Perhaps you've already got one, and never noticed.",
+   "cap": "Look in your own phone"
+  },
+  {
+   "scene": "d1",
+   "say": "What if somebody steals my phone? |They still need your finger, your face, or your PIN. |So don't take a PIN with four numbers. Six, or more.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can I log in on a strange computer? |Yes. It shows a picture, and you scan it with your phone. |The key stays in your phone the whole time.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Is that one factor, or two? |Two, in one step. You have the device, |and you unlock it, with your finger or the PIN.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Do I still need a password manager? |Yes, for all the pages that can't do it yet. |And many managers can keep passkeys, too.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The list of a shop is stolen, and you have a passkey there. What does the thief get? |Your public key. With that, nobody can log in.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Somebody has recorded your last login completely. Does that help them? |No. The next time, the page sends another number.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You get a mail. A new passkey was added. But it wasn't you. |Open the page yourself, remove it, and log out all devices.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The private key signs, and stays with you. |The public key only checks, and the page may even lose it. |The key belongs to one address, so a false page gets nothing. |And you make two on every important page.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now make one, today. Your Google, Apple, or Microsoft account can do it. Go to the settings, under security, and look for passkey. And when your phone asks for your finger, you know exactly what's happening inside.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "But until every page can do it, there are still billions of old passwords out there. And there's a machine, that tries them on all pages at once, day and night. How does it work, and how does a page notice it? That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

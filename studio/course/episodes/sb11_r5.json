@@ -1,0 +1,350 @@
+{
+ "id": "sb11_r5",
+ "title": "The alarm in the login log",
+ "yt": {
+  "title": "9,000 logins a minute. A robot? #shorts",
+  "description": "How a page notices credential stuffing.\n\nFull lesson: Security Basics, lesson 11, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "credential stuffing"
+  ]
+ },
+ "chapters": {
+  "a": "Logins per minute",
+  "end": "",
+  "hook": "How to spot a login attack",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "normal: 40",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.86
+    },
+    {
+     "k": "text",
+     "t": "4 are wrong",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "now: 9,000",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.86,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "8,990 are wrong",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "3,000 addresses",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "don't count tries",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "count the wrong ones",
+     "pos": [
+      0,
+      -4.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "One number",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "tells you all",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "99 %",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look at this log",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a shop",
+     "sub": "payment errors, same idea",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a bank",
+     "sub": "sees strange devices",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How does a website notice an attack on its login page? One number's enough, |if you know which one. |Look at this log.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "You look after a page. |On a normal day, forty people log in every minute, and four of them mistype. |And now, there are nine thousand a minute, and nearly all of them are wrong. |They come from three thousand different addresses, so you can't simply block one. It looks like a big crowd.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|But a crowd doesn't mistype nearly every time. That's how you know it. So don't only count, how many people log in. Count the share of the wrong ones. This one number is the best alarm, and it wakes you up in minutes, not in months.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who uses the same idea? |Shops, with failed payments. |And banks, with strange devices.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Normal is ten percent, so ninety nine is an attack.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

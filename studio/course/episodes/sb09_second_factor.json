@@ -1,0 +1,1554 @@
+{
+ "id": "sb09",
+ "title": "The Second Factor",
+ "yt": {
+  "title": "Two-Factor Authentication Explained: SMS, App, Push or Key? | Security Basics 09",
+  "playlist": "Security Basics",
+  "description": "Somebody has your password. The right one, letter by letter. And still, the door stays closed, because it asks for something more. But is a code by SMS as good as an app, or a small key? In this lesson you learn how the codes are made, how each kind gets tricked, and which one to take where.\n\nIn this lesson:\n- Know, have, are\n- SMS: the code travels\n- App: the code is calculated\n- Push: just tap yes?\n- The key: it checks the address\n- Lost your phone: the spare codes\n- Real applications: a phone number that moved into a strange phone, a company where three people fell for a trick and nothing happened, and a study with real numbers\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "PASSWORD",
+    "STOLEN?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "still closed",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.95
+    },
+    {
+     "k": "block",
+     "t": "+ 1",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "two factor authentication",
+   "2fa",
+   "mfa",
+   "sim swap",
+   "authenticator app",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "three": "Know, have, are",
+  "sms": "SMS: the code travels",
+  "app": "App: the code is calculated",
+  "push": "Push: just tap yes?",
+  "key": "The key: it checks the address",
+  "order": "Which one, where?",
+  "app1": "Real application 1: the number moved away",
+  "app2": "Real application 2: three fell for it",
+  "app3": "Real application 3: the numbers",
+  "d1": "Common doubt: Isn't that annoying every day?",
+  "d2": "Common doubt: Somebody calls and wants my code",
+  "d3": "Common doubt: Is my fingerprint sent to the page?",
+  "d4": "Common doubt: I get a new phone. What now?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "your password",
+     "pos": [
+      -5.2,
+      2.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "a stranger has it",
+     "pos": [
+      -5.2,
+      1.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.8,
+       2.9,
+       0
+      ],
+      [
+       0.0,
+       3.02,
+       0.1
+      ],
+      [
+       1.8,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "one more thing?",
+     "pos": [
+      5.2,
+      2.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the door stays closed",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "4 kinds. not all equally good",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "The Second Factor",
+   "n": 9,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "three": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "you know it",
+     "pos": [
+      -6.0,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.68,
+     "sub": "password, PIN",
+     "subh": 0.58
+    },
+    {
+     "k": "block",
+     "t": "you have it",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.68,
+     "sub": "phone, key, card",
+     "subh": 0.58
+    },
+    {
+     "k": "block",
+     "t": "you are it",
+     "pos": [
+      6.0,
+      2.7,
+      0
+     ],
+     "size": [
+      5.2,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.68,
+     "sub": "finger, face",
+     "subh": 0.58
+    },
+    {
+     "k": "text",
+     "t": "two of different kinds = 2 factors",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "bank card + PIN: you've used it for years",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "password + secret question: only 1 kind!",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "sms": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "the page",
+     "pos": [
+      -6.2,
+      2.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.66
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       2.9,
+       0
+      ],
+      [
+       -3.0999999999999996,
+       3.02,
+       0.1
+      ],
+      [
+       -2.4,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "phone company",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      4.8,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.5,
+       2.9,
+       0
+      ],
+      [
+       3.2,
+       3.02,
+       0.1
+      ],
+      [
+       3.9,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "your phone",
+     "pos": [
+      6.2,
+      2.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.66
+    },
+    {
+     "k": "text",
+     "t": "good: no app needed, better than nothing",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "weak: it hangs on the number, not on the phone",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "somebody moves your number to their card",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "SIM swap",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "a secret",
+     "pos": [
+      -5.6,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.66,
+     "sub": "from the QR picture",
+     "subh": 0.52
+    },
+    {
+     "k": "text",
+     "t": "+",
+     "pos": [
+      -2.5,
+      2.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "the time",
+     "pos": [
+      0.3,
+      2.9,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.66,
+     "sub": "30 second steps",
+     "subh": 0.52
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.7,
+       2.9,
+       0
+      ],
+      [
+       3.35,
+       3.02,
+       0.1
+      ],
+      [
+       4.0,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "492 817",
+     "pos": [
+      6.4,
+      2.9,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.72,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the page calculates the same",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "nothing travels. works on a plane, too",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.4",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "weak: you can still type it into a false page",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "push": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "log in? yes / no",
+     "pos": [
+      -4.8,
+      2.9,
+      0
+     ],
+     "size": [
+      7.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.68
+    },
+    {
+     "k": "text",
+     "t": "very easy. too easy",
+     "pos": [
+      4.6,
+      2.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "at night: 20 questions. then a tired \"yes\"",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "the screen shows: 47     you type: 47",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "you didn't log in? then never say yes",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "key": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "small key",
+     "pos": [
+      -5.6,
+      2.9,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.7,
+     "sub": "USB or NFC",
+     "subh": 0.56
+    },
+    {
+     "k": "block",
+     "t": "bank.example         it answers",
+     "pos": [
+      3.0,
+      2.9,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "bank-login.example   silent    ",
+     "pos": [
+      3.0,
+      1.6,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nothing to type = nothing to give away",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "buy two. one stays at home",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "order": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   key, passkey       mail, manager, work ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "2   app                everything important",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "3   push with number   where it's offered  ",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "4   SMS                better than nothing ",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "and print the spare codes!",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "the US stock market authority, January 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "1   a false ID card, made at home    ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "2   in the phone shop: new SIM card  ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "3   the code comes to the wrong phone",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "one false post. the bitcoin price jumped",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "a phone number is not a key",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Cloudflare, July 2022",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "SMS to many workers    false login page  ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "3 people typed it in   password lost     ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "now the key, please    the thief has none",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no system was reached",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "plan for people who make mistakes",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "Google with two universities, 2019",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "kind           robots   mass mails   aimed at you",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "soft",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "SMS code       100 %    96 %         76 %        ",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "tap on phone   100 %    99 %         90 %        ",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "security key   100 %    100 %        100 %       ",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "even the weakest stops every robot",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "on your own device: once, then rarely",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a new device is asked. that's the idea",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "always a trick. always",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a real bank never asks for it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. it stays in your phone",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it only unlocks what's inside",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "move the app first. then delete the old one",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "spare codes in your hand",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "password + mother's name: 2 factors?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no. both are \"you know it\"",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "3 at night: \"is that you?\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no. and change the password",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no network, but all your friends have it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "perhaps a SIM swap. call at once",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "2",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "different",
+      "kinds"
+     ]
+    },
+    {
+     "big": "app",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "calculated,",
+      "not sent"
+     ]
+    },
+    {
+     "big": "key",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "checks the",
+      "address"
+     ]
+    },
+    {
+     "big": "codes",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "spare ones",
+      "on paper"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Passkeys"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "This is your password. |And a stranger has got it. The right one, letter by letter. They type it in. |And the page says, thank you. And now, please, one more thing. |The stranger doesn't have it. The door stays closed.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|That's the second factor. It's the best thing that you can do for your accounts in five minutes. But there are four kinds, and they aren't all equally good. Let's see, how each one works, and how each one gets tricked.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson nine. |The second factor.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "How can you prove, that you're you? There are three ways. |With something that you know. A password, or a PIN. |With something that you have. Your phone, a card, a small key. |Or with something that you are. Your finger, or your face. |If you need two of different kinds, that's called two factors.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "|You've known this for a long time. At the cash machine, you need the card, and the PIN. The card alone doesn't help the thief. |But be careful. A password, and the name of your first pet? Those are two things that you know. If somebody asks you cleverly, they get both. So that isn't a real second factor.",
+   "cap": "Two different kinds, not two passwords"
+  },
+  {
+   "scene": "sms",
+   "say": "Kind one, the code by S M S. |The page sends a code to your phone company, and that one sends it to your phone. |The good thing is, everybody can do it, and it's much better than nothing. |The weak point? The code goes to your number, not to your phone. And a number can be moved to another card. You do that yourself, when you've lost your phone.",
+   "cap": ""
+  },
+  {
+   "scene": "sms",
+   "say": "|If a stranger goes to the shop, and says, I'm you, I've lost my phone, then the number moves to their card. And with it, all your codes. That's called a SIM swap. The first sign is, your phone has no network any more, although everybody around you has. Then call your phone company at once.",
+   "cap": "Suddenly no network? Call at once"
+  },
+  {
+   "scene": "app",
+   "say": "Kind two, an app. And here, something beautiful happens. |At the beginning, you photograph a small picture. In it, there's a secret. From now on, the page and your phone both know it. |Now your phone takes the secret, and the time, in steps of thirty seconds. |It mixes both, and out comes a code with six numbers. |The page does the same calculation, at the same time, and gets the same code. So nothing has to be sent! It even works on a plane.",
+   "cap": ""
+  },
+  {
+   "scene": "app",
+   "say": "|No SIM swap can steal this code. But one trick still works. If you're on a false page, and type in the code there, a program can use it on the real page, within these thirty seconds. That's exactly what happened to the expert in the last lesson. The code doesn't know, where you type it.",
+   "cap": "The code doesn't know where you type it"
+  },
+  {
+   "scene": "push",
+   "say": "Kind three, the question on the phone. |Is that you? Yes, or no. That's very easy. And sometimes too easy. |If somebody has your password, they try it again and again. In the middle of the night, your phone rings twenty times. And at some point, a tired person taps on yes, just to have some peace. |That's why good apps show a number today. It stands on the screen where you log in, and you have to type it in. A stranger's number, you can't see.",
+   "cap": ""
+  },
+  {
+   "scene": "push",
+   "say": "|The rule's simple. If you didn't log in at this moment, then the answer's no. And please don't be angry about such a question, be thankful. It tells you something important. Somebody has your password. So change it now.",
+   "cap": "A strange question = change the password"
+  },
+  {
+   "scene": "key",
+   "say": "And kind four, a small key. |You plug it in, or hold it to your phone, and touch it. |The key talks to the browser, and learns the real address of the page. For your bank, it answers. |For the false page, it stays silent. It has no key for this address. |There's no code that you could type in, so there's nothing that you could give away. Even if you're tired, and believe everything!",
+   "cap": ""
+  },
+  {
+   "scene": "key",
+   "say": "|That's the strongest kind that we have today. A key costs about as much as a meal for two. Buy two of them, one for your pocket, and one stays at home. And the good news is, your phone has learned the same trick. It's called a passkey, and that's the next lesson.",
+   "cap": "The key can't be fooled by a picture"
+  },
+  {
+   "scene": "order",
+   "say": "So here's the order. |On top, the key, or a passkey. Take it for your mail, for the password manager, and at work. |Then the app, for everything that's important. |The question on the phone, best with a number. |And at the end, the S M S. If a page offers only that, then switch it on anyway!",
+   "cap": ""
+  },
+  {
+   "scene": "order",
+   "say": "|And now, the thing that nearly everybody forgets. What happens, if your phone falls into the water? Every page gives you some spare codes, when you switch it on. Print them, or write them down, and put them next to your six words. Otherwise, you're the one standing in front of the closed door.",
+   "cap": "Spare codes: today, not later"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |The authority that watches the stock market in America, has an account on X. In January twenty twenty four, somebody wants to get in there. |A man prints a false identity card. |With it, he goes to a phone shop, and gets a new SIM card, with the number that belongs to this account. |Now the code to reset the password comes to his phone. He passes it on. |And somebody writes a false message about bitcoin, in the name of the authority. The price jumps up at once, and falls again.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|He was sentenced to fourteen months in prison. Nobody had broken a computer here. They only needed a shop, and a piece of plastic. So if you can choose, don't let anything important hang on your phone number. And ask your phone company for an extra PIN, for changes to your contract.",
+   "cap": "Ask for a PIN on your contract"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Cloudflare is a big internet company. In July twenty twenty two, |many workers get an S M S, with a link to a login page. It looks exactly like their own one. |Three of them type in their password. In a company that sells security! |But then, the real page asks for the key. Every worker there has one. And the thief? They don't have it. They come to no system at all.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The company wrote about it openly, and didn't blame the three. I find that very clever. They'd planned for the day, when somebody makes a mistake. Good security doesn't say, never make a mistake. It says, if you make one, then not much happens.",
+   "cap": "A mistake, and nothing happens"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three's a study. Does all that really help? |Google looked at it, together with two universities, in twenty nineteen. How many attacks are stopped? |With a code by S M S, all robots, ninety six percent of the mass mails, and seventy six percent of the attacks that are aimed at one person. |With a tap on the phone, ninety nine, and ninety percent. |And with a security key? Nobody who used only keys, lost their account during the study.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Look at the first column. Even the weakest kind stops every single robot. And most of the attacks on normal people come from robots. So don't wait, until you've bought the perfect key. Switch on today, what's there. You can make it better later.",
+   "cap": "Good today beats perfect some day"
+  },
+  {
+   "scene": "d1",
+   "say": "Isn't that annoying, every day? |On your own device, most pages ask only once, and then very rarely. |They ask when a new device comes. That's exactly the idea.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Somebody calls, and wants to have my code. |That's always a trick. Always. |No real bank, and no support, ever asks for it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Is my fingerprint sent to the page? |No. It stays in your phone, in a protected place. |It only unlocks, what's stored there.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I'm getting a new phone. What do I do? |First move the app, and test one login. Only then, empty the old phone. |And have your spare codes in your hand.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A page wants your password, and the name of your mother. Are these two factors? |No. You know both of them. That's only one kind.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Three o'clock at night, your phone asks, is that you? |No. And then change the password, because somebody has it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your phone has no network, but all your friends have. |It can be a fault. But it can be a SIM swap. Call your phone company at once.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Two different kinds, not two passwords. |An app calculates the code, nothing has to be sent. |A key even checks the address. |And the spare codes are on paper.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now take your phone, and switch it on for one account. Your mail. It takes five minutes, and it's the best five minutes of this whole playlist.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "But wait. If the key's so strong, why do we still need the password at all? Couldn't we just leave it out? Yes, we can! It's already in your phone, and it's called a passkey. Next time, we'll look inside. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
