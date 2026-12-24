@@ -1,0 +1,1535 @@
+{
+ "id": "nw31",
+ "title": "Wireshark",
+ "yt": {
+  "title": "Wireshark for Beginners: From 1,075 Packets to One Answer | Networking for Cyber Security 31",
+  "playlist": "Networking for Cyber Security",
+  "description": "You open Wireshark, and a thousand coloured lines run over your screen. And now? Most people close it again. In this lesson I record my own small network for a few seconds, 1,075 packets, and then we ask it five questions. In the end, one line is left, and it's the answer.\n\nIn this lesson:\n- Why you only see your own packets\n- One window, three parts\n- The filter: 1,075 become 1\n- Follow the stream: read a conversation\n- Who talks to whom?\n- What Wireshark cannot see\n- Real applications: the network that was blamed although the program was slow, 505 knocks in half a second, and the cars that recorded the wifi of whole countries\n- Four common doubts, and three practice questions\n\nCommands in this lesson: Wireshark (free), the filters: dns, http, ip.addr == x, tcp.flags.syn == 1\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "1,075 PACKETS",
+    "1 ANSWER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "???",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "http",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "wireshark tutorial",
+   "wireshark for beginners",
+   "wireshark filters",
+   "packet analysis",
+   "follow tcp stream",
+   "network analysis",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "see": "What can you see at all?",
+  "pane": "One window, three parts",
+  "filt": "The filter: 1,075 become 1",
+  "ask": "Five filters for the start",
+  "follow": "Read it like a chat",
+  "conv": "Who talks to whom?",
+  "app1": "Real application 1: \"the network is slow!\"",
+  "app2": "Real application 2: who is calling home?",
+  "app3": "Real application 3: the cars that listened",
+  "d1": "Common doubt: I see no packets at all",
+  "d2": "Common doubt: Can I open HTTPS?",
+  "d3": "Common doubt: Can somebody see that I record?",
+  "d4": "Common doubt: Why was it called Ethereal?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1.11 -> .12   TCP   48936 -> 53   [SYN]",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.12 -> .11   TCP   53 -> 48936   [SYN, ACK]",
+     "pos": [
+      0,
+      2.6500000000000004,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.11 -> .12   TCP   48936 -> 53   [RST]",
+     "pos": [
+      0,
+      1.7000000000000002,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.11 -> .12   HTTP  POST /login",
+     "pos": [
+      0,
+      0.7500000000000004,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "... and 1,071 more",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "don't read it. ASK it!",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Wireshark",
+   "n": 31,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "see": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "your computer",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "in and out: all of it",
+     "pos": [
+      -5.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "neighbour",
+     "pos": [
+      5.4,
+      3.2,
+      0
+     ],
+     "size": [
+      4.4,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "printer",
+     "pos": [
+      5.4,
+      1.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.54,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "among each other: nothing",
+     "pos": [
+      5.4,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "the switch only gives you what is for you",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "only on your own network, or with permission",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "pane": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  the list",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.66,
+     "sub": "one line = one packet: time, from, to, what",
+     "subh": 0.74
+    },
+    {
+     "k": "block",
+     "t": "2  the envelopes",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      14.0,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.66,
+     "sub": "Ethernet > IP > TCP > HTTP: open each one",
+     "subh": 0.74
+    },
+    {
+     "k": "block",
+     "t": "3  the bytes",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      14.0,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.66,
+     "sub": "50 4f 53 54 20 2f 6c 6f 67 69 6e   POST /login",
+     "subh": 0.74
+    },
+    {
+     "k": "text",
+     "t": "click on 2: the place in 3 lights up",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "filt": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "all packets",
+     "pos": [
+      -5.6,
+      3.5,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "1,075",
+     "pos": [
+      5.4,
+      3.5,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "tcp",
+     "pos": [
+      -3.0,
+      2.3,
+      0
+     ],
+     "size": [
+      9.8,
+      0.85,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.46,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "1,066",
+     "pos": [
+      5.4,
+      2.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "http",
+     "pos": [
+      -3.0,
+      1.0499999999999998,
+      0
+     ],
+     "size": [
+      9.8,
+      0.85,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.46,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "2",
+     "pos": [
+      5.4,
+      1.0499999999999998,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.3",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "http.request.method == \"POST\"",
+     "pos": [
+      -3.0,
+      -0.20000000000000018,
+      0
+     ],
+     "size": [
+      9.8,
+      0.85,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "h": 0.46,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "1",
+     "pos": [
+      5.4,
+      -0.20000000000000018,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.4",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "POST /login     user=asha&pw=secret",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "found, in ten seconds",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0",
+     "d": 36
+    }
+   ]
+  },
+  "ask": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "dns                          which names?",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "ip.addr == 192.168.1.12      only with this one",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "tcp.port == 443              only this door",
+     "pos": [
+      0,
+      1.1999999999999997,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "tcp.flags.reset == 1         who says no?",
+     "pos": [
+      0,
+      0.09999999999999964,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "tcp.analysis.retransmission  what got lost?",
+     "pos": [
+      0,
+      -1.0000000000000004,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "and: &&    or: ||    not: !",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "follow": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "right click > Follow > TCP stream",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "POST /login    Host: shop.example",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "user=asha&pw=secret",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "303 See Other",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "Set-Cookie: sid=a81f",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "the same with HTTPS: only the name is readable",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "tls.handshake.extensions_server_name",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "1.0",
+     "mono": true,
+     "d": 30
+    }
+   ]
+  },
+  "conv": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "Statistics > Conversations",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": ".11 <-> .12     1,068 packets",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".11 <-> .13         4 packets",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "505 x SYN, to 500 different ports, in 0.4 s",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a scan! it was me, with nmap",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "first the big picture, then the single packet",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SYN  -> SYN,ACK        0.1 ms",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "GET /pic1 -> ACK       0.1 ms",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "... -> the answer      120 ms",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the network: innocent",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the program thinks for 120 ms",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "now everybody knows whom to call",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "GET /ok.gif     0.8 s",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "GET /ok.gif     1.8 s",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "GET /ok.gif     2.9 s",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 32
+    },
+    {
+     "k": "text",
+     "t": "every second, exactly, for hours",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a person isn't so regular",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "maybe malware. maybe only an update",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "2008 to 2010: Google Street View",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the cars recorded open wifi, too",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "pieces of pages, mails, passwords",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "2013: $7 million, delete it, teach your people",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "technically easy. and still forbidden",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "wrong network card, or no rights",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "take the one with the moving line",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "your own browser: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "SSLKEYLOGFILE: it writes down its keys",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "mostly not: you only listen",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "that is why encryption is needed",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "1998 Ethereal > 2006 Wireshark",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "he changed his job, the name stayed",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "only the packets of 192.168.1.50",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ip.addr == 192.168.1.50",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "SYN, SYN, SYN ... no answer",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a firewall swallows it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "hello 0.1 ms, answer 5 seconds",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the program, not the network",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "3",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "parts: list,",
+      "envelopes, bytes"
+     ]
+    },
+    {
+     "big": "filter",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "1,075",
+      "become 1"
+     ]
+    },
+    {
+     "big": "follow",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "read it",
+      "like a chat"
+     ]
+    },
+    {
+     "big": "ask",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "for permission",
+      "first"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "tcpdump"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You start Wireshark for the first time, and this happens. |Line after line, in all colours, faster than you can read. |A thousand packets in a few seconds. And most people think, that's too high for me, and close it again.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|But nobody reads that from the top to the bottom. Not even the professionals! They only ask questions. So today, we'll learn to ask. I've recorded one thousand and seventy five packets in my own lab. And we'll find the one that matters.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty one. |Wireshark. We look at real packets.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "First, what can you see at all? |Everything that goes into your own computer, and everything that comes out. |But what your neighbour is telling the printer, you don't see. You remember, the switch only gives you what's meant for you. In open wifi, that's different. There, it's flying through the air.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "|And that brings us to the most important rule. Record your own computer, your own network, or one where you've got the permission. Listening to other people's conversations is forbidden in most countries, and it doesn't matter how easy it is.",
+   "cap": "Own network, or with permission"
+  },
+  {
+   "scene": "pane",
+   "say": "The window only has three parts. |At the top, the list. One line is one packet. When, from whom, to whom, and what kind. |In the middle, the envelopes. Now you know them all already! Ethernet, I P, T C P, H T T P. You can open each one, and look into it. |And below, the bytes. Exactly what was running over the cable, number for number.",
+   "cap": ""
+  },
+  {
+   "scene": "pane",
+   "say": "|If you click on something in the middle, for example, the port, then these bytes light up below. That's how you learn, what every single number is for. I don't know a better teacher for networks than this window.",
+   "cap": "List, envelopes, bytes"
+  },
+  {
+   "scene": "filt",
+   "say": "And now the most important line, the filter, right at the top. |I've got one thousand and seventy five packets. |I write, T C P. One thousand and sixty six. That doesn't help much. |I write, H T T P. Only two are left! |And now, only questions of the kind post. One single packet.",
+   "cap": ""
+  },
+  {
+   "scene": "filt",
+   "say": "|And in this one, there's the login, with the name and the password, in plain text. From a thousand to one, in ten seconds. |If the filter's green, then you've written it right. If it's red, something's missing. So you can't break anything. Just try.",
+   "cap": "The filter is your question"
+  },
+  {
+   "scene": "ask",
+   "say": "You need five filters for the beginning. |D N S. Which names have been asked for? |I P address equals. Only the packets with this one computer. |T C P port. Only this door. |Reset. Who's hanging up, who says no? |And retransmission, what's been sent twice, because it got lost?",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "|And you can put them together. This computer, and D N S. Or everything, but not S S H. |And if you forget one of them, make a right click on something in a packet, and take, apply as filter. Then Wireshark writes the filter for you. That's how I've learned it, too.",
+   "cap": "Right click > Apply as filter"
+  },
+  {
+   "scene": "follow",
+   "say": "And now the most beautiful button. |A right click on a packet, follow, T C P stream. Wireshark puts all the pieces of this conversation together. |Red is what I've said. Here's my login. |And blue is the answer. Go to another page, and here's your cookie.",
+   "cap": ""
+  },
+  {
+   "scene": "follow",
+   "say": "|You read it like a chat! |If you do the same with H T T P S, you only see confusion. But not quite, the name of the website's still there, in the first hello. I can filter for it. In my recording, three times, shop dot example.",
+   "cap": "Follow > TCP stream"
+  },
+  {
+   "scene": "conv",
+   "say": "And if you don't even know what you're looking for? |Then go to statistics, and conversations. Who's been talking to whom, and how much? |Between eleven and twelve, there's a thousand and sixty eight packets. That's strange. |I look closer, and find five hundred and five hellos, to five hundred different doors, in half a second. That's no person. That's a scan! It was me, with Nmap, for this lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "conv",
+   "say": "|You see the order. First the big picture, then the biggest number, and only then the single packet. Whoever starts with packet number one is lost at once.",
+   "cap": "Big picture first"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, and you'll have that in your first week. Everybody shouts, the network's slow! |You record it. My hello, and the answer, a tenth of a millisecond. That's very fast. |Then my question, get, and at once a short, I've got it. |But the real answer only comes after a hundred and twenty milliseconds.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So the network's innocent. It has delivered everything at once. The program was thinking for so long. |You haven't guessed, you've proved it. And there's no quarrel any more between the network people and the developers.",
+   "cap": "Fast hello, slow answer: the program"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A computer in the office acts strangely. |You record it for a few minutes, and always see the same small question. Give me the picture, okay dot gif. |Again and again, at the same distance. In my lab, it's every second. In real life, it's often every minute, and also at three o'clock at night. No person is that regular. That's a machine, that's calling home.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|That's called a beacon, and many malicious programs give themselves away like this. But stay calm. Also your antivirus asks regularly, and so does the weather. So first look, who's the other side? And only then sound the alarm.",
+   "cap": "Regular, small, always the same"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is about the law. |From two thousand eight on, Google's cars took pictures of the streets. |And their computers also recorded what was flying through the air, from open wifi networks. Pieces of web pages, of mails, and even passwords. Google said, that was a mistake. |In twenty thirteen, they paid seven million dollars to many states of the U S, had to delete it, and to teach their people about privacy.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So even if somebody's wifi is open, that doesn't mean you may listen. |And if you send a recording to somebody for help, look first, what's in it. There could be passwords, and cookies, of your colleagues.",
+   "cap": "Open doesn't mean allowed"
+  },
+  {
+   "scene": "d1",
+   "say": "I see nothing at all. Why? |You've probably chosen the wrong card, or you don't have the rights. |Take the one where the small line is moving.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can I open H T T P S in it? |For your own browser, yes. |It can write its keys into a file, and Wireshark can read this file. Not for others.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can the others see that I'm recording? |Mostly not. You're only listening. |And that's exactly why everything must be encrypted.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "In old books, it's called Ethereal. Why? |That was its name from nineteen ninety eight on. |In two thousand six, the inventor changed his job, and the old company kept the name. So he needed a new one.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You only want to see the packets of one computer. What do you write? |I P dot A D D R, equals, equals, and the address.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You see a hello, again a hello, again a hello, but never an answer. What's that? |Probably a firewall, that swallows it. If the door was only closed, a reset would come back.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The hello takes a tenth of a millisecond, the answer five seconds. Who's slow? |The program, not the network.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Three parts, the list, the envelopes, the bytes. |The filter is your question. |Follow the stream, and read it like a chat. |And record only what you may.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now it's your turn. Load it for free, start the recording, open one website, stop. And then write D N S into the filter. You'll be surprised, how many names your computer asks for.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "But a server in a data centre has no screen, no mouse, and no window. How do you look at packets there? With one small command, that's nearly forty years old, and that's on nearly every server in the world. Next, T C P dump. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

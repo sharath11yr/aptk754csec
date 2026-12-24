@@ -1,0 +1,504 @@
+{
+ "id": "nw32_r5",
+ "title": "The camera for packets",
+ "yt": {
+  "title": "The error comes at 2 AM? SLEEP #shorts",
+  "description": "Ring files with -C and -W.\n\nFull lesson: Networking for Cyber Security, lesson 32, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "tcpdump"
+  ]
+ },
+ "chapters": {
+  "a": "Record in a circle",
+  "end": "",
+  "hook": "Record packets all night",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "-w night.pcap",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.72
+    },
+    {
+     "k": "block",
+     "t": "-C 100   -W 10",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.72,
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      -3.6,
+      1.0,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2",
+     "pos": [
+      -1.8,
+      1.0,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "3",
+     "pos": [
+      0.0,
+      1.0,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "4",
+     "pos": [
+      1.8000000000000003,
+      1.0,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "5",
+     "pos": [
+      3.6,
+      1.0,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "6",
+     "pos": [
+      -3.6,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "7",
+     "pos": [
+      -1.8,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "8",
+     "pos": [
+      0.0,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "9",
+     "pos": [
+      1.8000000000000003,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 48
+    },
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      3.6,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      1.5,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 54
+    },
+    {
+     "k": "text",
+     "t": "the oldest is overwritten",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2",
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "02:14   silence",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the backup starts at 02:14",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Record in",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "a circle",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "02:14",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "And you go to bed",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "calls that break off",
+     "sub": "nobody knows when",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "after an alarm",
+     "sub": "what was in the last hour?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do you catch a network error, that only comes at night? You let T C P dump record, |in a circle. |And you go to bed.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|W writes everything into a file. And with a big C, and a big W, you get ten files, with a hundred megabytes each. |If all of them are full, the oldest one's overwritten. So the disk never runs full. |And you go to bed. In the morning, you look. At fourteen minutes past two, there's silence.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And what happens at that time? The backup starts, and fills the whole line. Errors that come and go are the hardest. With a recording, you look at them slowly.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it help? |With calls that break off, and nobody knows when. |And after an alarm, you can look, what was in the last hour.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The camera waits, not you.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

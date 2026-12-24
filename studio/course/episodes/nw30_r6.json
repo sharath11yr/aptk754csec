@@ -1,0 +1,374 @@
+{
+ "id": "nw30_r6",
+ "title": "The back door",
+ "yt": {
+  "title": "Strong front door. OPEN back door #shorts",
+  "description": "Origin protection.\n\nFull lesson: Networking for Cyber Security, lesson 30, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "proxy"
+  ]
+ },
+ "chapters": {
+  "a": "Walk around it",
+  "end": "",
+  "hook": "The way around a CDN",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "CDN + firewall",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      8.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "stops attacks, limits, filters",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.80",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      8.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.75,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the true address, still open",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "old DNS, a mail, a certificate",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "firewall:",
+     "pos": [
+      0,
+      -3.1,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only the CDN may come in",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Close the",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "back door, too",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "back door",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's close it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in the cloud",
+     "sub": "a rule: only the CDN",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "or a tunnel",
+     "sub": "no open port at all",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Is your website safe, |if a C D N stands in front of it? Not always! Many people forget the back door. |Let's close it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|In front, everything's perfect. It stops attacks. |But the real server still has its own address in the internet. And if it answers everybody, then an attacker simply walks around the strong door. |How do they find this address? In old D N S entries, in the header of a mail, or by its certificate.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So set your firewall like this. Only the addresses of the C D N may come in.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How is it done? |In the cloud, it's one rule, only the C D N. |Or even better, the server builds a tunnel to the outside, and has no open port at all.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A door only helps, if there's no hole beside it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

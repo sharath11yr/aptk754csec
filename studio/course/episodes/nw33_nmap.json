@@ -1,0 +1,1447 @@
+{
+ "id": "nw33",
+ "title": "Nmap, with permission",
+ "yt": {
+  "title": "Nmap Explained Safely: Find Your Open Doors Before Somebody Else Does | Networking for Cyber Security 33",
+  "playlist": "Networking for Cyber Security",
+  "description": "Which doors of your network are open? You think you know. Nmap looks. In my own lab we find seven devices, three open doors, and one door that wasn't there yesterday. We see what the other side notices when we knock. And first of all: why two professionals sat in jail for one night, although they had a contract.\n\nIn this lesson:\n- The most important tool: permission\n- Who is at home? 256 addresses in 2 seconds\n- open, closed, filtered: what they mean\n- Which program lives there?\n- What the other side sees of you\n- The list of yesterday\n- Real applications: two testers in jail in Iowa, a waterworks with the password 1111, and the door that opened on a Tuesday\n- Four common doubts, and three practice questions\n\nCommands in this lesson: nmap -sn 192.168.1.0/24, nmap -p 1-1000 ip, nmap -sV ip (your own network)\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "OPEN DOORS?",
+    "LOOK FIRST"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "23 open",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "why?",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "nmap tutorial",
+   "nmap for beginners",
+   "port scanning",
+   "open closed filtered",
+   "ethical hacking permission",
+   "network inventory",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "perm": "The most important tool: paper",
+  "find": "Who is at home?",
+  "state": "Open, closed, filtered",
+  "ver": "Who lives behind it?",
+  "seen": "What the other side sees",
+  "app1": "Real application 1: one night in jail",
+  "app2": "Real application 2: the waterworks",
+  "app3": "Real application 3: the door of Tuesday",
+  "d1": "Common doubt: Is Nmap forbidden?",
+  "d2": "Common doubt: Why only 1,000 ports?",
+  "d3": "Common doubt: What does \"open|filtered\" mean?",
+  "d4": "Common doubt: My router shows \"port scan detected\"",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -6.4,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "which doors are open?",
+     "pos": [
+      1.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "you: \"two. web, and SSH\"",
+     "pos": [
+      1.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Nmap: \"four.\"",
+     "pos": [
+      1.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "somebody will look. better, you do it first",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Nmap",
+   "n": 33,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "perm": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "your own computer, your own router",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "scanme.nmap.org  (made for practice)",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "the company: only with a signed paper",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "which addresses?  when?  who signs?  who do I call?",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "neighbour, school, strangers: no",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "\"I only wanted to look\" is no permission",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "find": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ nmap -sn 192.168.1.0/24",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "256 addresses, 1.9 seconds",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": ".11",
+     "pos": [
+      -6.6,
+      0.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56,
+     "d": 0,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".12",
+     "pos": [
+      -4.3999999999999995,
+      0.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56,
+     "d": 6,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".13",
+     "pos": [
+      -2.1999999999999993,
+      0.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56,
+     "d": 12,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".14",
+     "pos": [
+      8.881784197001252e-16,
+      0.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56,
+     "d": 18,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".15",
+     "pos": [
+      2.200000000000001,
+      0.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56,
+     "d": 24,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".105",
+     "pos": [
+      4.4,
+      0.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.56,
+     "d": 30,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": ".1",
+     "pos": [
+      6.600000000000001,
+      0.8,
+      0
+     ],
+     "size": [
+      2.0,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.56,
+     "d": 36,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "7 devices. do you know all of them?",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "your own network: it asks with ARP. nobody can hide",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "state": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "53/tcp    open       SYN,ACK came back",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "a program is listening",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "22/tcp    closed     RST came back",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "the computer is there, but nobody lives here",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "443/tcp   filtered   silence",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a firewall swallows the question",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "you know these three pictures already!",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ver": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ nmap -sV -p 53,80,443 192.168.1.12",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "53/tcp    open   Unbound 1.19.2",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "80/tcp    open   nginx 1.24.0 (Ubuntu)",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "443/tcp   open   ssl/http nginx 1.24.0",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "version  >  known holes?  >  update",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the number alone proves nothing",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "seen": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "505 hellos in 0.4 seconds, from one address",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "GET / HTTP/1.0    \"-\"  \"-\"",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "... Nmap Scripting Engine ...   x 8",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 30,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the logbook: you've written your name into it",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a scan is loud. tell the team before",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Iowa, September 2019: a courthouse at night",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "two testers, with a contract",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the contract: from the STATE",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the building: belongs to the COUNTY",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "arrested, nearly 20 hours, a charge for months",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "later: dropped, and $600,000 for them",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "soft",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "does he who signs also OWN it?",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Aliquippa, USA, November 2023",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "20256/tcp   open   password: 1111",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a small computer that controls a pump",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "found by knocking: who has THIS door open?",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "they switched to work by hand. the water stayed clean",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "green",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "look from the street, not from the living room",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Monday",
+     "pos": [
+      -4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "53  80  443",
+     "pos": [
+      -4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.1",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "Tuesday",
+     "pos": [
+      4.6,
+      3.2,
+      0
+     ],
+     "size": [
+      6.0,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "23  53  80  443",
+     "pos": [
+      4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.2",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "23/tcp open: telnet!",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a new camera? an old switch? a stranger?",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "every night a scan, and only show the difference",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "the tool: no. without permission: maybe yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "like a ladder at somebody's house",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "the 1,000 most common ones",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "all 65,535:   -p-",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "UDP: silence",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "listening, or swallowed. nobody knows",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "normal: the internet knocks all day",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "doors closed? then relax",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "3306/tcp filtered. what do you know?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a firewall is in front",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a friend: \"scan my company, please!\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "does he own it? then on paper",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "only see who is at home",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "nmap -sn 192.168.1.0/24",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "2.1",
+     "mono": true
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "paper",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "first, and from",
+      "the owner"
+     ]
+    },
+    {
+     "big": "3",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "open, closed,",
+      "filtered"
+     ]
+    },
+    {
+     "big": "-sV",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "who lives",
+      "there?"
+     ]
+    },
+    {
+     "big": "new?",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "compare with",
+      "yesterday"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Firewalls and the DMZ"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Here's your server. |Which doors are open? |You say, two of them. The website, and S S H. I've built it myself. |And then Nmap looks, and says, four.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|There's an old test that nobody's closed. And a database, that's suddenly listening to the whole world. |In the internet, somebody's always knocking at every address, day and night. They'll find it. The only question is, who's looking first, they, or you?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty three. |Nmap. Which doors are open?",
+   "cap": ""
+  },
+  {
+   "scene": "perm",
+   "say": "Before the first command, the most important tool. It's made of paper. |Your own computer, and your own router, you can always do that. |The makers of Nmap have put up a computer for practice, too. Scan me, dot Nmap, dot org. You may knock there, a few times a day. |For a company, only with a signed paper. Which addresses, when, and whom do I call, if something breaks? |And your neighbour, your school, some website? No.",
+   "cap": ""
+  },
+  {
+   "scene": "perm",
+   "say": "|Even if you don't break anything. Old devices can crash from a scan, and in many countries, it's forbidden without permission. Whoever wants to work in this job needs a clean name. So first the paper, then the command.",
+   "cap": "First the paper, then the command"
+  },
+  {
+   "scene": "find",
+   "say": "First step, who's at home? |S N means, only look who's there, don't knock at the doors yet. And then the whole street. |Two hundred and fifty six addresses, and that's finished in two seconds. |Seven devices answer. And now the important question. Do you know all of them?",
+   "cap": ""
+  },
+  {
+   "scene": "find",
+   "say": "|In your own network, it asks with A R P. You remember, who has this address? Every device must answer that, or nobody can talk to it. So here, nobody can hide. At home, this is a wonderful evening. Ah, that's the T V. And what's this one?",
+   "cap": "-sn: only who is there"
+  },
+  {
+   "scene": "state",
+   "say": "Now we knock at the doors. And you know the three answers already, from the last lesson! |Open. A hello came back. A program's listening here. |Closed. A quick no. The computer's there, but nobody lives behind this door. |Filtered. Silence. A firewall has swallowed the question.",
+   "cap": ""
+  },
+  {
+   "scene": "state",
+   "say": "|In my lab, I've built all three on one computer. Four doors needed one and a half seconds, and nearly all of that was waiting for the silent one. That's why a scan through a good firewall takes so long. Nmap must wait at every door, and knock again.",
+   "cap": "open, closed, filtered"
+  },
+  {
+   "scene": "ver",
+   "say": "An open door isn't bad. But who lives there? |Small S, big V. Now, Nmap really talks with the program. |D N S, that's Unbound. The website, that's N G I N X, version one dot twenty four, on Ubuntu. |With this number, you can look up, are there known holes? And then you update.",
+   "cap": ""
+  },
+  {
+   "scene": "ver",
+   "say": "|But be careful. The number alone proves nothing. Ubuntu repairs holes, and leaves the old number. So for a report, never write, it's vulnerable, only because of the number. Look into the list of your system, what's been repaired.",
+   "cap": "-sV: which program, which version"
+  },
+  {
+   "scene": "seen",
+   "say": "And now, let's change the side. What does the other one see? |In the recording, there were five hundred and five hellos, in less than half a second, all of them from me. |And in the logbook of the website, there are strange questions without a browser. And in eight lines, it even says, Nmap! |So you've written your name into the book.",
+   "cap": ""
+  },
+  {
+   "scene": "seen",
+   "say": "|A scan is as loud as somebody who's running through the corridor, and shaking every door handle. Every good alarm system reports that. So with a job like this, tell the team the time, and your address. Otherwise, you'll wake up half the company.",
+   "cap": "A scan is loud"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, and it's the reason why I'm so strict. |September twenty nineteen, in Iowa. Two professionals test a courthouse at night, if the doors are really closed. |They've got a contract, from the courts of the state. But the building belongs to the county, and the sheriff didn't know anything about it. |They were arrested, and sat in jail for nearly twenty hours. The charge was dropped after some months, and much later, they got six hundred thousand dollars. But who wants to go through that?",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So a paper isn't enough. Does the one who signs also own it? In the cloud, or with a website at a provider, this question is just as important. And take a telephone number with you, that somebody answers at night.",
+   "cap": "Who signs must own it"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |November twenty twenty three, a small waterworks in the U S. |There's a little computer, that controls a pump. And its door, two zero two five six, is open to the whole internet, with the password from the factory. One one one one! |The attackers had only searched for this one door, everywhere in the world. A strange message was on the screen. The people there switched to work by hand, and the water stayed clean.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Nobody had wanted to put the pump into the internet. It just happened, maybe with a new line for the service technician. One single scan from outside would've shown it. So always look from the street, not only from your living room.",
+   "cap": "Look from the street"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, that's the everyday work of a defender. |On Monday, I look, and write it down. Three doors are open. |On Tuesday, I look again. |Twenty three is new. That's telnet, the old way without encryption! Who's opened it? Somebody's put up a new camera. Or it's an old switch. Or somebody who doesn't belong here.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Nobody reads a list with a thousand doors every day. But the difference between yesterday and today is mostly only one line. So let a robot scan every night, and only show you what's new. There's even a small tool for that, N diff.",
+   "cap": "Only read what is new"
+  },
+  {
+   "scene": "d1",
+   "say": "Is Nmap forbidden? |The tool isn't. But using it on other people's computers can be, depending on the country. |A ladder isn't forbidden, either. But not at the window of your neighbour.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Why does it only look at a thousand ports? |These are the most common ones, so it's fast. |If you want all of them, write P, and one more minus. For your own server, do that.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What does it mean, open or filtered? |You see that with U D P. Silence. |The program doesn't answer, or the firewall has swallowed it. Nmap honestly says, I don't know.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "My router says, port scan detected. Am I under attack? |That's normal. Robots are knocking at every address, all day long. |If your doors are closed, relax.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Thirty three oh six, filtered. What do you know now? |A firewall's in front of it. If there's a database behind it, you don't know.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A friend says, please scan my company. What do you do? |Ask if it belongs to them. And then only with a signed paper.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You only want to know, who's at home. What do you write? |Nmap, minus S N, and your own network.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |First the paper, from the real owner. |Open, closed, filtered. |S V shows who lives there. |And every day, only look at what's new.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own home. Nmap, minus S N, and your network. Write down every device. And if there's one that you don't know, find out what it is.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "So we've found too many open doors. And now we close them! But not just one server, a whole company. Where does the wall stand? And why is there a place, that's half outside, and half inside? Next, firewalls, and the D M Z. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -6,7 +6,7 @@ L = lesson(__file__, 29, "E-mail security", "Email Security Explained: SPF, DKIM
   "two giant companies that paid false bills, the new rules of Gmail since 2024, and the slow way to p=reject", "dig TXT name, dig TXT _dmarc.name, 'Show original' in Gmail",
   thumb2("WHO WROTE", "THIS MAIL?", "boss@ ???", "red", "dkim=fail", "green"), ["spf dkim dmarc explained", "email spoofing", "email header analysis", "dmarc", "business email compromise", "phishing email"], c="nw")
 L.scene("hook", "", dict(type="stage", acc="red", items=[
-    row("From:     Your boss", 3.4, "0.1", "blue", w=13.0, h=0.58), row("Subject:  urgent! new bank account", 2.3, "0.2", "amber", w=13.0, h=0.58), row("Please pay 250 to account 9999.", 1.2, "0.2", "red", w=13.0, h=0.58, d=40), T("is it really from him?", 0, -0.3, "0.3", 0.75, "white"), T("the mail can't tell you. DNS can", 0, -1.9, "1.0", 0.72, "green")]),
+    row("From:     Your boss", 3.4, "0.1", "blue", w=13.0, h=0.58), row("Subject:  urgent! new bank account", 2.3, "0.2", "amber", w=13.0, h=0.58), row("Please pay 250 to account 9999.", 1.2, "0.2", "red", w=13.0, h=0.58, d=40), T("is it really from the boss?", 0, -0.3, "0.3", 0.75, "white"), T("the mail can't tell you. DNS can", 0, -1.9, "1.0", 0.72, "green")]),
   "You get a mail. |From your boss. |Urgent, there's a new bank account. Please pay today. |Is it really from them? The name's right. The address is right. Even the picture's right!",
   "|Here's the bad news. In e-mail, everybody can write any sender they like, since the very beginning. And the good news is, there are three small lines in D N S against it. Let's take the fear out of these three terrible abbreviations.")
 head(L, "E-mail", 29, "Lesson twenty nine. |E-mail. Who really wrote this?")

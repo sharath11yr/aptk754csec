@@ -1,0 +1,1577 @@
+{
+ "id": "nw32",
+ "title": "tcpdump",
+ "yt": {
+  "title": "tcpdump Explained: See Every Packet on a Server Without a Screen | Networking for Cyber Security 32",
+  "playlist": "Networking for Cyber Security",
+  "description": "It's three o'clock at night, the server is far away, and there is no window, only a black screen. One command shows you every packet: tcpdump. In my lab you see the three pictures that solve most problems: an answer, a no, and silence. And you learn the one mistake that floods your own screen.\n\nIn this lesson:\n- One line, read word by word\n- Five letters you need\n- The filter: host, port, and, not\n- Answer, no, or silence: three pictures\n- Write it into a file, but not endlessly\n- Look inside: -A\n- Real applications: the question \"were we attacked before?\" after Heartbleed, two sides of a firewall, and an error that only comes at night\n- Four common doubts, and three practice questions\n\nCommands in this lesson: tcpdump -ni eth0 port 443, tcpdump -w file.pcap -C 100 -W 10\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "NO SCREEN?",
+    "SEE PACKETS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "$ tcpdump",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "Flags [S]",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "tcpdump tutorial",
+   "tcpdump examples",
+   "linux network troubleshooting",
+   "tcpdump filter",
+   "pcap",
+   "heartbleed",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "line": "One line, word by word",
+  "flags": "Five letters you need",
+  "filt": "Only what you want",
+  "three": "Answer, no, or silence",
+  "file": "Into a file, but not endlessly",
+  "app1": "Real application 1: were we attacked before?",
+  "app2": "Real application 2: both sides of the wall",
+  "app3": "Real application 3: only at night",
+  "d1": "Common doubt: tcpdump or Wireshark?",
+  "d2": "Common doubt: Does it slow the server down?",
+  "d3": "Common doubt: I see it here. does the program get it?",
+  "d4": "Common doubt: Is there something on Windows?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      6.6,
+      1.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "03:00",
+     "pos": [
+      -2.4,
+      3.2,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the shop does not answer",
+     "pos": [
+      -2.4,
+      1.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "no window. no mouse",
+     "pos": [
+      -2.4,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "$ tcpdump -ni eth0 port 443",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.62
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "tcpdump",
+   "n": 32,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "line": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "08:08:50.902 IP 192.168.1.11.48936 > 192.168.1.12.53: Flags [S]",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      17.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.44
+    },
+    {
+     "k": "block",
+     "t": "when",
+     "pos": [
+      -7.0,
+      1.5,
+      0
+     ],
+     "size": [
+      2.8,
+      1.0,
+      0.9
+     ],
+     "color": "soft",
+     "at": "0.2",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "from, and port",
+     "pos": [
+      -2.7,
+      1.5,
+      0
+     ],
+     "size": [
+      5.0,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.5,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "to, and port",
+     "pos": [
+      2.8,
+      1.5,
+      0
+     ],
+     "size": [
+      4.8,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "what",
+     "pos": [
+      7.0,
+      1.5,
+      0
+     ],
+     "size": [
+      2.8,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.5,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "the last number is the PORT:  .53",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": ">  shows who is speaking",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "flags": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "[S]    hello!",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "[S.]   hello, I hear you!",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "[P.]   here comes something",
+     "pos": [
+      0,
+      1.1999999999999997,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "[F.]   I am finished, goodbye",
+     "pos": [
+      0,
+      0.09999999999999964,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "[R]    no! / hung up",
+     "pos": [
+      0,
+      -1.0000000000000004,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "the dot means: I got it",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "filt": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "tcpdump -ni eth0",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "-n: no names, only numbers      -i: which card",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "host 192.168.1.13 and icmp",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "port 443",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "not port 22",
+     "pos": [
+      0,
+      -1.1,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "without it: you record yourself, endlessly!",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "three": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "[S]  >     [S.]  <     [.]  >",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "the door is open",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "[S]  >     [R.]  <",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "I'm there, but nobody lives behind this door",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "[S]  >     [S]  >     [S]  >     [S]  >",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "silence: a firewall, or the way is broken",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "three pictures. most problems",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "file": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "tcpdump -ni eth0 -w night.pcap",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "then copy it, and open it in Wireshark",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "green",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "-C 100 -W 10",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      -5.4,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2",
+     "pos": [
+      -4.2,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "3",
+     "pos": [
+      -3.0000000000000004,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "4",
+     "pos": [
+      -1.8000000000000007,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "5",
+     "pos": [
+      -0.6000000000000005,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "6",
+     "pos": [
+      0.5999999999999996,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "7",
+     "pos": [
+      1.799999999999999,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "8",
+     "pos": [
+      3.0,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "9",
+     "pos": [
+      4.199999999999999,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 48
+    },
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      5.399999999999999,
+      -0.5,
+      0
+     ],
+     "size": [
+      1.0,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.48,
+     "d": 54
+    },
+    {
+     "k": "text",
+     "t": "10 files of 100 MB. the oldest is overwritten",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "so the disk never runs full",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "April 2014: Heartbleed",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a hole that leaves nothing in the logbook",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "did anybody know it before?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "researchers had recorded packets for months",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "they searched back: nothing found",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "a recording answers questions you don't have yet",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "before",
+     "pos": [
+      -6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "FIREWALL",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.66
+    },
+    {
+     "k": "block",
+     "t": "behind",
+     "pos": [
+      6.0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "[S] [S] [S]",
+     "pos": [
+      -6.0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "nothing",
+     "pos": [
+      6.0,
+      1.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "it goes in, and doesn't come out",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "found the guilty one!",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "same command, two windows",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "every night, some time, for 5 seconds",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "tcpdump ... -C 100 -W 10 &",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "go to bed",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "02:14:07   [S] [S] [S]",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "at 02:14 the backup fills the line",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the camera waits, not you",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "collect: tcpdump. read: Wireshark",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the same file works in both",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "a little. with a filter: hardly",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "\"dropped by kernel\": it missed some",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "not always: it looks BEFORE the firewall",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "so an arriving packet can still be thrown away",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "pktmon  (built in)",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "violet",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "or simply Wireshark",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "[S] >   and at once   [R.] <",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "0",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "closed: the program isn't running",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only web, from .13, no names",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "tcpdump -n host 192.168.1.13 and port 443",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "the screen runs and runs over SSH",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "not port 22",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "2.1",
+     "mono": true
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": ">",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "who is",
+      "speaking"
+     ]
+    },
+    {
+     "big": "S. R -",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "open, closed,",
+      "silence"
+     ]
+    },
+    {
+     "big": "-w",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "a file for",
+      "Wireshark"
+     ]
+    },
+    {
+     "big": "not 22",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "or it",
+      "explodes"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Nmap, with permission"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "It's three o'clock at night, and your telephone rings. |The shop isn't answering! The server's standing in a data centre, a thousand kilometres away. |And there's no window, no mouse, no Wireshark. Only a black screen.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|But this one command is on nearly every server in the world. It shows you every single packet, live. The first version was written at a laboratory in Berkeley in the late eighties, to find out why the young internet was so slow. And today, it does exactly the same.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty two. |T C P dump. Look at packets in the black window.",
+   "cap": ""
+  },
+  {
+   "scene": "line",
+   "say": "This is one line from my lab. |It looks terrible, but it's only four things. |When. From whom, |to whom, and what. |And one small trap. After the address, there's one more dot, and one more number. That's the port. So this goes to the computer dot twelve, port fifty three.",
+   "cap": ""
+  },
+  {
+   "scene": "line",
+   "say": "|And the small arrow shows, who's speaking. If all the arrows only go in one direction, then one side is talking, and the other one's silent. You can see that from a distance, without reading one single number.",
+   "cap": "When, from, to, what"
+  },
+  {
+   "scene": "flags",
+   "say": "In the square brackets, there's the feeling of the packet. |S is the hello. |S with a dot, hello, I can hear you. |P, here comes something, for example, a page. |F, I'm finished, goodbye. |And R, no! Or, hung up.",
+   "cap": ""
+  },
+  {
+   "scene": "flags",
+   "say": "|The dot always means, I've got it. That's the ACK from our lesson about T C P. |So S, S dot, dot, that's the handshake. If you see these three, then the way's open in both directions, and the problem is somewhere further up.",
+   "cap": "S, S., then a dot: connected"
+  },
+  {
+   "scene": "filt",
+   "say": "Without a filter, it's a waterfall. |So always N, that means, numbers only, please don't look up any names. And I, which network card. |Then your question. Host, only with this one. Port four hundred and forty three, only this door. And, or, not, you can put them together. |And the most important one, not port twenty two.",
+   "cap": ""
+  },
+  {
+   "scene": "filt",
+   "say": "|Why? You're connected by S S H. T C P dump shows you a line. This line runs over S S H to you. That's a new packet, so it shows you a new line. And this one, too! Your screen explodes. Everybody does that wrong once.",
+   "cap": "Over SSH: always \"not port 22\""
+  },
+  {
+   "scene": "three",
+   "say": "And now three pictures, that solve most problems. I've recorded them all in my lab. |Hello, hello I hear you, got it. The door's open. |Hello, and at once, R. The computer's there, but no program is listening at this door. Has it crashed? Then start it. |And the third one. Hello. Hello? Hello?? Once a second, and nothing comes back.",
+   "cap": ""
+  },
+  {
+   "scene": "three",
+   "say": "|That's a firewall that swallows it, or the way is broken. So remember. A quick no is a good sign, somebody's at home. Silence is the bad one. With these three pictures, you know after ten seconds, whom you must wake up.",
+   "cap": "S. = open. R = closed. Silence = firewall"
+  },
+  {
+   "scene": "file",
+   "say": "Often, you don't want to read, you want to collect. |W, write it into a file. You copy it to your own computer, and open it in Wireshark, with all the colours. The best of both! |But be careful. A busy server fills your disk in one night. So take a big C, and a big W. |Ten files, with a hundred megabytes each. If all are full, the oldest is overwritten, like in a camera in a shop.",
+   "cap": ""
+  },
+  {
+   "scene": "file",
+   "say": "|So it can run for days, and there's always the last hour in it. And you must be the administrator for that, with sudo. That's good, because whoever may use it can read everything that isn't encrypted.",
+   "cap": "-C size, -W how many"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |April twenty fourteen. The whole world finds out about Heartbleed, a hole in the encryption of very many websites. |The bad thing is, such an attack leaves nothing in the normal logbook. So everybody asks, did somebody use it before, maybe for years? |But some researchers had been recording the packets of their networks for months. They searched back in them for the typical bytes. And they found nothing, before the day when it became known.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|A program only writes into the logbook what somebody has thought of. A recording also answers questions that nobody has yet. That's why big companies keep the last days of their packets, or at least who talked to whom.",
+   "cap": "Logs know what they were told. Packets know all"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Two teams are quarrelling. The firewall is guilty! No, the server is! |Open two windows, one before the firewall, and one behind it. The same command in both. |Before it, you see, hello, hello, hello. |And behind it, nothing. It goes in, and it doesn't come out.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|There's nothing left to quarrel about. You've found the place, and you didn't even need to know a single rule of this firewall. |And it works everywhere. Before and behind a router, a V P N, a container. Always cut the way in the middle.",
+   "cap": "Goes in, doesn't come out: here"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |Every night, for five seconds, something doesn't work. But nobody knows when. |Don't sit in front of it! Let it run in the background, with ten files in a circle, and go to bed. |In the morning, you look. At fourteen minutes past two, there's silence. And you ask, what's happening at that time? Ah, the backup starts, and fills the whole line.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Such errors that come and go are the hardest ones. With a recording, you can look at them slowly, as often as you like. The camera waits, not you.",
+   "cap": "Rare error? Let it record in a circle"
+  },
+  {
+   "scene": "d1",
+   "say": "T C P dump, or Wireshark? |Collect with the one, and read with the other. |The same file works in both.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does it make the server slow? |A little. With a good filter, hardly. |At the end, look at dropped by kernel. If there's a number, it's missed some.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I see the packet arriving, so the program gets it, right? |Not always! For arriving packets, it looks before the firewall of the computer. |So the packet can still be thrown away after that.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "And on Windows? |There's packet mon, it's already built in. |Or you simply take Wireshark.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A hello, and at once an R comes back. What's that? |The computer's there, but no program is listening.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You only want to see the web of computer thirteen, without names. |Minus N, host, and the address, and port four hundred and forty three.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You're connected with S S H, and the screen runs and runs. What have you forgotten? |Not port twenty two.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The arrow shows, who's speaking. |An answer, a no, or silence. |W writes a file for Wireshark. |And over S S H, never forget, not port twenty two.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now try it on your own Linux. In one window, T C P dump, minus N, port fifty three. In the other one, open a website. And watch how the names fly by.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Until now, we've only been listening. In the next video, we knock. Which doors of a computer are open, and which program lives behind them? Every defender must know that about their own network, before somebody else does. Next, Nmap, and of course, with permission. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

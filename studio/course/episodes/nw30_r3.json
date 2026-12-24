@@ -1,0 +1,403 @@
+{
+ "id": "nw30_r3",
+ "title": "I lied about my address",
+ "yt": {
+  "title": "I LIED about my IP. The server believed it #shorts",
+  "description": "X-Forwarded-For.\n\nFull lesson: Networking for Cyber Security, lesson 30, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "proxy"
+  ]
+ },
+ "chapters": {
+  "a": "The note of the proxy",
+  "end": "",
+  "hook": "The header X-Forwarded-For",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the server only sees",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "the proxy",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      7.6,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.72,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "so there is a note:",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "X-Forwarded-For:",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.68,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "1.2.3.4,",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "192.168.1.11",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "first: my lie",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "last: from your proxy",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Don't trust",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the first one",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "who?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "And I've written a",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "lie on it",
+     "pos": [
+      0,
+      -3.158333333333333,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "logbook",
+     "sub": "the wrong one is blamed",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a security check",
+     "sub": "try it, with permission",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How does a server behind a proxy know your address? It reads a small note, |X forwarded for. |And I've written a lie on it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|If a proxy stands in front, then the server always sees the same address, the one of the proxy. |So the proxy writes the true one on a small note. X forwarded for. |But in my lab, I wrote on this note myself. And look, my lie stands in the first place, and my real address behind it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Many programs take the first one, and believe it. So only believe what your own proxy has written. That's the last one.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it matter? |In the logbook. Otherwise, you block an innocent person. |And in every security check, with permission, this note is tested.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Everything that comes from outside can be a lie.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -145,3 +145,7 @@ Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; p
 | nw27 HTTP | Firesheep October 2010 and Facebook HTTPS; First American May 2019 (885 million documents); reading 403, 404, 502, 503 | web search, own closed lab |
 | nw28 HTTPS, TLS | Starlink April 2023 (expired certificate); DigiNotar 2011; check a server with curl -v | web search, Let's Encrypt, own closed lab (own CA, three errors) |
 | nw29 e-mail | Google and Facebook false bills 2013 to 2015; Gmail sender rules February 2024; the way to p=reject | US justice department, FBI IC3 2025, Google, own lab (DKIM pass and fail) |
+| nw30 proxy, load balancer, CDN | Fastly 8 June 2021; Netflix boxes at the providers; Steam 25 December 2015 (wrong cache rule) | Fastly statement in The Register, Netflix Open Connect, Valve statement, own lab |
+| nw31 Wireshark | slow network or slow program; beacon every second; Google Street View wifi 2008 to 2010 | Attorney General press releases 2013, wireshark.org, own recording of 1,075 packets |
+| nw32 tcpdump | Heartbleed April 2014 and stored packets; before and behind a firewall; error at 02:14 | study of 2014 (Computerworld), tcpdump README, own lab |
+| nw33 Nmap | two testers arrested in Iowa September 2019; Aliquippa waterworks November 2023; new door on Tuesday | Krebs, SC World, CISA AA23-335A, own lab |

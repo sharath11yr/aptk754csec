@@ -1,0 +1,411 @@
+{
+ "id": "nw32_r4",
+ "title": "Which side is guilty?",
+ "yt": {
+  "title": "Firewall or server? END the fight #shorts",
+  "description": "Record before and behind the firewall.\n\nFull lesson: Networking for Cyber Security, lesson 32, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "tcpdump"
+  ]
+ },
+ "chapters": {
+  "a": "Two windows",
+  "end": "",
+  "hook": "Check a firewall with tcpdump",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "before the firewall",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "[S] >  [S] >  [S] >",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.66,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "FIREWALL",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.8
+    },
+    {
+     "k": "text",
+     "t": "behind the firewall",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "(nothing)",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.66,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "in, but not out",
+     "pos": [
+      0,
+      -3.1,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "cut the way in the middle",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "In, but not out:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "found it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "who?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Here's how",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Docker, Kubernetes",
+     "sub": "outside, then inside",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a VPN",
+     "sub": "before and in the tunnel",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Is the firewall guilty, or the server? With T C P dump, |you can end this quarrel in one minute. |Here's how.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Open two windows. One recording before the firewall, and one behind it. The same command in both. Before it, you see hello, hello, hello. |And behind it, nothing. |So the packets go in, and they don't come out. There's nothing left to quarrel about, and you didn't have to know one single rule of this firewall.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It works everywhere, with a router, a V P N, or a container. Always cut the way in the middle, and ask, did it get to here? Then take the half where it's lost, and cut again.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it used? |With containers. First outside, and then inside. |And with a V P N, before the tunnel, and in it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "You don't have to guess. You can look.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

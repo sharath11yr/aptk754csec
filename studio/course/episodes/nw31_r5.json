@@ -1,0 +1,360 @@
+{
+ "id": "nw31_r5",
+ "title": "A computer that calls home",
+ "yt": {
+  "title": "This PC calls home EVERY second. Why? #shorts",
+  "description": "The beacon.\n\nFull lesson: Networking for Cyber Security, lesson 31, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "wireshark"
+  ]
+ },
+ "chapters": {
+  "a": "Always the same",
+  "end": "",
+  "hook": "Beacons: calling home",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "/ok.gif    0.8 s",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.74
+    },
+    {
+     "k": "block",
+     "t": "/ok.gif    1.8 s",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.74,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "/ok.gif    2.9 s",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.74,
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "/ok.gif    3.9 s",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.74,
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "no person is so regular",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a beacon",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "malware? or an update?",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First check,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then alarm",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "every 60 s",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look for one",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a sick computer",
+     "sub": "very often found like this",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "smart TV, bulbs",
+     "sub": "they call home, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How can you see, that a computer has malware? Often, it calls home, |again and again. That's called a beacon. |Let's look for one.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This computer always asks for the same small picture. Again, and again, and again. I've built that in my lab, every second. In real life, it's often every minute, also at three o'clock at night. |No person is that regular. It's a machine, that's calling home. |That's called a beacon. Many malicious programs ask like this, have you got any work for me?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|But stay calm. Your antivirus asks regularly, too, and so does the weather. So first look, who's the other side? And only then sound the alarm.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you find beacons? |That's how sick computers are often found. |And your T V, and your lamp, they call home, too. Have a look.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Small, regular, and at night. Look there.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
