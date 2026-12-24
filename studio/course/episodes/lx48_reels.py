@@ -17,7 +17,7 @@ L.scene("a", "The label", dict(type="stage", acc="amber", items=[rw("mv ~/index.
   "|Restore con gives it the label of its new place. |And the page is there. The guard was never off.")
 END(L, "Repair the label, not the guard.", "Fix the label", "keep the guard")
 L = reel(4, "Don't type setenforce 0", "Read, repair, test - and leave SELinux on.", "The worst Linux advice on the internet")
-L.scene("a", "And now?", dict(type="stage", acc="red", items=[rw("setenforce 0", 3.6, "0", "red", w=7.0, h=0.8), T("the guard goes home", 0, 2.3, "0.1", 0.65, "red"), T("for ALL programs", 0, 1.4, "0.1", 0.65, "red", d=10), *[B(t, 0, 0.0 - i * 1.5, a, (7.8, 1.25, 0.8), "green", h=0.6, sub=u, hot=[a]) for i, (t, u, a) in enumerate([("1  read", "what was denied?", "1.0"), ("2  repair", "the label, the profile", "1.1"), ("3  test", "with the guard on", "1.2")])]]),
+L.scene("a", "And now?", dict(type="stage", acc="red", items=[rw("setenforce 0", 3.6, "0", "red", w=7.0, h=0.8), T("the guard goes home", 0, 2.3, "0.1", 0.65, "red"), T("for ALL programs", 0, 1.4, "0.1", 0.65, "red", d=10), *[B(t, 0, 0.0 - i * 1.55, a, (7.8, 1.45, 0.8), "green", h=0.52, subh=0.75, sub=u, hot=[a]) for i, (t, u, a) in enumerate([("1  read", "what was denied?", "1.0"), ("2  repair", "the label, the profile", "1.1"), ("3  test", "with the guard on", "1.2")])]]),
   "|Yes, your page works. But you've sent the guard home, for all programs, because of one wrong label. The attacker says, thank you.",
   "|Do it like this. Read what was denied. |Repair the label, or the profile. |And test it, with the guard on. It takes ten minutes.")
 END(L, "Read it, repair it, leave it on.", "Don't switch", "it off")

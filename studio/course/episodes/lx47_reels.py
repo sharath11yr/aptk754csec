@@ -27,7 +27,7 @@ L.scene("a", "Where is it?", dict(type="stage", acc="red", items=[rw("find / -pe
   "So a check of a server always needs both lists.")
 END(L, "Two lists, not one.", "find S", "and getcap")
 L = reel(6, "Root in Docker isn't real root", "14 of 41 capabilities, --cap-drop=ALL.", "You're root in Docker. Or are you?")
-L.scene("a", "Is it?", dict(type="stage", acc="blue", items=[B("container", 0, 3.4, "0", (7.6, 1.6, 0.9), "violet", h=0.75, sub="id: uid=0(root)"), T("14 of 41 pieces", 0, 1.5, "0.1", 0.85, "amber"), *[T(t, 0, 0.3 - i * 0.9, "0.2", 0.6, "red", d=i * 9) for i, t in enumerate(["set the clock: no", "load a module: no", "change the network: no"])], rw("--cap-drop=ALL", -3.3, "1.0", "green", w=7.4, h=0.68, hot=["1.0"])]),
+L.scene("a", "Is it?", dict(type="stage", acc="blue", items=[B("container", 0, 3.4, "0", (7.6, 1.8, 0.9), "violet", h=0.75, subh=0.75, sub="id: uid=0(root)"), T("14 of 41 pieces", 0, 1.5, "0.1", 0.85, "amber"), *[T(t, 0, 0.3 - i * 0.9, "0.2", 0.6, "red", d=i * 9) for i, t in enumerate(["set the clock: no", "load a module: no", "change the network: no"])], rw("--cap-drop=ALL", -3.3, "1.0", "green", w=7.4, h=0.68, hot=["1.0"])]),
   "|No! Docker takes most of the pieces away, before it starts. Only fourteen are left. |So this root can't set the clock, can't load a kernel module, and can't change the network of the machine.",
   "|Good teams go further. They drop all of them, and add only the one that's really needed.")
 END(L, "Drop all, add one.", "Drop all", "add one")

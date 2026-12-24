@@ -2,7 +2,7 @@
 from scenekit import *
 reel = reels(__file__, 49, "auditd")
 L = reel(1, "Who read this file last night?", "auditctl -w FILE -p r -k NAME", "Who opened my file at 3 am?")
-L.scene("a", "The witness", dict(type="stage", acc="green", items=[B("the kernel", 0, 3.5, "0.1", (8.0, 1.4, 0.9), "steel", h=0.7, sub="sees every open"), rw("auditctl -w salaries.csv", 1.6, "0.2", "green", w=8.8, h=0.58, hot=["0.2"]), rw("-p r   -k salaries", 0.4, "0.2", "green", w=8.8, h=0.58, d=10), rw("ausearch -i -k salaries", -1.4, "1.0", "blue", w=8.8, h=0.58, hot=["1.0"]), T("03:12  ravi  cat", 0, -2.9, "1.0", 0.85, "amber", mono=True, d=20)]),
+L.scene("a", "The witness", dict(type="stage", acc="green", items=[B("the kernel", 0, 3.5, "0.1", (8.0, 1.8, 0.9), "steel", h=0.7, subh=0.75, sub="sees every open"), rw("auditctl -w salaries.csv", 1.6, "0.2", "green", w=8.8, h=0.58, hot=["0.2"]), rw("-p r   -k salaries", 0.4, "0.2", "green", w=8.8, h=0.58, d=10), rw("ausearch -i -k salaries", -1.4, "1.0", "blue", w=8.8, h=0.58, hot=["1.0"]), T("03:12  ravi  cat", 0, -2.9, "1.0", 0.85, "amber", mono=True, d=20)]),
   "|Every program must ask the kernel, before it can open a file. So the kernel is the perfect witness. But it only writes down what you ask for. |Watch this file, P, R, everybody who reads it, and give it a name.",
   "|Next time, you search for this name, and there it is. The time, the person, and the program.")
 END(L, "Give the witness an order.", "No rule,", "no witness")
@@ -12,7 +12,7 @@ L.scene("a", "The number that stays", dict(type="stage", acc="amber", items=[B("
   "|It isn't there to punish somebody. It also proves who it was not, and that's good for the other four.")
 END(L, "Root has a name behind it.", "uid changes", "auid stays")
 L = reel(3, "Why does a website start a shell?", "An execve rule for www-data finds web shells.", "The best alarm for a web server")
-L.scene("a", "What's wrong here?", dict(type="stage", acc="red", items=[B("nginx, php", 0, 3.5, "0.1", (7.6, 1.4, 0.9), "blue", h=0.7, mono=True, sub="user www-data"), down(0, 2.7, 1.8, "0.2", "red"), B("bash", 0, 1.0, "0.2", (7.6, 1.4, 0.9), "red", h=0.9, mono=True, hot=["0.2"]), T("ALARM", 0, -0.7, "0.2", 1.2, "amber", d=16), T("-S execve -F euid=33", 0, -2.2, "1.0", 0.66, "green", mono=True), T("write down each start", 0, -3.2, "1.0", 0.55, "soft", d=10)]),
+L.scene("a", "What's wrong here?", dict(type="stage", acc="red", items=[B("nginx, php", 0, 3.5, "0.1", (7.6, 1.8, 0.9), "blue", h=0.7, mono=True, subh=0.75, sub="user www-data"), down(0, 2.7, 1.8, "0.2", "red"), B("bash", 0, 1.0, "0.2", (7.6, 1.4, 0.9), "red", h=0.9, mono=True, hot=["0.2"]), T("ALARM", 0, -0.7, "0.2", 1.2, "amber", d=16), T("-S execve -F euid=33", 0, -2.2, "1.0", 0.66, "green", mono=True), T("write down each start", 0, -3.2, "1.0", 0.55, "soft", d=10)]),
   "|A web server sends pages. That's all. |If its user suddenly starts a shell, somebody has probably found a hole in the website, and is typing commands.",
   "|So you tell the kernel, write it down, each time when user thirty three starts a program. Watch for a week what's normal, and then switch the alarm on.")
 END(L, "Watch for what should never happen.", "Never normal?", "best alarm")
@@ -27,7 +27,7 @@ L.scene("a", "The log", dict(type="stage", acc="red", items=[M("rack", -2.6, 2.4
   "|And the best part? If the witness suddenly says nothing, you know that something is wrong.")
 END(L, "Silence is an alarm, too.", "Send the log", "away, at once")
 L = reel(6, "Diary or witness?", "journald is what programs say, auditd what the kernel sees.", "Your logs don't tell the whole truth")
-L.scene("a", "The difference", dict(type="stage", acc="violet", items=[B("journal", 0, 3.4, "0.1", (8.2, 1.5, 0.9), "blue", h=0.8, sub="what programs tell"), T("a bad program tells nothing", 0, 1.9, "0.1", 0.55, "red", d=20), B("audit log", 0, 0.1, "0.2", (8.2, 1.5, 0.9), "green", h=0.8, sub="what the kernel sees", hot=["0.2"]), T("nobody goes around it", 0, -1.4, "0.2", 0.55, "green", d=20), T("you need both", 0, -3.0, "1.0", 0.9, "amber")]),
+L.scene("a", "The difference", dict(type="stage", acc="violet", items=[B("journal", 0, 3.4, "0.1", (8.2, 1.8, 0.9), "blue", h=0.8, subh=0.75, sub="what programs tell"), T("a bad program tells nothing", 0, 1.9, "0.1", 0.55, "red", d=20), B("audit log", 0, 0.1, "0.2", (8.2, 1.8, 0.9), "green", h=0.8, subh=0.75, sub="what the kernel sees", hot=["0.2"]), T("nobody goes around it", 0, -1.4, "0.2", 0.55, "green", d=20), T("you need both", 0, -3.0, "1.0", 0.9, "amber")]),
   "|The normal logs are like a diary. Each program writes its own story, if it wants to. A bad program simply writes nothing. |But audit D gets its lines from the kernel. And no program can open a file without the kernel.",
   "|The diary tells you why. The witness tells you what really happened. You need both.")
 END(L, "A log is what somebody says.", "Diary", "plus witness")
