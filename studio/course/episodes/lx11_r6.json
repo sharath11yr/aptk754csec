@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How is that possible?",
-  "end": ""
+  "end": "",
+  "hook": "How is that possible?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -152,19 +154,199 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "r--r--r--",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see how that's possible",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.5172413793103449,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "/tmp",
+     "sub": "only the owner may delete",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "shared folder",
+     "sub": "who may write here?",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Did you know that you can delete a file in Linux, |even if you aren't allowed to write into it? |Let's see how that's possible.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "This file is write protected. Nobody may change it. You type |R M, it asks once, and |the file is gone. How is that possible?",
+   "say": "This file is write protected. Nobody may change it. You type |R M, it asks once, and |the file is gone.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "Because to delete doesn't mean to write into the file. |It means to take a line out of the list of the folder. |So the rights of the folder decide, not the rights of the file.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where is it important? |In T M P, everybody may write. That's why this folder has a special sign, and only the owner of a file may delete it. |And in a shared folder at work, always ask who may write into the folder itself.",
    "cap": ""
   },
   {

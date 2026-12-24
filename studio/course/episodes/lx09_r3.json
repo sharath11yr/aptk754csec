@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What is written?",
-  "end": ""
+  "end": "",
+  "hook": "What is written?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -217,11 +219,233 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "mkdir",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      3.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new album",
+     "sub": "often a new folder",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -0.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new customer",
+     "sub": "one folder for each",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -4.484,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.3",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new project",
+     "sub": "cd .. brings you back",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
+  {
+   "scene": "hook",
+   "say": "You make a new folder. But what does Linux really |write on the disk? It's much less than you think. |Let's look.",
+   "cap": ""
+  },
   {
    "scene": "a",
    "say": "You type, M K DIR, shop. What does Linux write on the disk? |One new line, in the list of the parent folder. That's all you see from outside.",
@@ -230,6 +454,11 @@
   {
    "scene": "a",
    "say": "But inside there are already two names. |One dot, the folder itself. |Two dots, its parent. |That's how C D, two dots, finds the way back.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it happen? |When you make a new album on your phone, it's often simply a new folder. |On a server, each new customer gets a folder of his own. |And in every project, you go in and out with C D, two dots, a hundred times a day. Now you know why it works.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How could that happen?",
-  "end": ""
+  "end": "",
+  "hook": "How could that happen?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -171,11 +173,233 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "report.txt",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see how to stop it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.625,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      2.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "alias cp='cp -i'",
+     "sub": "ask me always",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -0.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cp -b",
+     "sub": "keeps the old one",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -3.702,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.3",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "you",
+     "sub": "ls first, then copy",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
+  {
+   "scene": "hook",
+   "say": "Three weeks of work can disappear with one short command, |and Linux doesn't even ask you. Did you know that? |Let's see how to stop it.",
+   "cap": ""
+  },
   {
    "scene": "a",
    "say": "This file holds three weeks of work. Then somebody |copies another file to the same name. |Linux writes over it. No question, no warning, no recycle bin.",
@@ -184,6 +408,11 @@
   {
    "scene": "a",
    "say": "|Add minus i. It means interactive, talk to me. |Now Linux asks before it writes over a file, and you can say no.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do people protect themselves? |They write one line into the settings of their shell. From then on, copy always asks. |On a server, minus b keeps the old file, under another name. |And the simplest way, look with L S first, if this name is already there.",
    "cap": ""
   },
   {

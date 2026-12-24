@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you find out?",
-  "end": ""
+  "end": "",
+  "hook": "How do you find out?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -179,19 +181,208 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "cat.jpg",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look inside",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "e-mail filter",
+     "sub": "invoice.pdf is a program?",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "wrong ending",
+     "sub": "it opens anyway",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "This is a photo of a cat. Or is it? A name can lie, |but the first four letters inside can't. |Let's look inside.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "A visitor uploads this picture. Is it really a picture? Look at its first bytes. |A photo in this format starts like this. |A P D F starts with P D F. And this one starts with |E L F. That's a Linux program!",
+   "say": "Look at the first bytes. |A photo in this format starts like this. |A P D F starts with P D F. And this one starts with |E L F. That's a program!",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|The command file reads the first bytes, and tells you the truth. |A name can be anything. So a good upload page never trusts it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who looks at these first bytes? |The filter of your e-mail. An invoice that's really a program never reaches you. |And many picture programs. That's why a photo with a wrong ending often opens anyway.",
    "cap": ""
   },
   {

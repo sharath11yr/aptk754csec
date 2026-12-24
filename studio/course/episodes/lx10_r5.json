@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What gives it away?",
-  "end": ""
+  "end": "",
+  "hook": "What gives it away?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -228,19 +230,170 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "The answer is a number",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "company server",
+     "sub": "stops the user account",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "trap files",
+     "sub": "nobody should touch them",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Let's learn how a computer can notice ransomware in the first seconds, |before all your files are gone. |The answer is a number.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Ransomware locks all your files, and asks for money. And very often, |every file gets a new ending. One after the other, very fast. What gives it away?",
+   "say": "Ransomware locks all your files, and asks for money. And very often, |every file gets a new ending. One after the other, very fast.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "The speed. |No human changes a hundred endings in one second. A security program counts, and |raises the alarm. |Then the program can be stopped, before the next ten thousand files.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do companies use this? |If one account changes hundreds of files in a few seconds, the server blocks this account by itself. |And some put trap files between the real ones. No person ever needs them. So if one is changed, something is very wrong. And the best protection is still a backup that isn't connected.",
    "cap": ""
   },
   {

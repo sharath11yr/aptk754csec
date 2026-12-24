@@ -41,8 +41,8 @@ class Lesson:
         for old, new in m.get("cut", []):
             hit = [b for b in s.ep["beats"] if natural(old) in b["say"]]; assert len(hit) == 1, f"{s.ep['id']}: {old!r} is there {len(hit)} times"; hit[0]["say"] = hit[0]["say"].replace(natural(old), natural(new)).strip()
         ch = list(s.ep["chapters"].values())[0]; body, end = [b for b in s.ep["beats"] if b["scene"] != "end"], [b for b in s.ep["beats"] if b["scene"] == "end"]; acc = list(s.ep["sets"].values())[0].get("acc", "green"); s.ep["beats"] = []
-        size = dict(phone=1.0, laptop=0.56, rack=1.0, person=1.7, lock=2.0, disk=1.6, car=1.0, mon=1.7, cpu=1.7, ram=1.6, oldpc=1.0, heli=1.3)
-        shift = dict(laptop=-1.3, mon=-1.6, car=-0.8, person=0.1)
+        size = dict(phone=1.0, laptop=0.56, rack=1.0, person=1.5, lock=2.0, disk=2.4, car=1.0, mon=1.7, cpu=1.7, ram=1.6, oldpc=1.0, heli=1.3)
+        shift = dict(laptop=-1.3, mon=-1.6, car=-0.8, person=-0.15)
         def model(k, x, y, at, z, c="blue", **e): return dict(k=k, pos=[x, y + shift.get(k, 0) * z, 0], s=size[k] * z, at=at, color=c, **(dict(lines=[dict(t="", p="asha@lab:~$", at="0")], fs=110, title="") if k == "laptop" else dict(lines=[]) if k == "oldpc" else {}), **e)
         t, c = m["pic"]; big = [model(t, 0, 1.7, "0", 1.25, c, rot=[0, 0.25, 0])] if t in size else [dict(k="block", t=t, pos=[0, 1.9, 0], size=[8.0, 2.7, 1.4], color=c, at="0", mono=m.get("mono", True), h=1.3, hot=["0.2"], hold=400, to=[dict(at="0.1", pos=[0, 2.3, 0.8], len=24)])]
         a = re.split(r"(?<=[.?!]) ", m["hook"]); q = re.split(r"(?<=,) ", " ".join(a[:-1])); q = " ".join(q[:-1]) + " |" + q[-1] if len(q) > 1 else (w := q[0].split(), " ".join(w[:len(w) // 2]) + " |" + " ".join(w[len(w) // 2:]))[1]; hook = f"{q.strip()} |{a[-1]}"  # two cues: the middle of the question, and the last sentence
@@ -56,7 +56,7 @@ class Lesson:
         s.scene("uses", m.get("uch", "Where is it used?"), dict(type="stage", acc=acc, items=[q for i, (k, a, b, c) in enumerate(U) for q in (
             model(k, -3.05, g3[i], f"0.{i + 1}", 0.68, c, rot=[0, 0.25, 0]), dict(k="block", t=a, sub=b, pos=[1.35, g3[i], 0], size=[5.6, 2.5, 0.9], color=c, at=f"0.{i + 1}", d=5, h=0.68, hot=[f"0.{i + 1}"]))]), m["say"])
         s.ep["beats"] += end
-        w = sum(len(b["say"].split()) for b in s.ep["beats"]); assert 112 <= w <= 150, f"{s.ep['id']}: {w} words, 50 to 60 seconds need 118 to 145"
+        w = sum(len(b["say"].split()) for b in s.ep["beats"]); assert 112 <= w <= 147, f"{s.ep['id']}: {w} words, 50 to 60 seconds need 118 to 145"
     def save(s):
         s.longer()
         s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); w = sum(len(b["say"].split()) for b in s.ep["beats"]); print(s.ep["id"], len(s.ep["beats"]), "beats", w, "words, about", round(w / 145, 1), "min")
