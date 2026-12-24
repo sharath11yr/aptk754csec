@@ -5,6 +5,7 @@ on:
     inputs:
       run: {description: "run number of the course render", required: true}
       eps: {description: "episode ids, comma separated", required: true}
+concurrency: {group: course-check, cancel-in-progress: false}
 permissions: {contents: write, actions: read}
 jobs:
   check:
@@ -22,9 +23,13 @@ jobs:
             # not joined yet (the run is still busy with other videos): join its finished parts here
             gh run download "$RUN" -n "video-$e" -D "/tmp/in/$e" || (cd studio/course && rm -rf parts v && gh run download "$RUN" -n voice -D v && gh run download "$RUN" -p "part-$e-*" -D parts && python join.py "$e" && mkdir -p "/tmp/in/$e" && mv "$e.mp4" "/tmp/in/$e/")
             mkdir -p /tmp/out/full; case "$e" in *_r*) cp "/tmp/in/$e/$e.mp4" /tmp/out/full/;; esac
-            python studio/course/check_video.py "$e" "/tmp/in/$e/$e.mp4" /tmp/out
+            python studio/course/check_video.py "$e" "/tmp/in/$e/$e.mp4" /tmp/out || echo "::warning::$e could not be checked"
           done
       - if: always()
         run: |
           cd /tmp/out && git init -q -b course-previews && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add . && git commit -qm "Previews for checking" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" course-previews
+      - if: "!cancelled()"
+        run: |  # last step: red (GitHub sends an e-mail) when a video has a real fault and stays private
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python studio/course/course_verdict.py "$RUN" /tmp/out

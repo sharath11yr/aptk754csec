@@ -16,4 +16,7 @@ seg, _ = WhisperModel("small.en", device="cpu", compute_type="int8").transcribe(
 W = lambda t: re.findall(r"[a-z0-9']+", t.lower().replace("|", "").replace("’", "'"))
 a, b = W(" ".join(x["say"] for x in E["beats"])), W(heard); m = difflib.SequenceMatcher(None, a, b, autojunk=False); R.append(f"speech match {m.ratio():.3f}")
 R += [f"  script: {' '.join(a[i1:i2])!r}  heard: {' '.join(b[j1:j2])!r}" for op, i1, i2, j1, j2 in m.get_opcodes() if op != "equal"]
+from course_verdict import verdict
+lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", log); why = verdict(P, dur, float(lufs[-1]) if lufs else None, len(re.findall(r"black_start", log)), empty(vid), m.ratio()); R.append("VERDICT " + ("good" if not why else "; ".join(why)))
+(out / f"{ep}.json").write_text(json.dumps({"ok": not why, "why": why}))
 (out / f"{ep}.txt").write_text("\n".join(R)); print("\n".join(R))

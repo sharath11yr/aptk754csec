@@ -139,3 +139,6 @@ jobs:
     steps:
       - run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/course_queue.yml/dispatches" -f ref=main -f "inputs[after]=$GITHUB_RUN_ID"
         env: {GH_TOKEN: "${{ github.token }}"}
+      - if: needs.finish.result == 'success'  # the check decides which videos may go public
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/course_check.yml/dispatches" -f ref=main -f "inputs[run]=$GITHUB_RUN_ID" -f "inputs[eps]=$(jq -r 'join(",")' <<< "$EPS")"
+        env: {GH_TOKEN: "${{ github.token }}", EPS: "${{ needs.voice.outputs.eps }}"}

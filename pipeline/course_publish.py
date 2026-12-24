@@ -3,16 +3,18 @@
 
 THE LOCK: nothing happens while "approved" in state/course_publish.json is empty. Only the owner's yes puts something in it:
   "approved": ["lx01", "lx02"]   these lessons with their reels        "approved": ["all"]   every uploaded lesson, in order
+A video goes public only when its check was good (state/course_checked.json, written by course_check.yml after each render).
 Order: long lessons in the order of queue.json; a reel never comes before its long lesson. A missed hour is made up in the next one."""
 import datetime as dt, json, os, subprocess, sys
 from pathlib import Path
 
-IST = dt.timezone(dt.timedelta(hours=5, minutes=30)); STATE = Path("state/course_publish.json"); UPLOADS = Path("state/course_uploads.json"); QUEUE = Path("studio/course/queue.json")
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30)); STATE = Path("state/course_publish.json"); UPLOADS = Path("state/course_uploads.json"); CHECKED = Path("state/course_checked.json"); QUEUE = Path("studio/course/queue.json")
 is_reel = lambda ep: ep.split("_")[1][0] == "r" and ep.split("_")[1][1:].isdigit()
 
 
-def due(state: dict, uploads: dict, queue: list, now: dt.datetime) -> list:
+def due(state: dict, uploads: dict, queue: list, now: dt.datetime, checked: dict) -> list:
     """the videos to publish in this hour: at most one long lesson and one reel"""
+    ready = lambda e: e in uploads and not uploads[e].get("redo") and checked.get(e, {}).get("ok") and checked[e]["run"] == uploads[e]["run"]  # uploaded, and exactly this copy passed the check
     ok, live, today = state["approved"], state["live"], now.strftime("%Y-%m-%d"); out = []
     for kind, times in (("long", state["long_times"]), ("reel", state["reel_times"])):
         slots = sum(t <= now.strftime("%H:%M") for t in times)
@@ -22,10 +24,10 @@ def due(state: dict, uploads: dict, queue: list, now: dt.datetime) -> list:
             les = ep.split("_")[0]
             if is_reel(ep) != (kind == "reel") or ep in live or not ("all" in ok or les in ok): continue
             if kind == "long":
-                if ep in uploads and not uploads[ep].get("redo"): out.append(ep)
+                if ready(ep): out.append(ep)
                 break  # lessons stay in order: never jump over one that is not ready
             if not any(e.split("_")[0] == les and not is_reel(e) for e in live): break
-            if ep not in uploads or uploads[ep].get("redo"): continue
+            if not ready(ep): continue
             out.append(ep); break
     return out
 
@@ -53,9 +55,9 @@ def instagram(ep: str, up: dict, meta: dict) -> str:
 
 
 def main(dry: bool) -> None:
-    state, uploads, queue = (json.loads(p.read_text()) for p in (STATE, UPLOADS, QUEUE)); now = dt.datetime.now(IST)
+    state, uploads, queue, checked = (json.loads(p.read_text()) for p in (STATE, UPLOADS, QUEUE, CHECKED)); now = dt.datetime.now(IST)
     if not state["approved"]: print("LOCKED: the owner has not said yes yet, nothing is published"); return
-    todo = due(state, uploads, queue, now); print("now:", todo or "nothing is due")
+    todo = due(state, uploads, queue, now, checked); print("now:", todo or "nothing is due")
     # Instagram again for reels where it failed before (3 tries)
     again = [e for e, v in state["live"].items() if is_reel(e) and not v.get("ig") and v.get("tries", 0) < 3 and e not in todo][:1]
     if dry: print("Instagram again:", again); return
