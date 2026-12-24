@@ -60,4 +60,6 @@ class Lesson:
         w = sum(len(b["say"].split()) for b in s.ep["beats"]); assert 112 <= w <= 147, f"{s.ep['id']}: {w} words, 50 to 60 seconds need 118 to 145"
     def save(s):
         s.longer()
+        for o in (s.ep.get("yt") or {}).get("thumb", {}).get("items", []):  # words in the boxes of a thumbnail must be readable on a phone
+            if o.get("k") == "block" and o.get("t") and not o.get("h"): o["h"] = round(min(1.25, o["size"][1] * 0.62, o["size"][0] * 0.86 / (len(o["t"]) * 0.53)), 2)
         s.p.write_text(json.dumps(s.ep, indent=1, ensure_ascii=False)); w = sum(len(b["say"].split()) for b in s.ep["beats"]); print(s.ep["id"], len(s.ep["beats"]), "beats", w, "words, about", round(w / 145, 1), "min")
