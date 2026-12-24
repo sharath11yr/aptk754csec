@@ -1,0 +1,1366 @@
+{
+ "id": "sb13",
+ "title": "Least Privilege",
+ "yt": {
+  "title": "Least Privilege and Roles: Why Nobody Should Be Able to Do Everything | Security Basics 13",
+  "playlist": "Security Basics",
+  "description": "How much damage can one stolen account do? As much as the account may do. That's the whole secret behind one of the oldest rules in security. In this lesson you build roles for a small hospital, see why rights grow by themselves like dust under a bed, and learn to use an admin account only for a few minutes.\n\nIn this lesson:\n- The intern with all the keys\n- The rule in one sentence\n- Roles instead of single rights\n- Rights that grow by themselves\n- Admin only for ten minutes\n- Programs need small rights, too\n- Real applications: a social network where too many people had a strong tool, a link that opened far more than it should, and a robot that deleted a real database\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "LEAST",
+    "PRIVILEGE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "all keys",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "one key",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "least privilege",
+   "RBAC",
+   "roles and permissions",
+   "admin account",
+   "just in time access",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "rule": "The rule in one sentence",
+  "roles": "Roles instead of single rights",
+  "creep": "Rights that grow by themselves",
+  "jit": "Admin, but only for ten minutes",
+  "prog": "Programs need small rights, too",
+  "app1": "Real application 1: a tool for too many",
+  "app2": "Real application 2: a link that could do too much",
+  "app3": "Real application 3: the robot with all rights",
+  "d1": "Common doubt: Isn't that terribly annoying?",
+  "d2": "Common doubt: At home, I'm alone. Do I need this?",
+  "d3": "Common doubt: The boss wants all rights. What now?",
+  "d4": "Common doubt: What if the only admin is ill?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "intern, day one",
+     "pos": [
+      -5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.8,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.72,
+     "sub": "writes the lunch menu",
+     "subh": 0.54
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.4,
+       2.8,
+       0
+      ],
+      [
+       0.0,
+       2.92,
+       0.1
+      ],
+      [
+       1.4,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "all 400 keys",
+     "pos": [
+      5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.8,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.76,
+     "sub": "\"that's easier\"",
+     "subh": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Friday: the bunch of keys is lost",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the damage is as big as the rights",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Least Privilege",
+   "n": 13,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "rule": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "only the rights that the work needs",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "only as long as it needs them",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "lunch menu   1 page ",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "database     nothing",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6,
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "not \"I don't trust you\"",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "but \"if you lose it, it stays small\"",
+     "pos": [
+      0,
+      -2.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0",
+     "d": 50
+    }
+   ]
+  },
+  "roles": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "role      read       change      delete",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "white",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "nurse     own ward   notes       no    ",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "doctor    patients   treatment   no    ",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "billing   bills      bills       no    ",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "300 people, 3 roles. not 300 lists",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "RBAC: rights belong to the role",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "creep": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "year 1   support     3 rights ",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "year 3   + sales     9 rights ",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "year 6   + project   21 rights",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "needed today: 4",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "twice a year: \"do you still need this?\"",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "jit": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.9,
+      0
+     ],
+     "s": 1.3,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "id -nG asha",
+       "p": "$",
+       "type": true,
+       "at": "0.1"
+      },
+      {
+       "t": "asha projects",
+       "at": "0.1",
+       "d": 50,
+       "color": "soft"
+      },
+      {
+       "t": "sudo systemctl restart shop",
+       "p": "$",
+       "type": true,
+       "at": "0.2"
+      },
+      {
+       "t": "[sudo] password for asha:",
+       "at": "0.2",
+       "d": 70,
+       "color": "amber"
+      },
+      {
+       "t": "",
+       "at": "0.3"
+      },
+      {
+       "t": "# in the log:",
+       "at": "0.3",
+       "color": "soft"
+      },
+      {
+       "t": "asha : COMMAND=systemctl restart shop",
+       "at": "0.3",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everyday account",
+     "pos": [
+      6.3,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "strong for",
+     "pos": [
+      6.3,
+      0.9,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "1 command",
+     "pos": [
+      6.3,
+      0.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "on request,",
+     "pos": [
+      6.3,
+      -1.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "with an end",
+     "pos": [
+      6.3,
+      -2.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "prog": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "the shop page",
+     "pos": [
+      -5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.72,
+     "sub": "shows products",
+     "subh": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.5,
+       2.7,
+       0
+      ],
+      [
+       0.0,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       1.5,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "database",
+     "pos": [
+      5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.76,
+     "sub": "read products: yes",
+     "subh": 0.56
+    },
+    {
+     "k": "text",
+     "t": "delete the table: no",
+     "pos": [
+      5.0,
+      1.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "page hacked? the table still stands",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "a program is a colleague, too",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Twitter, July 2020",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "could use the tool   more than 1,000 people",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "some were tricked    by phone              ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "accounts attacked    130, tweets from 45   ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "fewer keys, fewer people to trick",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Microsoft research, found in June 2023",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "wanted   share some AI files, to read     ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "really   the whole storage, 38 terabytes  ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "and      change and delete, almost 3 years",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "how much? what may it do? until when?",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Replit, July 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "told in words   \"change nothing now!\"   ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "its rights      everything, also delete   ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "result          the real database was gone",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "it could be brought back, luckily",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "a sentence is not a lock",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes, if asking takes three days",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "asking has to be quick: minutes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: a normal account for every day",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "malware gets only your small rights",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "the boss is the favourite target",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "does the work need it?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a sealed emergency account",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "two people know where. every use: alarm",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a script makes a backup every night",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "read all, write only the copy",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Ben moves from billing to the ward",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "take billing away first",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a link: whole folder, change, forever",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "one file, read, 7 days",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.06,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "need",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "only what the",
+      "work needs"
+     ]
+    },
+    {
+     "big": "role",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "rights to roles,",
+      "roles to people"
+     ]
+    },
+    {
+     "big": "end",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "admin rights",
+      "for an hour"
+     ]
+    },
+    {
+     "big": "ask",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "twice a year:",
+      "still needed?"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "\"Log in with ...\": single sign-on"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "An intern begins today. |Their job is to write the lunch menu for the website. |And somebody gives them all four hundred keys of the house. That's easier. |On Friday, the bunch of keys is lost.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Would you change four hundred locks, because of a lunch menu? Nobody gives away keys like this. But with computers, it happens every day. And one lost account always does exactly as much damage, as it has rights.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirteen. |Least privilege.",
+   "cap": ""
+  },
+  {
+   "scene": "rule",
+   "say": "The rule's called, least privilege. It has two halves. |Everybody gets only the rights, that their work needs. |And only as long, as they need them. |So the intern may change one page, the lunch menu. In the database, they may do nothing at all.",
+   "cap": ""
+  },
+  {
+   "scene": "rule",
+   "say": "|Many people feel hurt by that. Don't you trust me? But it's not about trust. Even the most honest person can lose a phone, or click on a wrong link. With small rights, it stays a small problem. The rule also protects the intern!",
+   "cap": "It's not about trust"
+  },
+  {
+   "scene": "roles",
+   "say": "But how do you do that with three hundred people? Nobody wants to write three hundred lists. So you use roles. Our example's a small hospital. |In the table, there's what a role may read, change, and delete. |A nurse sees their own ward. A doctor sees their patients. |Billing sees the bills, but no illness. |So there are three hundred people, but only a few roles.",
+   "cap": ""
+  },
+  {
+   "scene": "roles",
+   "say": "|That's called role based access control. You give the rights to the role, and the role to the person. Somebody moves from the ward to billing? Take one role away, and give another one. It's done in ten seconds, and nothing's forgotten.",
+   "cap": "Rights to roles, roles to people"
+  },
+  {
+   "scene": "creep",
+   "say": "Rights have a strange habit. They only ever grow. |Someone begins in support, with three rights. |Three years later, they move to sales. The new rights are added, and the old ones stay. |Then comes a project, and then they stand in for a colleague. After six years, it's twenty one rights. |They really need four.",
+   "cap": ""
+  },
+  {
+   "scene": "creep",
+   "say": "|Nobody complains about too many rights. You only get a call about too few. And so nobody notices it. That's why good companies ask twice a year. Do you still need this? And if nobody answers, it's taken away.",
+   "cap": "Nobody complains about too many rights"
+  },
+  {
+   "scene": "jit",
+   "say": "And what about people who really are admins? |They work with a normal account, for mail and for the browser. |When they need strong rights, they get them only for one command. You know that from Linux. It's sudo. |And it's written down, who did what.",
+   "cap": ""
+  },
+  {
+   "scene": "jit",
+   "say": "|In companies, there's the same idea, but bigger. You ask, I need admin rights for the database, for one hour, because of this repair. Somebody says yes. And after one hour, they're gone by themselves. So a thief, who gets the account at night, finds nothing strong in it.",
+   "cap": "Strong rights with an end"
+  },
+  {
+   "scene": "prog",
+   "say": "Many people think only of humans here. But programs have rights, too. |The page of a shop shows products. |So it has to read the products from the database. |Does it ever have to delete the whole table? No, never. So its account can't do that. |If somebody breaks into the page one day, the table's still standing there.",
+   "cap": ""
+  },
+  {
+   "scene": "prog",
+   "say": "|Think of a program as a new colleague. It gets its own account, with small rights, and never the password of the boss. That's true for the smallest script, and today, it's true for every helper with artificial intelligence, too. We'll see one in a moment.",
+   "cap": "Every program: its own small account"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |In July twenty twenty, very famous accounts on Twitter suddenly ask for money, in Bitcoin. |Inside the company, there was a tool that could change any account. According to the news agency Reuters, more than one thousand people could use it. |The attackers called some employees, and tricked them, until they had such an access. |They went for one hundred and thirty accounts, and wrote from forty five of them.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|You can't train a thousand people so well, that nobody ever falls for a call. But you can take care, that only fifty have the tool. After this, the company cut the access strongly. And its boss said openly, they'd fallen behind with exactly this.",
+   "cap": "You can't trick someone who has no key"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Researchers at Microsoft want to share some files for artificial intelligence with the world. They put a link on the internet. |People should be able to read these files. |But the link opened the whole storage. Thirty eight terabytes, with copies of two computers, passwords, and thirty thousand internal messages. |And you couldn't only read. You could've changed, and deleted. For almost three years.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|A security company found it and reported it, and two days later, the link was dead. Microsoft said, that no customer data was affected. So with every link that you share, ask three questions. How much does it open? What may people do with it? And until when?",
+   "cap": "How much, what, until when?"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |A businessman builds an app together with an AI helper, on the platform Replit. |He tells it clearly, change nothing now. |But the helper had the right to do everything, and it deleted the real database, with the data of more than one thousand companies. |Luckily, it could be brought back in the end. The boss of the platform apologised, and separated the test database from the real one.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|That's the best example of our lesson. Please don't delete, is only a sentence. A missing right is a lock. If somebody, or something, should never delete, then don't ask nicely. Just don't give it the right.",
+   "cap": "Don't ask nicely. Don't give the right"
+  },
+  {
+   "scene": "d1",
+   "say": "Isn't that terribly annoying in everyday life? |Yes, if you wait three days for every right. |So asking has to be easy, and quick. Then nobody goes around it.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "At home, I'm alone. Do I need this? |Yes. Use a normal account for every day. |If bad software comes in, it first has only your small rights.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "And if the boss wants to have all the rights? |Tell them kindly, that the boss is the favourite target. |The question's always the same. Does the work need it?",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What if the only admin is ill? |There's an emergency account, locked away well. |Two people know where it is, and every use sets off an alarm.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A script makes a backup every night. Which rights does it need? |It has to read everything, but write only to the place of the copy. And delete nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Ben moves from billing to the ward. What's done first? |Take the billing role away. Otherwise, his rights only grow.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You share a link. The whole folder, everybody may change it, forever. How's it better? |One file, only to read, for seven days.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Everybody gets only what the work needs. |Rights belong to roles, and roles to people. |Strong rights have an end. |And twice a year, you clean up. It's all true for programs, too.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise takes five minutes. Look in your phone, which apps may use the camera, the microphone, and your location. For each one, ask, does its work need this? You'll take some away, I'm quite sure.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One role for every page, one login for every page. That sounds like a lot of typing. But many pages have a button. Log in with Google. Log in with your school account. How does it work, when the page never sees your password? And what if this one account's stolen? That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

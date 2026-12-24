@@ -50,7 +50,7 @@
 **Passwords and logins**
 6. How passwords get lost (made: sb06) 7. A good password: length beats tricks (made: sb07) 8. Password managers (made: sb08) 9. The second factor: SMS, app, key (made: sb09) 10. Passkeys (made: sb10) 11. One leak, many accounts: credential stuffing (made: sb11)
 **Who may do what**
-12. Who are you, and what may you do? 13. Least privilege and roles 14. "Log in with ...": single sign-on 15. New people, leaving people, insiders
+12. Who are you, and what may you do? (made: sb12) 13. Least privilege and roles (made: sb13) 14. "Log in with ...": single sign-on (made: sb14) 15. New people, leaving people, insiders (made: sb15)
 **People**
 16. Social engineering: why clever people fall for it 17. Phishing: read a mail like a detective 18. Calls, messages, OTP and payment tricks 19. False voices and false videos
 **Attacks and how to stop them**

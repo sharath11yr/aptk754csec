@@ -1,0 +1,1387 @@
+{
+ "id": "sb15",
+ "title": "Joiners, Leavers, Insiders",
+ "yt": {
+  "title": "Insider Threats: The Person Who Already Has the Key | Security Basics 15",
+  "playlist": "Security Basics",
+  "description": "A firewall looks outwards. But what if the danger has a desk, a coffee cup and a real password? In this lesson you follow an account from the first day at work to the last one, see what's forgotten when somebody leaves, meet three kinds of insiders, and learn how a good company protects itself without treating everybody like a thief.\n\nIn this lesson:\n- The account that lived on\n- Three days that matter\n- The last day: a list\n- Three kinds of insiders\n- Signs, without spying\n- Four eyes\n- Real applications: a company whose old employee came back at night, a new colleague who didn't exist, and support workers who were offered money\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "THE INSIDER",
+    "HAS THE KEY"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "last day",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "still active",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 0.95
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "insider threat",
+   "offboarding",
+   "joiner mover leaver",
+   "separation of duties",
+   "four eyes principle",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "days": "Three days that matter",
+  "last": "The last day: a list",
+  "kinds": "Three kinds of insiders",
+  "signs": "Signs, without spying",
+  "eyes": "Four eyes",
+  "app1": "Real application 1: back at night",
+  "app2": "Real application 2: a new colleague who didn't exist",
+  "app3": "Real application 3: \"we'll pay you for a photo\"",
+  "d1": "Common doubt: Delete the account on the last day?",
+  "d2": "Common doubt: May the boss read my mails?",
+  "d3": "Common doubt: What about somebody who's fired?",
+  "d4": "Common doubt: We're only five friends in a club",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "30 June        last day, cake, goodbye",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "30 September   account still works    ",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nobody did anything wrong",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "somebody just forgot something",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "who closes the door?",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Joiners, Leavers, Insiders",
+   "n": 15,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "days": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "joining",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.1,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.84,
+     "sub": "who is it, really?",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "moving",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.1,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.84,
+     "sub": "take the old away",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "leaving",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.1,
+      1.7,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.84,
+     "sub": "close everything",
+     "subh": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the personnel office knows it first",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "but who tells the computer people?",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "best: one list drives both",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "last": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   main account                off, tokens too",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "2   shared passwords            change them    ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3   phone, laptop, card, keys   back           ",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "4   private phone               work mail away ",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "5   files, scripts              new owner      ",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "number 2 is forgotten most easily",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "kinds": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "careless         sends the list to the wrong person",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "tricked          a stranger uses their account     ",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "angry, or paid   wants to do harm                  ",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the third one is rare, but knows the house",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "small rights help against all three",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "signs": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.2,
+      -1.8,
+      0
+     ],
+     "s": 1.22,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "access report, one account",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "",
+       "at": "0"
+      },
+      {
+       "t": "usual    12 files a day",
+       "at": "0.1",
+       "color": "green"
+      },
+      {
+       "t": "Tue 02:14   4300 files copied",
+       "at": "0.2",
+       "color": "red"
+      },
+      {
+       "t": "Tue 02:31   new USB disk",
+       "at": "0.3",
+       "color": "amber"
+      },
+      {
+       "t": "Tue 02:40   last day: Friday",
+       "at": "0.4",
+       "color": "violet"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "watch the data,",
+     "pos": [
+      6.0,
+      2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "not the person",
+     "pos": [
+      6.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "tell people",
+     "pos": [
+      6.0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "openly",
+     "pos": [
+      6.0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "eyes": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Asha: \"pay 90,000\"",
+     "pos": [
+      -4.8,
+      2.7,
+      0
+     ],
+     "size": [
+      7.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.2,
+       2.7,
+       0
+      ],
+      [
+       0.0,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       1.2,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "Ben: \"yes, correct\"",
+     "pos": [
+      4.8,
+      2.7,
+      0
+     ],
+     "size": [
+      7.0,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "only then does the money go",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "the same for: delete backups, open the vault",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "two weeks of holiday: someone else does the work",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "it also protects Asha",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "an IT company in Singapore",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "November 2022   last day at work        ",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "January 2023    the login still works   ",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "March 2023      180 test servers deleted",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "damage: about 918,000 Singapore dollars",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "prison for one. a missing list for the other",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "KnowBe4, a security company, July 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "4 video interviews   all fine        ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "the photo            changed with AI ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "the laptop arrives   malware, at once",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "caught early. nothing was lost",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.4",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "new people: small rights first",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Coinbase, a crypto exchange, May 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "offered   money, to support workers     ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "copied    data of 69,461 customers      ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "then      \"pay us 20 million dollars!\"",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "the answer: no. 20 million as a reward instead",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.4",
+     "d": 80
+    },
+    {
+     "k": "text",
+     "t": "somebody offers you money? tell your boss",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "switch it off, don't delete it yet",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "files and proof may be needed",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "it depends on the country, and the contract",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "rule: do private things privately",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "access ends during the talk",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "kindly, but at once",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "the same list, only shorter",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who has the login of the website?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Ben leaves. he knows the wifi password",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "change it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "wrong Asha got the salary list",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "careless: report it, no blame",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "one person can delete all backups",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "four eyes",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "3 days",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "join, move,",
+      "leave"
+     ]
+    },
+    {
+     "big": "list",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "last day: also",
+      "shared passwords"
+     ]
+    },
+    {
+     "big": "3 kinds",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "careless,",
+      "tricked, angry"
+     ]
+    },
+    {
+     "big": "4 eyes",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "for dangerous",
+      "things"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Social engineering: tricks on people"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Somebody leaves a company. |There's cake, nice words, and a goodbye card. |Three months later, their account still works. Mail, files, everything. |Nobody wanted that. Everybody thought, that somebody else had done it.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Most locks look outwards, to strangers. Today, we look at people who already have a key. New ones, leaving ones, and the few who misuse it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fifteen. |New people, leaving people, and insiders.",
+   "cap": ""
+  },
+  {
+   "scene": "days",
+   "say": "In the life of an account, there are three important days. |The first one is joining. Is this person really who they say they are? And which role do they get? |Then comes moving, to another department. You know that from lesson thirteen. Take the old rights away! |And the last day is leaving. Everything has to be closed. |The office for personnel knows all these days first. But do the computer people hear about it?",
+   "cap": ""
+  },
+  {
+   "scene": "days",
+   "say": "|In many companies, that's one mail, and somebody's on holiday. It's better, if one list drives everything. The personnel office writes the last day in there, and at six in the evening, the account closes by itself. Nobody has to think of it.",
+   "cap": "Don't rely on one mail"
+  },
+  {
+   "scene": "last",
+   "say": "What belongs on the list for the last day? |First, the main account's switched off, and all open logins, too. With single sign on, that's one switch. |Second, passwords that many people know. The wifi, the account for the social media, the alarm system. They all have to be changed. |Third, the things come back. Laptop, phone, card, and keys. |Fourth, the work mail on the private phone. |And fifth, the files and scripts get a new owner. Don't simply delete them!",
+   "cap": ""
+  },
+  {
+   "scene": "last",
+   "say": "|Number two is forgotten most easily. You can take away a card. But you can't take a password out of somebody's head. That's one more reason, why a password for many people's always a bad idea.",
+   "cap": "You can't take a password back"
+  },
+  {
+   "scene": "kinds",
+   "say": "Insider sounds like a spy in a film. But there are three kinds. |The careless one. They send a list to the wrong Asha. No bad intention at all. |The tricked one. Somebody has stolen their account, and works with it. |And the third one really wants to do harm, because they're angry, or because somebody pays them. |This one's rarer. But they know the house, and they know, where the valuable things are.",
+   "cap": ""
+  },
+  {
+   "scene": "kinds",
+   "say": "|The nice thing is, the same protection helps against all three. If people have only small rights, a wrong click does little harm, a stolen account does little harm, and an angry person does little harm. That's why we did it before this lesson.",
+   "cap": "One protection, three problems"
+  },
+  {
+   "scene": "signs",
+   "say": "How do you notice something? By things that don't fit the usual picture. |This account normally opens twelve files a day. |On Tuesday night, at fourteen minutes past two, it copies four thousand three hundred. |Then a new USB disk is connected. |And the person's last day is on Friday. One sign alone means nothing. Together, you should ask.",
+   "cap": ""
+  },
+  {
+   "scene": "signs",
+   "say": "|But be careful. You watch the data, and not the people. Nobody may read private messages, just like that. |In a good company, everybody knows, what's recorded, and why. And often, there's a harmless reason. It was the backup. So ask first, and don't accuse anybody.",
+   "cap": "Ask first, don't accuse"
+  },
+  {
+   "scene": "eyes",
+   "say": "For the really dangerous things, there's a simple old rule. Four eyes. |Asha writes a payment. |Ben looks at it, and says yes. Only then does the money go. Nobody can do it alone. |It's the same with deleting the backups, or with opening the vault. |Banks have another nice trick. Everybody has to take two weeks of holiday, without a break. Somebody else does the work, and then, strange things come to light.",
+   "cap": ""
+  },
+  {
+   "scene": "eyes",
+   "say": "|Many people think, that's mistrust. But it also protects Asha. Nobody can blackmail her, because she can't do it alone. And if something's missing, nobody has to suspect her.",
+   "cap": "It protects the honest ones, too"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |In Singapore, an IT company fires an employee, for bad work. The last day is in November twenty twenty two. |In the following months, this person notices, that the old login still works. |They look for a script on the internet, try it out, and in March, it deletes one hundred and eighty test servers, one after the other. |The damage was about nine hundred and eighteen thousand Singapore dollars. The court gave two years and eight months in prison.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The guilty one is the person who did it. That's clear. But one click on the last day would've been enough, and nothing would've happened. It's hard to find a cheaper protection.",
+   "cap": "One click would have been enough"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two is about the first day. |KnowBe4 is a company, that teaches others about security. It's looking for a software developer. |There are several video talks, and everything seems to be fine. |But the person had borrowed a real American's name, and the photo was changed with artificial intelligence. Behind it was a worker from North Korea. |The laptop had just arrived, when bad software was loaded onto it. The company's own guards noticed it the same day, and nothing was lost.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And then they did something great. They told everybody about it. Since then, it's come out, that it happened to many companies. So new colleagues get small rights first, and somebody should really meet them, once. That's not impolite. It's a normal check, like at the bank.",
+   "cap": "Meet new people. Start small"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |Coinbase is a place, where people trade digital coins. Criminals don't attack the computers there. |They offer money to workers in the support, abroad. A few of them say yes. |They copy names, addresses, and more, of almost seventy thousand customers. No passwords, but enough to call these people, and to trick them. |Then the criminals want twenty million dollars. The company says no, and offers the same twenty million as a reward, for the person who helps to catch them.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|The support has to see customers, that's their work. But do they have to see all of them? Better, only the one, who's calling right now. |And if somebody offers you money for a photo of a screen one day, tell your boss immediately. The first small photo is the one, they'll blackmail you with later.",
+   "cap": "The first photo is a trap"
+  },
+  {
+   "scene": "d1",
+   "say": "Should I delete the account on the last day? |Switch it off, but don't delete it yet. |Somebody may need the files, or a proof later.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "May the boss read my mails at work? |That depends on your country, and on your contract. |So do private things on your private phone.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What if somebody's fired? |Then the access ends while they're still talking. |That's not unkind. It also protects them from a stupid idea.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "We're only five friends in a club. |It's the same list, only shorter. |Who still has the login for the website, and for the group?",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Ben leaves, and he knows the password for the wifi. What do you do? |Change it. You can't take it out of his head.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The wrong Asha got the list with the salaries. Which kind is it, and what now? |The careless kind. It has to be reported at once, and nobody should be shouted at.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. One single person can delete all the backups. |Then you need the rule of the four eyes.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Three days matter. Joining, moving, and leaving. |On the last day, there's a list, and shared passwords are on it. |Insiders are careless, tricked, or angry, and small rights help against all three. |And dangerous things need four eyes.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Think of a group, a club, or an old flat. Who still has a key, a password, or a login there, who shouldn't have it any more? Write down three. And then close them.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Why did these workers say yes? Why does a clever person give a stranger a code on the phone? It isn't stupidity. There are a few buttons, that work on every human being, also on you and on me. Next time, we look at them. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

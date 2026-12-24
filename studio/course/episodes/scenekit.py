@@ -7,7 +7,9 @@ def W(pts, at, color="amber", **k): return dict(k="wire", pts=pts, at=at, color=
 P = "asha@lab:~$"
 def line(t, at, **k): return dict(t=t, at=at, **k)
 def cmd(t, at, **k): return dict(t=t, p=k.pop("p", "$"), at=at, type=True, **k)
-def lap(lines, at="0", x=-3.0, y=-1.7, s=1.2, **k): return dict(k="laptop", pos=[x, y, 0], s=s, at=at, title=k.pop("title", "Terminal"), fs=k.pop("fs", 50), lines=lines, **k)
+def lap(lines, at="0", x=-3.0, y=-1.7, s=1.2, **k):
+    assert all("t" in l for l in lines), f"a terminal line has no text t: {lines}"
+    return dict(k="laptop", pos=[x, y, 0], s=s, at=at, title=k.pop("title", "Terminal"), fs=k.pop("fs", 50), lines=lines, **k)
 def row(t, y, at="0", c="steel", x=0, w=11, h=0.42, **k): return B(t, x, y, at, (w, 0.8, 0.6), c, mono=True, h=h, **k)
 def go(x0, x1, y, at="0", c="amber", **k): return W([[x0, y, 0], [(x0 + x1) / 2, y + 0.12, 0.1], [x1, y, 0]], at, c, **k)
 def down(x, y0, y1, at="0", c="amber", **k): return W([[x, y0, 0], [x + 0.02, (y0 + y1) / 2, 0.1], [x, y1, 0]], at, c, **k)

@@ -1,0 +1,1304 @@
+{
+ "id": "sb12",
+ "title": "Who Are You? What May You Do?",
+ "yt": {
+  "title": "Authentication vs Authorization: Two Questions Every App Must Ask | Security Basics 12",
+  "playlist": "Security Basics",
+  "description": "You're logged in, correctly, with your own password. Then you change one number in the address line, and see somebody else's bill. How can that be? The page asked who you are, but it forgot to ask what you may do. In this lesson you learn to keep these two questions apart, and see why the most common hole in web pages is hidden exactly here.\n\nIn this lesson:\n- One number in the address line\n- Two questions\n- Where they happen in one request\n- The forgotten question\n- 401 and 403\n- How to build it right\n- Real applications: a job page where one number led to other people's applications, a car maker whose dealer page let strangers in, and the list where this mistake is number one\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "WHO ARE YOU?",
+    "WHAT MAY YOU DO?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "logged in",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "allowed?",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "authentication",
+   "authorization",
+   "broken access control",
+   "IDOR",
+   "401 vs 403",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "two": "Two questions",
+  "where": "Where it happens in one request",
+  "forgot": "The forgotten question",
+  "codes": "401 and 403",
+  "build": "How to build it right",
+  "app1": "Real application 1: one number at a job page",
+  "app2": "Real application 2: \"I'm a dealer\"",
+  "app3": "Real application 3: number one on the list",
+  "d1": "Common doubt: Is a very long random number enough?",
+  "d2": "Common doubt: Does a second factor help here?",
+  "d3": "Common doubt: May I change numbers on a real page?",
+  "d4": "Common doubt: How do I remember the two words?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop.example/bill/1041   your bill    ",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "shop.example/bill/1042   not your bill",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no password was stolen",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "one question was forgotten",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Who Are You? What May You Do?",
+   "n": 12,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "two": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "authentication",
+     "pos": [
+      -4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.78,
+     "sub": "who are you?",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "authorization",
+     "pos": [
+      4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.78,
+     "sub": "what may you do?",
+     "subh": 0.6
+    },
+    {
+     "k": "text",
+     "t": "password, passkey, code",
+     "pos": [
+      -4.7,
+      1.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "rights, roles, rules",
+     "pos": [
+      4.7,
+      1.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "hotel: your passport, then your key card",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the card opens 214. not 215",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "where": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   GET /bill/1042   the wish                 ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "2   session          this is Asha             ",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "3   rule             does 1042 belong to Asha?",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4   answer           no: 403                  ",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "step 3: at every single request",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "forgot": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.6,
+      -1.7,
+      0
+     ],
+     "s": 1.15,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 52,
+     "lines": [
+      {
+       "t": "# the server looks for a bill",
+       "at": "0",
+       "color": "soft"
+      },
+      {
+       "t": "find bill",
+       "at": "0.1"
+      },
+      {
+       "t": "  where number = 1042",
+       "at": "0.1",
+       "color": "red"
+      },
+      {
+       "t": "",
+       "at": "0.2"
+      },
+      {
+       "t": "# better",
+       "at": "0.2",
+       "color": "soft"
+      },
+      {
+       "t": "find bill",
+       "at": "0.3"
+      },
+      {
+       "t": "  where number = 1042",
+       "at": "0.3",
+       "color": "green"
+      },
+      {
+       "t": "  and owner = asha",
+       "at": "0.3",
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one line",
+     "pos": [
+      5.6,
+      2.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "is the whole lock",
+     "pos": [
+      5.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "name of the hole:",
+     "pos": [
+      5.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "IDOR",
+     "pos": [
+      5.6,
+      -1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "codes": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "401",
+     "pos": [
+      -4.7,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 1.0,
+     "sub": "I don't know you",
+     "subh": 0.62
+    },
+    {
+     "k": "block",
+     "t": "403",
+     "pos": [
+      4.7,
+      2.6,
+      0
+     ],
+     "size": [
+      6.6,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 1.0,
+     "sub": "I know you. but no",
+     "subh": 0.62
+    },
+    {
+     "k": "text",
+     "t": "log in, and try again",
+     "pos": [
+      -4.7,
+      0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "logging in again won't help",
+     "pos": [
+      4.7,
+      0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "some pages say 404: \"there's nothing here\"",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "so nobody learns that bill 1042 exists",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "build": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   everything is closed at first          ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "2   check on the server, not in the browser",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "3   one place for the check, used by all   ",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "4   test with two accounts                 ",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "a hidden button is not a lock",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "McHire, job page for McDonald's restaurants, 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "the way in   a forgotten test account, 123456  ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "then         one number smaller: another person",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "estimate of the finders: up to 64 million applications",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "the company: 5 people's data was seen, by the finders",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "reported 30 June, closed by 1 July",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Kia, 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "customer page   \"I'm a customer\"",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "dealer page   \"I'm a dealer\"   okay!",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "with it: find a car by its number plate, unlock it",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "in about 30 seconds, in a test",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "never let people choose their own role",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "OWASP Top 10, 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "1   broken access control",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "number 1 in 2021, and again in 2025",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "why can't a scanner find it easily?",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "it doesn't know whose bill it is. you do",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "it helps, but it's not a lock",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "links are sent on, and stay in logs",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. it only answers question 1",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the person IS logged in correctly",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "not without permission",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "seen it by accident? stop, and report it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "authenTication: is it Truly you?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "authoRization: do you have the Right?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "logged in, but \"you may not delete this\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "403: authorization",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the delete button is hidden. safe?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no. the address still works",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "how do you test for this hole?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "two accounts of your own",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "who?",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "authentication,",
+      "once"
+     ]
+    },
+    {
+     "big": "may I?",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "authorization,",
+      "every time"
+     ]
+    },
+    {
+     "big": "IDOR",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "change a number,",
+      "see others"
+     ]
+    },
+    {
+     "big": "server",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "checks, not",
+      "the browser"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Least privilege and roles"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You're logged in at a shop, |and look at your own bill. In the address line, there's a number at the end. Ten forty one. |Now somebody makes a ten forty two out of it. And there's a bill, with the name and the address of another person. |No password was stolen. Nothing was broken open.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|The page has only forgotten one question. And this forgotten question is the most common hole in web pages. Let's look for it together.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twelve. |Who are you, and what may you do?",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "There are two questions, and their names look terribly alike. |Authentication asks, who are you? You prove it with a password, a passkey, or a code. |Authorization asks, what may you do? That's about rights. |Think of a hotel. At the desk, you show your passport. That's the first question. Then you get a key card.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "|And this card opens room two hundred and fourteen. Not two hundred and fifteen, although everybody knows now who you are. A real guest still can't go into every room. That's the whole difference.",
+   "cap": "A real guest, but not in every room"
+  },
+  {
+   "scene": "where",
+   "say": "Let's follow one request. |The browser says, please give me bill ten forty two. |With it comes the session, and so the server knows, this is Asha. Question one is answered. |Now comes question two. Does the bill ten forty two belong to Asha? The server looks into its database. |No. So there's no bill, only a refusal.",
+   "cap": ""
+  },
+  {
+   "scene": "where",
+   "say": "|You log in once in the morning. But the second question has to come at every single request. With every bill, every picture, every click. And that's why it's forgotten so easily. With a hundred pages, it's enough if it's missing on one.",
+   "cap": "Log in once. Check every time"
+  },
+  {
+   "scene": "forgot",
+   "say": "How does it look inside, when it's forgotten? |The server searches for the bill with the number ten forty two. It finds one, and sends it. It never asks, whose bill is it? |Now the better way. |Find the bill with this number, and the owner has to be Asha. If it's not hers, then nothing's found. One line more, and that's the whole lock.",
+   "cap": ""
+  },
+  {
+   "scene": "forgot",
+   "say": "|This hole has a name. I, D, O, R. Insecure direct object reference. In simple words, somebody only changes a number, and gets what belongs to another person. No tool is needed for it. That's why it's so dangerous.",
+   "cap": "Change a number, see another person"
+  },
+  {
+   "scene": "codes",
+   "say": "You know the numbers of web answers from the Networking playlist. Two of them fit our two questions exactly. |Four hundred and one means, I don't know who you are. Please log in. |Four hundred and three means, I know very well who you are. But you may not do this. |And some pages say on purpose four hundred and four. There's nothing here.",
+   "cap": ""
+  },
+  {
+   "scene": "codes",
+   "say": "|Why this little lie? If the page says, forbidden, then you know that this bill exists. With four hundred and four, you don't even learn that. For bills it's not so important. For a page with patients, it is.",
+   "cap": "Sometimes, even \"forbidden\" says too much"
+  },
+  {
+   "scene": "build",
+   "say": "How do you build it right? |First, everything's closed, and you open only what's needed. If somebody forgets a rule, the door stays shut. |Second, check on the server. What's in the browser can be changed by everybody. |Third, one place in the program does the check, and all pages use it. |And fourth, test it with two accounts of your own. Log in as Asha, and try to open the bill of Ben.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "|A mistake that beginners make again and again. The button, delete user, is hidden for normal people. That looks tidy, but it isn't a lock. Behind the button, there's an address, and an address can be typed in by hand.",
+   "cap": "Hiding isn't locking"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |In many McDonald's restaurants, you apply for a job by chatting with a robot, on a page of another company. |In twenty twenty five, two security researchers find an old test account there, with the password one two three four five six. |Inside, they see a number in a request. They make it one smaller. And they're reading the application of a stranger. |They estimate, that up to sixty four million applications could be reached. The company says, only the data of five people was really looked at, by the two finders.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|They reported it on the thirtieth of June, and one day later, it was closed. Do you see both mistakes? The bad password was question one. The number was question two. Each one alone would've been bad. Together, they opened everything.",
+   "cap": "Both questions failed"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Many cars of Kia can be opened with an app. |For that, there's a page for customers, and another one for dealers. |In twenty twenty four, researchers find out, that you can simply register at the dealer page. Nobody checks, if you really are a dealer. |And a dealer may do a lot. In their test, a number plate was enough, and about thirty seconds later, they could unlock the car. Kia closed it in August, and says, that nobody had misused it.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The researchers were who they said they were. Only their role was wrong. So remember, a role is a present from the system. Nobody may give it to themselves. If you build a page with a sign up form, check exactly this. Can I make myself an admin here?",
+   "cap": "A role is given, never taken"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is a list. |OWASP is a group of volunteers, and every few years, it collects the most serious risks of web pages. |Number one is broken access control. That's exactly our forgotten question. |It was already number one in twenty twenty one, and it still was in twenty twenty five. |Why doesn't it go away? Because a program can't find it easily.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|For a scanner, everything looks fine. It asks for a bill, and gets a bill. It can't know, that it belongs to somebody else. You need a person, who thinks about it. That's why testers with permission find exactly this hole so often. And it's a good first exercise for you, in your own lab.",
+   "cap": "Here, thinking beats tools"
+  },
+  {
+   "scene": "d1",
+   "say": "What if the number's very long, and random? |It helps, because nobody can guess it. |But links are sent on, and stay in logs. You still have to check.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does a second factor help here? |No. It only answers the first question. |The person's logged in correctly. The rights are missing.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "May I try out numbers on a real page? |Not without permission. |If you see something by accident, stop there, keep nothing, and report it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How do I remember these two words? |Authentication has a T in the middle. Is it truly you? |Authorization has an R. Do you have the right?",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You're logged in, and the page says, you may not delete this. Which number, and which question is it? |Four hundred and three, and it's authorization.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The button for deleting is hidden for normal users. Is that safe? |No. The address behind it still works, if the server doesn't check.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. How do you test your own page for this hole? |With two accounts. As the first one, you try to open the things of the second one.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Who are you? That's authentication, and it happens once, at the login. |What may you do? That's authorization, and it has to happen every time. |If it's missing, one changed number is enough, to see other people's things. |And the check belongs on the server, never only in the browser.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Think of an app that you use every day, and write down three things, that you may do there, and three things that only an admin may do. So you begin to see roles everywhere.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now we know, that there are rights. But how many should a person have? Most people get too many, because it's comfortable. And one day, exactly that decides, whether one lost account's a small problem, or a catastrophe. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

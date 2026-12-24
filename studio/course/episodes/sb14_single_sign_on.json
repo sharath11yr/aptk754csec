@@ -1,0 +1,1409 @@
+{
+ "id": "sb14",
+ "title": "Log In With ...",
+ "yt": {
+  "title": "\"Log in with Google\": How Single Sign-On Works Inside | Security Basics 14",
+  "playlist": "Security Basics",
+  "description": "One click, and you're logged in on a page that you've never seen before. Without a new password! How does this page know who you are? And did it just learn your Google password? In this lesson you follow the whole way, step by step, look inside the small note that travels between the pages, and learn what to look at before you click allow.\n\nIn this lesson:\n- One button, no password\n- Like a wristband at a festival\n- The way, step by step\n- What's in the note\n- \"This app would like to ...\"\n- One key for everything\n- Real applications: a login of Apple that believed too much, dead companies whose name anybody could buy, and a day when 90 million people were logged out\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "LOG IN WITH",
+    "HOW IT WORKS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "1 click",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "no password",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.03
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "single sign on",
+   "SSO",
+   "OAuth",
+   "OpenID Connect",
+   "sign in with Google",
+   "access token",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "band": "Like a wristband at a festival",
+  "steps": "The way, step by step",
+  "note": "What's in the note?",
+  "consent": "\"This app would like to ...\"",
+  "onekey": "One key for everything",
+  "app1": "Real application 1: a note for everybody",
+  "app2": "Real application 2: the name of a dead company",
+  "app3": "Real application 3: 90 million logged out",
+  "d1": "Common doubt: Does Google see where I log in?",
+  "d2": "Common doubt: What if the login window is false?",
+  "d3": "Common doubt: OAuth, OpenID: what's the difference?",
+  "d4": "Common doubt: Can I separate it again later?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "a new photo page",
+     "pos": [
+      -4.7,
+      2.8,
+      0
+     ],
+     "size": [
+      7.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.72,
+     "sub": "you've never been here",
+     "subh": 0.54
+    },
+    {
+     "k": "block",
+     "t": "[ Log in with Google ]",
+     "pos": [
+      4.7,
+      2.8,
+      0
+     ],
+     "size": [
+      7.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.66,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one click. you're in",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "does this page know your password now?",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Log In With ...",
+   "n": 14,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "band": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "the entrance",
+     "pos": [
+      -5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.76,
+     "sub": "checks your passport",
+     "subh": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.5,
+       2.8,
+       0
+      ],
+      [
+       0.0,
+       2.92,
+       0.1
+      ],
+      [
+       1.5,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the wristband",
+     "pos": [
+      5.0,
+      2.8,
+      0
+     ],
+     "size": [
+      6.6,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.76,
+     "sub": "\"checked, over 18\"",
+     "subh": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the bar looks only at the wristband",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "never at your passport",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "Google = entrance     photo page = bar",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "steps": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   photo page   sends you to Google              ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "2   Google       checks who you are               ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "3   Google       \"may this page know your name?\"",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "4   you          go back with a short code        ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "5   photo page   swaps the code for a note        ",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "5 steps, about 2 seconds",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "note": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.7,
+      -1.9,
+      0
+     ],
+     "s": 1.32,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "{",
+       "at": "0"
+      },
+      {
+       "t": "  \"iss\": \"accounts.google.com\",",
+       "at": "0.1",
+       "color": "green"
+      },
+      {
+       "t": "  \"aud\": \"photo-page\",",
+       "at": "0.2",
+       "color": "blue"
+      },
+      {
+       "t": "  \"sub\": \"10769150350006150715\",",
+       "at": "0.3",
+       "color": "amber"
+      },
+      {
+       "t": "  \"email\": \"asha@school.example\",",
+       "at": "0.4"
+      },
+      {
+       "t": "  \"exp\": \"in 1 hour\"",
+       "at": "0.5",
+       "color": "red"
+      },
+      {
+       "t": "}",
+       "at": "0"
+      },
+      {
+       "t": "signed: 7d 2e 91 ...",
+       "at": "0.6",
+       "color": "violet"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "who wrote it",
+     "pos": [
+      6.5,
+      3.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "for whom",
+     "pos": [
+      6.5,
+      2.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "your number",
+     "pos": [
+      6.5,
+      1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "until when",
+     "pos": [
+      6.5,
+      0.6,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "signature",
+     "pos": [
+      6.5,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "violet",
+     "at": "0.6"
+    },
+    {
+     "k": "text",
+     "t": "check",
+     "pos": [
+      6.5,
+      -1.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "all of it",
+     "pos": [
+      6.5,
+      -2.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "consent": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "see your name and mail   normal",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "read all your mails      why?  ",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "send mails as you        stop! ",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "this right stays, even with a new password",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "read the list before you click \"allow\"",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "onekey": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "good",
+     "pos": [
+      -4.7,
+      2.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.84
+    },
+    {
+     "k": "block",
+     "t": "dangerous",
+     "pos": [
+      4.7,
+      2.6,
+      0
+     ],
+     "size": [
+      7.4,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.84
+    },
+    {
+     "k": "text",
+     "t": "one strong login, not 40 weak ones",
+     "pos": [
+      -4.7,
+      1.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "leaves the company? one switch",
+     "pos": [
+      -4.7,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "stolen? then all 40 pages are open",
+     "pos": [
+      4.7,
+      1.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "white",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "locked out? then of all 40",
+     "pos": [
+      4.7,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "so: your best protection for this one account",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Sign in with Apple, April 2020",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "wish      \"a note for this mail address\" ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "missing   \"is this address really yours?\"",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "result    a real, signed note for strangers",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "d": 70
+    },
+    {
+     "k": "text",
+     "t": "found by Bhavuk Jain: 100,000 dollars",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "a signature says who wrote it, not that it's true",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "closed startups, January 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "1   the company closes, its domain ends         ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "2   somebody buys the name, for a few dollars   ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "3   new mailbox asha@..., \"log in with Google\"",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "more than 100,000 such names were for sale",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.4",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "check the number, not the mail address",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "Facebook, September 2018",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "the hole   a page showed a foreign token",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "stolen     about 30 million tokens      ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "answer     90 million people logged out ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "no password needed, no second factor asked",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3",
+     "d": 80
+    },
+    {
+     "k": "text",
+     "t": "\"log out everywhere\" kills the tokens",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: which page, and when",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "private pages? use an own account",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "look at the address line",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the manager doesn't fill in? stop",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "OAuth: what an app may do",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "OpenID Connect: who you are",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "violet",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: set a password there first",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then remove the connection",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the photo page is hacked. your password?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "it never had it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a note, but \"aud\": other page",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "not for me: refuse",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a torch app wants to read your mails",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "don't allow it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "note",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "instead of",
+      "a password"
+     ]
+    },
+    {
+     "big": "check",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "who, for whom,",
+      "until when"
+     ]
+    },
+    {
+     "big": "allow?",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "read the list",
+      "first"
+     ]
+    },
+    {
+     "big": "basket",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "guard this one",
+      "account best"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "New people, leaving people, insiders"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You find a new page for photos. |You've never been here before. |There's a button. Log in with Google. |One click, and you're in. No new password, no form. It even knows your name!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|That's comfortable. But it's also a bit strange. How does this page know you? And does it have your password now? Let's follow the way behind this one click.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fourteen. |Log in with. And the technical name for it is, single sign on.",
+   "cap": ""
+  },
+  {
+   "scene": "band",
+   "say": "Think of a big festival. |At the entrance, somebody checks your passport carefully. |Then you get a wristband. It says, this person's checked. |At the bar, nobody wants to see your passport any more. They only look at the wristband. |So the bar never learns, where you live, or what your number is.",
+   "cap": ""
+  },
+  {
+   "scene": "band",
+   "say": "|It's the same here. Google's the entrance. It knows you, and checks your password and your second factor. The photo page is the bar. It only gets a wristband, and it trusts the entrance. Your password never goes there.",
+   "cap": "The page never sees your password"
+  },
+  {
+   "scene": "steps",
+   "say": "Let's go slowly now, step by step. |One. The photo page sends you to Google. Look at the address line, you're really there. |Two. Google checks, who you are. Often, you're already logged in, so you see nothing of it. |Three. Google asks, may this page know your name, and your mail address? |Four. You go back, with a short code in your hand. |Five. The photo page swaps this code, directly with Google, for a small note.",
+   "cap": ""
+  },
+  {
+   "scene": "steps",
+   "say": "|Why this detour with the code? The way through your browser is open to many eyes. So only a code travels there, that works once, and for a very short time. The real note goes directly from server to server.",
+   "cap": "Only a short code goes through the browser"
+  },
+  {
+   "scene": "note",
+   "say": "Now we open this note. It's called a token, and it's only a piece of text. |Who wrote it? Google. |For whom is it? Only for this photo page. |Then there's your number. It stays the same for ever, even if your name changes. |Your mail address. |And how long is it good for? One hour, here. |At the end, there's a signature. You know that from the passkeys. Only Google can sign like this, and everybody can check it.",
+   "cap": ""
+  },
+  {
+   "scene": "note",
+   "say": "|A good page checks every line. Is the signature right? Is the note really for me, and not for another page? Is it still good? If a page forgets only one of these questions, a stranger comes in. We'll see that in a moment, in two real cases.",
+   "cap": "A page has to check every line"
+  },
+  {
+   "scene": "consent",
+   "say": "There's one moment, when you have to look very carefully. The page asks, this app would like to. |See your name, and your mail address? That's normal for a login. |Read all your mails? Why does a photo page need that? |Send mails as you? Stop! |And now the important thing. If you click on allow, the app gets its own key. Changing your password often doesn't take it away.",
+   "cap": ""
+  },
+  {
+   "scene": "consent",
+   "say": "|There are attackers who don't even want your password. They only build a harmless looking app, and wait for your click. So read the list. And in your account, there's a page with all connected apps. Look at it tonight, and throw out, what you don't know.",
+   "cap": "Attackers don't need your password for this"
+  },
+  {
+   "scene": "onekey",
+   "say": "Is it a good idea, to log in everywhere with one account? |There's a lot that's good. You have one strong login, instead of forty weak ones. |And in a company, it's great. Somebody leaves, you turn one switch, and all forty doors are closed. |But there's another side. If this one account's stolen, then all forty pages are open. |And if you're locked out, then you're locked out everywhere.",
+   "cap": ""
+  },
+  {
+   "scene": "onekey",
+   "say": "|So what should you do? Use it, but give this one account the best that you've got. A passkey, a second way in, and the backup codes on paper. All your eggs are in one basket now. So take good care of the basket.",
+   "cap": "One basket? Then guard the basket"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |In April twenty twenty, a young researcher from India, Bhavuk Jain, looks at the login of Apple. |He asks Apple for a note, for some mail address. |And Apple doesn't check, if this address belongs to him at all. It simply writes the note, with a real signature. So he could've logged in as somebody else, on pages that didn't check more. |He reported it, and got one hundred thousand dollars for it. Apple closed the hole, and found no sign that anybody had misused it.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|A signature says, who wrote the note. It doesn't say, that the content's true. If the entrance gives a wristband to everybody, then the best bar can't help. The whole house stands on this one check.",
+   "cap": "The whole house stands on one check"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |A small company closes. That happens every day. |Nobody pays for its internet name any more. |So a stranger can buy it, for a few dollars. |They make a new mailbox, with the old address of Asha. They click on, log in with Google. And in the old chat of the company, some pages say, welcome back, Asha! A security company found more than one hundred thousand such names for sale.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The mistake is, that these pages only look at the mail address. But an address can get a new owner, like a phone number. The long number in the note is a better proof, says Google. And if you close a company, delete the accounts first, and only then the name.",
+   "cap": "Addresses get new owners"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |In September twenty eighteen, Facebook finds a hole. |There was a function, to see your own page like another person sees it. By mistake, the page then also contained the token of this other person. |About thirty million tokens were stolen like this. With a token, you're already inside. Nobody asks for a password, or for a code. |So Facebook logged out more than ninety million people, in one night. They only had to log in again.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Now you know, why. Logging out makes the old tokens useless. A wristband that's cut through doesn't open anything. That's what's behind the button, log out of all devices. If you ever feel strange about an account, press it. It costs you one minute.",
+   "cap": "Cut the wristband"
+  },
+  {
+   "scene": "d1",
+   "say": "Does Google see, where I log in? |Yes, which page it was, and when. |If you don't want that, make an own account there, with your password manager.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What if the Google window's false? |Look at the address line. |And if your password manager doesn't offer anything, stop.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What's the difference between OAuth and OpenID Connect? |OAuth is about, what an app may do. |OpenID Connect builds on it, and says who you are. It's our two questions again.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can I separate a page from Google again? |Often, yes. First, set your own password on this page. |Then remove the connection.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The photo page is hacked. Do the thieves have your Google password? |No. The page never had it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A page gets a note with a real signature, but it's written for another page. What should it do? |Refuse it. The note isn't for this page.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. An app for a torch wants to read all your mails. |Don't allow it. A torch only needs light.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The page gets a signed note, never your password. |It has to check, who wrote it, for whom, and until when. |Before you click on allow, read the list. |And this one account needs your best protection.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Open the settings of your Google or Apple account, and look for the connected apps. Remove everything, that you don't know, or haven't used for a year.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One switch, and all doors are closed, when somebody leaves the company. That was the good side. But who turns this switch? And when? Sometimes, an account lives on for months, although the person's gone. And sometimes, the danger sits inside, with a real key. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
