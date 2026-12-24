@@ -2,9 +2,9 @@
 queue.json lists the checked episodes in order. When no course render is busy, everything of the next lesson that is not uploaded yet
 (the long lesson first, its reels right after it) is started in one run. Something that failed twice in 18 hours waits for a person."""
 import datetime as dt, json, os, pathlib, subprocess, time
-H = pathlib.Path(__file__).parent; REPO = f"repos/{os.environ['GITHUB_REPOSITORY']}"
+H = pathlib.Path(__file__).parent; ST = json.loads((H / "../../state/course_uploads.json").read_text()); REPO = f"repos/{os.environ['GITHUB_REPOSITORY']}"
 api = lambda *a: subprocess.run(["gh", "api", *a], capture_output=True, text=True, check=True).stdout
-Q = json.loads((H / "queue.json").read_text()); UP = {k: v for k, v in json.loads((H / "../../state/course_uploads.json").read_text()).items() if not v.get("redo")} | (json.loads(W.read_text()) if (W := H / "../../state/course_waiting.json").exists() else {})  # finished videos that only wait for their upload count as made; "redo": made again, the old copy stays private
+Q = json.loads((H / "queue.json").read_text()); UP = {k: v for k, v in ST.items() if not v.get("redo")} | (json.loads(W.read_text()) if (W := H / "../../state/course_waiting.json").exists() else {})  # finished videos that only wait for their upload count as made; "redo": made again, the old copy stays private
 
 
 def retry(runs, uploads, queue):
@@ -29,6 +29,12 @@ def pick(queue, uploads, runs, now):
     return [], "everything in the queue is uploaded"
 
 
+def group(todo, st):
+    """corrected episodes ("redo": "<run number>") go alone: that run's voice and parts are kept, only the changed pictures are drawn. -> (episodes, run)"""
+    run = lambda e: r if isinstance(r := st.get(e, {}).get("redo"), str) else ""
+    return [e for e in todo if run(e) == run(todo[0])], run(todo[0])
+
+
 if __name__ == "__main__":
     for _ in range(30 if os.environ.get("AFTER") else 0):  # the render that called us needs a few seconds to end
         if json.loads(api(f"{REPO}/actions/runs/{int(os.environ['AFTER'])}"))["status"] == "completed": break
@@ -36,4 +42,5 @@ if __name__ == "__main__":
     runs = json.loads(api(f"{REPO}/actions/workflows/course.yml/runs?per_page=50"))["workflow_runs"]
     if again := retry(runs, UP, Q): print("only the failed parts again:", again); api("-X", "POST", f"{REPO}/actions/runs/{again}/rerun-failed-jobs"); raise SystemExit
     todo, why = pick(Q, UP, runs, dt.datetime.now(dt.timezone.utc)); print(why, todo)
-    if todo: api("-X", "POST", f"{REPO}/actions/workflows/course.yml/dispatches", "-f", "ref=main", "-f", f"inputs[eps]={','.join(todo)}", "-f", "inputs[upload]=yes")
+    todo, old = group(todo, ST) if todo else ([], "")
+    if todo: api("-X", "POST", f"{REPO}/actions/workflows/course.yml/dispatches", "-f", "ref=main", "-f", f"inputs[eps]={','.join(todo)}", "-f", "inputs[upload]=yes", "-f", f"inputs[reuse]={old}")

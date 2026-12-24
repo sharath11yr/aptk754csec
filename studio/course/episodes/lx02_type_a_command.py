@@ -54,7 +54,7 @@ L.scene("proof", "Can we prove it?", dict(type="stage", acc="violet", items=[
   ("Beginners think that the keyboard is broken. It isn't. The letters go in, but |nobody sends them back to the screen. It is done on purpose, so a person behind you can't even count the letters.", "Password: the letters go in, but nothing is sent back"))
 
 L.scene("enter", "Step 2: Enter, and the line is cut", dict(type="stage", acc="green", items=[
-    lap([cmd("ls -l /home", "0.1")], s=1.02, y=-1.9, until="1.0"), T("the shell waits for Enter", 0, 3.7, "0.2", 0.7, "amber", until="1.0"),
+    lap([cmd("ls -l /home", "0.1")], s=1.02, y=-1.9, until="1.0"), T("now a longer one", 0, 3.7, "0", 0.7, "green", until="0.2"), T("the shell waits for Enter", 0, 3.7, "0.2", 0.7, "amber", until="1.0"),
     B("ls -l /home", 0, 3.0, "1", (7.0, 1.3, 0.7), "green", mono=True, until="1.1"),
     B("ls", -5.6, 1.5, "1.1", (3.6, 1.8, 0.8), "green", mono=True, hot=["1.2"]), B("-l", 0, 1.5, "1.1", (3.6, 1.8, 0.8), "amber", d=6, mono=True, hot=["1.3"]), B("/home", 5.6, 1.5, "1.1", (3.6, 1.8, 0.8), "blue", d=12, mono=True, hot=["1.4"]),
     T("command", -5.6, -0.1, "1.2", 0.72, "green"), T("what to do", -5.6, -1.0, "1.2", 0.52, "soft"), T("option", 0, -0.1, "1.3", 0.72, "amber"), T("how to do it", 0, -1.0, "1.3", 0.52, "soft"), T("argument", 5.6, -0.1, "1.4", 0.72, "blue"), T("on which thing", 5.6, -1.0, "1.4", 0.52, "soft"),
@@ -128,7 +128,7 @@ L.scene("app1", "Real application 1: the scanner in a shop", dict(type="stage", 
   ("Many of these scanners tell the computer, I am a keyboard. They read the bar code, and |type the digits, one after the other. Much faster than any finger. Then they press |Enter by themselves. And the billing program |takes the line, exactly like our shell. A key, a line, and Enter. Nothing more.", "To the computer, the scanner is a very fast keyboard"))
 L.scene("app2", "Real application 2: one wrong input", dict(type="stage", acc="red", items=[
     lap([line("remove servers: a few", "0", color="soft"), line("really removed: too many", "1.2", color="amber", hl="1.2")], x=-5.0, y=-1.9, s=0.86, title="example, not the real command", fs=56),
-    *[dict(k="rack", pos=[1.3 + (i % 4) * 2.1, 2.5 - (i // 4) * 3.3, -0.5], s=0.52, at="0.1", d=i * 3, **({"until": "1.2"} if i not in (3, 7) else {})) for i in range(8)],
+    *[dict(k="rack", pos=[1.3 + (i % 4) * 2.1, 2.5 - (i // 4) * 3.3, -0.5], s=0.52, at="0" if i < 4 else "0.1", d=(12 + i * 7) if i < 4 else (i - 4) * 4, **({"until": "1.2"} if i not in (3, 7) else {})) for i in range(8)],
     T("28 February 2017", -5.0, 3.6, "0.2", 0.62, "soft"), T("websites stop for hours", 4.4, -2.6, "2.1", 0.62, "red"), T("too much? stop.", 3.2, 0.7, "2.3", 0.8, "green")]),
   "Application two. A true story. Big companies keep |thousands of servers, and engineers manage them with commands. On |the twenty eighth of February, twenty seventeen, an engineer at Amazon wanted to remove a few servers.",
   "The command was right. But |one input was wrong. The argument, the third piece. And |a much larger set of servers was removed.",

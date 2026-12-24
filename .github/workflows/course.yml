@@ -11,7 +11,7 @@ on:
       eps: {description: "episode ids, comma separated", default: "lx01_what_is_linux"}
       upload: {description: "yes = upload PRIVATE to YouTube", default: "yes"}
       force: {description: "yes = a corrected version of a video that is already uploaded (the old copy stays)", default: "no"}
-      reuse: {description: "number of an earlier run of the same episodes: its voice and its finished parts are kept, only the missing parts are drawn", default: ""}
+      reuse: {description: "number of an earlier run of the same episodes: its voice and its finished parts are kept, only the missing parts and the parts with changed pictures are drawn", default: ""}
 run-name: "course ${{ inputs.eps }}"
 permissions: {contents: write, actions: read}
 defaults: {run: {working-directory: studio/course}}
@@ -38,6 +38,7 @@ jobs:
           for e in "${L[@]}"; do mkdir -p "v/$e"; python -u voice_course.py "episodes/$e.json" "v/$e" "v/$e/props.json"; done
       - id: plan
         run: |
+          [ -z "$REUSE" ] || for e in ${EPS//,/ }; do python3 redraw.py "$e" "v/$e/props.json" >&2; done
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json, math, os, subprocess
           eps = os.environ["EPS"].split(","); out = []; have = set(); old = os.environ["REUSE"]
@@ -47,7 +48,8 @@ jobs:
                   have |= {a["name"] for a in r["artifacts"] if not a["expired"]}
           for e in eps:
               n = sum(b["frames"] for b in json.load(open(f"v/{e}/props.json"))["ep"]["beats"]); k = max(1, math.ceil(n / 1150))
-              out += [dict(ep=e, i=i, a=n * i // k, b=n * (i + 1) // k - 1) for i in range(k) if f"part-{e}-{i}" not in have]
+              ch = json.load(open(f"v/{e}/redraw.json")) if old else []  # frames whose picture was corrected
+              out += [p for p in (dict(ep=e, i=i, a=n * i // k, b=n * (i + 1) // k - 1) for i in range(k)) if f"part-{e}-{p['i']}" not in have or any(x <= p["b"] and y >= p["a"] for x, y in ch)]
           assert len(out) <= 256; print("parts=" + json.dumps(out)); print("eps=" + json.dumps(eps))
           P
       - uses: actions/upload-artifact@v4
