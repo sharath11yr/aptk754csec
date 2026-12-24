@@ -22,7 +22,7 @@
 **Users and permissions**
 23. Users, groups and /etc/passwd (made: lx23) 24. Passwords and /etc/shadow (made: lx24) 25. Reading rwx (made: lx25) 26. chmod (made: lx26) 27. chown and umask (made: lx27) 28. root, su and sudo (made: lx28) 29. SUID, SGID and the sticky bit (made: lx29)
 **Programs and the system**
-30. What is a process? ps and top (made: lx30) 31. Signals: kill, Ctrl C, Ctrl Z (made: lx31) 32. Services and systemd (made: lx32) 33. Installing software: apt and packages 34. cron: jobs at a fixed time 35. Disks, mount and df 36. Logs and journalctl
+30. What is a process? ps and top (made: lx30) 31. Signals: kill, Ctrl C, Ctrl Z (made: lx31) 32. Services and systemd (made: lx32) 33. Installing software: apt and packages (made: lx33) 34. cron: jobs at a fixed time 35. Disks, mount and df 36. Logs and journalctl
 **Network**
 37. ip, ping and what they send 38. Ports and ss 39. SSH and keys 40. curl and wget 41. The firewall: ufw and nftables
 **Scripts and security**

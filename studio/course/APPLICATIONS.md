@@ -35,6 +35,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 30 process, PID, time slices, ps, top, load | the miner kdevtmpfsi with a nearly right name; a password in a command line is visible in ps; a deleted program copied back from /proc | Trend Micro; MySQL manual; own tests |
 | 31 signals, TERM and KILL, fg and bg, nohup, tmux | docker stop waits 10 seconds (Kubernetes 30), then KILL; nginx reads new settings on HUP; the kernel kills when memory is full, exit code 137 | Docker, Kubernetes and nginx docs; Percona, PostgreSQL lists; own tests |
 | 32 services, systemctl, unit file, journalctl -u | automatic restart and its limit of 5 starts in 10 seconds; a service in a cage, systemd-analyze security from 9.0 to 7.7; a malicious service that starts with every boot | systemd man pages; own test; MITRE T1543.002 (Rocke, TeamTNT) |
+| 33 packages, update and upgrade, chain of trust | the xz backdoor of 2024 (CVE-2024-3094); Equifax 2017, a repair that was not installed; a false package name, pupeter | Debian SecureApt and apt-secure(8); Openwall post; FTC, House report; The Register November 2024; Ubuntu server docs |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -65,3 +66,4 @@ Facts of lesson 29: 4755, 2775, 1777, big S and find -perm tested on this machin
 Facts of lesson 30: 158 processes, load, ps with a password and /proc/PID/exe (deleted) tested on this machine
 Facts of lesson 31: TERM, KILL, trap, 137 and HUP tested on this machine
 Facts of lesson 32: unit file and security values tested on this machine
+Facts of lesson 33: dpkg -L, dpkg -S and the signed lists tested on this machine
