@@ -1,0 +1,421 @@
+{
+ "id": "nw28_r4",
+ "title": "Gone because of a date",
+ "yt": {
+  "title": "Starlink went dark because of ONE DATE #shorts",
+  "description": "Starlink, April 2023.\n\nFull lesson: Networking for Cyber Security, lesson 28, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "tls"
+  ]
+ },
+ "chapters": {
+  "a": "April 2023",
+  "end": "",
+  "hook": "Expired certificates",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "rockets: fine",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "satellites: fine",
+     "pos": [
+      0,
+      2.9,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "certificate: expired",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "red",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "hours without internet",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 70
+    },
+    {
+     "k": "block",
+     "t": "today:    90 days",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.66
+    },
+    {
+     "k": "block",
+     "t": "2028:     45 days",
+     "pos": [
+      0,
+      -1.9,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.66,
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "a robot renews it",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "another one checks it",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Renew it,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and check it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "expired",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Here's the story",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "certbot",
+     "sub": "renews it for free",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "monitoring",
+     "sub": "alarm 14 days before",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What happens, if a certificate expires? In twenty twenty three, a whole satellite internet went dark, |for hours. |Here's the story.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The rockets, and the satellites, everything's fine. But on the ground, one certificate has run out. And for hours, people in many countries have no internet. |And it's getting harder. The free certificates of Let's Encrypt live for ninety days today, and only forty five, from twenty twenty eight.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Why so short? A stolen key is then soon worth nothing. But nobody can renew that by hand. So a robot does it. And a second robot looks at the date, and calls you, because the first one can fall asleep.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Which tools are there? |Certbot renews it by itself, for free. |And your monitoring should call you, fourteen days before.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The date is written on it, you only have to look.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

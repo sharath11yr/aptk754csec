@@ -1,0 +1,1390 @@
+{
+ "id": "nw27",
+ "title": "HTTP",
+ "yt": {
+  "title": "HTTP Explained: I Talked to a Web Server With My Own Hands | Networking for Cyber Security 27",
+  "playlist": "Networking for Cyber Security",
+  "description": "Your browser isn't a magic box. It sends plain text, and you can type it yourself: three lines, and the server answers. In this lesson I log in to my own small shop, look at the cookie, and then read the password out of my own recording. After that you will never send a password over HTTP again.\n\nIn this lesson:\n- Three lines, typed by hand\n- GET, POST and the others\n- The numbers: 200, 301, 403, 404, 502\n- HTTP has no memory: the cookie\n- My password in the recording\n- One number changed in the address\n- Real applications: the browser add-on that shocked the web in 2010, 885 million documents behind a number, and an error page that tells you whom to call\n- Four common doubts, and three practice questions\n\nCommands in this lesson: curl -v, curl -I, printf | nc, F12 in the browser\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "I TYPED",
+    "A WEBSITE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "GET / ",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "200 OK",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "http explained",
+   "http status codes",
+   "cookies explained",
+   "get vs post",
+   "http request",
+   "idor",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "parts": "A question and an answer",
+  "meth": "What do you want to do?",
+  "code": "The number tells you who",
+  "cook": "No memory, so: a cookie",
+  "sniff": "My password in the recording",
+  "app1": "Real application 1: the add-on that shocked the web",
+  "app2": "Real application 2: one number higher",
+  "app3": "Real application 3: whom do I call?",
+  "d1": "Common doubt: Are cookies bad?",
+  "d2": "Common doubt: Is POST safer than GET?",
+  "d3": "Common doubt: What are HTTP/2 and HTTP/3?",
+  "d4": "Common doubt: Can I trust the User-Agent?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "GET / HTTP/1.1",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "Host: shop.example",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "Connection: close",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "d": 20
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.6,
+       0
+      ],
+      [
+       0.02,
+       0.25,
+       0.1
+      ],
+      [
+       0,
+       -0.1,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "HTTP/1.1 200 OK    <h1>Welcome to my shop</h1>",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "no browser. only my keyboard",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "HTTP",
+   "n": 27,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "parts": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "question",
+     "pos": [
+      -4.7,
+      3.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "GET /shoes?size=42",
+     "pos": [
+      -4.7,
+      2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0.1",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "Host: shop.example",
+     "pos": [
+      -4.7,
+      1.2,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true,
+     "d": 34
+    },
+    {
+     "k": "text",
+     "t": "User-Agent: Chrome ...",
+     "pos": [
+      -4.7,
+      0.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "mono": true,
+     "d": 48
+    },
+    {
+     "k": "block",
+     "t": "answer",
+     "pos": [
+      4.7,
+      3.3,
+      0
+     ],
+     "size": [
+      6.0,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "200 OK",
+     "pos": [
+      4.7,
+      2.0,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "Content-Type: text/html",
+     "pos": [
+      4.7,
+      1.2,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.2",
+     "mono": true,
+     "d": 34
+    },
+    {
+     "k": "text",
+     "t": "Content-Length: 28",
+     "pos": [
+      4.7,
+      0.5,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.2",
+     "mono": true,
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "then an empty line, and the page itself",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "one page = often 100 questions",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "meth": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "GET      give me this page",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "POST     here is something: a login, an order",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "PUT      put this in its place",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "DELETE   away with it",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "a password never belongs into a GET address",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "code": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "200   here you are",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "301   it has moved, go there",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "403   I know it, but you may not",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "404   I do not have this",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "502   the program behind me is dead",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "4xx: you.   5xx: me, the server",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "GET /me                      Hello, nobody",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "POST /login    ->   Set-Cookie: sid=a81f",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "GET /me   Cookie: sid=a81f   Hello, Asha",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "whoever has this cookie IS Asha",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "HttpOnly     Secure     SameSite",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "sniff": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "POST /login HTTP/1.1",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "user=asha&pw=secret",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everybody on the way can read that",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "the same over HTTPS:   ...3.....=.<.5./...",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "found: 0 times",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.3",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "the browser says it: Not secure",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "October 2010: Firesheep",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "login: encrypted.  the cookie after it: not!",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "open wifi, one click: somebody else's account",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "November 2012: Facebook uses HTTPS for all pages",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "green",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "today: nearly the whole web",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "/document?id=1000075",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "/document?id=1000076",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not mine. and the server gives it to me!",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "First American, May 2019: 885 million files",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "check at EVERY question: may this person see it?",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "403   the rights: ask the administrator",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "404   the link is old: tell the author",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "502   the program is down: call the developers",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "503   overloaded, or being repaired: wait",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "curl -I https://shop.example",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "login cookie: useful",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "tracking cookie: follows you",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "not in the address: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "encrypted: no! only HTTPS does it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "same words, packed better",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "many questions at the same time",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: everybody can write anything",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "everything from the browser can be false",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "502. whose fault is it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the server side: program down",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "how does the shop know you?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "by the cookie",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "/bill?id=7 works, /bill?id=8 too",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "nobody checks the rights",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "text",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "question and",
+      "answer"
+     ]
+    },
+    {
+     "big": "4 / 5",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "you, or",
+      "the server"
+     ]
+    },
+    {
+     "big": "cookie",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "the key after",
+      "the login"
+     ]
+    },
+    {
+     "big": "http:",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "everybody",
+      "can read it"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "HTTPS: the lock"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Today, I'm throwing the browser away. I'll type a website by hand. |Get me the first page, |from the shop. And then please hang up. |Enter! And the server answers. Two hundred, okay. Welcome to my shop.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|That was all. No magic, only text. Every website that you've ever visited began with these few lines. And if you can read them, you'll understand what a browser does, what an attacker tries, and where your password goes.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty seven. |H T T P. What a browser really says.",
+   "cap": ""
+  },
+  {
+   "scene": "parts",
+   "say": "H T T P is a game with questions and answers. |In the question, there's what you want, from which shop, and who you are. Chrome, on Windows, for example. Everything after the question mark is a small extra wish. Size forty two. |In the answer, there's a number first. Then, what's coming, H T M L, and how long it is, twenty eight bytes. |Then comes an empty line, and then the page itself.",
+   "cap": ""
+  },
+  {
+   "scene": "parts",
+   "say": "|And the page says, I also need this picture, and this font, and this script. So the browser asks again, and again. For one single page, that's often a hundred questions. Press F twelve in your browser, go to network, and you can watch them.",
+   "cap": "Question, answer, question, answer"
+  },
+  {
+   "scene": "meth",
+   "say": "The first word says, what you want to do. |GET means, give me that. It should never change anything. |POST means, I'm bringing you something. A login, an order, a photo. |And then there's PUT, put it there, and DELETE, away with it. Programs often use these when they talk to each other.",
+   "cap": ""
+  },
+  {
+   "scene": "meth",
+   "say": "|Why's the difference important? What stands in a GET is in the address. And the address lands in the history of your browser, and in the log of the server. So a password never belongs in there. It belongs into the body of a POST.",
+   "cap": "GET reads, POST brings"
+  },
+  {
+   "scene": "code",
+   "say": "And the number in the answer is worth gold. I've built all of them into my shop. |Two hundred. Here you are. |Three hundred and one. It has moved, go over there. |Four hundred and three. I know that, but you're not allowed. And four hundred and four, I don't have that. |And five hundred and two. I'm fine, but the program behind me doesn't answer.",
+   "cap": ""
+  },
+  {
+   "scene": "code",
+   "say": "|You only need to remember one thing. If it begins with a four, the question was wrong. If it begins with a five, the server has a problem. With that, you know in one second, who has to repair something.",
+   "cap": "4xx = you, 5xx = server"
+  },
+  {
+   "scene": "cook",
+   "say": "But H T T P has a problem. It has no memory. |I ask my shop, who am I? And it says, hello, nobody. Although I've been there a second ago! |So after the login, the server gives me a small note, a cookie. Your number is a eighty one F. |And from now on, my browser shows this note with every question. Hello, Asha!",
+   "cap": ""
+  },
+  {
+   "scene": "cook",
+   "say": "|Do you see the danger? The server doesn't check, who I am. It only looks at the note. Whoever has this cookie, is Asha, without a password. |So a good cookie has three small words. HttpOnly, so scripts can't read it. Secure, so it only travels with encryption. And SameSite, so other websites can't use it.",
+   "cap": "The cookie is the key"
+  },
+  {
+   "scene": "sniff",
+   "say": "And now comes the most important part. I log in to my own shop, and at the same time, I record my own line. |This is the question. |And this is the next line. User, Asha. Password, secret. In plain letters! |Then I do the same again with H T T P S, and I search the recording for the password. Nothing. There's only confusion.",
+   "cap": ""
+  },
+  {
+   "scene": "sniff",
+   "say": "|Everybody on the way can read plain H T T P. The person in the same wifi, the owner of the router, the provider. So if your browser says, not secure, in front of the address, then never type a password there.",
+   "cap": "HTTP = an open postcard"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |October twenty ten. A programmer publishes a small add-on for the browser, Firesheep. |At that time, many big websites only encrypted the login. After that, the cookie travelled in plain text, with every click. |So in an open wifi, you saw a list of the people around you. One click, and you were in their account. He did that to show the world, how bad it was.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And it worked. Two years later, Facebook used encryption for all pages, and the others followed. Sometimes, somebody has to make a problem visible, before it gets repaired. But remember, using it on others was, and is, a crime.",
+   "cap": "Encrypt everything, not only the login"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. You look at your own document, and in the address, there's a number. |It ends with seventy five. |What happens, if somebody writes seventy six? Then they see the document of somebody else! The server never asked, may you see that? |In twenty nineteen, that was found at First American, a big insurance company in the United States. Eight hundred and eighty five million files, with bank data, going back sixteen years. Without any password.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|This mistake is called broken access control, and it's number one on the list of the most common web holes. For you as a builder, it means, check at every single question, if this person may see this thing. Not only at the login!",
+   "cap": "Logged in doesn't mean allowed"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. It's Monday morning. The shop doesn't work, and ten people are calling. |Look at the number first. Four hundred and three? Then it's the rights. Four hundred and four? An old link, tell the person who wrote the page. |Five hundred and two? The web server's fine, but the program behind it's down. Call the developers. And five hundred and three means, too many visitors, or somebody's repairing it.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|With curl, and a big I, you only get the head of the answer, without the page. That takes one second, and you already know whom to call. So you've saved ten people half an hour.",
+   "cap": "curl -I: only the head"
+  },
+  {
+   "scene": "d1",
+   "say": "Are cookies bad? |The one for your login is useful. |But some come from advertising companies, and follow you over many websites. Those, you may say no to.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is POST safer than GET? |It isn't in the address, that's good. |But it isn't encrypted either. Only H T T P S does that.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "And what are H T T P two and three? |The same words, only packed better. |They can send many questions at the same time.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can a server trust, what the browser says? |No. You've seen it, I typed it by hand. |So never believe anything that comes from outside. Check it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You get five hundred and two. Whose fault is it? |Not yours. The program behind the web server isn't answering.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. How does the shop know you at the second click? |By the cookie.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You can see bill number seven, that's yours, and number eight, that isn't. What's missing? |The check of the rights. Tell the owner, and don't look any further.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |H T T P is only text, question and answer. |Four means you, and five means the server. |The cookie is your key after the login. |And without the S, everybody can read it.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now press F twelve in your browser, click on network, and load one page. How many questions does it ask? You'll be surprised.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "So one single letter makes the difference, the S. But how can two computers find a secret key, if everybody's listening from the first word on? That sounds impossible. And it's one of the most beautiful tricks in the world. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

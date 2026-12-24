@@ -38,7 +38,7 @@
 **Doors and conversations**
 21. Ports and sockets (made: nw21) 22. TCP: the three-way handshake (made: nw22) 23. TCP: nothing gets lost (made: nw23) 24. UDP and QUIC (made: nw24)
 **Names, web and mail**
-25. DNS step by step (made: nw25) 26. DNS attacks and DNS security (made: nw26) 27. HTTP: what the browser really says 28. HTTPS and TLS 29. E-mail: SMTP, SPF, DKIM, DMARC 30. Proxies, load balancers and CDNs
+25. DNS step by step (made: nw25) 26. DNS attacks and DNS security (made: nw26) 27. HTTP: what the browser really says (made: nw27) 28. HTTPS and TLS (made: nw28) 29. E-mail: SMTP, SPF, DKIM, DMARC (made: nw29) 30. Proxies, load balancers and CDNs
 **Look inside**
 31. Wireshark: your first capture 32. tcpdump on a server 33. nmap, with permission
 **Defence**

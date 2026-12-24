@@ -1,0 +1,394 @@
+{
+ "id": "nw28_r6",
+ "title": "What can they still see?",
+ "yt": {
+  "title": "HTTPS is on. What can they STILL see? #shorts",
+  "description": "HTTPS hides the page, not the name.\n\nFull lesson: Networking for Cyber Security, lesson 28, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "tls"
+  ]
+ },
+ "chapters": {
+  "a": "Hidden, and not hidden",
+  "end": "",
+  "hook": "What HTTPS doesn't hide",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "hidden",
+     "pos": [
+      0,
+      4.0,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "page, words, password",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "still visible",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "name: shop.example",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "how much, and when",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "work computer: maybe all of it",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "violet",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "private things: own phone",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Page: hidden,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "name: not",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "https",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I've looked into my",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "own recording",
+     "pos": [
+      0,
+      -3.1078947368421055,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "hotel wifi",
+     "sub": "sees names, not pages",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a VPN",
+     "sub": "then the VPN sees the names",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What can others still see, if you use H T T P S? A lot is hidden, |but not everything. |I've looked into my own recording.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The page, your words, your password, the pictures, all of that's encrypted. |But mostly, they still see the name of the website. And how much you load, and when. |And on a computer of your company, they may even see everything, because they can put their own root into the list.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|That's often allowed, and it's in the rules. So use your own phone for private things.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What does that mean for you? |A hotel wifi sees the names, but not the pages. |And with a V P N, it's the V P N company that sees the names.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The envelope is closed, but the address is on it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

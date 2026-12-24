@@ -1,0 +1,340 @@
+{
+ "id": "nw29_r2",
+ "title": "SPF, DKIM, DMARC in one minute",
+ "yt": {
+  "title": "SPF, DKIM, DMARC. Finally EASY #shorts",
+  "description": "Three lines in DNS.\n\nFull lesson: Networking for Cyber Security, lesson 29, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "email"
+  ]
+ },
+ "chapters": {
+  "a": "Three questions",
+  "end": "",
+  "hook": "SPF, DKIM and DMARC",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SPF",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.75,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.85,
+     "sub": "which servers may bring it?",
+     "subh": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "DKIM",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.75,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.85,
+     "sub": "has anybody changed it?",
+     "subh": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "DMARC",
+     "pos": [
+      0,
+      -0.6000000000000001,
+      0
+     ],
+     "size": [
+      8.9,
+      1.75,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.85,
+     "sub": "false? what now?",
+     "subh": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "none  >  quarantine  >  reject",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "dig TXT _dmarc.name",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.1",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Three lines,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "no fear",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SPF DKIM",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "exam",
+     "sub": "Security+ asks it",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "first check",
+     "sub": "of every company",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What are S P F, D KIM, and D MARC? They protect your e-mail, |and sound terrible. But they're only three simple questions. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|S P F is a list. Which servers may bring mail in my name? |D KIM is a seal on the letter. If somebody changes only one letter, it's broken. |And D MARC asks, does the name that you see fit to one of these two? And if not, what now?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Only tell me, put it into the spam, or throw it away. The owner decides that. |You can look it up for any name. Dig, T X T, underscore D MARC, dot, and the name.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you need it? |In the exam. |And as the first thing, when you check a company, with permission. It's public, and it takes ten seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Who may, unchanged, and what now.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

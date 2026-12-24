@@ -1,0 +1,1556 @@
+{
+ "id": "nw29",
+ "title": "E-mail security",
+ "yt": {
+  "title": "Email Security Explained: SPF, DKIM and DMARC Without Fear | Networking for Cyber Security 29",
+  "playlist": "Networking for Cyber Security",
+  "description": "Anybody can write any name on a letter. And on an e-mail, too. Then came three small lines in DNS. In my lab I signed a mail, changed one account number in it, and the check failed at once. In this lesson you see what SPF, DKIM and DMARC really check, how to read the header of a suspicious mail, and why 122 million dollars were lost although nobody broke any of them.\n\nIn this lesson:\n- The way of a mail: four stations\n- Two senders: envelope and letter\n- SPF: which servers may bring it\n- DKIM: I change 1111 to 9999\n- DMARC: what to do if it is false\n- Read the header in 20 seconds\n- Real applications: two giant companies that paid false bills, the new rules of Gmail since 2024, and the slow way to p=reject\n- Four common doubts, and three practice questions\n\nCommands in this lesson: dig TXT name, dig TXT _dmarc.name, 'Show original' in Gmail\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "WHO WROTE",
+    "THIS MAIL?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "boss@ ???",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "dkim=fail",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "spf dkim dmarc explained",
+   "email spoofing",
+   "email header analysis",
+   "dmarc",
+   "business email compromise",
+   "phishing email",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "way": "The way of a mail",
+  "two": "Two senders on one mail",
+  "spf": "SPF: which servers may bring it",
+  "dkim": "DKIM: the seal on the letter",
+  "dmarc": "DMARC: and what now?",
+  "head": "Read a header in 20 seconds",
+  "app1": "Real application 1: two giants pay false bills",
+  "app2": "Real application 2: the new rules of Gmail",
+  "app3": "Real application 3: slowly to reject",
+  "d1": "Common doubt: I get my own mail back. was I hacked?",
+  "d2": "Common doubt: Is e-mail encrypted?",
+  "d3": "Common doubt: May I test it with my boss's name?",
+  "d4": "Common doubt: Is it enough to look at the name?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "From:     Your boss",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "Subject:  urgent! new bank account",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "Please pay 250 to account 9999.",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "is it really from him?",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the mail can't tell you. DNS can",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "E-mail",
+   "n": 29,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "way": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -6.6,
+      2.7,
+      0
+     ],
+     "size": [
+      3.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.0,
+       2.7,
+       0
+      ],
+      [
+       -4.5,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       -4.0,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "your server",
+     "pos": [
+      -1.9,
+      2.7,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.2,
+       2.7,
+       0
+      ],
+      [
+       0.7,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       1.2,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "her server",
+     "pos": [
+      3.2,
+      2.7,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "Asha",
+     "pos": [
+      7.0,
+      2.7,
+      0
+     ],
+     "size": [
+      2.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "SMTP, port 587",
+     "pos": [
+      -4.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "SMTP, port 25",
+     "pos": [
+      0.8,
+      1.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "IMAP, 993",
+     "pos": [
+      5.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "block",
+     "t": "dig shop.example MX   ->   10 mail.shop.example",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "every station writes its stamp on top",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "two": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "the envelope",
+     "pos": [
+      -4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "MAIL FROM: x@evil.example",
+     "pos": [
+      -4.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "only the servers see it",
+     "pos": [
+      -4.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "the letter",
+     "pos": [
+      4.6,
+      2.9,
+      0
+     ],
+     "size": [
+      6.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "From: boss@shop.example",
+     "pos": [
+      4.6,
+      1.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "this is what you see",
+     "pos": [
+      4.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "they don't have to be the same!",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "spf": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop.example  TXT  \"v=spf1 mx -all\"",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only my mail server. nobody else",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "203.0.113.25   ->   pass",
+     "pos": [
+      -4.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "198.51.100.7   ->   fail",
+     "pos": [
+      4.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "but: it only looks at the ENVELOPE",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and a forwarded mail fails, too",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "dkim": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "DKIM-Signature: d=shop.example; b=Z2B+RWdr...",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the key to check it stands in DNS",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "pay 250 to account 1111     dkim = pass",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "pay 250 to account 9999     dkim = fail",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one number changed: the seal is broken",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "it survives a forward",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "dmarc": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "_dmarc.shop.example  TXT  \"v=DMARC1; p=reject\"",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "does the name that you SEE fit to SPF or DKIM?",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "p=none         only tell me",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "soft",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "p=quarantine   into the spam",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "p=reject       throw it away",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "+ a report every day: who sends in my name?",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "head": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Show original",
+     "fs": 42,
+     "lines": [
+      {
+       "t": "From: Boss <boss@shop.example>",
+       "at": "0.1",
+       "color": "blue"
+      },
+      {
+       "t": "Reply-To: b0ss@mail.example",
+       "at": "0.2",
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "spf=pass (evil.example)",
+       "at": "0.3",
+       "color": "amber"
+      },
+      {
+       "t": "dkim=none",
+       "at": "0.3",
+       "d": 30,
+       "color": "red"
+      },
+      {
+       "t": "dmarc=fail (shop.example)",
+       "at": "0.3",
+       "d": 60,
+       "color": "red",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "reply goes",
+     "pos": [
+      6.0,
+      2.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "elsewhere",
+     "pos": [
+      6.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "dmarc=fail",
+     "pos": [
+      6.0,
+      0.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "false!",
+     "pos": [
+      6.0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "2013 to 2015: Google and Facebook",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "122 million dollars",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "bills from a firm with nearly the same name",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "SPF, DKIM, DMARC: could all be fine!",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "it was his own, similar name",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.3",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "new account? call the number you know",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "since February 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "more than 5,000 mails a day to Gmail?",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "SPF + DKIM + DMARC",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "unsubscribe with one click",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "no? spam, or back to the sender",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your newsletter disappears? look here first",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "week 1     p=none         read the reports",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "week 4     add the forgotten ones",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the ticket shop, the printer, the newsletter",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "week 8     p=quarantine",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "week 12    p=reject",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "a name without mail:  v=spf1 -all",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "mostly not: somebody wrote your name",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "look into \"sent\", change the password",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "on the way: mostly, today",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "on the servers: they can read it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no! without permission: a crime",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "own name, own server: yes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the shown name is free text",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "tap on it: which address is it?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "text changed on the way. who notices?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "DKIM",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "spf=pass (evil.example). all fine?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no: wrong name. look at DMARC",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "your name never sends mail",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "v=spf1 -all   +   p=reject",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "2.1",
+     "mono": true
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "SPF",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "who may",
+      "bring it"
+     ]
+    },
+    {
+     "big": "DKIM",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "nobody has",
+      "changed it"
+     ]
+    },
+    {
+     "big": "DMARC",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "fits the name?",
+      "what now?"
+     ]
+    },
+    {
+     "big": "call",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "for a new",
+      "bank account"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Proxies, load balancers, CDN"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You get a mail. |From your boss. |Urgent, there's a new bank account. Please pay today. |Is it really from them? The name's right. The address is right. Even the picture's right!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Here's the bad news. In e-mail, everybody can write any sender they like, since the very beginning. And the good news is, there are three small lines in D N S against it. Let's take the fear out of these three terrible abbreviations.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty nine. |E-mail. Who really wrote this?",
+   "cap": ""
+  },
+  {
+   "scene": "way",
+   "say": "First, the way. |You write a mail, and press send. |It goes to your own server, with your password. |Your server asks D N S, who takes the mail for shop dot example? That's the M X line, you know it already. And it hands the mail over, on port twenty five. |And there, Asha picks it up with her phone.",
+   "cap": ""
+  },
+  {
+   "scene": "way",
+   "say": "|The important place is in the middle. There, two servers that don't know each other are talking. There's no password. And every station puts its stamp on the top of the mail. These stamps are called the header, and we'll read them later.",
+   "cap": "Between the servers, nobody has a password"
+  },
+  {
+   "scene": "two",
+   "say": "And now a secret that most people don't know. A mail has two senders. |One is on the envelope. Only the servers read it, for example, to send it back if something's wrong. |And the other one is at the top of the letter. That's the name that you see in your program.",
+   "cap": ""
+  },
+  {
+   "scene": "two",
+   "say": "|And these two don't have to be the same! It's like on paper. On the envelope, there's a post box. And inside, somebody writes, best wishes, your boss. The post office doesn't open the letter, and doesn't compare. That's the whole hole.",
+   "cap": "Envelope and letter: two senders"
+  },
+  {
+   "scene": "spf",
+   "say": "The first line is S P F. |The owner writes into D N S, which servers may bring mail in their name. This one says, only my own mail server, and minus all, nobody else. |The other server looks, where the mail comes from. Twenty five? That's right. A strange address? Fail. |But be careful. It only looks at the envelope! The name in the letter can still be a lie.",
+   "cap": ""
+  },
+  {
+   "scene": "spf",
+   "say": "|And if somebody forwards your mail, it suddenly comes from another server. Then it fails, although it's genuine. So S P F alone isn't enough. We need something that travels with the letter itself.",
+   "cap": "SPF: the list of allowed servers"
+  },
+  {
+   "scene": "dkim",
+   "say": "That's D KIM. |The sending server puts a seal on the letter, a signature. And the key to check it's in D N S, for everybody. |I've done it in my lab. I sign a mail. Please pay two hundred and fifty, to account one one one one. Pass. |And now I change the account to nine nine nine nine, only these four digits. And the check says, fail.",
+   "cap": ""
+  },
+  {
+   "scene": "dkim",
+   "say": "|The seal goes over the text, the subject, and the sender. Whoever changes one of them, breaks it. |And if somebody forwards the mail without changing it, the seal's still good. That's why you need both, the list of servers, and the seal.",
+   "cap": "DKIM: nobody has changed it"
+  },
+  {
+   "scene": "dmarc",
+   "say": "|And the third one brings everything together, D MARC. |It asks the question that really matters. Does the name that you see in your program fit to the envelope, or to the seal? |And it says, what should happen, if it doesn't. P is none, only tell me about it. Quarantine, put it into the spam. Reject, throw it away.",
+   "cap": ""
+  },
+  {
+   "scene": "dmarc",
+   "say": "|And you get a report every day. Who's been sending mail in my name, all over the world? For many companies, that's a real surprise the first time. |So remember it like this. S P F, who may bring it. D KIM, nobody has changed it. D MARC, and what now?",
+   "cap": "Who may / unchanged / what now"
+  },
+  {
+   "scene": "head",
+   "say": "Now you can read a suspicious mail. In Gmail, it's three dots, and then, show original. |First, the sender. Looks good. |Then, reply to. If you answer, it goes somewhere else! That's a bad sign. |And then the three results. S P F is pass, but look, for evil dot example, for the envelope! D KIM, none. And D MARC says, fail.",
+   "cap": ""
+  },
+  {
+   "scene": "head",
+   "say": "|You see, one pass alone means nothing. You must look, for which name. D MARC does that for you. So if you've only got five seconds, look for D MARC.",
+   "cap": "Which name got the pass?"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |Between twenty thirteen and twenty fifteen, a man wrote to Google, and to Facebook. |He used the name of a real firm from Taiwan, that both of them bought from. And he sent bills, with contracts and stamps. They paid, about a hundred and twenty two million dollars. He got five years in prison. |And now think. These three lines wouldn't have helped! He had his own address, that only looked similar. For that, everything can be genuine.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So you need a rule for people, too. If somebody has a new bank account, call them. And not with the number from the mail, but with the one that you already know. In twenty twenty five, the F B I counted three billion dollars of such losses, in one year.",
+   "cap": "A new account? Call the old number"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Since February twenty twenty four, Gmail has new rules. Whoever sends more than five thousand mails a day to Gmail |needs all three. S P F, D KIM, and D MARC. And a button, to unsubscribe with one click. |Without them, the mails land in the spam, or they're sent back.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So today, that isn't only for security people. If the tickets of your concert, or the newsletter of your school don't arrive, look here first. Dig, T X T, and the name. It takes ten seconds, and you've often already found it.",
+   "cap": "No SPF, DKIM, DMARC: no inbox"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You want to protect the name of your school. If you write reject on the first day, then half of the mail's gone! |So begin with none, and read the reports. |There, you'll find forgotten ones. The ticket shop sends in your name, and the printer, and the newsletter. Put them on the list. |After some weeks, quarantine. And if nothing's missing, reject. Now nobody can write in your name any more.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And if you own a name that never sends mail, write exactly that. S P F, minus all, and D MARC, reject. Thieves love such forgotten names, because nobody's watching them.",
+   "cap": "none > quarantine > reject"
+  },
+  {
+   "scene": "d1",
+   "say": "I got a mail from myself! Was I hacked? |Mostly not. Somebody has only written your name on it. |But look into your sent folder. And take a new password, if you're not sure.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is a mail encrypted? |On the way between the servers, mostly yes, today. |But the servers themselves can read it. So never send a password by mail.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "May I try that with the name of my boss? |No! Without permission, that's forgery. |Test it with your own name, on your own server.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "On my phone, I only see a name. Is that enough? |No, that's free text. Everybody can write bank there. |Tap on it, and look at the address behind it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Somebody changes the account number on the way. Which of the three notices it? |D KIM.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. S P F is pass, for evil dot example. Is everything fine? |No, that's the wrong name. Look at D MARC.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You've got a name that never sends any mail. What do you write? |S P F, minus all. And D MARC, reject.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |S P F says, which servers may bring it. |D KIM says, nobody has changed it. |D MARC compares it with the name that you see, and decides. |And for money, you pick up the phone.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now take one mail from your inbox, and open the original. Look for these three words. And then look at one from your spam. You'll see the difference at once.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A small shop runs on one server. But what if a million people come at once? Then somebody has to stand in front, and share the visitors out. And this somebody can also stop attackers, and serve pictures from your own city. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

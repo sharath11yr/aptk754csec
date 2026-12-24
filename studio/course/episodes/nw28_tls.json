@@ -1,0 +1,1467 @@
+{
+ "id": "nw28",
+ "title": "HTTPS and TLS",
+ "yt": {
+  "title": "HTTPS Explained: How Two Strangers Agree on a Secret in Public | Networking for Cyber Security 28",
+  "playlist": "Networking for Cyber Security",
+  "description": "Everybody is listening, from the first word on. And still, your browser and the server find a secret key that nobody else knows. We do it together with small numbers: 8, 19, and the secret is 2. Then I break the lock in my own lab in three ways, and you see exactly what the three famous browser warnings mean.\n\nIn this lesson:\n- A secret in public: 5, 23, 8, 19 ... 2\n- The certificate: who are you really?\n- The chain: root, middle, server\n- My three broken locks: old, wrong name, unknown\n- What the lock does NOT tell you\n- TLS 1.3: one round trip, new keys each time\n- Real applications: a satellite internet that was gone for hours because of a date, a Dutch company whose stamp was stolen, and the false shop with a perfect lock\n- Four common doubts, and three practice questions\n\nCommands in this lesson: openssl s_client -connect host:443, curl -v https://..., the lock in your browser\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "A SECRET",
+    "IN PUBLIC"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "8   19",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "= 2",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "https explained",
+   "tls handshake",
+   "certificate explained",
+   "diffie hellman",
+   "certificate expired",
+   "tls 1.3",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "dh": "A secret in public",
+  "who": "But who am I talking to?",
+  "chain": "Who believes this card?",
+  "err": "My three broken locks",
+  "not": "What the lock doesn't say",
+  "app1": "Real application 1: gone because of a date",
+  "app2": "Real application 2: the stolen stamp",
+  "app3": "Real application 3: look before you go",
+  "d1": "Common doubt: Is it SSL or TLS?",
+  "d2": "Common doubt: Can a quantum computer break it?",
+  "d3": "Common doubt: Can my company read my HTTPS?",
+  "d4": "Common doubt: Somebody records it and steals the key later?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.4,
+      1.8,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "person",
+     "pos": [
+      6.4,
+      1.8,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "green"
+    },
+    {
+     "k": "person",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "hears every word",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "let's take a secret key",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "impossible?",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "HTTPS and TLS",
+   "n": 28,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "dh": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "known to everybody:  5  and  23",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "browser",
+     "pos": [
+      -5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "secret: 6",
+     "pos": [
+      -5.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "sends: 8",
+     "pos": [
+      -5.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      5.4,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "secret: 15",
+     "pos": [
+      5.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "sends: 19",
+     "pos": [
+      5.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "19 and 6  ->  2",
+     "pos": [
+      -4.6,
+      -0.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "8 and 15  ->  2",
+     "pos": [
+      4.6,
+      -0.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "heard: 5, 23, 8, 19.  the 2 was never said",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.2"
+    }
+   ]
+  },
+  "who": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "browser",
+     "pos": [
+      -6.0,
+      2.7,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "attacker",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      6.0,
+      2.7,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "a perfect secret, with the wrong one!",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "subject   CN = shop.example",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "issuer    CN = My lab CA",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "until     24 March 2027",
+     "pos": [
+      0,
+      -2.0,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "a certificate = an identity card",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "chain": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      -6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.66,
+     "sub": "in your computer already",
+     "subh": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.7,
+       2.6,
+       0
+      ],
+      [
+       -3.05,
+       2.72,
+       0.1
+      ],
+      [
+       -2.4,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "middle",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.66,
+     "sub": "signs every day",
+     "subh": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.4,
+       2.6,
+       0
+      ],
+      [
+       3.05,
+       2.72,
+       0.1
+      ],
+      [
+       3.7,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "shop.example",
+     "pos": [
+      6.2,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.6,
+     "sub": "signed by the middle",
+     "subh": 0.56
+    },
+    {
+     "k": "text",
+     "t": "about 150 roots: you trust all of them",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "every certificate is written into a public list",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "crt.sh: search for your own name",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.1",
+     "d": 40
+    }
+   ]
+  },
+  "err": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "certificate has expired",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "too old: somebody forgot it",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "no subject name matches 'bank.example'",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "this card belongs to somebody else",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "unable to get local issuer certificate",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I do not know who signed it",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "bank, mail, shop: never click it away",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "not": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop-example-sale.com       lock: OK",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a thief can have a real lock, too. for free!",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "still visible: the name of the website, how much, when",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "not visible: page, words, password",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "green",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the lock says: private way. not: honest shop",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "April 2023: Starlink, all over the world",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "hours without internet",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "one expired certificate in the ground stations",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "block",
+     "t": "today 90 days   2028: 45   2029: 47 for all",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "nobody can do that by hand",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "a robot renews it. a second one checks the date",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Netherlands, summer 2011: DigiNotar",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "531 false certificates, one for *.google.com",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "300,000 addresses saw it, nearly all in Iran",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "their browser showed a real lock",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "all browsers threw this root away. bankrupt in weeks",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "that is why the public list exists",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "my lab",
+     "fs": 42,
+     "lines": [
+      {
+       "t": "curl -v https://shop.example",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "TLSv1.3 / AES_256_GCM",
+       "at": "0.1",
+       "d": 24,
+       "color": "green"
+      },
+      {
+       "t": "subject: CN=shop.example",
+       "at": "0.2",
+       "color": "blue",
+       "hl": "0.2"
+      },
+      {
+       "t": "expire date: Mar 24 2027",
+       "at": "0.2",
+       "d": 30,
+       "color": "amber"
+      },
+      {
+       "t": "verify ok.",
+       "at": "0.3",
+       "color": "green",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "version",
+     "pos": [
+      6.0,
+      2.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "name",
+     "pos": [
+      6.0,
+      1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "date",
+     "pos": [
+      6.0,
+      0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "1.0, 1.1: off!",
+     "pos": [
+      6.0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "the same family. SSL is dead",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the old name stayed",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the old exchange: one day, maybe",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "new browsers mix in a second lock",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "on THEIR computer: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "with their own root in the list",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "TLS 1.3: a new secret every time",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the old recording stays closed",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "who can calculate the 2?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "only those with a secret number",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a lock on paypa1-login.example",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "private way ... to a thief",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "\"certificate has expired\", your shop",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the renewing robot has stopped",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "secret",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "found in",
+      "public"
+     ]
+    },
+    {
+     "big": "card",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "who are you",
+      "really?"
+     ]
+    },
+    {
+     "big": "3",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "errors: old,",
+      "name, signer"
+     ]
+    },
+    {
+     "big": "lock",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "private, not",
+      "honest"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "E-mail: who really wrote this?"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two people want to agree on a secret. They've never met before. |And between them, there's somebody who hears every single word. |So how can they find a key, that only the two of them know?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|It sounds impossible, doesn't it? But your browser does it, all day long, before every website, in a few milliseconds. We'll do it together now, with small numbers. And after that, I'll break the lock in my own lab, three times.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty eight. |H T T P S. The lock in your browser.",
+   "cap": ""
+  },
+  {
+   "scene": "dh",
+   "say": "|Everybody may know two numbers, five and twenty three. |The browser invents a secret number, six. It takes five, six times multiplied with itself, and divides by twenty three. What's left over is eight. It only sends the eight. |The server invents fifteen, and does the same. What's left over is nineteen. It sends the nineteen.",
+   "cap": ""
+  },
+  {
+   "scene": "dh",
+   "say": "|And now the magic. The browser takes the nineteen, six times multiplied, divided by twenty three. Two is left over. |The server takes the eight, fifteen times. Two is left over! |Both have the same number, and nobody ever said it. The listener only heard eight and nineteen. With real numbers, that have hundreds of digits, going back would take longer than the sun will shine. This idea is from nineteen seventy six, from Diffie and Hellman.",
+   "cap": "5^6 mod 23 = 8.   5^15 mod 23 = 19"
+  },
+  {
+   "scene": "who",
+   "say": "But there's one hole. |What if you make this wonderful secret with the wrong person? If the attacker stands in the middle, and does it with both of you? |So the server must show its identity card, the certificate. There's the name on it, who has made it out, and until when it's valid. And it proves that it owns the key that belongs to it.",
+   "cap": ""
+  },
+  {
+   "scene": "who",
+   "say": "|So a lock always has two jobs. Nobody else can read it, that's encryption. And you're talking to the right one, that's identity. Without the second one, the first one is worth nothing. Because then you're only whispering into the ear of the thief.",
+   "cap": "Secret + identity = the lock"
+  },
+  {
+   "scene": "chain",
+   "say": "But anybody could print such a card. So who do you believe? |In your computer, there's a list of roots. They came with the system, or with the browser. |A root signs a company in the middle. |And this one signs the shop. So the browser goes from signature to signature, until it finds somebody that it knows.",
+   "cap": ""
+  },
+  {
+   "scene": "chain",
+   "say": "|There are about a hundred and fifty roots, and you trust all of them, without ever having heard their names. |That's a lot of trust. So today, every new certificate is written into a public list. You can search there for your own name. If there's one that you didn't order, then sound the alarm.",
+   "cap": "Root > middle > server"
+  },
+  {
+   "scene": "err",
+   "say": "Now I break my own lock, in three ways. |First, I show a card that's run out in October. Certificate has expired. Mostly, somebody has only forgotten it. |Second, I show the card of the shop, and say, I'm the bank. No name matches. This card belongs to somebody else! |And third, my computer doesn't know my little lab company. Unable to get issuer. I don't know who's signed this.",
+   "cap": ""
+  },
+  {
+   "scene": "err",
+   "say": "|All three look the same in the browser. A red page. And an attacker looks exactly like that, too. So for a bank, for your mail, for a shop, never click on continue. Go back, and type the address again.",
+   "cap": "Old, wrong name, unknown signer"
+  },
+  {
+   "scene": "not",
+   "say": "And now the most important mistake. Many people think, lock means safe shop. |No! This false shop has a perfect lock. Such a certificate is free, and a thief gets one in a minute, for their own name. |And the lock doesn't hide everything. The name of the website is mostly still visible, and how much data you're loading, and when. But not which page, which words, and which password.",
+   "cap": ""
+  },
+  {
+   "scene": "not",
+   "say": "|So the lock says, the way is private, and you're really talking to the name in the address line. But if this name is honest, you must read for yourself. Letter by letter!",
+   "cap": "Lock = private way, not honest shop"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |April twenty twenty three. Starlink, the internet from the satellites, is gone for hours, in many countries. |Rockets, satellites, everything's fine. But on the ground, one certificate had run out. The boss himself wrote, that this was the reason. |And it's getting harder. The free certificates of Let's Encrypt are valid for ninety days today, and only forty five, from twenty twenty eight. In twenty twenty nine, nobody's may live longer than forty seven days.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Why so short? Because a stolen key is then worth nothing after a few weeks. But nobody can do that by hand. So a small robot renews it. And a second one, that has nothing to do with the first, looks at the date, and calls you. Because robots can fall asleep, too.",
+   "cap": "Renew by robot, check by another"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |In the summer of twenty eleven, attackers got into a Dutch company that signs certificates, DigiNotar. |They made at least five hundred and thirty one false ones, and one of them was for Google. |Around three hundred thousand addresses saw it, nearly all in Iran. These people had a lock in their browser, and thought, it's my mail. And somebody was sitting in the middle.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|When it came out, all the browsers threw this root away. In September, the company was bankrupt. |And the world learned from it. Since then, there's the public list, where every new certificate must be written. So today, somebody would notice it very quickly.",
+   "cap": "Trust can be taken away"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You look after a server. Is its lock okay? |With curl, and a small V, you see everything. T L S one point three, that's the newest version. |The name on the card is right. And there's the date, March twenty fourth. |And in the end, verify okay.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|If you see version one point zero, or one point one there, turn them off. They're old, and officially retired. Only one point two, and one point three. That's a typical point in every security check, and you can find it in ten seconds.",
+   "cap": "Only TLS 1.2 and 1.3"
+  },
+  {
+   "scene": "d1",
+   "say": "Is it S S L, or T L S? |The same family. S S L was the old one, and it's dead. |But people still say the old name.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Will a quantum computer break it? |Maybe one day, the exchange that you've seen today. |So new browsers already mix in a second one, that's made against it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can my company read it anyway? |On their own computer, yes. |They can put their own root into the list. So use your own phone for private things.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What if somebody records everything, and steals the key next year? |In one point three, there's a new secret every time. |So the old recording stays closed. That's called forward secrecy.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Eight and nineteen were heard by everybody. Who can calculate the two? |Only somebody who also has one of the secret numbers.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A false PayPal page has a lock. What does it tell you? |The way is private. But it leads to a thief.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your own shop shows, certificate has expired. What do you check first? |The robot that should've renewed it.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Two strangers find a secret in public. |The certificate shows, who you're talking to. |Old, wrong name, unknown signer, these are the three errors. |And the lock says private, not honest.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now click on the sign in front of the address of your bank, and look at the certificate. Who has signed it, and until when? Now you can read it.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "So on the web, you know who you're talking to. And in your mail? There, everybody can write any sender that they like. Even your boss. Three small lines in D N S are against it, and nearly nobody can explain them. After the next video, you can. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

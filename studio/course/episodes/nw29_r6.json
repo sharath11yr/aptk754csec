@@ -1,0 +1,395 @@
+{
+ "id": "nw29_r6",
+ "title": "Why your mail lands in spam",
+ "yt": {
+  "title": "Your mails land in SPAM? This is why #shorts",
+  "description": "Gmail rules since 2024.\n\nFull lesson: Networking for Cyber Security, lesson 29, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "email"
+  ]
+ },
+ "chapters": {
+  "a": "Gmail, since February 2024",
+  "end": "",
+  "hook": "Why e-mails land in spam",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "your mail to Gmail needs",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "SPF",
+     "pos": [
+      -3.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "DKIM",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "violet",
+     "at": "0.1",
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "DMARC",
+     "pos": [
+      3.1,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.1",
+     "d": 42
+    },
+    {
+     "k": "text",
+     "t": "and one click to unsubscribe",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "dig TXT shop.example",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.64
+    },
+    {
+     "k": "text",
+     "t": "no v=spf1? there it is",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "begin with p=none",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "then reject, step by step",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Three lines,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "back in the inbox",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SPAM",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look for it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "school, club",
+     "sub": "tickets that don't arrive",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a name without mail",
+     "sub": "v=spf1 -all",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Why do your e-mails land in the spam folder? Often, |only one line in D N S is missing. |Let's look for it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Whoever sends more than five thousand mails a day to Gmail needs all three lines. S P F, D KIM, and D MARC. And a button, to unsubscribe with one click. |So look into D N S, for your own name. If there's no S P F, you've probably found the reason. |And with D MARC, begin with none, and read the reports.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|There, you'll see forgotten helpers, the ticket shop, or the printer. Put them on the list. And then go on, step by step, until it says reject.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who needs that? |Every school, and every club, whose mails don't arrive. |And if your name never sends mail, write exactly that into D N S, too.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "First look, then lock.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

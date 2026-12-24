@@ -142,3 +142,6 @@ Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; p
 | nw24 UDP, QUIC, amplification | GitHub 28 February 2018 (1.35 Tbit/s); is your server a helper; YouTube on the train | US-CERT TA14-017A (54, 557, 51,000), SIGCOMM 2017 paper (15.3 and 18.0 %), own lab (951 of 1000) |
 | nw25 DNS | Amazon 20 October 2025 (empty record); moving a website with TTL; Dyn 21 October 2016 | AWS report via InfoQ and The Register, own lab with root, .example and shop (1.4 ms) |
 | nw26 attacks on DNS, DNSSEC | Sea Turtle 2017 to 2019; names of the CDC 2025 (forgotten CNAME); SolarWinds 2020 | Cisco Talos, CISA ED 19-01, Infoblox, own closed lab (SERVFAIL, "signature crypto failed") |
+| nw27 HTTP | Firesheep October 2010 and Facebook HTTPS; First American May 2019 (885 million documents); reading 403, 404, 502, 503 | web search, own closed lab |
+| nw28 HTTPS, TLS | Starlink April 2023 (expired certificate); DigiNotar 2011; check a server with curl -v | web search, Let's Encrypt, own closed lab (own CA, three errors) |
+| nw29 e-mail | Google and Facebook false bills 2013 to 2015; Gmail sender rules February 2024; the way to p=reject | US justice department, FBI IC3 2025, Google, own lab (DKIM pass and fail) |

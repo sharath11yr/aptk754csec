@@ -1,0 +1,363 @@
+{
+ "id": "nw28_r3",
+ "title": "The lock doesn't mean honest",
+ "yt": {
+  "title": "This FAKE shop has a perfect lock #shorts",
+  "description": "HTTPS and phishing.\n\nFull lesson: Networking for Cyber Security, lesson 28, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "tls"
+  ]
+ },
+ "chapters": {
+  "a": "What the lock says",
+  "end": "",
+  "hook": "What the lock really says",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop-example-sale.com",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.62,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "free, in one minute",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "nobody else can read it: yes",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "really this name: yes",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "an honest shop: NO IDEA",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "read the name, letter by letter",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Read the name,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "not the lock",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let me show you, what",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "it really says",
+     "pos": [
+      0,
+      -3.0214285714285714,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "SMS: your parcel",
+     "sub": "false link, real lock",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your bank",
+     "sub": "take your bookmark",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does the lock in your browser tell you? Many people think, |this shop is safe. No! |Let me show you, what it really says.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This is a false shop, and it's got a real certificate. It's free, and a thief gets one in a minute. |The lock says two things. Nobody else can read it, and you're really talking to this name. |But if the people behind it are honest? The lock has no idea!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So don't look for the lock, read the name. The most important part is right in front of the first single slash, the last two words there.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it help you? |With a message about a parcel. The link is false, but the lock is real. |And for your bank, always take your own bookmark.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A private way can lead to a thief, too.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
