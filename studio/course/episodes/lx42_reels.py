@@ -28,9 +28,9 @@ L.scene("a", "How can that happen?", dict(type="stage", acc="red", items=[T("an 
   "|With quotation marks, it stays one name. |So a dollar always goes into quotation marks. Not only when you see a space. Always.")
 END(L, "A dollar always goes into quotes.", 'Always', '"$name"')
 
-L = reel(3, "The script that deleted a home folder", "An empty variable; set -u and tests protect.", "An empty name, and everything is deleted")
-L.scene("a", "What did the script do?", dict(type="stage", acc="red", items=[T("a game shop, 2015", 0, 3.9, "0", 0.55, "soft"), row('delete "$FOLDER/"*', 2.5, "0.1", "amber", w=8.2, h=0.6), T("folder not found: name empty", 0, 1.3, "0.2", 0.52, "red"), row('delete "/"*', 0.0, "0.3", "red", w=8.2, h=0.68, hot=["0.3"]), T("everything!", 0, -1.1, "0.3", 0.75, "red", d=12), row('"${FOLDER:?is empty}"', -2.9, "1.0", "green", w=8.4, h=0.56, hot=["1.0"]), T("empty? then stop", 0, -4.0, "1.0", 0.58, "green", d=12)]),
-  "The program of a game shop wanted to clean its own folder. What did its script really do? |It said, delete everything in this folder. |But the folder had been moved, and the name was empty. |So only slash, star was left. Everything that this user may delete, on the whole computer.",
+L = reel(3, "The script that deleted 34 million files", "Kyoto University, December 2021: undefined variables in a running script.", "One missing name. 34 million files gone")
+L.scene("a", "What did the script do?", dict(type="stage", acc="red", items=[T("Kyoto University, 2021", 0, 3.9, "0", 0.55, "soft"), row('old logs in $FOLDER', 2.5, "0.1", "amber", w=8.2, h=0.6), T("replaced while it was running", 0, 1.3, "0.2", 0.52, "blue"), row('old logs in ???', 0.0, "0.3", "red", w=8.2, h=0.68, hot=["0.3"]), T("34 million files: gone", 0, -1.2, "0.4", 0.68, "red"), row('"${FOLDER:?is empty}"', -2.9, "1.0", "green", w=8.4, h=0.56, hot=["1.0"]), T("empty? then stop", 0, -4.0, "1.0", 0.58, "green", d=12)]),
+  "A script at a university should only delete old log files. What did it really do? |It said, delete the old files in this folder. |But somebody replaced the script, while it was running. |So it continued in the middle of the new text, and the name of the folder was never filled. |Thirty four million files of the researchers were deleted.",
   "|These signs protect you. Colon, question mark. If the name is empty, the script stops at once, and tells you why. Write it wherever you delete something.")
 END(L, "Before you delete, ask if the name is empty.", "Empty name?", "Stop!")
 

@@ -4,7 +4,7 @@
  "yt": {
   "title": "curl and wget: The Web Without a Browser | Linux for Cyber Security 40",
   "playlist": "Linux for Cyber Security",
-  "description": "You want a file from the internet. But your server has no browser, no mouse, no screen. One command, and the website speaks to you directly, without colours and pictures. You see what a browser hides from you.\n\nIn this lesson:\n- What a browser really sends: one question in plain words\n- curl, and the first lines of the answer\n- 200, 301, 404, 500: what the numbers tell you\n- -o, -O, -L: save it, and follow it\n- wget: for big files and bad lines\n- sha256sum: is it the right file?\n- Real applications: a Linux with a back door in 2016, a robot that watches your website, and the secret address in every cloud\n- Four common doubts, and three practice questions\n\nCommands in this lesson: curl, curl -I, curl -L, curl -o, curl -fsS, wget, wget -c, sha256sum\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
+  "description": "You want a file from the internet. But your server has no browser, no mouse, no screen. One command, and the website speaks to you directly, without colours and pictures. You see what a browser hides from you.\n\nIn this lesson:\n- What a browser really sends: one question in plain words\n- curl, and the first lines of the answer\n- 200, 301, 404, 500: what the numbers tell you\n- -o, -O, -L: save it, and follow it\n- wget: for big files and bad lines\n- sha256sum: is it the right file?\n- Real applications: a video program with a back door in 2017, a robot that watches your website, and the secret address in every cloud\n- Four common doubts, and three practice questions\n\nCommands in this lesson: curl, curl -I, curl -L, curl -o, curl -fsS, wget, wget -c, sha256sum\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#linux #cybersecurity #linuxforbeginners",
   "thumb": {
    "lines": [
     "THE WEB WITHOUT",
@@ -72,7 +72,7 @@
   "save": "Save it",
   "wget": "wget: for big files and bad lines",
   "sha": "Is it the right file?",
-  "app1": "Real application 1: a Linux with a back door",
+  "app1": "Real application 1: a program with a back door",
   "app2": "Real application 2: a robot watches your website",
   "app3": "Real application 3: the secret address in the cloud",
   "d1": "Common doubt: curl | bash: may I do that?",
@@ -861,7 +861,7 @@
    "items": [
     {
      "k": "text",
-     "t": "20 February 2016",
+     "t": "May 2017",
      "pos": [
       -5.2,
       3.3,
@@ -873,7 +873,7 @@
     },
     {
      "k": "block",
-     "t": "linuxmint.com",
+     "t": "HandBrake",
      "pos": [
       -4.2,
       1.8,
@@ -886,7 +886,7 @@
      ],
      "color": "green",
      "at": "0.1",
-     "sub": "the real website",
+     "sub": "the real download",
      "h": 0.55
     },
     {
@@ -914,7 +914,7 @@
     },
     {
      "k": "block",
-     "t": "another ISO",
+     "t": "another file",
      "pos": [
       4.4,
       1.8,
@@ -935,7 +935,7 @@
     },
     {
      "k": "text",
-     "t": "the link was changed",
+     "t": "one of two servers was changed",
      "pos": [
       0,
       0.5,
@@ -1603,12 +1603,12 @@
   },
   {
    "scene": "app1",
-   "say": "Application one. February, twenty sixteen. |People download Linux Mint, from the real website, everything looks normal. |But attackers had changed the link there. It led to another file, with a back door inside. |Whoever compared the numbers could see it.",
+   "say": "Application one. May, twenty seventeen. |People download HandBrake, a free program for videos on the Mac. The address is the real one, everything looks normal. |But attackers had been on one of the two download servers. For four days, there was another file, with a back door inside. |Whoever compared the numbers could see it.",
    "cap": ""
   },
   {
    "scene": "app1",
-   "say": "But think one step further. Whoever can change the link on a page can change the number on the same page, too. |So better is a signature, as you know it from A P T, or the number from a second place. The project found it on the same day, and took its website offline.",
+   "say": "But think one step further. Whoever can change the file on a server can change a number on the same server, too. |So better is a signature, as you know it from A P T, or the number from a second place. Here, the website of the project was on another server, and the attackers didn't get there.",
    "cap": "The number from a second place"
   },
   {

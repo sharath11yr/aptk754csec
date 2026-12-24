@@ -12,7 +12,7 @@ In this lesson:
 - -o, -O, -L: save it, and follow it
 - wget: for big files and bad lines
 - sha256sum: is it the right file?
-- Real applications: a Linux with a back door in 2016, a robot that watches your website, and the secret address in every cloud
+- Real applications: a video program with a back door in 2017, a robot that watches your website, and the secret address in every cloud
 - Four common doubts, and three practice questions
 
 Commands in this lesson: curl, curl -I, curl -L, curl -o, curl -fsS, wget, wget -c, sha256sum
@@ -70,10 +70,10 @@ L.scene("sha", "Is it the right file?", dict(type="stage", acc="red", items=[
   "You've got the file. But is it complete, and is it the right one? |This command calculates a fingerprint, from every byte. |The project shows the same number on its page. If both are the same, your file is exactly theirs.",
   ("|If only one letter in the whole file changes, you get a completely different number. I tried it, hello, and hallo. |You don't have to compare everything by eye. With minus C, and a list, the computer does it for you.", "Same number = same file"))
 
-L.scene("app1", "Real application 1: a Linux with a back door", dict(type="stage", acc="red", items=[
-    T("20 February 2016", -5.2, 3.3, "0", 0.6, "soft"), B("linuxmint.com", -4.2, 1.8, "0.1", (6.4, 1.3, 0.9), "green", sub="the real website", h=0.55), go(-0.8, 1.0, 1.8, "0.2", "red"), B("another ISO", 4.4, 1.8, "0.2", (6.0, 1.3, 0.9), "red", sub="with a back door", hot=["0.2"], h=0.55), T("the link was changed", 0, 0.5, "0.2", 0.48, "red", d=14), T("the numbers do not fit!", 0, -0.7, "0.3", 0.7, "amber"), T("best: a signature, or the number from a second place", 0, -1.9, "1.0", 0.48, "green")]),
-  "Application one. February, twenty sixteen. |People download Linux Mint, from the real website, everything looks normal. |But attackers had changed the link there. It led to another file, with a back door inside. |Whoever compared the numbers could see it.",
-  ("But think one step further. Whoever can change the link on a page can change the number on the same page, too. |So better is a signature, as you know it from A P T, or the number from a second place. The project found it on the same day, and took its website offline.", "The number from a second place"))
+L.scene("app1", "Real application 1: a program with a back door", dict(type="stage", acc="red", items=[
+    T("May 2017", -5.2, 3.3, "0", 0.6, "soft"), B("HandBrake", -4.2, 1.8, "0.1", (6.4, 1.3, 0.9), "green", sub="the real download", h=0.55), go(-0.8, 1.0, 1.8, "0.2", "red"), B("another file", 4.4, 1.8, "0.2", (6.0, 1.3, 0.9), "red", sub="with a back door", hot=["0.2"], h=0.55), T("one of two servers was changed", 0, 0.5, "0.2", 0.48, "red", d=14), T("the numbers do not fit!", 0, -0.7, "0.3", 0.7, "amber"), T("best: a signature, or the number from a second place", 0, -1.9, "1.0", 0.48, "green")]),
+  "Application one. May, twenty seventeen. |People download HandBrake, a free program for videos on the Mac. The address is the real one, everything looks normal. |But attackers had been on one of the two download servers. For four days, there was another file, with a back door inside. |Whoever compared the numbers could see it.",
+  ("But think one step further. Whoever can change the file on a server can change a number on the same server, too. |So better is a signature, as you know it from A P T, or the number from a second place. Here, the website of the project was on another server, and the attackers didn't get there.", "The number from a second place"))
 L.scene("app2", "Real application 2: a robot watches your website", dict(type="stage", acc="green", items=[
     row("*/5 * * * *  /usr/local/bin/check.sh", 3.3, "0.1", "amber", w=12, h=0.5), row("curl -fsS -m 10 -o /dev/null https://shop.example", 2.0, "0.2", "green", w=15, h=0.44, hot=["0.2"]), B("0: fine", -3.4, 0.3, "0.3", (5.2, 1.2, 0.9), "green"), B("22: error 404, 500", 3.4, 0.3, "0.3", (6.0, 1.2, 0.9), "red", h=0.48, d=12), T("no answer in 10 seconds: alarm, too", 0, -1.2, "1.0", 0.55, "amber")]),
   "Application two. How do you find out that your shop is down, before your customers do? |Every five minutes, a small script runs, with cron. |In it, there's only one important line. F, tell me about errors. M ten, wait ten seconds at most. And we don't need the page, so away with it. |Zero means, fine. Twenty two means, there was an error. You know these numbers.",

@@ -22,10 +22,10 @@ L.scene("a", "Which one is it?", dict(type="stage", acc="amber", items=[*[B(t, 0
   "|And five, the server has a problem. You can't do anything, only wait. |With curl, and a big I, you see this number for every page, even if the page hides it.")
 END(L, "Four is you, five is the server.", "4 = you", "5 = the server")
 
-L = reel(2, "The Linux download that had a back door", "Linux Mint, February 2016: compare the checksum.", "The real website. The wrong Linux")
-L.scene("a", "How can you notice it?", dict(type="stage", acc="red", items=[T("Linux Mint, February 2016", 0, 3.9, "0", 0.55, "soft"), B("the real website", 0, 2.6, "0.1", (7.6, 1.1, 0.8), "green", h=0.55), W(0, 2.0, 1.2, "0.1", "red"), B("another file, with a back door", 0, 0.5, "0.1", (8.4, 1.1, 0.8), "red", h=0.46, d=10), row("sha256sum linux.iso", -1.4, "1.0", "blue", h=0.6, hot=["1.0"]), T("not the same number: stop", 0, -2.6, "1.0", 0.58, "red", d=14), T("take the number from a second place", 0, -4.0, "1.1", 0.5, "green")]),
-  "People download Linux from the real website, and get a system with a back door. How can you notice it? |Attackers had changed the link on the page. It led to another file.",
-  "|So calculate the fingerprint of your file, and compare it with the one from the project. If only one byte is different, the number is a completely different one. |And take the number from a second place. Because whoever can change the link can also change the number next to it.")
+L = reel(2, "The real download that had a back door", "HandBrake, May 2017: compare the checksum.", "The real address. The wrong file")
+L.scene("a", "How can you notice it?", dict(type="stage", acc="red", items=[T("HandBrake, May 2017", 0, 3.9, "0", 0.55, "soft"), B("the real address", 0, 2.6, "0.1", (7.6, 1.1, 0.8), "green", h=0.55), W(0, 2.0, 1.2, "0.1", "red"), B("another file, with a back door", 0, 0.5, "0.1", (8.4, 1.1, 0.8), "red", h=0.46, d=10), row("sha256sum program.dmg", -1.4, "1.0", "blue", h=0.6, hot=["1.0"]), T("not the same number: stop", 0, -2.6, "1.0", 0.58, "red", d=14), T("take the number from a second place", 0, -4.0, "1.1", 0.5, "green")]),
+  "People download a video program from the real address, and get a back door with it. How can you notice it? |Attackers had been on one of the download servers. They put another file there.",
+  "|So calculate the fingerprint of your file, and compare it with the one from the project. If only one byte is different, the number is a completely different one. |And take the number from a second place. Because whoever can change the file can also change a number that is next to it.")
 END(L, "Same number, same file.", "Compare", "the fingerprint")
 
 L = reel(3, "Your download is 162 bytes. Why?", "Follow redirects with curl -L.", "A big program, and the file has 162 bytes?")
