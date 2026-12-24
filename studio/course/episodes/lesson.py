@@ -55,7 +55,7 @@ class Lesson:
         s.scene("hook", m.get("ch", ch), dict(type="stage", acc=acc, items=[*big, *more, *[dict(k="text", t=l, pos=[0, gy - (0.6 if v == 2 else 0) - i * 1.15 * gh, 0.4], h=gh, color="green", at="0.2", d=6 + i * 4) for i, l in enumerate(gl)]]), hook)
         s.ep["beats"] += body; U = m["uses"]; g3 = {2: (2.2, -2.2), 3: (3.2, -0.2, -3.6)}[len(U)]
         s.scene("uses", m.get("uch", "Where is it used?"), dict(type="stage", acc=acc, items=[q for i, (k, a, b, c) in enumerate(U) for q in (
-            model(k, -3.05 - 0.15 * (k == "disk"), g3[i], f"0.{i + 1}", 0.52 if k == "disk" else 0.68, c, rot=[0, 0.25, 0]), dict(k="block", t=a, sub=b, pos=[1.35, g3[i], 0], size=[5.6, 2.5, 0.9], color=c, at=f"0.{i + 1}", d=5, h=0.68, hot=[f"0.{i + 1}"]))]), m["say"])
+            model(k, -3.05 - 0.15 * (k == "disk"), g3[i], f"0.{i + 1}", 0.52 if k == "disk" else 0.68, c, rot=[0, 0.25, 0]), dict(k="block", t=a, sub=b, subh=0.68, pos=[1.35, g3[i], 0], size=[5.6, 2.5, 0.9], color=c, at=f"0.{i + 1}", d=5, h=0.68, hot=[f"0.{i + 1}"]))]), m["say"])
         s.ep["beats"] += end
         w = sum(len(b["say"].split()) for b in s.ep["beats"]); assert 112 <= w <= 147, f"{s.ep['id']}: {w} words, 50 to 60 seconds need 118 to 145"
     def save(s):
