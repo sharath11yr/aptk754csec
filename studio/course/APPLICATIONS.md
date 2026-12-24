@@ -26,6 +26,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 21 sed and awk | hide the last part of IP addresses in a log, as Google Analytics did; bytes for every computer show who carries data out (example); the same change on 100 servers with -i.bak and diff | Google Analytics help; own tests; gawk manual (history) |
 | 22 variables, export, PATH, .bashrc | one program with different environment variables (docker -e); Codecov 2021, stolen environment, found by a checksum; sudo with secure_path and env_reset | Docker and postgres docs; Codecov security update; sudoers(5), own test, MITRE T1574.007 |
 | 23 users, UID, groups, usermod -aG | Android gives every app its own UID; the docker group has root rights; a second account with UID 0 | source.android.com; Docker docs; own tests |
+| 24 hash, salt, slow hash, shadow fields | LinkedIn 2012, fast hash without salt; Pwned Passwords asks with only 5 signs of the hash; locked accounts, SSH keys and the empty field | press reports (the 90 % in 72 hours is the claim of LeakedSource); HIBP API docs; own measurements |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -47,3 +48,4 @@ Facts of lesson 20: all outputs tested on this machine
 Facts of lesson 21: all commands and the quote trap tested on this machine
 Facts of lesson 22: fake ls, export and quotes tested on this machine
 Facts of lesson 23: seven columns, UID ranges and usermod without -a tested on this machine
+Facts of lesson 24: guesses per second (575,000, about 200, about 7) measured on this machine
