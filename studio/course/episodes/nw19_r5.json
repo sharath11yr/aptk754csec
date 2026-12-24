@@ -1,0 +1,367 @@
+{
+ "id": "nw19_r5",
+ "title": "Prove that it's your provider's fault",
+ "yt": {
+  "title": "PROVE it to your provider with 1 command #shorts",
+  "description": "mtr in the evening.\n\nFull lesson: Networking for Cyber Security, lesson 19, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "ping"
+  ]
+ },
+ "chapters": {
+  "a": "mtr, 10 minutes",
+  "end": "",
+  "hook": "mtr",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "mtr game.example",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.66
+    },
+    {
+     "k": "block",
+     "t": "1  home      1 ms  0%",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2  street    9 ms  0%",
+     "pos": [
+      0,
+      1.1500000000000001,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "3  city    190 ms 12%",
+     "pos": [
+      0,
+      0.10000000000000009,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "4  server  192 ms 12%",
+     "pos": [
+      0,
+      -0.9500000000000002,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 42
+    },
+    {
+     "k": "text",
+     "t": "bad from 3 to the end",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "save it, send it",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "mtr,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "ten minutes",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "190 ms",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's do it together",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "gamers",
+     "sub": "whose fault is the lag?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "home office",
+     "sub": "a bad VPN: where?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Is it your wifi, or your provider? The command M T R shows you, |where your internet gets slow. |Let's do it together.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|M T R is ping and traceroute together. It runs, again and again, and counts. |Your home is good, and the street, too. But from line three on, it's slow, and twelve percent are lost. |And that's the important part, up to the end! If only one line is bad, it means nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Let it run for ten minutes, when it's slow. Save it, and send it to your provider. With numbers in your hand, you get another answer than with, my internet is bad.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who uses that? |Gamers, who want to know where the lag comes from. |And everybody who works from home, if the V P N is slow.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Numbers are better than anger.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

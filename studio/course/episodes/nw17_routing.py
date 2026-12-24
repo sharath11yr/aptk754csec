@@ -6,7 +6,7 @@ L = lesson(__file__, 17, "Routing", "Routing Explained: How a Packet Finds Japan
   "a laptop in two networks at once, a shop with two internet lines, and a VPN that takes only a part of your data", "ip route, ip route get, traceroute, ip route add",
   thumb2("NO MAP", "HOW THEN?", "next", "blue", "hop", "green"), ["routing explained", "default gateway", "routing table", "ip route", "longest prefix match", "how routers work"], c="nw")
 L.scene("hook", "", dict(type="stage", acc="blue", items=[
-    M("laptop", -7.0, 1.6, "0", 0.8), M("rack", 7.0, 1.6, "0", 0.6), *[B(f"R{i+1}", -3.6 + i * 2.4, 2.2, "0.1", (1.6, 1.1, 0.8), "blue", h=0.6, d=i * 8) for i in range(4)], T("I don't know the way", 0, 0.4, "0.2", 0.65, "red"), T("I don't know the way", 0, -0.5, "0.2", 0.5, "soft", d=20), T("and it still arrives", 0, -2.0, "1.0", 0.9, "green")]),
+    M("mon", -7.0, 2.0, "0", 0.85), M("rack", 7.0, 1.6, "0", 0.6), *[B(f"R{i+1}", -3.6 + i * 2.4, 2.2, "0.1", (1.6, 1.1, 0.8), "blue", h=0.6, d=i * 8) for i in range(4)], T("I don't know the way", 0, 0.4, "0.2", 0.65, "red"), T("I don't know the way", 0, -0.5, "0.2", 0.5, "soft", d=20), T("and it still arrives", 0, -2.0, "1.0", 0.9, "green")]),
   "Your laptop wants to talk to a server in Japan. |Between them, there are maybe fifteen routers. |And if you ask one of them for the way, it says, sorry, I don't know the way.",
   "|And still, the packet arrives, in less than a second. How's that possible? I've built my own small internet, with four routers. Today, we'll walk through it. Then I'll cut a cable, and at the end, I'll send a packet into a circle.")
 head(L, "Routing", 17, "Lesson seventeen. |Routing. The next step is enough.")

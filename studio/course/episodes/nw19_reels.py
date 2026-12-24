@@ -1,0 +1,33 @@
+"""Reels for Networking 19, written separately for the vertical screen."""
+from scenekit import *
+reel = reels(__file__, 19, "ping", c="nw")
+L = reel(1, "Read a ping like a professional", "seq, ttl, time and loss.", "You read only HALF of a ping")
+L.scene("a", "One line, four clues", dict(type="stage", acc="green", items=[*[B(t, 0, 3.5 - i * 1.7, f"0.{i + 1}" if i < 3 else "1.0", (8.6, 1.5, 0.9), c, h=0.72, mono=True, subh=0.72, sub=u, hot=[f"0.{i + 1}" if i < 3 else "1.0"]) for i, (t, u, c) in enumerate([("icmp_seq=1", "a number is missing? lost!", "blue"), ("ttl=61", "64 - 61 = 3 routers", "violet"), ("time=21 ms", "there and back", "green"), ("0% packet loss", "send 50, not 4", "amber")])]]),
+  "|The number of the question. If there's a gap, something was lost. |T T L, sixty one. Mostly, it starts with sixty four. So there were three routers on the way. |And the time, there and back.",
+  "|And at the end, the loss. Look at the times, one below the other. Twenty one, twenty, twenty two, that's good. But twenty one, one hundred and eighty, ninety five, that hurts in every video call.")
+END(L, "Gaps and jumps tell you more than, it works.", "Send fifty,", "not four")
+L = reel(2, "How traceroute tricks the routers", "TTL 1, 2, 3 in an own recording.", "This trick makes routers tell their NAMES")
+L.scene("a", "Letters that die on purpose", dict(type="stage", acc="violet", items=[*[B(t, 0, 3.5 - i * 1.7, f"0.{min(i + 1, 3)}" if i < 3 else "1.0", (8.8, 1.5, 0.9), c, h=0.66, mono=True, subh=0.74, sub=u, hot=[f"0.{i + 1}" if i < 3 else "1.0"]) for i, (t, u, c) in enumerate([("TTL 1", "10.0.1.1: time exceeded", "amber"), ("TTL 2", "10.0.13.3: time exceeded", "amber"), ("TTL 3", "10.0.34.4: time exceeded", "amber"), ("TTL 4", "10.0.9.80: arrived!", "green")])]]),
+  "|The first letter may only live for one router. This one throws it away, but politely writes back, sorry, time exceeded. And now, you know its address! |The next letter lives for two routers. |The next one for three.",
+  "|And the fourth one arrives. This is a real recording from my lab. The counter was only made against circles in the network. And a clever programmer turned it into a map!")
+END(L, "One letter for every router.", "They die,", "and tell you")
+L = reel(3, "Three stars in traceroute: broken?", "Why * * * is mostly no fault.", "* * * in traceroute: BROKEN or not?")
+L.scene("a", "Look at the next line", dict(type="stage", acc="amber", items=[*[rw(t, 3.6 - i * 1.1, a, c, w=8.8, h=0.62, d=d) for i, (t, a, c, d) in enumerate([("1  router    1 ms", "0.1", "green", 0), ("2  street    9 ms", "0.1", "green", 8), ("3  * * *", "0.1", "amber", 20), ("4  city     14 ms", "0.2", "green", 0), ("5  server   15 ms", "0.2", "green", 10)])], T("3 is only silent", 0, -2.2, "0.2", 0.8, "green", d=30), T("stars to the end? look there", 0, -3.8, "1.0", 0.62, "red")]),
+  "|Many people see the stars, and say, router three is broken! |But look at the next line. Number four answers, and number five, too. So all the packets went through number three. It only didn't want to talk to you.",
+  "|Many routers answer such questions late, or never, because they've got better things to do. It only gets interesting, if there are stars up to the end. Then the fault is right behind the last one that spoke, or there's a firewall.")
+END(L, "Don't look at the stars, look behind them.", "Next line good?", "all fine")
+L = reel(4, "Find a loose cable with your ears", "ping -a.", "Find a broken cable with your EARS")
+L.scene("a", "Beep, beep, silence", dict(type="stage", acc="green", items=[rw("ping -a 192.168.1.1", 3.6, "0.1", "green", w=9.0, h=0.62, hot=["0.1"]), T("beep   beep   beep", 0, 2.1, "0.1", 0.75, "amber", d=24), M("person", 0, 0.1, "0.2", 0.85, "green"), T("cable 1, 2, 3 ...", 0, -1.8, "0.2", 0.6, "soft", d=10), T("silence!", 0, -2.8, "0.3", 1.0, "red"), T("found it", 0, -4.1, "1.0", 0.8, "white")]),
+  "|Type ping, minus A. Audible. For every answer, your computer beeps. |Now go through the room, and move one cable after the other. Your eyes are free, you only listen. |Beep, beep, and suddenly, silence. There it is, the loose one!",
+  "|The man who wrote ping told a story like that himself. An administrator let his computer say the word, ping, for every answer, and walked through the whole building, until it stopped.")
+END(L, "A small command, and two good ears.", "ping -a", "and listen")
+L = reel(5, "Prove that it's your provider's fault", "mtr in the evening.", "PROVE it to your provider with 1 command")
+L.scene("a", "mtr, 10 minutes", dict(type="stage", acc="blue", items=[rw("mtr game.example", 3.8, "0.1", "blue", w=8.8, h=0.66), *[rw(t, 2.2 - i * 1.05, "0.2", c, w=8.8, h=0.54, d=i * 14) for i, (t, c) in enumerate([("1  home      1 ms  0%", "green"), ("2  street    9 ms  0%", "green"), ("3  city    190 ms 12%", "red"), ("4  server  192 ms 12%", "red")])], T("bad from 3 to the end", 0, -2.4, "0.3", 0.66, "amber"), T("save it, send it", 0, -4.0, "1.0", 0.85, "white")]),
+  "|M T R is ping and traceroute together. It runs, again and again, and counts. |Your home is good, and the street, too. But from line three on, it's slow, and twelve percent are lost. |And that's the important part, up to the end! If only one line is bad, it means nothing.",
+  "|Let it run for ten minutes, when it's slow. Save it, and send it to your provider. With numbers in your hand, you get another answer than with, my internet is bad.")
+END(L, "Numbers are better than anger.", "mtr,", "ten minutes")
+L = reel(6, "Secret data inside of a ping", "ICMP tunnel, seen by a defender.", "Hackers hide data INSIDE a ping")
+L.scene("a", "How a defender sees it", dict(type="stage", acc="red", items=[B("normal", 0, 3.4, "0.1", (8.6, 1.5, 0.9), "green", h=0.72, sub="56 bytes, always the same", subh=0.74), B("tunnel", 0, 1.6, "0.2", (8.6, 1.5, 0.9), "red", h=0.72, sub="900 bytes, always different", subh=0.74, hot=["0.2"]), T("40,000 pings a night", 0, 0.0, "0.3", 0.8, "amber"), T("size + number = alarm", 0, -1.6, "0.3", 0.72, "green", d=36), T("do not block all ICMP", 0, -3.6, "1.0", 0.72, "white")]),
+  "|In every ping, there's a bit of filling, fifty six bytes. Normally, it's always the same. |But nobody checks it. So malware can put secret data in there, and carry it out, ping by ping. |A defender sees it by the size, and by the number. Nobody pings one address forty thousand times in a night!",
+  "|So block everything? No. The network needs some of these messages, for example, packet too big. Allow the important ones, limit the others, and count.")
+END(L, "Even the smallest letter can carry a secret.", "Watch size", "and number")

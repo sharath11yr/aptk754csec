@@ -1,0 +1,1522 @@
+{
+ "id": "nw20",
+ "title": "IPv6",
+ "yt": {
+  "title": "IPv6 Explained: The Long Addresses Your Phone Already Uses | Networking for Cyber Security 20",
+  "playlist": "Networking for Cyber Security",
+  "description": "On 28 March 2026, for the first time, more than half of Google's visitors came over IPv6. Your phone is probably one of them. The addresses look terrible, but there are only two rules to write them, and after that, much is easier than before. And there is one mistake that leaves a server open although its firewall is on.\n\nIn this lesson:\n- How many are 2 to the power of 128?\n- Two rules, and the long address becomes short\n- The street is /64: always the same size\n- Your phone makes its own address\n- No ARP, no broadcast: who asks now?\n- The firewall that only knows the old addresses\n- Real applications: hundreds of millions of phones in India, a server that was open on the second way, and a hole in Windows that needed no click\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip -6 addr, ip -6 route, ping -6, ss -6 -tln\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "SO LONG?",
+    "2 RULES!"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "::1",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "/64",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "ipv6 explained",
+   "ipv6 vs ipv4",
+   "ipv6 address format",
+   "link local fe80",
+   "slaac",
+   "ipv6 security",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "many": "How many are there?",
+  "rules": "Two rules, and it's short",
+  "half": "Half street, half house",
+  "own": "It makes its own address",
+  "neigh": "Nobody shouts any more",
+  "both": "Both at the same time",
+  "app1": "Real application 1: the phones of India",
+  "app2": "Real application 2: the open window",
+  "app3": "Real application 3: no click needed",
+  "d1": "Common doubt: What happened to IPv5?",
+  "d2": "Common doubt: Is IPv6 faster?",
+  "d3": "Common doubt: Without NAT, am I open to everybody?",
+  "d4": "Common doubt: How do I see my address?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.4,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "2001:0db8:0000:0000:",
+     "pos": [
+      1.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "0000:0000:0000:0001",
+     "pos": [
+      1.6,
+      2.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "who should remember that?",
+     "pos": [
+      1.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "2001:db8::1",
+     "pos": [
+      1.6,
+      -1.2,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "IPv6",
+   "n": 20,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "many": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "IPv4    32 bits    4.3 billion",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "IPv6   128 bits    340 billion billion billion billion",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      15.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one grain of sand  ->  billions of addresses",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your home gets a whole network, not one address",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "NAT is not needed any more",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "rules": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "2001:0db8:0000:0000:0000:0000:0000:0001",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "rule 1: zeros at the front go away",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "2001:db8:0:0:0:0:0:1",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "rule 2: one chain of zeros becomes ::",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "2001:db8::1",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.7,
+     "d": 20,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": ":: only once! or nobody knows how many",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "half": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "2001:db8:12:34",
+     "pos": [
+      -4.0,
+      2.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.66,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "::5e1f",
+     "pos": [
+      4.0,
+      2.9,
+      0
+     ],
+     "size": [
+      7.6,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.66,
+     "mono": true,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "64 bits: the street",
+     "pos": [
+      -4.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "64 bits: the house",
+     "pos": [
+      4.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "always /64. no more calculating!",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "fe80::...   only in this street, every device has one",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "::1         myself",
+     "pos": [
+      0,
+      -2.3,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.48
+    }
+   ]
+  },
+  "own": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -7.0,
+      2.2,
+      0
+     ],
+     "at": "0",
+     "s": 0.7,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      6.6,
+      2.4,
+      0
+     ],
+     "size": [
+      3.6,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "is there a router?",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.6,
+       3.0,
+       0
+      ],
+      [
+       -0.5,
+       3.12,
+       0.1
+      ],
+      [
+       4.6,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "the street is 2001:db8:12:34",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.6,
+       2.0,
+       0
+      ],
+      [
+       -0.5,
+       2.12,
+       0.1
+      ],
+      [
+       -5.6,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "street + a random house number = done",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "and tomorrow, a new house number",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "neigh": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "IPv4:  ARP      shout to everybody",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "IPv6:  neighbour discovery   ask a small group",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "same job: who has this address?",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "ip -6 neigh",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "same weakness: it believes every answer",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "both": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -5.6,
+      2.2,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "IPv6 ?",
+     "pos": [
+      -0.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.8,
+       3.2,
+       0
+      ],
+      [
+       3.4,
+       3.3200000000000003,
+       0.1
+      ],
+      [
+       6.0,
+       3.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "IPv4 ?",
+     "pos": [
+      -0.6,
+      1.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.8,
+       1.8,
+       0
+      ],
+      [
+       3.4,
+       1.92,
+       0.1
+      ],
+      [
+       6.0,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "the faster one wins",
+     "pos": [
+      2.8,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "dual stack: two ways to every computer",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "two ways = two times to check",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -7.2,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -5.75,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 4
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -4.300000000000001,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 8
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -2.8500000000000005,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 12
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -1.4000000000000004,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "about 7 of 10",
+     "pos": [
+      4.2,
+      3.0,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "in India come over IPv6",
+     "pos": [
+      4.2,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "hundreds of millions of phones, too few old addresses",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "world: 50 % on 28 March 2026 (Google)",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "IPv4:   port 3306   blocked",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "IPv6:   port 3306   OPEN",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.8,
+      -2.6,
+      0
+     ],
+     "s": 0.62,
+     "at": "0",
+     "title": "server",
+     "fs": 62,
+     "lines": [
+      {
+       "t": "ss -tln",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "0.0.0.0:22   LISTEN",
+       "at": "0.3",
+       "d": 16
+      },
+      {
+       "t": "[::]:3306    LISTEN",
+       "at": "0.3",
+       "d": 22,
+       "color": "red",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "[::] = all IPv6 doors",
+     "pos": [
+      4.2,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "rules for BOTH",
+     "pos": [
+      4.2,
+      -1.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "August 2024    CVE-2024-38063    9.8 of 10",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "special IPv6 packets -> Windows, no click",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "IPv6 is ON by default",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "\"we don't use it\"  is wrong",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the repair: the monthly update",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "number 5 was an experiment",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "for sound and video, never for everybody",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "mostly the same",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "sometimes a little: no NAT on the way",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "your router has a firewall",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "from outside: closed. check it!",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "ip -6 addr      ipconfig",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "only fe80? your provider has none",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "2001:0db8:0000:0000:0000:0000:00ab:0007",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "2001:db8::ab:7",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "2001:db8::5::9. what is wrong?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": ":: is allowed only once",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "fe80::1 in your log. where is it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "in your own street",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "128",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "bits, enough",
+      "for all"
+     ]
+    },
+    {
+     "big": "::",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "one chain of",
+      "zeros, once"
+     ]
+    },
+    {
+     "big": "/64",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "half street,",
+      "half house"
+     ]
+    },
+    {
+     "big": "both",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "guard both",
+      "ways"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Ports and sockets"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your phone has a second address. Perhaps you've never seen it. |It looks like this. Letters, numbers, and colons, without end. |And everybody says, who should remember that?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|But look, with two simple rules, it becomes this. The same address! More than half of all visitors come to Google with such an address. So it's not the future any more. You're using it, today. Let's take away the fear.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty. |I P version six. Addresses without end.",
+   "cap": ""
+  },
+  {
+   "scene": "many",
+   "say": "First, the size. |The old addresses have thirty two bits. That makes four point three billion, and they're gone. |The new ones have a hundred and twenty eight bits. That's a number with thirty nine digits. Three hundred and forty, and then four times, billion. |You could give billions of addresses to every single grain of sand on the earth.",
+   "cap": ""
+  },
+  {
+   "scene": "many",
+   "say": "|So your provider doesn't give you one address, but a whole network, or even many. Every lamp gets its own. And the trick of lesson fifteen, N A T, isn't needed any more. Everybody can talk to everybody directly, as it was planned in the beginning.",
+   "cap": "128 bits: enough for everybody"
+  },
+  {
+   "scene": "rules",
+   "say": "Now the writing. |There are eight groups with four signs each, zero to nine, and A to F. |Rule one. In every group, the zeros at the front go away. Zero D B eight becomes D B eight, and four zeros become one. |Rule two. One chain of zeros becomes two colons. And we're there. Two thousand and one, D B eight, two colons, one.",
+   "cap": ""
+  },
+  {
+   "scene": "rules",
+   "say": "|But you may do that only once in an address. If there were two of these gaps, nobody would know how many zeros belong to which one. And if you want to write it in a browser, put it into square brackets, because the colon already means the port.",
+   "cap": "Front zeros go, one chain becomes ::"
+  },
+  {
+   "scene": "half",
+   "say": "And now the good news for everybody who didn't like subnets. |The first half is the street, and the second half is the house. |A normal network is always slash sixty four. No cake, no calculating! |And there are special ones, too. With F E eighty, the address is only for this street. Every device gives itself one, at once, even without a router.",
+   "cap": ""
+  },
+  {
+   "scene": "half",
+   "say": "|And two colons, one, that's myself. It's the old one two seven, zero, zero, one. So if you see F E eighty in a log, then you know, this one is in the same street.",
+   "cap": "/64: half street, half house"
+  },
+  {
+   "scene": "own",
+   "say": "And how does your phone get it? It doesn't need a D H C P server. |It asks, is there a router here? |The router says, yes, and the name of the street is this. |Now your phone invents a house number, asks if somebody already has it, and it's done. It has made its own address!",
+   "cap": ""
+  },
+  {
+   "scene": "own",
+   "say": "|And it makes a new one, again and again, mostly every day. Why? So that websites can't follow you by the second half. In the beginning, the MAC address was in there, and you could've been found all over the world. That was a mistake, and it was repaired.",
+   "cap": "The router names the street, you pick the house"
+  },
+  {
+   "scene": "neigh",
+   "say": "And A R P? It's gone. |Before, one computer shouted, and everybody had to listen. |Now it asks only a small group, in which normally there's only the right one. That's called neighbour discovery, and it runs over I C M P. |The table is called I P, minus six, neigh. So you already know, how to read it.",
+   "cap": ""
+  },
+  {
+   "scene": "neigh",
+   "say": "|But the weakness is the same. It believes every answer. And a false router can also say, I'm the router, come to me! So a good switch has a guard for that, too. It's called R A guard, and only the real router may say this sentence.",
+   "cap": "Switch: only the router may say 'I am the router'"
+  },
+  {
+   "scene": "both",
+   "say": "The old internet can't be switched off in one night. So most devices speak both. |Your browser asks with version six first. |And a tiny moment later, with version four, too. The faster one wins, and you don't notice anything.",
+   "cap": ""
+  },
+  {
+   "scene": "both",
+   "say": "|That's called dual stack. And as a defender, remember this sentence. There are two ways to every computer. If you only guard one of them, then you've got a wonderful door, and next to it, an open window. We'll see that in a moment.",
+   "cap": "Two ways: guard both"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Imagine, you're building a new mobile network in India, for hundreds of millions of phones. |Where should the addresses come from? |The old ones are gone, or very expensive. So the providers started with version six. Today, about seven of ten visitors from India use it. That's one of the highest numbers in the world. |The people have never noticed it. They only wanted to watch videos.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And in March twenty twenty six, Google saw it for the first time worldwide. More than half of the visitors, on one day. It took about eighteen years. The internet is like a big ship, it turns slowly, but it turns.",
+   "cap": "The phones went first"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. A server has a good firewall. |Somebody has written, nobody from outside may reach the database. The test says, blocked. Wonderful! |But the rule was only for version four. And the server also has a version six address, because the provider simply gave it one. There, the database is open for the world. |How do you see it? With S S. Two colons in square brackets means, I'm listening on all doors of version six.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So write every rule for both. Good tools, like U F W, do that by themselves, if it's turned on in the settings. And test from outside with both addresses. One test is only half a test.",
+   "cap": "Test the firewall with IPv4 and IPv6"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |In August twenty twenty four, Microsoft repaired a hole in Windows. Nine point eight, of ten. |An attacker only had to send special version six packets. No click, no mail, nothing. And version six is turned on in every Windows, from the first day. |Many companies said, we're not using it, so it doesn't matter to us. But that's not true! It's running, only nobody looks at it.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So what do you do? Install the update. You don't have to turn version six off, even Microsoft doesn't recommend that. Treat it like the old one. Know who has which address, write rules, and look into the logs.",
+   "cap": "It is on, even if nobody looks"
+  },
+  {
+   "scene": "d1",
+   "say": "Where's version five? |The number was used for an experiment, with sound and video. |So the next one had to be six.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is it faster? |Mostly, it's the same. |Sometimes it's a little faster, because there's no N A T on the way.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Without N A T, can everybody reach my lamp? |Normally not. The firewall in your router closes the way from outside. |But check it, once, in the menu.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How do I see mine? |With I P, minus six, A D D R, or with ipconfig. |If there's only one with F E eighty, your provider doesn't give you version six yet.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Make this address short. Both rules! |Two thousand and one, D B eight, two colons, A B, seven.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Here are two gaps with two colons. What's wrong? |It's allowed only once.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. In your log, there's an address with F E eighty. Where's this device? |In your own street, in the same network.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A hundred and twenty eight bits are enough for everybody. |Zeros at the front go away, and one chain becomes two colons. |The street is always slash sixty four. |And as long as both run, guard both of them.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your phone, or your computer. Do you find an address with colons? Then welcome to the bigger half of the internet.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now we can find every computer in the world. But on one computer, there are fifty programs running. The browser, the music, the mail. How does an answer find the right one? With a small number that nearly every attacker looks at first. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

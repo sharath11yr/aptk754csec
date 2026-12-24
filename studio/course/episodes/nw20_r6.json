@@ -1,0 +1,377 @@
+{
+ "id": "nw20_r6",
+ "title": "No more subnet maths with IPv6",
+ "yt": {
+  "title": "IPv6 KILLED subnet maths. Look #shorts",
+  "description": "Always /64, and fe80.\n\nFull lesson: Networking for Cyber Security, lesson 20, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "ipv6"
+  ]
+ },
+ "chapters": {
+  "a": "Half street, half house",
+  "end": "",
+  "hook": "IPv6 subnets",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "2001:db8:12:34",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.8,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.72,
+     "mono": true,
+     "sub": "64 bits: the street",
+     "subh": 0.72
+    },
+    {
+     "k": "block",
+     "t": "::5e1f",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      8.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.72,
+     "mono": true,
+     "sub": "64 bits: the house",
+     "subh": 0.72
+    },
+    {
+     "k": "text",
+     "t": "always /64",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "fe80::  same street",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "::1     myself",
+     "pos": [
+      0,
+      -3.0,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.6
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Always",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "slash 64",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "/64",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's cut an",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "address in half",
+     "pos": [
+      0,
+      -3.35,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a company",
+     "sub": "65,536 streets from a /48",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "scanner",
+     "sub": "too big to try all",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do subnets work in I P version six? |It's much easier than before. There's only one size. |Let's cut an address in half.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The first half is the street, sixty four bits. |The second half is the house, sixty four bits, too. |A normal network is always slash sixty four. No cake, no mask, no calculating.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And if an address starts with F E eighty, it's only for your own street. Every device gives itself one. |And two colons, one, that's always yourself, like one two seven, zero, zero, one. So the long addresses are easier to read than the short ones!",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What changes with it? |A company gets sixty five thousand streets, and can plan calmly. |And a scanner can't try every house any more. There are far too many.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Left the street, right the house.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

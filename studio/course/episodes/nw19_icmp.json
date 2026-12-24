@@ -1,0 +1,1500 @@
+{
+ "id": "nw19",
+ "title": "Ping and traceroute",
+ "yt": {
+  "title": "Ping and Traceroute Explained: What the Answers Really Mean | Networking for Cyber Security 19",
+  "playlist": "Networking for Cyber Security",
+  "description": "Ping was written in one evening in 1983, and it is still the first command of every network person. But most people only read half of the answer. I recorded ping and traceroute in my lab with four routers: you will see how traceroute tricks the routers into telling their names.\n\nIn this lesson:\n- What ping sends: echo, and echo reply\n- Read every number in the answer\n- Net unreachable, or silence: who is speaking?\n- The trick of traceroute: letters that die on purpose\n- Stars in the list: mostly no fault\n- Why you must not block everything\n- Real applications: a loose cable that was found by listening, a provider that was sure it's not their fault, and secret data inside of a ping\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ping -c 4, traceroute -n, mtr, tcpdump icmp\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "PING",
+    "SAYS MORE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "ttl=61",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "* * *",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "ping explained",
+   "traceroute explained",
+   "icmp",
+   "ttl exceeded",
+   "request timed out",
+   "mtr",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "echo": "The question and the echo",
+  "read": "Read the whole line",
+  "answers": "Who is speaking?",
+  "trace": "Letters that die on purpose",
+  "stars": "Three stars",
+  "app1": "Real application 1: listening for the loose cable",
+  "app2": "Real application 2: whose fault is it?",
+  "app3": "Real application 3: a secret in the ping",
+  "d1": "Common doubt: Why can I open a website that does not answer ping?",
+  "d2": "Common doubt: Is ping dangerous?",
+  "d3": "Common doubt: Why does Windows show other packets?",
+  "d4": "Common doubt: How far is the server away?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ping 10.0.9.80",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 0.68
+    },
+    {
+     "k": "block",
+     "t": "64 bytes  icmp_seq=1  ttl=61  time=0.082 ms",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "\"it works\"",
+     "pos": [
+      -4.4,
+      0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "there is much more in it",
+     "pos": [
+      3.2,
+      0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "sonar: a sound, and its echo",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Ping, traceroute",
+   "n": 19,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "echo": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.6,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      6.8,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.5,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "echo request   type 8",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.8,
+       2.9,
+       0
+      ],
+      [
+       0.30000000000000027,
+       3.02,
+       0.1
+      ],
+      [
+       5.4,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "echo reply   type 0",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.4,
+       2.0,
+       0
+      ],
+      [
+       0.30000000000000027,
+       2.12,
+       0.1
+      ],
+      [
+       -4.8,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "[ IP ] [ ICMP type 8, number 1 ] [ 56 bytes ]",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "no port! not TCP, not UDP: the post office itself",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "read": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "seq=1",
+     "pos": [
+      -6.3,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.58,
+     "mono": true,
+     "subh": 0.6,
+     "sub": "a gap? it is lost",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ttl=61",
+     "pos": [
+      -2.0999999999999996,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.58,
+     "mono": true,
+     "subh": 0.6,
+     "sub": "64 - 61 = 3 routers",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "0.08 ms",
+     "pos": [
+      2.1000000000000005,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.58,
+     "mono": true,
+     "subh": 0.6,
+     "sub": "there and back",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "0% loss",
+     "pos": [
+      6.300000000000002,
+      2.8,
+      0
+     ],
+     "size": [
+      3.9,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "h": 0.58,
+     "mono": true,
+     "subh": 0.6,
+     "sub": "the end counts",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "good:   21  20  22  21  20 ms",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "bad:    21  180  24  95  310 ms",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "1.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "not only fast, but steady",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.2",
+     "d": 30
+    }
+   ]
+  },
+  "answers": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "From 10.0.1.1: Destination Net Unreachable",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the router speaks: I know no way there",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "amber",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "Destination Host Unreachable",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      10.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the last street: nobody answers ARP",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "blue",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": ". . .",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      5.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "silence: lost, or a firewall",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "trace": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -7.2,
+      3.0,
+      0
+     ],
+     "size": [
+      2.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "R1",
+     "pos": [
+      -3.4,
+      3.0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "R3",
+     "pos": [
+      0.0,
+      3.0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "R4",
+     "pos": [
+      3.4,
+      3.0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "web",
+     "pos": [
+      6.9,
+      3.0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "TTL 1  ->  10.0.1.1:   time exceeded",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "TTL 2  ->  10.0.13.3:  time exceeded",
+     "pos": [
+      0,
+      0.55,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "TTL 3  ->  10.0.34.4:  time exceeded",
+     "pos": [
+      0,
+      -0.3999999999999999,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "TTL 4  ->  10.0.9.80:  port unreachable",
+     "pos": [
+      0,
+      -1.3499999999999996,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "1.1"
+     ]
+    }
+   ]
+  },
+  "stars": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "example",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "traceroute -n shop.example",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": " 1  192.168.1.1     1 ms",
+       "at": "0",
+       "d": 20,
+       "color": "green"
+      },
+      {
+       "t": " 2  100.64.0.1      9 ms",
+       "at": "0",
+       "d": 26,
+       "color": "green"
+      },
+      {
+       "t": " 3  * * *",
+       "at": "0.1",
+       "color": "amber",
+       "hl": "0.1"
+      },
+      {
+       "t": " 4  203.0.113.1    14 ms",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": " 5  203.0.113.80   15 ms",
+       "at": "0.2",
+       "d": 8,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "3: does not answer",
+     "pos": [
+      6.0,
+      2.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "4 works? all fine",
+     "pos": [
+      6.0,
+      1.0,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "only stars",
+     "pos": [
+      6.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "to the end?",
+     "pos": [
+      6.0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "1.0",
+     "d": 6
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.4,
+      1.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.9,
+     "color": "green"
+    },
+    {
+     "k": "block",
+     "t": "ping -a 10.0.9.80",
+     "pos": [
+      1.8,
+      3.0,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "beep ... beep ... beep",
+     "pos": [
+      1.8,
+      1.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "move the cable: silence!",
+     "pos": [
+      1.8,
+      0.5,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your eyes are free, your ears work",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  your router        1 ms    0 %",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2  provider, street   9 ms    0 %",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "3  provider, city   190 ms   12 %",
+     "pos": [
+      0,
+      1.2999999999999998,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48,
+     "d": 28,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4  the game server  192 ms   12 %",
+     "pos": [
+      0,
+      0.2999999999999998,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48,
+     "d": 42
+    },
+    {
+     "k": "text",
+     "t": "from here on, all lines are bad",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "mtr: ping + traceroute, all the time",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "normal:   56 bytes,  always the same",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "strange:  900 bytes, always different",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one computer, 40,000 pings a night, one address",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "ICMP tunnel: data hidden in the filling",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "limit it, watch it. do not block all of it",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "ping: ICMP.   website: port 443",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "two different doors",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "the ping of death: 1996, repaired",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "today: only a flood is a problem",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Windows tracert: ICMP",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Linux traceroute: UDP",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "20 ms = at most 2000 km",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "light in glass: 200 km per ms, there and back",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "ttl=52. it started with 64",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "12 routers on the way back",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "line 3: * * *    line 4: 14 ms",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no fault: 3 is only silent",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "From your router: Net Unreachable",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "your router has no route",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "echo",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "question",
+      "and answer"
+     ]
+    },
+    {
+     "big": "who?",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "read who",
+      "is speaking"
+     ]
+    },
+    {
+     "big": "TTL",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "1, 2, 3:",
+      "every router"
+     ]
+    },
+    {
+     "big": "* * *",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "silent, not",
+      "broken"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "IPv6: addresses without end"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Everybody has typed ping. |You get a line like this. |And most people say, okay, it works, and close the window. But there's much more in this line!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|A programmer called Mike Muuss wrote it in one evening, in nineteen eighty three. The name comes from a submarine. It sends a sound, ping, and listens for the echo. Today, you'll learn to hear the echo really well. And then, we'll make the routers tell us their names.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson nineteen. |Ping and traceroute. Listen to the echo.",
+   "cap": ""
+  },
+  {
+   "scene": "echo",
+   "say": "What does ping really send? |A small letter that says, please send this back to me. It's called echo request. |And the other side sends the same letter back, echo reply. |Inside, there's a number, so that you know which answer belongs to which question. And fifty six bytes of filling.",
+   "cap": ""
+  },
+  {
+   "scene": "echo",
+   "say": "|The language is called I C M P. It isn't for your data. With it, the network talks about itself. This letter came too late, that street doesn't exist, this packet's too big. And there's no port in it. So you can't ping a port!",
+   "cap": "ICMP: the network talks about itself"
+  },
+  {
+   "scene": "read",
+   "say": "Now the line. |The number of the question. If three is missing, then it was lost on the way. |T T L, sixty one. It started with sixty four, so there were three routers. |And the time, there and back.",
+   "cap": ""
+  },
+  {
+   "scene": "read",
+   "say": "|At the end, you see how many were lost. |And look at the times, one below the other. Twenty one, twenty, twenty two. That's a good line. |Twenty one, a hundred and eighty, ninety five? In a video call, that hurts more than a slow but steady line. So don't send four pings, send fifty.",
+   "cap": "Look for gaps and jumps"
+  },
+  {
+   "scene": "answers",
+   "say": "And if it doesn't work? Then read, who's speaking! |From ten, dot zero, dot one, dot one, net unreachable. That's my own router. It says, I don't know any way to this network. |Host unreachable. The street's there, but nobody opens the door. You know that from A R P. |And sometimes, there's only silence.",
+   "cap": ""
+  },
+  {
+   "scene": "answers",
+   "say": "|Silence is the most difficult answer. The packet's lost, the computer's off, or a firewall doesn't want to speak to you. So silence doesn't mean, it's dead. Try a door that must be open, for example port four hundred and forty three.",
+   "cap": "The name before the message is the clue"
+  },
+  {
+   "scene": "trace",
+   "say": "And now my favourite trick. How do you find out the names of the routers on the way? You send letters that die on purpose! |The first one gets the counter one. The first router takes one away, zero, and throws it out. But it's polite, and writes back, sorry, time exceeded. And now, you have its address! |The second one gets the counter two. So it dies at the second router.",
+   "cap": ""
+  },
+  {
+   "scene": "trace",
+   "say": "|The third one dies at the third router. |And the fourth one arrives. It knocks at a port where nobody lives, thirty three thousand, and so on. The server says, port unreachable. And then traceroute knows, I'm there. This is my real recording. The programmer Van Jacobson had this idea, and it's still brilliant.",
+   "cap": "TTL 1, 2, 3: every router tells its name"
+  },
+  {
+   "scene": "stars",
+   "say": "In a list like this, you often see three stars. |Many people think, aha, router three is broken! No. It only didn't answer you. Many routers have better things to do. |Look at the next line. Four answers, and five, too. So the packets went through number three. Everything's fine.",
+   "cap": ""
+  },
+  {
+   "scene": "stars",
+   "say": "|It only gets interesting, if there are nothing but stars, up to the end. Then the last one that spoke is your clue. The fault is right behind it, or a firewall stands there. And also remember, you only see the way there, not the way back.",
+   "cap": "Stars in the middle are no fault"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In an office, the network's gone, again and again, only for a second. A loose cable? But which one of the fifty? |You can't look at the screen, and crawl under the desk. |So let ping make a sound. Minus A, audible. With every answer, there's a beep. |Now go through the room, and touch every cable. Beep, beep, and suddenly, silence. There it is!",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Mike Muuss himself told the story of an administrator who did it like that. He let his computer say the word, ping, for every answer, and walked through the building. A tool from one evening, and your ears. You don't need more.",
+   "cap": "ping -a: hear the fault"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Every evening, your game is slow. The provider says, it's your wifi. |So run a trace, and look at the times. My router, one millisecond. The street, nine. And then, in the city, a hundred and ninety, and twelve percent are lost. |And all the lines after it are bad, too. That's important! If only one line is bad, and the next ones are good, it's nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The best tool for that's M T R. It does a traceroute, again and again, and counts. Let it run for ten minutes in the evening, save it, and send it to your provider. With numbers in your hand, you're suddenly talking to the right department.",
+   "cap": "Bad from one line to the end = there"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Do you remember the fifty six bytes of filling? |Normally, there's always the same in it, only letters and numbers. |But nobody checks that! So malware can hide secret data in there, and carry it out of the company, ping by ping. |That's called an I C M P tunnel. How do you see it? By the size, and by the number. Nobody pings the same address forty thousand times in one night.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So should you block I C M P completely? No, please don't. Then the message, packet too big, can't come through, either, and big pages hang, like in lesson three. Allow the important messages, limit the rest, and look at the numbers.",
+   "cap": "Watch the size and the number"
+  },
+  {
+   "scene": "d1",
+   "say": "This website works, but it doesn't answer a ping. Why? |Ping and the website are two different things. |A firewall can allow one, and forbid the other.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is a ping dangerous? |In the nineties, one giant ping could crash a computer. That was repaired long ago. |Today, only very many of them are a problem.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Why do I see another way on Windows? |Tracert on Windows sends I C M P. |Linux normally sends U D P. A firewall can treat them differently.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can I see how far the server is? |A little. Twenty milliseconds are at most two thousand kilometres. |Because light in glass needs one millisecond for two hundred kilometres, and it must come back, too.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. T T L, fifty two, and it started with sixty four. What do you know? |There were twelve routers on its way to you.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Line three has only stars, line four has fourteen milliseconds. Is router three broken? |No. It's only silent.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your own router says, net unreachable. What does it mean? |It has no route to there. So look at its table.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Ping sends a letter, and waits for the echo. |If there's an error, read who's speaking. |Traceroute lets letters die, so that the routers tell their names. |And stars in the middle are no fault.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now try traceroute to a website in another country. Can you see where the time jumps up? That's often the ocean.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "All these addresses had four numbers, and there aren't any new ones left. So there's a new kind. It looks frightening, with letters and colons. But your phone is probably using it, right now, and you've never noticed. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
