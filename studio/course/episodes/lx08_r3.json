@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "Who invented hidden files?",
-  "end": ""
+  "end": "",
+  "hook": "Who invented hidden files?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -160,19 +162,192 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "oldpc",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "amber",
+     "lines": [],
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -3.9,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -4.6,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's go back in time",
+     "pos": [
+      0,
+      -3.9,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Linux and Mac",
+     "sub": "settings start with a dot",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Android",
+     "sub": ".thumbnails",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Did you know that hidden files were never planned? They're an accident, |from the early days of Unix. |Let's go back in time.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "Who invented hidden files? Nobody. In early Unix, |every folder had these two entries, and somebody didn't want to see them in each list. So L S got one quick test. |Starts with a dot? Skip it.",
+   "say": "In early Unix, |every folder had these two entries, and somebody didn't want to see them in each list. So L S got one quick test. |Starts with a dot? Skip it.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|But this test skips every name with a dot, not only these two. And so, files could be hidden. Rob Pike, who worked on early Unix, told this story.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you meet it today? |In every Linux and on every Mac, programs hide their settings behind a dot. |And on Android phones, small preview pictures lie in a folder that starts with a dot, too.",
    "cap": ""
   },
   {

@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "How do you walk?",
-  "end": ""
+  "end": "",
+  "hook": "How do you walk?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -381,19 +383,181 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "cd",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Here we go",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "server without screen",
+     "sub": "cd is the only way",
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cd -",
+     "sub": "log and settings, back and forth",
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Let's learn to walk through Linux, |without a mouse. You need only one command. |Here we go.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "How do you walk through Linux? |C D, and a name. You go down into the folder. |C D, two dots. One floor up. |C D, slash. To the very top.",
+   "say": "|C D, and a name. You go down into the folder. |C D, two dots. One floor up. |C D, slash. To the very top.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Only C D, and nothing else. You're at home, from anywhere. |And C D minus is the back button. It brings you to the last place.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you need it? |Most servers have no desktop, and no mouse. C D is the only way to walk there. |And when an administrator looks for a fault, he jumps between two folders all the time, the settings, and the log. With C D minus, that's one short command.",
    "cap": ""
   },
   {

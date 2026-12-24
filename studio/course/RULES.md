@@ -16,5 +16,5 @@
 3. Always show where a process starts, which way it goes, and where it ends. Nothing to memorize: say why it works.
 4. Before rendering: stills of every scene (course_stills.mjs), `node course_openings.mjs <dir> <props>` must say 0 empty, and look at the thumbnail (course_thumb.mjs, `thumb` in the lesson file).
 5. After rendering: check_video.py (sound, speech, pictures) and course_empty.py. Upload private. Nothing goes public until the owner says yes.
-6. Reels: 5 or more for each lesson, never cut from the long video. The question first, one example, a clear answer at the end, up to 60 seconds. Look at the picture sheet too: a check can miss something.
+6. Reels: 5 or more for each lesson, never cut from the long video. From lesson 6 on 50 to 60 seconds (owner's rule): an opening that makes curious, the topic explained in detail, a scene with several real uses, one clear idea at the end. The openings must differ from reel to reel, in words and in picture: "Did you ever wonder ...?", "Did you know ...?", "Let's learn about ...", a direct question, a surprising fact. The added part is in episodes/longer/lxNN.py; then run queue_build.py. Look at the picture sheet too: a check can miss something.
 7. Only one failed part is made again, never the whole video. Every install has a time limit and a retry (ci.sh).

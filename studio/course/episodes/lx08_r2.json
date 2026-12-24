@@ -15,7 +15,9 @@
  },
  "chapters": {
   "a": "What does this line say?",
-  "end": ""
+  "end": "",
+  "hook": "What does this line say?",
+  "uses": "Where is it used?"
  },
  "sets": {
   "a": {
@@ -184,19 +186,219 @@
      "d": 14
     }
    ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "-rw-r--r--",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's read it together",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      3.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "website won't open",
+     "sub": "who may read the file?",
+     "pos": [
+      1.35,
+      3.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -1.084,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "disk nearly full",
+     "sub": "which file is so big?",
+     "pos": [
+      1.35,
+      -0.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -3.532,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.3",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "after an attack",
+     "sub": "who owns this new file?",
+     "pos": [
+      1.35,
+      -3.6,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.3"
+     ]
+    }
+   ]
   }
  },
  "kokoro_voice": "af_heart",
  "speed": 0.98,
  "beats": [
   {
+   "scene": "hook",
+   "say": "Did you ever see a line like this in Linux, |and wonder what all these letters and numbers mean? |Let's read it together.",
+   "cap": ""
+  },
+  {
    "scene": "a",
-   "say": "L S, minus L, gives you lines like this. What do they say? |The first sign is the kind. Minus is a file, D is a folder. |The next nine say, who may read it, write it, or start it.",
+   "say": "L S, minus L, gives you such lines. |The first sign is the kind. Minus is a file, D is a folder. |The next nine say, who may read it, write it, or start it.",
    "cap": ""
   },
   {
    "scene": "a",
    "say": "|Then comes the owner. |Then the size in bytes, here one and a half megabytes. |And at the end, the name.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you need it? |A page of your website doesn't open. Look, who may read this file? |Your disk is nearly full. Look at the size. |And after an attack, a defender looks at the owner and the time. A new file that belongs to the web server is very interesting.",
    "cap": ""
   },
   {
