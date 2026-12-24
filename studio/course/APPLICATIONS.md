@@ -41,6 +41,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 36 journalctl, /var/log, reading one line, logrotate, last | logs sent to another machine before the attacker deletes them; 14 days unnoticed (M-Trends 2026, for 2025), so keep logs longer; Twitter May 2018, passwords in an internal log | MITRE T1070; Mandiant M-Trends; Twitter statement |
 | 37 ip addr, gateway, private addresses, ping, TTL | find the broken place in 4 steps; Facebook outage of 4 October 2021; firewalls that do not answer ping | Cloudflare blog, ThousandEyes; RFC 1918; cloud docs |
 | 38 ports, listening, ss -tulpn, 127.0.0.1 and 0.0.0.0, nc | MongoDB January 2017, more than 20,000 emptied databases; address already in use; bash that talks to a stranger | Trend Micro, Sophos, Rapid7, Duo; own tests |
+| 39 the tunnel, known_hosts, key pair, signature, scp | GitHub changed its RSA host key on 24 March 2023; a stranger's line in authorized_keys; password login off | github.blog; MITRE T1098.004; Wikipedia and O'Reilly on Tatu Ylonen 1995 |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -77,3 +78,4 @@ Facts of lesson 35: lsblk, df, du and a deleted open file tested on this machine
 Facts of lesson 36: log lines and the clock example (UTC and India) checked
 Facts of lesson 37: ping, TTL and light speed numbers checked
 Facts of lesson 38: ss, nc and the address error tested on this machine
+Facts of lesson 39: ssh-keygen and file rights checked
