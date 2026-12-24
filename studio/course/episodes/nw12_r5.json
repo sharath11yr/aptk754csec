@@ -1,0 +1,347 @@
+{
+ "id": "nw12_r5",
+ "title": "A network plan for an office",
+ "yt": {
+  "title": "Steal this network plan for any office #shorts",
+  "description": "Five VLANs for 30 people.\n\nFull lesson: Networking for Cyber Security, lesson 12, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "vlan"
+  ]
+ },
+ "chapters": {
+  "a": "The plan",
+  "end": "",
+  "hook": "The plan",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "10  office",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "subh": 0.78,
+     "sub": "print, internet",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "20  servers",
+     "pos": [
+      0,
+      2.1999999999999997,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.6,
+     "subh": 0.78,
+     "sub": "only from the office",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "30  guests",
+     "pos": [
+      0,
+      0.5999999999999996,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.6,
+     "subh": 0.78,
+     "sub": "only internet",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "40  things",
+     "pos": [
+      0,
+      -1.0000000000000009,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.6,
+     "subh": 0.78,
+     "sub": "no way out",
+     "d": 45
+    },
+    {
+     "k": "block",
+     "t": "99  admins",
+     "pos": [
+      0,
+      -2.6000000000000005,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "1.0",
+     "h": 0.6,
+     "subh": 0.78,
+     "sub": "the menus of the switches",
+     "d": 0
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Five numbers,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "a safe office",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      0,
+      -0.30000000000000004,
+      0
+     ],
+     "s": 2.125,
+     "at": "0",
+     "color": "green",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -2.5,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        -0.30000000000000004,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "With this plan",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "doctor",
+     "sub": "patient data apart",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "10 me, 30 guests, 40 things",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "First day in a new job. Thirty people, one network, and the boss says, |make it safe! Where do you begin? |With this plan.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Ten is the office. It may print, and go to the internet. Twenty are the servers. You only get there from the office. |Thirty are the guests. Only internet. And forty are the things, cameras and lamps. They've got no way out.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And ninety nine is for the menus of the switches. Only two people may go there. And if a way isn't on the list, the answer is no.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it fit? |For a doctor. The data of the patients gets its own number. |And even at home. Ten for you, thirty for guests, and forty for the things.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "If it's not on the list: no.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

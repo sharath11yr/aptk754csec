@@ -1,0 +1,2363 @@
+{
+ "id": "nw07",
+ "title": "How a switch works",
+ "yt": {
+  "title": "How a Network Switch Learns, and How One Cable Can Stop a Hospital | Networking for Cyber Security 07",
+  "playlist": "Networking for Cyber Security",
+  "description": "A switch knows nobody when you turn it on. A minute later it knows every device, and nobody has told it. I built one in my lab and watched it learn. Then I put in one cable too many, and one single question became 204,330 packets in one second.\n\nIn this lesson:\n- Hub and switch: shouting against delivering\n- How the table fills itself: my own recording\n- What the third computer hears, and what it does not hear\n- The loop: 204,330 packets from one question\n- Spanning tree: one way is closed, on purpose\n- When the table is full, and how port security helps\n- Real applications: a hospital that worked with paper for four days, the cable under the desk, and how a defender records traffic with a mirror port\n- Four common doubts, and three practice questions\n\nCommands in this lesson: bridge fdb show, bridge link, tcpdump -e\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "ONE CABLE",
+    "TOO MANY"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "1 question",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "204,330",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "network switch explained",
+   "mac address table",
+   "spanning tree protocol",
+   "broadcast storm",
+   "port security",
+   "hub vs switch",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "hub": "Before: the hub",
+  "learn": "The switch learns by listening",
+  "fwd": "Known: only one door. Unknown: all doors",
+  "look": "Look into the table",
+  "loop": "One cable too many",
+  "stp": "Spanning tree: one way is closed",
+  "full": "When the table is full",
+  "app1": "Real application 1: four days with paper",
+  "app2": "Real application 2: the cable under the desk",
+  "app3": "Real application 3: how does a defender listen?",
+  "d1": "Common doubt: Is my router at home a switch, too?",
+  "d2": "Common doubt: Do I have to configure a switch?",
+  "d3": "Common doubt: Can a switch have an IP address?",
+  "d4": "Common doubt: Is a switch safe, if nobody else hears me?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      -4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.75
+    },
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      4.6,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.75
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       2.7,
+       0
+      ],
+      [
+       0,
+       3.1,
+       0.1
+      ],
+      [
+       2.1,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.1,
+       2.1,
+       0
+      ],
+      [
+       0,
+       1.6,
+       0.1
+      ],
+      [
+       2.1,
+       2.1,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.1
+    },
+    {
+     "k": "text",
+     "t": "one question",
+     "pos": [
+      -4.6,
+      0.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "204,330 packets",
+     "pos": [
+      3.6,
+      0.3,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "in one second",
+     "pos": [
+      3.6,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "what happened here?",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "How a switch works",
+   "n": 7,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "hub": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "hub",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -6.3,
+      0.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.75,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "h1",
+     "pos": [
+      -6.3,
+      -0.6124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -2.0999999999999996,
+      0.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.75,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "h2",
+     "pos": [
+      -2.0999999999999996,
+      -0.6124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "d": 5
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.1000000000000005,
+      0.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.75,
+     "color": "blue",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "h3",
+     "pos": [
+      2.1000000000000005,
+      -0.6124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.300000000000002,
+      0.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.75,
+     "color": "blue",
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "h4",
+     "pos": [
+      6.300000000000002,
+      -0.6124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "d": 15
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3,
+       1.4,
+       0
+      ],
+      [
+       -4.2,
+       2.7,
+       0.1
+      ],
+      [
+       -2.1,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3,
+       1.4,
+       0
+      ],
+      [
+       -2.0999999999999996,
+       2.7,
+       0.1
+      ],
+      [
+       2.1,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3,
+       1.4,
+       0
+      ],
+      [
+       0.0,
+       2.7,
+       0.1
+      ],
+      [
+       6.3,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "h1 talks to h2. everybody hears it",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "only one can speak at a time",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "learn": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      15.0,
+      1.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.55,
+     "hold": 9999
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3,
+       2.5,
+       0
+      ],
+      [
+       -6.28,
+       1.95,
+       0.05
+      ],
+      [
+       -6.3,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0999999999999996,
+       2.5,
+       0
+      ],
+      [
+       -2.08,
+       1.95,
+       0.05
+      ],
+      [
+       -2.0999999999999996,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.1000000000000005,
+       2.5,
+       0
+      ],
+      [
+       2.12,
+       1.95,
+       0.05
+      ],
+      [
+       2.1000000000000005,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.300000000000002,
+       2.5,
+       0
+      ],
+      [
+       6.320000000000001,
+       1.95,
+       0.05
+      ],
+      [
+       6.300000000000002,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -6.3,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "h1",
+     "pos": [
+      -6.3,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -2.0999999999999996,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "h2",
+     "pos": [
+      -2.0999999999999996,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.1000000000000005,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "h3",
+     "pos": [
+      2.1000000000000005,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.300000000000002,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "h4",
+     "pos": [
+      6.300000000000002,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "(empty)",
+     "pos": [
+      0,
+      -1.5,
+      0
+     ],
+     "size": [
+      8,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0",
+     "mono": true,
+     "h": 0.55,
+     "until": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3,
+       2.55,
+       0.12
+      ],
+      [
+       -6.28,
+       2.05,
+       0.14
+      ],
+      [
+       -6.3,
+       1.55,
+       0.12
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.11,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0999999999999996,
+       2.55,
+       0.12
+      ],
+      [
+       -2.0799999999999996,
+       2.05,
+       0.14
+      ],
+      [
+       -2.0999999999999996,
+       1.55,
+       0.12
+      ]
+     ],
+     "at": "0.3",
+     "color": "green",
+     "r": 0.11,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "02:..:11    port 1",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "02:..:12    port 2",
+     "pos": [
+      0,
+      -2.3,
+      0
+     ],
+     "size": [
+      8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "sender?",
+     "pos": [
+      -6.3,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "write it down",
+     "pos": [
+      6.3,
+      -1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "fwd": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      15.0,
+      1.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.55,
+     "hold": 9999
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3,
+       2.5,
+       0
+      ],
+      [
+       -6.28,
+       1.95,
+       0.05
+      ],
+      [
+       -6.3,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0999999999999996,
+       2.5,
+       0
+      ],
+      [
+       -2.08,
+       1.95,
+       0.05
+      ],
+      [
+       -2.0999999999999996,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.1000000000000005,
+       2.5,
+       0
+      ],
+      [
+       2.12,
+       1.95,
+       0.05
+      ],
+      [
+       2.1000000000000005,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.300000000000002,
+       2.5,
+       0
+      ],
+      [
+       6.320000000000001,
+       1.95,
+       0.05
+      ],
+      [
+       6.300000000000002,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -6.3,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "h1",
+     "pos": [
+      -6.3,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -2.0999999999999996,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "h2",
+     "pos": [
+      -2.0999999999999996,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.1000000000000005,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "h3",
+     "pos": [
+      2.1000000000000005,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.300000000000002,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "h4",
+     "pos": [
+      6.300000000000002,
+      -0.3124999999999999,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "d": 15
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.3,
+       2.55,
+       0.12
+      ],
+      [
+       -6.28,
+       2.05,
+       0.14
+      ],
+      [
+       -6.3,
+       1.55,
+       0.12
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.11,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.0999999999999996,
+       2.55,
+       0.12
+      ],
+      [
+       -2.0799999999999996,
+       2.05,
+       0.14
+      ],
+      [
+       -2.0999999999999996,
+       1.55,
+       0.12
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.11,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "known: only port 2",
+     "pos": [
+      -4.0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.1000000000000005,
+       2.55,
+       0.12
+      ],
+      [
+       2.1200000000000006,
+       2.05,
+       0.14
+      ],
+      [
+       2.1000000000000005,
+       1.55,
+       0.12
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.11,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       6.300000000000002,
+       2.55,
+       0.12
+      ],
+      [
+       6.320000000000001,
+       2.05,
+       0.14
+      ],
+      [
+       6.300000000000002,
+       1.55,
+       0.12
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.11,
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": "unknown: all ports",
+     "pos": [
+      4.2,
+      -0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "h3 heard: 1 question to everybody, 0 of 3 pings",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "look": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "bridge fdb show br br0",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "02:00:00:00:00:11 dev port1",
+       "at": "0.2",
+       "color": "green",
+       "hl": "0.2"
+      },
+      {
+       "t": "02:00:00:00:00:12 dev port2",
+       "at": "0.2",
+       "d": 16,
+       "color": "green"
+      },
+      {
+       "t": "cat .../bridge/ageing_time",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "30000",
+       "at": "0.3",
+       "d": 20,
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Linux can be",
+     "pos": [
+      6.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a switch, too",
+     "pos": [
+      6.0,
+      2.1,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "300 seconds",
+     "pos": [
+      6.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "Cisco: show mac",
+     "pos": [
+      6.0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "address-table",
+     "pos": [
+      6.0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "blue",
+     "at": "1.0",
+     "d": 6
+    }
+   ]
+  },
+  "loop": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch A",
+     "pos": [
+      -5.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "switch B",
+     "pos": [
+      5.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.65
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.8,
+       0
+      ],
+      [
+       0,
+       3.4,
+       0.1
+      ],
+      [
+       2.8,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       2.0,
+       0
+      ],
+      [
+       0,
+       1.4,
+       0.1
+      ],
+      [
+       -2.8,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.09
+    },
+    {
+     "k": "text",
+     "t": "over here",
+     "pos": [
+      0,
+      3.95,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and back again",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "frames have no end date",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "1 question = 204,330 packets in 1 s",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "stp": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch A",
+     "pos": [
+      -5.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "switch B",
+     "pos": [
+      5.0,
+      2.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.65
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.8,
+       0
+      ],
+      [
+       0,
+       3.4,
+       0.1
+      ],
+      [
+       2.8,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "text",
+     "t": "forwarding",
+     "pos": [
+      0,
+      3.95,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       2.0,
+       0
+      ],
+      [
+       0,
+       1.4,
+       0.1
+      ],
+      [
+       -2.8,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "steel",
+     "r": 0.05
+    },
+    {
+     "k": "text",
+     "t": "blocking",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "cable 1 breaks? cable 2 opens",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Radia Perlman, 1985",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "violet",
+     "at": "1.1"
+    }
+   ]
+  },
+  "full": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "thousands of invented senders",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "table: full",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "then many switches send everything to everybody",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "like a hub",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "port security: at most 2 names on this socket",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Boston, November 2002",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "big hospital",
+     "pos": [
+      -5.0,
+      2.2,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "the network stops, again and again",
+     "pos": [
+      3.4,
+      2.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "loops: too many switches in a row",
+     "pos": [
+      3.4,
+      1.7,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "4 days with paper",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "cut it in parts, with routers between",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "small switch",
+     "pos": [
+      -4.8,
+      2.4,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.2,
+       1.7,
+       0
+      ],
+      [
+       -4.8,
+       0.3,
+       0.3
+      ],
+      [
+       -3.4,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.1
+    },
+    {
+     "k": "text",
+     "t": "both ends in the same switch",
+     "pos": [
+      -4.8,
+      -0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "whole floor: offline",
+     "pos": [
+      4.6,
+      2.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "1  all lights blink together",
+     "pos": [
+      4.6,
+      1.3,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "2  pull cables, one by one",
+     "pos": [
+      4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "1.0",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "3  turn on loop protection",
+     "pos": [
+      4.6,
+      -0.3,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "it happens in every office, once",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      10.0,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "a switch delivers only to the right door",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "office",
+     "pos": [
+      -5.2,
+      0.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "servers",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      4.2,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "watching machine",
+     "pos": [
+      5.2,
+      0.4,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.2,
+       2.4,
+       0
+      ],
+      [
+       4.8,
+       1.8,
+       0.1
+      ],
+      [
+       5.2,
+       1.1,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.09
+    },
+    {
+     "k": "text",
+     "t": "mirror port: a copy of everything",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "only with permission, and written down",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: 3 devices in 1 box",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "router + switch + wifi",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "at home: no, plug in, done",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in a company: a managed switch",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "for its work: not needed",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "for its menu: yes. protect it well",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "better than a hub",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but there is a trick: lesson 9",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the switch does not know the receiver. what now?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "out of all doors: flooding",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "all lights blink together, nothing works",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a loop. pull the cable",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "how does the switch learn a new device?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "from the sender address",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "learn",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "from the",
+      "sender"
+     ]
+    },
+    {
+     "big": "send",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "known: one door",
+      "else: all doors"
+     ]
+    },
+    {
+     "big": "loop",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "one question",
+      "for ever"
+     ]
+    },
+    {
+     "big": "limit",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "few names",
+      "per socket"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "ARP: who has this address?"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two switches, and one cable between them. Everything's fine. Now somebody puts in a second cable, |only to be on the safe side. |Then one computer asks one single question. |And the network carries two hundred and four thousand packets. In one second!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|I've measured that in my own lab. Today, you'll understand what happened there. But first, we look at something beautiful. How a box that knows nobody learns all the names by itself.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson seven. |How a switch works.",
+   "cap": ""
+  },
+  {
+   "scene": "hub",
+   "say": "In the past, there was a simpler box, the hub. |It had no brain. |What came in at one socket went out at all the others. |Computer one talks with computer two, and number three and four hear every word.",
+   "cap": ""
+  },
+  {
+   "scene": "hub",
+   "say": "|That's bad in two ways. Everybody can listen. And only one can speak at a time, otherwise all of it's broken. It's like four people in one phone call. So somebody had a better idea.",
+   "cap": "A hub shouts, a switch delivers"
+  },
+  {
+   "scene": "learn",
+   "say": "Here's my switch, with four computers. It's just been turned on, and its table is empty. |Now h one sends something to h two. |The switch looks at the sender. Aha! Number eleven is behind socket one. It writes that down. |H two answers. Number twelve is behind socket two. Written down, too.",
+   "cap": ""
+  },
+  {
+   "scene": "learn",
+   "say": "That's the whole secret. It doesn't look at the receiver to learn, it looks at the sender. Every device that says one word has introduced itself. And if somebody's silent for five minutes, the line's deleted again. So you can take your laptop to another desk, and nobody has to change anything.",
+   "cap": "It learns from the sender"
+  },
+  {
+   "scene": "fwd",
+   "say": "And now, it uses the table. |The next frame for number twelve goes only to socket two. Nobody else hears it. |And if the receiver isn't in the table? Then the switch does what a hub does. It sends the frame to all of them. One will answer, and then it's known. That's called flooding.",
+   "cap": ""
+  },
+  {
+   "scene": "fwd",
+   "say": "|I listened at computer three, while one and two were talking. It heard exactly one thing, the first question to everybody. Of the three pings after that, nothing. Then I took the memory away from the switch, and suddenly computer three heard everything. That's the difference between a hub and a switch, in one small test.",
+   "cap": "Known: one door. Unknown: all doors"
+  },
+  {
+   "scene": "look",
+   "say": "Linux can be a switch, too. There it's called a bridge. |And here's the real table from my lab. |Number eleven at port one, number twelve at port two. |And after three hundred seconds of silence, a line disappears.",
+   "cap": ""
+  },
+  {
+   "scene": "look",
+   "say": "|On a big switch in a company, the command has another name, but you see the same thing. And now think as a defender. Somebody reports, there's a strange device with this MAC address. You look into the table. Port seventeen. You follow the cable, and you're standing in front of it.",
+   "cap": "The table leads you to the socket"
+  },
+  {
+   "scene": "loop",
+   "say": "And now, the two cables from the beginning. A question to everybody comes in. Switch A sends it out through all doors, |also through the first cable. Switch B does the same, |and sends it back through the second one. And A sends it out again. |An I P packet has a counter, and dies at some point. A frame on this layer has nothing like that. It runs in a circle, for ever.",
+   "cap": ""
+  },
+  {
+   "scene": "loop",
+   "say": "|My third computer counted two hundred and four thousand, three hundred and thirty frames in one second. From one question! All lights are blinking, and nobody can work any more. It's called a broadcast storm. And it only stops when somebody pulls the cable.",
+   "cap": "A loop: one question runs for ever"
+  },
+  {
+   "scene": "stp",
+   "say": "But two cables are a good idea, if one of them breaks! So we want both. |The solution is called spanning tree. The switches talk with each other, and find out, there are two ways. |One of them stays open. |And the other one is closed, on purpose. In my lab, it says exactly that. Forwarding, and blocking.",
+   "cap": ""
+  },
+  {
+   "scene": "stp",
+   "say": "|If the first cable breaks, the second one is opened. |The idea comes from Radia Perlman, from nineteen eighty five. She even wrote a poem about it. On many small, cheap switches, it's missing, or it's turned off. There, one cable is enough for a storm.",
+   "cap": "Two cables, but only one is open"
+  },
+  {
+   "scene": "full",
+   "say": "And where's the weak point? The memory isn't endless. |An attacker in the building can send thousands of invented senders. |At some point, the table's full. |Then many switches know no better way than to send everything to everybody. Like a hub. And now, somebody can listen.",
+   "cap": ""
+  },
+  {
+   "scene": "full",
+   "say": "|The defence has been in every good switch for a long time. Port security. On this socket, I allow two names, not more. If a third one comes, the socket's turned off, and I get a message. One desk never needs ten thousand names.",
+   "cap": "Port security: a limit for every socket"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |In November two thousand and two, the network of a big hospital in Boston stopped, again and again. |The reason was exactly this. The network had grown for years, with more and more switches in a row, and spanning tree couldn't calculate it any more. It came to loops. |For four days, the doctors worked with paper. Runners carried the results through the building.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Later, they cut the big network into parts, with routers between them, so that a storm in one part can't reach the others. And the head of the computers there did something great. He told everybody what had happened, so that others could learn from it. We do that today, too.",
+   "cap": "Keep the parts small"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |After a move, a colleague finds a cable under the desk, with a free end. They're a nice person, so they put it in. |But the other end was already in the same switch! |A few seconds later, the whole floor is offline.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|How do you find it? Look at the lights. If all of them blink, very fast, and at the same time, it's a storm. Pull out one cable after the other, until it's quiet. |And then turn on the loop protection, so that it never happens again. And please, be kind to this colleague. The network should be able to stand that.",
+   "cap": "All lights blink together? A loop"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A defender wants to see attacks in the network. But a switch delivers everything only to the right door! |They sit at computer three, and hear nothing. |So good switches have a mirror port. It sends a copy of all the traffic to one special socket. There, a machine looks for attacks, day and night.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|You'll build that in lesson thirty six. And because this one socket hears everything, it's a very sensitive place. Only with permission, written down, and in a locked room.",
+   "cap": "Mirror port: a copy for the defender"
+  },
+  {
+   "scene": "d1",
+   "say": "Is my router at home a switch, too? |Yes. It's three devices in one box. |A router, a small switch with four sockets, and the wifi.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Do I have to configure a switch? |At home, no. Plug it in, and it learns everything by itself. |A company takes a managed one. It has a menu, with port security, mirror port, and VLANs.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Does a switch have an I P address? |For its work, it doesn't need one. |But for its menu, it has one. And that's a door that has to be protected very well.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "So on a switch, nobody can listen to me? |It's much better than a hub. |But there's a trick with false answers. You'll see it in lesson nine, and also how to stop it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The switch doesn't know the receiver. What does it do? |It sends the frame out of all doors.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. All lights blink at the same time, and nothing works. What is it? |A loop. Find the cable, and pull it out.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. How does a switch learn a new device? |From the address of the sender.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A switch learns from the sender. |If it knows the receiver, it uses one door. If not, all of them. |A loop turns one question into a storm, and spanning tree closes one way. |And port security limits the names.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at the lights of your router. Each blink is a frame. Send a ping, and see which one answers.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One thing's still missing. My computer knows the I P address of the printer. But for the switch, it needs the MAC address. How does it find that out? It simply shouts through the whole room. And the strange thing is, it believes the first answer. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,389 @@
+{
+ "id": "nw07_r6",
+ "title": "How a defender listens to a switch",
+ "yt": {
+  "title": "How defenders watch ALL network traffic #shorts",
+  "description": "Mirror ports.\n\nFull lesson: Networking for Cyber Security, lesson 7, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "network switch"
+  ]
+ },
+ "chapters": {
+  "a": "The mirror port",
+  "end": "",
+  "hook": "The mirror port",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "delivers only to the right door",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.4,
+       1.7,
+       0
+      ],
+      [
+       0,
+       1.2,
+       0.2
+      ],
+      [
+       2.4,
+       1.7,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.9,
+       0
+      ],
+      [
+       0.02,
+       0.5,
+       0.1
+      ],
+      [
+       0,
+       0.1,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "mirror port",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      8.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.65,
+     "subh": 0.75,
+     "sub": "a copy of everything",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a machine looks for attacks",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "only with permission",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Mirror port:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "lock the room",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "With a special socket",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "IDS",
+     "sub": "looks for known attacks",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "repair",
+     "sub": "record, then look",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A company wants to find attacks in its own network. |But the switch hides everything! So how do they listen? |With a special socket.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A switch delivers everything only to the right door. So a defender at another socket hears nothing. |But good switches have a mirror port. It gives a copy of all the traffic to one special socket. |There, a machine looks for attacks, day and night.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|This one socket hears everything. So it belongs into a locked room, and it's only used with permission, written down.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who uses it? |Systems that look for known attacks, day and night. |And technicians, who search for a fault. They record for five minutes, and look at it in peace.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One socket hears everything.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

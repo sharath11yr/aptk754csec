@@ -1,0 +1,374 @@
+{
+ "id": "nw09_r3",
+ "title": "Three small rules stopped the attack",
+ "yt": {
+  "title": "3 tiny rules stopped this network attack #shorts",
+  "description": "ARP inspection in the switch.\n\nFull lesson: Networking for Cyber Security, lesson 9, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "arp spoofing"
+  ]
+ },
+ "chapters": {
+  "a": "The guard",
+  "end": "",
+  "hook": "The guard",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "port 1 = .11",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.6,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "port 2 = .12",
+     "pos": [
+      0,
+      2.65,
+      0
+     ],
+     "size": [
+      7.6,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "port 3 = .13",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      7.6,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "port 3:  I am .12",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not on the list",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "1 packet dropped",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "dynamic ARP inspection",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The computers trust,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the switch checks",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look here",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "office, school",
+     "sub": "turn it on in the menu",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "hotel wifi",
+     "sub": "guests don't see each other",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Computers believe every answer in their network. So how can a company |protect a thousand of them? You don't touch the computers at all! |Look here.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The switch has a list. Who lives behind which socket? |Now socket three says, I'm number twelve. But that's not on the list! |So the switch throws it away. In my lab, one packet was dropped, and the table of the victim stayed correct.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|On big switches, it's called dynamic A R P inspection. It's been there for many years. Somebody only has to turn it on.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where should it be on? |In every office, and in every school. |And in a hotel, there's something similar. Guests can see the internet, but not each other.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The switch knows who lives where.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

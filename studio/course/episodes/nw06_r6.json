@@ -1,0 +1,415 @@
+{
+ "id": "nw06_r6",
+ "title": "What is really in an Ethernet frame",
+ "yt": {
+  "title": "What your network cable REALLY carries #shorts",
+  "description": "To, from, type, content, check.\n\nFull lesson: Networking for Cyber Security, lesson 6, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "mac address"
+  ]
+ },
+ "chapters": {
+  "a": "One frame",
+  "end": "",
+  "hook": "One frame",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "to:  6 bytes",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62,
+     "hot": [
+      "0.1"
+     ],
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "from:  6 bytes",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62,
+     "hot": [
+      "0.1"
+     ],
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "type:  2 bytes",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ],
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "the packet:  up to 1500",
+     "pos": [
+      0,
+      -0.39999999999999947,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ],
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "check:  4 bytes",
+     "pos": [
+      0,
+      -1.7999999999999998,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.62,
+     "hot": [
+      "0.3"
+     ],
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "one bit wrong? thrown away",
+     "pos": [
+      0,
+      -3.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "One frame,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "five parts",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "frame",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's catch one single",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "frame, and open it",
+     "pos": [
+      0,
+      -2.9840909090909093,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Wireshark",
+     "sub": "shows to, from, type",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bad cable",
+     "sub": "the errors are growing",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at the network cable behind your computer. What's running through it, |right now? |Let's catch one single frame, and open it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|First, who should take it, and who has sent it. |Then a small number, what kind of thing is inside, and the packet itself. |And at the end, a check number. The sender has calculated it from all the bits.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The receiver calculates it again. If only one single bit was changed by noise, the numbers aren't the same, and the frame's thrown away. Without any message!",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you see it? |In Wireshark, in your own network. To, from, and type are the first three lines. |And with a bad cable. The number of errors is growing, and everything gets slow.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "To, from, type, content, check.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

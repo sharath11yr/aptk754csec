@@ -1,0 +1,334 @@
+{
+ "id": "nw09_r2",
+ "title": "Check if someone is in the middle",
+ "yt": {
+  "title": "Is someone spying on your wifi? Check this #shorts",
+  "description": "Two IP addresses, one MAC.\n\nFull lesson: Networking for Cyber Security, lesson 9, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "arp spoofing"
+  ]
+ },
+ "chapters": {
+  "a": "Look at the table",
+  "end": "",
+  "hook": "Look at the table",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "arp -a",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      6.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": ".1    ...:2e   router",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".23   ...:2e   ???",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "two devices, one MAC",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "suspicious",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2",
+     "d": 34
+    },
+    {
+     "k": "text",
+     "t": "write down your router's MAC",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Same MAC twice?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "ask why",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      0,
+      -0.30000000000000004,
+      0
+     ],
+     "s": 2.125,
+     "at": "0",
+     "color": "amber",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -2.5,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        -0.30000000000000004,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's try it together",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "arpwatch",
+     "sub": "writes an e-mail",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "two servers",
+     "sub": "sometimes on purpose",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Is somebody sitting between you and your router, right now? You can find out in ten seconds, |with one short command. |Let's try it together.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Open a terminal, and type A R P, minus A. You see all the devices that your computer knows. |Now look at the MAC addresses. If your router and another device have the same one, that's suspicious. Somebody could've said, I'm the router!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And a trick for today. Write down the MAC address of your router, while everything's fine. Then you can compare it later.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who does it for you? |A small program, arpwatch. It writes an e mail, if a pair changes. |But careful, sometimes it's on purpose, when a second server takes over.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Everybody needs their own MAC.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

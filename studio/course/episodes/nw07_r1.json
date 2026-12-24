@@ -1,0 +1,452 @@
+{
+ "id": "nw07_r1",
+ "title": "One cable too many: 204,330 packets",
+ "yt": {
+  "title": "One wrong cable = 204,330 packets a second #shorts",
+  "description": "A broadcast storm, measured in a lab.\n\nFull lesson: Networking for Cyber Security, lesson 7, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "network switch"
+  ]
+ },
+ "chapters": {
+  "a": "The loop",
+  "end": "",
+  "hook": "The loop",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch A",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "switch B",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      7.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.65
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.6,
+       2.9,
+       0
+      ],
+      [
+       -2.1,
+       1.9,
+       0.1
+      ],
+      [
+       -1.6,
+       0.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.1
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.6,
+       0.9,
+       0
+      ],
+      [
+       2.1,
+       1.9,
+       0.1
+      ],
+      [
+       1.6,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.1,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "round and round",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "1 question",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "204,330 packets",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "spanning tree closes one",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "A loop never",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "ends by itself",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "+1 cable",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "What has happened",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "there?",
+     "pos": [
+      0,
+      -3.2147058823529413,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "good switches",
+     "sub": "loop protection: on",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "one cable is enough",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Somebody wants to help, and puts in one more network cable. A few seconds later, |nothing works any more! |What has happened there?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A question to everybody goes through the first cable, and comes back through the second one. Then again, and again. These frames have no end date. |I've measured it in my lab. One question became two hundred and four thousand packets, in one second!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The solution's called spanning tree. The switches talk with each other, and one of the two cables is closed, until it's needed.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What can you do? |In an office, turn on the loop protection. |And at home, never connect two small switches with two cables.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Two cables, but only one is open.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

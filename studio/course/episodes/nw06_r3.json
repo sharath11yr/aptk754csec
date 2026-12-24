@@ -1,0 +1,344 @@
+{
+ "id": "nw06_r3",
+ "title": "Your MAC filter protects nothing",
+ "yt": {
+  "title": "This wifi setting does NOTHING #shorts",
+  "description": "Why a name is not a lock.\n\nFull lesson: Networking for Cyber Security, lesson 6, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "mac address"
+  ]
+ },
+ "chapters": {
+  "a": "The MAC filter",
+  "end": "",
+  "hook": "The MAC filter",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "only my 5 devices",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "the list flies through the air",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "ip link set eth0 address",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "one minute, and I am on the list",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "a name is not a proof",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "long password, WPA2 or WPA3",
+     "pos": [
+      0,
+      -3.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Long password",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "beats the filter",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let me show you why",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a company",
+     "sub": "802.1X with a certificate",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at a door",
+     "sub": "name or passport?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Many people turn on the MAC filter in their router, |and feel safe. I've got bad news for them. |Let me show you why.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The router lets in only the devices on its list. But in wifi, these numbers fly through the air, and everybody near you can read them. |And changing your own number takes one minute. |So it's like a guard who only asks for the name, and never for the passport.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|What really protects you is a long password, with W P A two, or three.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where's the same mistake? |In companies, that open the network for every known number. A certificate is better. |And at every door. A name's quickly said. Ask for a proof.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A filter isn't a lock.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

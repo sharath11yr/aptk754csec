@@ -1,0 +1,1742 @@
+{
+ "id": "nw08",
+ "title": "ARP",
+ "yt": {
+  "title": "ARP Explained: How Computers Find Each Other in a Network | Networking for Cyber Security 08",
+  "playlist": "Networking for Cyber Security",
+  "description": "Your computer knows the IP address of the printer. But the switch needs the MAC address. So your computer shouts through the whole network: who has this address? I recorded this shout in my lab. It is 42 bytes long, and the answer is believed without any question.\n\nIn this lesson:\n- Two addresses, and the gap between them\n- The question to everybody, the answer to one: my recording\n- The ARP table, and how long it remembers\n- Not in my network? Then ask for the router\n- What INCOMPLETE means, and why it finds faults\n- The weak point: the first answer is believed\n- Real applications: the first ping that is slower, a double IP address in an office, and a list of all devices in your own network\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip neigh, arp -a, tcpdump -n arp, arping\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "WHO HAS",
+    "THIS ADDRESS?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "10.0.0.7 ?",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "me!",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "arp explained",
+   "arp table",
+   "address resolution protocol",
+   "ip to mac",
+   "ip neigh",
+   "duplicate ip address",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "gap": "Two addresses, and a gap",
+  "ask": "The question and the answer",
+  "table": "Written down for a while",
+  "far": "And if it's far away?",
+  "inc": "Nobody answers",
+  "weak": "The weak point: it believes everything",
+  "app1": "Real application 1: two devices, one address",
+  "app2": "Real application 2: who is in my network?",
+  "app3": "Real application 3: the server moves in one second",
+  "d1": "Common doubt: Does ARP work on the internet?",
+  "d2": "Common doubt: Is there ARP in IPv6?",
+  "d3": "Common doubt: On which layer is ARP?",
+  "d4": "Common doubt: May I delete the table?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "who is Asha?",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "person",
+     "pos": [
+      -6.4,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.2,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "red",
+     "d": 4
+    },
+    {
+     "k": "person",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "green",
+     "d": 8
+    },
+    {
+     "k": "person",
+     "pos": [
+      3.2,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue",
+     "d": 12
+    },
+    {
+     "k": "person",
+     "pos": [
+      6.4,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "red",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "me!",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "and if somebody else says: me?",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "ARP",
+   "n": 8,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "gap": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1.12",
+     "pos": [
+      -4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.68,
+     "sub": "your program knows this",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "02:00:..:12",
+     "pos": [
+      4.8,
+      2.6,
+      0
+     ],
+     "size": [
+      6.4,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.68,
+     "sub": "the switch needs this",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.4,
+       2.6,
+       0
+      ],
+      [
+       0.0,
+       2.72,
+       0.1
+      ],
+      [
+       1.4,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "ARP: address resolution protocol, 1982",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "IP in, MAC out",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "ask": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.3,
+      2.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": ".11",
+     "pos": [
+      -6.3,
+      1.9625,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -2.0999999999999996,
+      2.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": ".12",
+     "pos": [
+      -2.0999999999999996,
+      1.9625,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.1000000000000005,
+      2.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": ".13",
+     "pos": [
+      2.1000000000000005,
+      1.9625,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.300000000000002,
+      2.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.75,
+     "color": "blue",
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": ".14",
+     "pos": [
+      6.300000000000002,
+      1.9625,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "mono": true,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "Who has 192.168.1.12? Tell 192.168.1.11",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "to ff:ff:ff:ff:ff:ff = everybody",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.12 is at 02:00:00:00:00:12",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only to the one who asked",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.3",
+     "d": 14
+    }
+   ]
+  },
+  "table": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "ip neigh",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "192.168.1.12 dev eth0",
+       "at": "0.1",
+       "d": 18,
+       "color": "green"
+      },
+      {
+       "t": " lladdr 02:00:00:00:00:12 REACHABLE",
+       "at": "0.1",
+       "d": 24,
+       "color": "green",
+       "hl": "0.1"
+      },
+      {
+       "t": "ping -c1 192.168.1.12",
+       "p": "$",
+       "at": "0.3",
+       "type": true
+      },
+      {
+       "t": "first time   0.525 ms",
+       "at": "0.3",
+       "d": 18,
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": "second time  0.053 ms",
+       "at": "0.3",
+       "d": 40,
+       "color": "green",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "REACHABLE = fresh",
+     "pos": [
+      6.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "STALE = old, check it",
+     "pos": [
+      6.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "10 times faster",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3",
+     "d": 44
+    },
+    {
+     "k": "text",
+     "t": "Windows, Mac:",
+     "pos": [
+      6.0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "arp -a",
+     "pos": [
+      6.0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "far": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.8,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 0.85,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": ".11",
+     "pos": [
+      -6.8,
+      0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "router .1",
+     "pos": [
+      -1.6,
+      1.8,
+      0
+     ],
+     "size": [
+      4.2,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.6,
+       1.8,
+       0
+      ],
+      [
+       -4.75,
+       1.92,
+       0.1
+      ],
+      [
+       -3.9,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.6,
+       1.8,
+       0
+      ],
+      [
+       1.2,
+       1.95,
+       0.05
+      ],
+      [
+       1.8,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "steel",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.0,
+       1.8,
+       0
+      ],
+      [
+       2.5999999999999996,
+       1.95,
+       0.05
+      ],
+      [
+       3.2,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "steel",
+     "r": 0.07,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       3.4,
+       1.8,
+       0
+      ],
+      [
+       4.0,
+       1.95,
+       0.05
+      ],
+      [
+       4.6,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "steel",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "rack",
+     "pos": [
+      6.8,
+      1.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.65,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "another country",
+     "pos": [
+      6.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who has 192.168.1.1?",
+     "pos": [
+      -4.0,
+      3.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "IP on the letter: the server",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "MAC on the envelope: the router",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0",
+     "d": 18
+    }
+   ]
+  },
+  "inc": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "ping -c1 192.168.1.77",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "1 transmitted, 0 received",
+       "at": "0.1",
+       "d": 20,
+       "color": "red"
+      },
+      {
+       "t": "ip neigh",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "192.168.1.77 dev eth0 INCOMPLETE",
+       "at": "0.2",
+       "d": 18,
+       "color": "red",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no MAC:",
+     "pos": [
+      6.0,
+      2.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "off, no cable,",
+     "pos": [
+      6.0,
+      2.0,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.3",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "or wrong network",
+     "pos": [
+      6.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "MAC, but no ping:",
+     "pos": [
+      6.0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "it is there!",
+     "pos": [
+      6.0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "green",
+     "at": "1.0",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "a firewall says no",
+     "pos": [
+      6.0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "weak": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "who has .1?",
+     "pos": [
+      -5.0,
+      3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "router: me!",
+     "pos": [
+      -4.6,
+      1.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "somebody else: me!",
+     "pos": [
+      4.6,
+      1.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.55,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "no password. no signature. no question",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "1982: everybody knew everybody",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "printer .50",
+     "pos": [
+      -5.0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "new laptop .50",
+     "pos": [
+      5.0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.58,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "works, works not, works, works not",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "arping -D -I eth0 192.168.1.50",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "an answer? then this address is taken",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "give addresses by DHCP, not by hand",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "own network",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "nmap -sn 192.168.1.0/24",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "192.168.1.1   router",
+       "at": "0.2",
+       "color": "green"
+      },
+      {
+       "t": "192.168.1.12  up",
+       "at": "0.2",
+       "d": 10,
+       "color": "green"
+      },
+      {
+       "t": "192.168.1.13  up",
+       "at": "0.2",
+       "d": 20,
+       "color": "green"
+      },
+      {
+       "t": "192.168.1.14  up",
+       "at": "0.2",
+       "d": 30,
+       "color": "green"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "254 questions:",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who has .1 .2 .3 ...",
+     "pos": [
+      6.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "nobody can stay silent",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "only your own",
+     "pos": [
+      6.0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "network!",
+     "pos": [
+      6.0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0",
+     "d": 6
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "server A",
+     "pos": [
+      -5.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "server B, waiting",
+     "pos": [
+      5.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "both know the shared address .100",
+     "pos": [
+      2.6,
+      1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "A is dead",
+     "pos": [
+      -5.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.100 is at ...:0b (nobody has asked!)",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "gratuitous ARP: everybody updates the table",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "so an answer without a question is not always bad",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: it ends at the router",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "every network has its own ARP",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "no ARP: neighbor discovery",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the same idea, fewer listeners",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "between 2 and 3",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it connects them",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "ip neigh flush all",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "harmless: it asks again",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "you open a website. whose MAC do you need?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the one of the router",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ip neigh says INCOMPLETE",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "nobody has answered",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a MAC is there, but ping fails",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "probably a firewall",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "ask",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "everybody:",
+      "who has it?"
+     ]
+    },
+    {
+     "big": "me!",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "one answers,",
+      "with the MAC"
+     ]
+    },
+    {
+     "big": "table",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "ip neigh,",
+      "arp -a"
+     ]
+    },
+    {
+     "big": "trust",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "every answer",
+      "is believed"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "ARP spoofing, and how to stop it"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You come into a room with many people. You've got a letter for Asha, but you don't know who she is. |So you simply ask, loudly, who's Asha? |And one of them says, me!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Computers do exactly the same, many times a day. It's fast, it's simple, and it has one big problem. What if somebody else says, me? Today, we look at how it works. In the next lesson, we look at the problem.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson eight. |A R P. Who has this address?",
+   "cap": ""
+  },
+  {
+   "scene": "gap",
+   "say": "You want to print. |Your program knows the I P address of the printer. |But the switch only understands MAC addresses. You remember, that's the outer envelope. |So there's a gap. Who tells us which MAC belongs to this I P?",
+   "cap": ""
+  },
+  {
+   "scene": "gap",
+   "say": "|That's the job of A R P, address resolution protocol. It's from nineteen eighty two, and it's still running in nearly every network of the world, in your home, too. An I P address goes in, and a MAC address comes out.",
+   "cap": "ARP: IP in, MAC out"
+  },
+  {
+   "scene": "ask",
+   "say": "Here's my lab, with four computers. Number eleven wants to talk to number twelve. And I've recorded the cable. |First comes this. Who has one nine two, dot one six eight, dot one, dot twelve? Tell number eleven. |It goes to F F F F, to everybody. All four computers have to read it. |And only one of them answers. I have it. Here's my MAC address.",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "The question is a shout, and the answer is a whisper. It took forty two bytes, and less than a thousandth of a second. After that, the real packet can go. And that happens before every first contact in your network, without you ever noticing it.",
+   "cap": "The question to all, the answer to one"
+  },
+  {
+   "scene": "table",
+   "say": "It would be silly to shout before every packet. So your computer writes the answer down. |That's the A R P table. I P neigh, like neighbour. |Reachable means, it's fresh. Stale means, it's a bit old, and I'll check it before I trust it again. |And look at the time. The first ping needed half a millisecond, with the shout. The second one was ten times faster.",
+   "cap": ""
+  },
+  {
+   "scene": "table",
+   "say": "|On Windows and on a Mac, you type A R P, minus A. Try it now, if you want. You'll see your router, and all the devices that your computer has talked to in the last minutes.",
+   "cap": "The table = who I talked to"
+  },
+  {
+   "scene": "far",
+   "say": "And what if the server is in another country? |Does your computer shout through the whole world? No! |It sees, this address isn't in my network. So it doesn't ask for the server at all. It asks for the router. Who has number one? |The frame goes to the router, and the router takes care of the rest.",
+   "cap": ""
+  },
+  {
+   "scene": "far",
+   "say": "|So on the inner letter stands the I P address of the server, and on the outer envelope, the MAC address of the router. If you've understood this one sentence, you've understood how local networks and the internet work together.",
+   "cap": "Far away? ARP asks for the router"
+  },
+  {
+   "scene": "inc",
+   "say": "This table's also a wonderful tool to find faults. |I ping an address that doesn't exist. No answer. |Now I look into the table. Incomplete. That means, I've shouted, and nobody said, me. |So the device is off, or the cable's out, or it's in another network.",
+   "cap": ""
+  },
+  {
+   "scene": "inc",
+   "say": "|But if there's a MAC address in the table, and the ping still doesn't work, then the device is there! It's alive, and it has answered. Only its firewall doesn't like your ping. So one look tells you, search for the cable, or search for the firewall.",
+   "cap": "INCOMPLETE: cable. A MAC: firewall"
+  },
+  {
+   "scene": "weak",
+   "say": "And now, the strange thing. |My computer asks, who has number one? |The router says, me. But if somebody else says, me, my computer believes that, too! |There's no password, no signature, and nobody asks, are you sure?",
+   "cap": ""
+  },
+  {
+   "scene": "weak",
+   "say": "|It's not that people were stupid. In nineteen eighty two, a network was one room, with people who knew each other. The rule was made for friends. Today, there's a cafe full of strangers. And how we live with that, that's the next lesson.",
+   "cap": "ARP was made for friends"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In an office, the printer works. Then it doesn't. Then it works again. Everybody's angry. |Somebody has given their new laptop an address by hand, number fifty. But that's the address of the printer! |So both of them answer, me, and the frames go once here, and once there. |There's a command for that. A R P ing, with a big D, for duplicate. It asks, does anybody have this address already? If an answer comes, it's taken.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Modern systems do this check by themselves, and give you a warning. And the clean way is that nobody types addresses by hand. A service gives them out. That's D H C P, in lesson sixteen.",
+   "cap": "Works, works not? A double address"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. You want a list of all devices in your home. |The program nmap asks for all two hundred and fifty four addresses. Who has number one? Who has number two? |After a few seconds, you've got the list. |And there's something special. A device can ignore a ping. But if it doesn't answer to A R P, it can't talk with anybody. So nobody can hide.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Compare the list with your devices. That's the first thing a defender does in a new network, because you can only protect what you know. And as always, only in your own network, or with permission.",
+   "cap": "You can only protect what you know"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. A web shop must never stand still. |So there are two servers, but only one address for both of them. |Server A dies in the night. |Now server B shouts, without anybody asking. Number one hundred, that's me now! And everybody changes their table.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "In a few seconds, the customers are on the other server. Most of them don't notice anything. |It's called gratuitous A R P, and it's a good thing. But it shows you the problem for a defender. An answer without a question can be a rescue, or an attack. You have to know your own network, to see the difference.",
+   "cap": "An unasked answer: rescue or attack?"
+  },
+  {
+   "scene": "d1",
+   "say": "Does A R P work over the internet? |No. A shout ends at the router. |Every network has its own.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "And in I P version six? |There, it's called neighbor discovery. |The same idea, but it doesn't disturb everybody. We'll see it in lesson twenty.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "On which layer is A R P? People like to argue about that. |It's between two and three. |It connects them, and that's exactly its job.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "May I delete the table? |Yes, on your own computer, with flush. |It's harmless. The next time, it simply asks again.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You open a website in another country. Whose MAC address does your computer ask for? |The one of the router.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The table says, incomplete. What does it mean? |Nobody has answered the shout.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. There's a MAC address in the table, but the ping fails. What do you think? |The device is there. Probably, it's a firewall.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A computer asks everybody, who has this I P address? |The right one answers with its MAC. |The answer's written into a table. |And every answer is believed, without a proof.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open a terminal, type A R P, minus A, and find your router in the list. Write its MAC address down. You'll need it in the next lesson!",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In my lab, I sent one single false answer. After that, all the packets for computer twelve went to computer thirteen. One frame was enough! In the next video, you'll see how that looks from the side of the victim, how you notice it, and how good networks stop it. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

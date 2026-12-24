@@ -1,0 +1,1984 @@
+{
+ "id": "nw12",
+ "title": "VLANs",
+ "yt": {
+  "title": "VLANs Explained: One Switch, Many Separate Networks | Networking for Cyber Security 12",
+  "playlist": "Networking for Cyber Security",
+  "description": "A fish tank in a casino had internet, and that is how data left the building. The fish tank and the data were in one network. In this lesson you learn how one switch becomes many separate networks, with a little number of four bytes, and what a sensible plan for an office looks like.\n\nIn this lesson:\n- Why one big network is dangerous\n- VLAN: the same box, but walls inside\n- My test: one second before 1 of 1, after it 0 of 1\n- The tag: 42 bytes become 46\n- Access port and trunk port\n- The one door: a router with rules\n- Two mistakes that break the wall\n- Real applications: a fish tank in a casino, a shop chain and its air conditioning company, and a complete plan for an office with 30 people\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip neigh, tcpdump -e, ip link add ... type vlan\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "ONE SWITCH",
+    "4 NETWORKS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "10 20",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "30 40",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "vlan explained",
+   "802.1q",
+   "trunk port",
+   "access port",
+   "network segmentation",
+   "guest network",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "big": "One big network",
+  "walls": "The same box, with walls inside",
+  "tag": "The number on the frame",
+  "ports": "Two kinds of sockets",
+  "door": "A wall needs one door",
+  "bad": "Two mistakes that open the wall",
+  "app1": "Real application 1: back to the fish tank",
+  "app2": "Real application 2: the air conditioning company",
+  "app3": "Real application 3: a plan for 30 people",
+  "d1": "Common doubt: Do I need this at home?",
+  "d2": "Common doubt: VLAN or subnet?",
+  "d3": "Common doubt: Can every switch do it?",
+  "d4": "Common doubt: Is a VLAN slower?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "fish tank",
+     "pos": [
+      -5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "sub": "with a thermometer online"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.6,
+       0
+      ],
+      [
+       0.0,
+       2.72,
+       0.1
+      ],
+      [
+       2.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "one network",
+     "pos": [
+      0,
+      3.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "rich guests",
+     "pos": [
+      5.4,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.66,
+     "sub": "the secret list"
+    },
+    {
+     "k": "text",
+     "t": "out through the fish tank",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "why could they see each other?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "VLANs",
+   "n": 12,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "big": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      15.4,
+      0.9,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "office",
+     "pos": [
+      -5.85,
+      1.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "cash desks",
+     "pos": [
+      -1.9499999999999997,
+      1.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "guests",
+     "pos": [
+      1.9500000000000002,
+      1.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "cameras",
+     "pos": [
+      5.85,
+      1.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 21
+    },
+    {
+     "k": "text",
+     "t": "one shout: all of them hear it",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "one ill device: all of them are neighbours",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "4 switches? 4 cables in every room?",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "walls": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "VLAN 10",
+     "pos": [
+      -5.85,
+      3.3,
+      0
+     ],
+     "size": [
+      3.7,
+      0.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "VLAN 20",
+     "pos": [
+      -1.9499999999999997,
+      3.3,
+      0
+     ],
+     "size": [
+      3.7,
+      0.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "VLAN 30",
+     "pos": [
+      1.9500000000000002,
+      3.3,
+      0
+     ],
+     "size": [
+      3.7,
+      0.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "VLAN 40",
+     "pos": [
+      5.85,
+      3.3,
+      0
+     ],
+     "size": [
+      3.7,
+      0.9,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "office",
+     "pos": [
+      -5.85,
+      1.7,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 4
+    },
+    {
+     "k": "block",
+     "t": "cash desks",
+     "pos": [
+      -1.9499999999999997,
+      1.7,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 11
+    },
+    {
+     "k": "block",
+     "t": "guests",
+     "pos": [
+      1.9500000000000002,
+      1.7,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "cameras",
+     "pos": [
+      5.85,
+      1.7,
+      0
+     ],
+     "size": [
+      3.6,
+      1.1,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "before:  ping .13    1 received",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "after:   ping .13    0 received    INCOMPLETE",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not even the shout gets through",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "tag": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "to",
+     "pos": [
+      -6.0,
+      2.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "from",
+     "pos": [
+      -3.2,
+      2.9,
+      0
+     ],
+     "size": [
+      2.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "type",
+     "pos": [
+      2.5,
+      2.9,
+      0
+     ],
+     "size": [
+      2.2,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "content",
+     "pos": [
+      5.6,
+      2.9,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "VLAN 20",
+     "pos": [
+      -0.25,
+      2.9,
+      0
+     ],
+     "size": [
+      2.9,
+      1.5,
+      1.0
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "+ 4 bytes",
+     "pos": [
+      -0.25,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "length 42:  ARP",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "length 46:  802.1Q, vlan 20, ARP",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "numbers 1 to 4094",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ports": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "switch 1",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "switch 2",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.2,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.2",
+     "h": 0.58
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.3,
+       3.25,
+       0
+      ],
+      [
+       0,
+       3.3,
+       0.05
+      ],
+      [
+       2.3,
+       3.25,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.06,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.3,
+       3.07,
+       0
+      ],
+      [
+       0,
+       3.1199999999999997,
+       0.05
+      ],
+      [
+       2.3,
+       3.07,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.06,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.3,
+       2.89,
+       0
+      ],
+      [
+       0,
+       2.94,
+       0.05
+      ],
+      [
+       2.3,
+       2.89,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "amber",
+     "r": 0.06,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.3,
+       2.71,
+       0
+      ],
+      [
+       0,
+       2.76,
+       0.05
+      ],
+      [
+       2.3,
+       2.71,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.06,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "trunk: all, with numbers",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -6.4,
+      0.7,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.6,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -2.8,
+      0.7,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.6,
+     "color": "blue",
+     "d": 6
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.8,
+      0.7,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.6,
+     "color": "blue",
+     "d": 12
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.4,
+      0.7,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.6,
+     "color": "blue",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "10",
+     "pos": [
+      -6.4,
+      -0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "20",
+     "pos": [
+      -2.8,
+      -0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.1",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "10",
+     "pos": [
+      2.8,
+      -0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "30",
+     "pos": [
+      6.4,
+      -0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.1",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "access: one network, no number. the PC knows nothing",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "blue",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "never give a trunk to a person",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "door": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "router with rules",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      6.4,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "office  -> printer     yes",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "guests  -> internet    yes",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "guests  -> office      no",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "cameras -> internet    no",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "everything else: no",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "bad": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "port: automatic",
+     "pos": [
+      -5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "the socket can become a trunk",
+     "pos": [
+      -5.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "fixed: access",
+     "pos": [
+      -5.0,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "everything in VLAN 1",
+     "pos": [
+      5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "the factory number",
+     "pos": [
+      5.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "use others, leave 1 empty",
+     "pos": [
+      5.0,
+      0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "empty sockets: off",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "VLAN 40: things",
+     "pos": [
+      -5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "tank, lamps, TV, cameras",
+     "pos": [
+      -5.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "VLAN 20: data",
+     "pos": [
+      5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.58,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "the list of guests",
+     "pos": [
+      5.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.6,
+       2.7,
+       0
+      ],
+      [
+       0.0,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       1.6,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "X",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "red",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "things -> only the server of the maker",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "ill fish tank? it is alone with the fish",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "USA, end of 2013",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "a small partner",
+     "pos": [
+      -6.0,
+      2.5,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.54
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.6,
+       2.5,
+       0
+      ],
+      [
+       -3.0,
+       2.62,
+       0.1
+      ],
+      [
+       -2.4,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "the big shop chain",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      4.8,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 24
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.5,
+       2.5,
+       0
+      ],
+      [
+       3.1,
+       2.62,
+       0.1
+      ],
+      [
+       3.7,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "cash desks",
+     "pos": [
+      6.0,
+      2.5,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "40 million cards",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "missing: a wall between partner and cash desk",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "partners: one door, one room",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "10  office      192.168.10.0   printer, internet",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "20  servers     192.168.20.0   only from office",
+     "pos": [
+      0,
+      2.52,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "30  guests      192.168.30.0   only internet",
+     "pos": [
+      0,
+      1.54,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "40  things      192.168.40.0   no way out",
+     "pos": [
+      0,
+      0.56,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "99  management  192.168.99.0   2 admins",
+     "pos": [
+      0,
+      -0.41999999999999993,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "the number of the VLAN is in the address",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "guest wifi = a small VLAN",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "guests, TV, lamps: into it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "VLAN: layer 2, the wall",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "subnet: layer 3, the addresses",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "the cheap one: no",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "\"managed\" or \"smart\": yes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "inside: no",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "between two: through the router",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "same switch, VLAN 10 and VLAN 20. does ping work?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no, not without a router",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the cable between two switches: which port?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "trunk",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a new camera. what may it do?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "own VLAN, no internet",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "wall",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "one switch,",
+      "many networks"
+     ]
+    },
+    {
+     "big": "4 bytes",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "the number",
+      "on the frame"
+     ]
+    },
+    {
+     "big": "trunk",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "only between",
+      "switches"
+     ]
+    },
+    {
+     "big": "door",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "a router",
+      "with rules"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "IPv4: the address of the internet"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A casino has a beautiful fish tank. |It has a thermometer with internet, so that somebody can look after the fish. |Attackers got into the thermometer. From there, they found the list of the rich guests. |And they pulled it out, through the fish tank!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|A security company told this story in two thousand and eighteen. And the real question isn't, why was the thermometer bad? It's, why could a thermometer talk with that list at all? Today, we build the wall that was missing.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twelve. |V LANs. One switch, many networks.",
+   "cap": ""
+  },
+  {
+   "scene": "big",
+   "say": "Here's a small company with one switch. |Office, cash desks, guests, and cameras. All of them in one network. |Every A R P shout goes to everybody. |And you know from lesson nine, whoever's inside can disturb all the others. One ill camera is the neighbour of the cash desk!",
+   "cap": ""
+  },
+  {
+   "scene": "big",
+   "say": "|You could buy four switches, and put four cables into every room. That works, but it's expensive, and nobody wants to do it again next year. So somebody had a better idea. Walls, but only in the software.",
+   "cap": "One network: everybody is a neighbour"
+  },
+  {
+   "scene": "walls",
+   "say": "A V LAN is a virtual network. |You tell the switch, these sockets belong to number ten, those to number twenty. From now on, it behaves like four switches in one box. |I've tried it out in my lab. Before, computer one could reach computer three. |Then I divided the switch into two parts. Zero received! And the A R P table says, incomplete.",
+   "cap": ""
+  },
+  {
+   "scene": "walls",
+   "say": "|Do you remember this word? It means that nobody has answered. The question didn't even arrive at the other side! For computer one, computer three doesn't exist any more. Although both are plugged into the same box.",
+   "cap": "A VLAN: even the shout stops"
+  },
+  {
+   "scene": "tag",
+   "say": "But what happens, if there are two switches in the house, with only one cable between them? Then the frame has to say, which network it belongs to. |Here's the frame that you know. |And now, the switch puts a small label into it. V LAN number twenty. Four bytes. |In my recording, you can see it. Forty two bytes without, and forty six bytes with it.",
+   "cap": ""
+  },
+  {
+   "scene": "tag",
+   "say": "|It's called a tag, and the rule for it's eight oh two, dot one Q. The number can go from one to four thousand and ninety four. That's enough for a house. For very big data centers, there's something newer. But this one, you'll meet every day.",
+   "cap": "The tag: 4 bytes, 1 number"
+  },
+  {
+   "scene": "ports",
+   "say": "So there are two kinds of sockets. |To a computer goes an access port. It belongs to exactly one network, and the switch takes the label off. The computer doesn't know anything about it. |And between two switches goes a trunk port. There, all the networks run through one cable, each with its number, like many trains on one track.",
+   "cap": ""
+  },
+  {
+   "scene": "ports",
+   "say": "|And here's an important rule. A trunk only goes to another switch, a router, or a wifi box. Never to a person. Somebody with a trunk on the desk could simply write any number they want on the frame, and would be inside every network.",
+   "cap": "Access for people, trunk for switches"
+  },
+  {
+   "scene": "door",
+   "say": "But the office wants to print, and the printer's in another network. What now? |For this, there's one single door. A router, or a firewall, between the networks. And at this door, there are rules. |The office may go to the printer. Guests may go to the internet. |Guests may not go to the office. And the cameras may not go to the internet at all.",
+   "cap": ""
+  },
+  {
+   "scene": "door",
+   "say": "|And at the end, the most important rule. Everything else, no. You see, the V LAN alone is only the wall. The security comes from the rules at the door. If your router lets everything through, you've got four networks, and no protection.",
+   "cap": "Wall + rules = security"
+  },
+  {
+   "scene": "bad",
+   "say": "There are two typical mistakes. |First, on some switches, a socket decides by itself, am I access, or trunk? If somebody plays the switch there, the socket becomes a trunk, and all the walls are gone. So set it fixed, access. |And second, everything stays in V LAN one, the number from the factory. Take other numbers for your networks, and leave number one empty.",
+   "cap": ""
+  },
+  {
+   "scene": "bad",
+   "say": "|And turn off every socket that nobody needs. It costs nothing, and it takes one minute. An empty socket in the waiting room is an open window.",
+   "cap": "Fixed access, VLAN 1 empty, unused off"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Let's repair the casino. |The fish tank, the lamps, and the T V get their own V LAN. The data with the guests gets another one. |Between them, there's no rule that allows it. So the way is closed. |And the thermometer may only talk with one server, the one of its maker.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Now, somebody can still attack the thermometer. But then they're alone with the fish! That's the idea. You can't stop every break in. But you can decide, how far somebody gets.",
+   "cap": "You decide how far they get"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |The end of twenty thirteen, the American shop chain Target. A small company for air conditioning had a login there. The attackers stole this login. |And from there, they got on, until they reached the cash desks. Forty million cards! |Experts said later, a partner should never have been able to reach the cash desks.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So today, a partner gets one door, and one room. The air conditioning company sees the air conditioning, and nothing else. When you read about such cases, always ask yourself this question. Where was the wall missing?",
+   "cap": "A partner sees only his own room"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You start in a company with thirty people, and they ask you for a plan. Here's one. |Ten is the office. It may print, and go to the internet. Twenty are the servers. They're only reached from the office. |Thirty are the guests. Only internet. Forty are the things, cameras and lamps. No way out. |And ninety nine is for the menus of the switches. Only two people may go there.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Do you see the small trick? The V LAN number is also in the address. So when you read, dot thirty, dot fifty, in a log file, you know at once, that's a guest! And you'll love that at three o'clock in the morning.",
+   "cap": "10 office, 20 servers, 30 guests, 40 things"
+  },
+  {
+   "scene": "d1",
+   "say": "Do I need V LANs at home? |Your guest wifi is something like that already. |Put the T V and the lamps in there, and you've done the most important part.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is a V LAN the same as a subnet? |The V LAN is the wall, on layer two. |The subnet is the group of addresses, on layer three. Normally, one belongs to one.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can every switch do that? |The very cheap ones can't. |Look for the word managed, or smart, on the box.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Does it make my network slower? |Inside of one V LAN, no. |But from one to the other, everything goes through the router. So put things that talk a lot together.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Two computers on the same switch, one in V LAN ten, one in V LAN twenty. Does a ping work? |No. Not without a router between them.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A cable between two switches, for all networks. Which kind of socket? |A trunk.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. There's a new camera. What do you do with it? |It gets its own V LAN, and no way to the internet.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A V LAN is a wall inside of the switch. |The number on the frame has four bytes. |A trunk carries all networks, and only goes between switches. |And the door is a router with rules.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now take a sheet of paper, and draw your home. Which devices would you put into which network? Try to do it with three.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In the plan, there were addresses like one nine two, dot one six eight, dot thirty. You've seen them in every lesson, and we've always said, later. Now it's time! What do these four numbers really mean, and why did the world run out of them? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,415 @@
+{
+ "id": "nw11_r1",
+ "title": "Your wifi password never flies through the air",
+ "yt": {
+  "title": "Your WiFi password is NEVER sent. Really #shorts",
+  "description": "How WPA2 makes a key.\n\nFull lesson: Networking for Cyber Security, lesson 11, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "wifi security"
+  ]
+ },
+ "chapters": {
+  "a": "Both calculate",
+  "end": "",
+  "hook": "Both calculate",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "password + wifi name",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.8,
+       0
+      ],
+      [
+       0.02,
+       2.4,
+       0.1
+      ],
+      [
+       0,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "mix 4096 times",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "sunshine1   01e3c877",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sunshine2   0618c4e6",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "d": 26
+    },
+    {
+     "k": "text",
+     "t": "both sides: the same key",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "nobody has sent it",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Same input,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "same key",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "But how?",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "messenger",
+     "sub": "the same idea, both calculate",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "https",
+     "sub": "also makes a key like this",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Everybody in the street can hear your wifi. So can they hear your password, |when your phone joins? No! It's never sent at all. |But how?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Your phone takes the password, and the name of the wifi, and mixes them four thousand and ninety six times. |Out comes a key. If you change only one sign, it's a totally different one.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The router does the same calculation at home. So both have the same key, and nobody has sent it! They only check it, with four short messages. After that, all your data is encrypted.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else is this idea used? |In your messenger. Both phones calculate the key. |And with every H T T P S page. You never see it, but it's there.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Both calculate, nobody sends.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

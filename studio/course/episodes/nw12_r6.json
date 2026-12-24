@@ -1,0 +1,386 @@
+{
+ "id": "nw12_r6",
+ "title": "A VLAN alone is not security",
+ "yt": {
+  "title": "Your VLANs protect NOTHING without this #shorts",
+  "description": "Rules at the door.\n\nFull lesson: Networking for Cyber Security, lesson 12, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "vlan"
+  ]
+ },
+ "chapters": {
+  "a": "The door",
+  "end": "",
+  "hook": "The door",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "router with rules",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.4,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "office > printer  yes",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      9.2,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "guests > net      yes",
+     "pos": [
+      0,
+      0.9000000000000001,
+      0
+     ],
+     "size": [
+      9.2,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "guests > office    no",
+     "pos": [
+      0,
+      -0.2999999999999998,
+      0
+     ],
+     "size": [
+      9.2,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "camera > net       no",
+     "pos": [
+      0,
+      -1.4999999999999996,
+      0
+     ],
+     "size": [
+      9.2,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "everything else: no",
+     "pos": [
+      0,
+      -3.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No rules?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "no protection",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 2.5,
+     "at": "0",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Most people forget",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "this part",
+     "pos": [
+      0,
+      -3.158333333333333,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "test it",
+     "sub": "ping from the guest wifi",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "once a year",
+     "sub": "is every rule still needed?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You've built four networks, |with walls between them. Beautiful! But are you really safe now? Not yet. |Most people forget this part.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A V LAN is only the wall. But every wall has a door, the router. And there, you need rules. |The office may print. Guests may go to the internet. |But guests may not go to the office, and cameras may not go out.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And the last rule is the most important one. Everything else, no! Many people build beautiful walls, and then the router lets everybody through. So always test it yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do you check it? |Go into the guest wifi, and try to reach the printer in the office. It must fail. |And once a year, ask for every rule, do we still need it?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Walls and rules, together.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

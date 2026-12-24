@@ -1,0 +1,1717 @@
+{
+ "id": "nw06",
+ "title": "MAC addresses",
+ "yt": {
+  "title": "MAC Address Explained: The Number Your Phone Lies About | Networking for Cyber Security 06",
+  "playlist": "Networking for Cyber Security",
+  "description": "Every network card has a number from the factory. Shops have used it to follow customers, so today your phone invents a new one for every wifi. In this lesson you learn to read a MAC address, to find yours, and to see from one single digit if it is real or invented.\n\nIn this lesson:\n- Six bytes: how to read a MAC address\n- The first half: who made the card\n- Real or invented? One digit tells you\n- The Ethernet frame: to, from, what is inside\n- Broadcast: a message for everybody\n- Why a MAC address is not a password\n- Real applications: shops that followed phones, a MAC filter that protects nothing, and an unknown device in your own wifi\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip link, ip link set address, ip neigh\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "YOUR PHONE",
+    "LIES ABOUT THIS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "MAC",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "02:...",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "mac address",
+   "ethernet frame",
+   "private wifi address",
+   "mac randomization",
+   "oui lookup",
+   "mac filtering",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Ten devices in one room",
+  "read": "How to read it",
+  "lie": "Real, or invented?",
+  "frame": "The Ethernet frame",
+  "bc": "One message for everybody",
+  "see": "Find yours, and change it",
+  "app1": "Real application 1: shops that followed phones",
+  "app2": "Real application 2: the MAC filter",
+  "app3": "Real application 3: who is in my wifi?",
+  "d1": "Common doubt: Why do I need a MAC, if I have an IP address?",
+  "d2": "Common doubt: Can a website see my MAC address?",
+  "d3": "Common doubt: Can two devices have the same one?",
+  "d4": "Common doubt: Is it illegal to change it?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -5.6,
+      1.2,
+      0
+     ],
+     "at": "0",
+     "s": 1.1,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "in the cafe: 7a:31:...",
+     "pos": [
+      2.0,
+      3.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "at home: 2e:90:...",
+     "pos": [
+      2.0,
+      1.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "the real one: it tells nobody",
+     "pos": [
+      2.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "why does it lie?",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "MAC addresses",
+   "n": 6,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "why": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.4,
+      2.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.85,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -2.1500000000000004,
+      2.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.85,
+     "color": "blue",
+     "d": 6
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.0999999999999996,
+      2.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.85,
+     "color": "blue",
+     "d": 12
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.35,
+      2.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.85,
+     "color": "blue",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "...:11",
+     "pos": [
+      -6.4,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "...:12",
+     "pos": [
+      -2.1500000000000004,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "...:13",
+     "pos": [
+      2.0999999999999996,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "...:14",
+     "pos": [
+      6.35,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "this is for :12",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "MAC = media access control. only for the next step",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "read": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "3c",
+     "pos": [
+      -6.25,
+      2.6,
+      0
+     ],
+     "size": [
+      2.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "0.1"
+     ],
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "22",
+     "pos": [
+      -3.75,
+      2.6,
+      0
+     ],
+     "size": [
+      2.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "hot": [],
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "fb",
+     "pos": [
+      -1.25,
+      2.6,
+      0
+     ],
+     "size": [
+      2.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "hot": [],
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "4a",
+     "pos": [
+      1.25,
+      2.6,
+      0
+     ],
+     "size": [
+      2.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "hot": [
+      "0.1"
+     ],
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "91",
+     "pos": [
+      3.75,
+      2.6,
+      0
+     ],
+     "size": [
+      2.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "hot": [],
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "0e",
+     "pos": [
+      6.25,
+      2.6,
+      0
+     ],
+     "size": [
+      2.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8,
+     "hot": [],
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "who made it",
+     "pos": [
+      -3.75,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "which card",
+     "pos": [
+      3.75,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "6 bytes = 48 bits = 281 trillion numbers",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "0 to 9, a to f: hexadecimal",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "lie": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "3c:22:fb:4a:91:0e",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.64
+    },
+    {
+     "k": "text",
+     "t": "real",
+     "pos": [
+      6.8,
+      3.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "7a:31:c9:05:4e:d2",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.64,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "invented",
+     "pos": [
+      7.0,
+      1.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "look at the second sign",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "2, 6, a, e  =  invented",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.4",
+     "mono": true
+    }
+   ]
+  },
+  "frame": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "to",
+     "pos": [
+      -6.3,
+      2.4,
+      0
+     ],
+     "size": [
+      2.8,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.55,
+     "sub": "6 bytes",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "from",
+     "pos": [
+      -3.3,
+      2.4,
+      0
+     ],
+     "size": [
+      2.8,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.55,
+     "sub": "6 bytes",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "type",
+     "pos": [
+      -0.95,
+      2.4,
+      0
+     ],
+     "size": [
+      1.5,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.55,
+     "sub": "2",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the packet",
+     "pos": [
+      3.0,
+      2.4,
+      0
+     ],
+     "size": [
+      6.0,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "h": 0.55,
+     "sub": "up to 1500 bytes",
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "check",
+     "pos": [
+      7.05,
+      2.4,
+      0
+     ],
+     "size": [
+      1.7,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.5",
+     "h": 0.55,
+     "sub": "4",
+     "hot": [
+      "0.5"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "02:..:12   02:..:11   0800   IP packet ...",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.55,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "damaged on the way? the check number is wrong: thrown away",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "bc": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "ff:ff:ff:ff:ff:ff",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -6.4,
+      -0.4,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.75,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -2.6,
+      -0.4,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.75,
+     "color": "blue",
+     "d": 6
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.6,
+      -0.4,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.75,
+     "color": "blue",
+     "d": 12
+    },
+    {
+     "k": "mon",
+     "pos": [
+      6.4,
+      -0.4,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.75,
+     "color": "blue",
+     "d": 18
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.5,
+       -0.4
+      ],
+      [
+       -3.5200000000000005,
+       1.2,
+       -0.3
+      ],
+      [
+       -6.144,
+       0.62,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.07,
+     "d": 0
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.5,
+       -0.4
+      ],
+      [
+       -1.4300000000000002,
+       1.2,
+       -0.3
+      ],
+      [
+       -2.496,
+       0.62,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.07,
+     "d": 6
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.5,
+       -0.4
+      ],
+      [
+       1.4300000000000002,
+       1.2,
+       -0.3
+      ],
+      [
+       2.496,
+       0.62,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.07,
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       1.5,
+       -0.4
+      ],
+      [
+       3.5200000000000005,
+       1.2,
+       -0.3
+      ],
+      [
+       6.144,
+       0.62,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "violet",
+     "r": 0.07,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "a broadcast ends at the router",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "see": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "ip link",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "link/ether 02:00:00:00:00:14",
+       "at": "0.1",
+       "d": 20,
+       "color": "green",
+       "hl": "0.1"
+      },
+      {
+       "t": "ip link set eth0 down",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "ip link set eth0 address \\",
+       "p": "$",
+       "at": "0.2",
+       "type": true,
+       "d": 24
+      },
+      {
+       "t": "     02:00:00:00:00:99",
+       "at": "0.2",
+       "d": 30,
+       "color": "amber"
+      },
+      {
+       "t": "ip link set eth0 up",
+       "p": "$",
+       "at": "0.2",
+       "type": true,
+       "d": 50
+      },
+      {
+       "t": "link/ether 02:00:00:00:00:99",
+       "at": "0.3",
+       "color": "amber",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Windows: getmac",
+     "pos": [
+      6.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one minute,",
+     "pos": [
+      6.0,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and it is another one",
+     "pos": [
+      6.0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "amber",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "so never use it as proof",
+     "pos": [
+      6.0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.4,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.4,
+      1.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.85,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "is my wifi here?",
+     "pos": [
+      -6.4,
+      -0.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.2,
+       2.2,
+       0
+      ],
+      [
+       -3.8,
+       2.3200000000000003,
+       0.1
+      ],
+      [
+       -2.4,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "sensor in the shop",
+     "pos": [
+      0.6,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.58,
+     "sub": "writes down the MAC"
+    },
+    {
+     "k": "text",
+     "t": "Monday, Tuesday, 12 minutes at the shoes",
+     "pos": [
+      1.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "FTC against Nomi, 2015",
+     "pos": [
+      5.0,
+      3.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "new MAC for every wifi: nobody to follow",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "router: only my 5 devices",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      7.2,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "they fly through the air, readable",
+     "pos": [
+      -4.6,
+      1.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      4.8,
+      0.9,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.72,
+     "color": "blue",
+     "lines": [
+      {
+       "t": "I am :12, too",
+       "at": "0.3",
+       "color": "red"
+      }
+     ],
+     "title": "",
+     "fs": 70
+    },
+    {
+     "k": "text",
+     "t": "filter = a name at the door",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "WPA3 or WPA2 with a long password = a lock",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "3c:22:fb:..   your laptop",
+     "pos": [
+      -3.2,
+      3.2,
+      0
+     ],
+     "size": [
+      9.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "b8:27:eb:..   Raspberry Pi",
+     "pos": [
+      -3.2,
+      2.2,
+      0
+     ],
+     "size": [
+      9.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "7a:31:c9:..   ???",
+     "pos": [
+      -3.2,
+      1.2000000000000002,
+      0
+     ],
+     "size": [
+      9.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 0,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "second sign: a = a phone, probably",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "turn off your phones, one by one, and look",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "in the menu of the router",
+     "pos": [
+      5.6,
+      2.3,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "soft",
+     "at": "0.1"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "IP changes: home, office, cafe",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "MAC: who exactly takes this frame, now",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: it ends at your router",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "an app on the phone: hidden there, too",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "in one network: both get trouble",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in two networks: nobody notices",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "your own device: normally fine",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "to get around a block: not fine",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "d6:10:4b:...  real or invented?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "invented: the second sign is 6",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "ff:ff:ff:ff:ff:ff. who must read it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "everybody in the network",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "violet",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a server in another country: which MAC on the frame?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the one of your router",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "3 + 3",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "the maker,",
+      "the card"
+     ]
+    },
+    {
+     "big": "2 6 a e",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "second sign:",
+      "invented"
+     ]
+    },
+    {
+     "big": "ff",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "everybody,",
+      "until the router"
+     ]
+    },
+    {
+     "big": "name",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "not a proof,",
+      "not a lock"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "How a switch works"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your phone has a number, printed into it in the factory. |But in the cafe it says one number, and at home a different one. |It never tells the real one! Your phone is lying, every day.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|And it does that to protect you. Today, we look at this number, the MAC address. You'll learn to read it, to find it on your computer, and to see from one single digit, is it real, or is it invented?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson six. |MAC addresses, and Ethernet.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Why do we need it? |In one room, there are many devices, and all of them share a network. |So every network card has got a number of its own. |And on every packet stands, this one is for number twelve. The others don't care about it.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "|MAC stands for media access control. It has nothing to do with Apple computers. And remember lesson four. It's the address on the outer envelope, and it's only good for the next step, inside your own network. Behind the router, nobody knows it any more.",
+   "cap": "MAC: the name inside your own network"
+  },
+  {
+   "scene": "read",
+   "say": "Here's one, as an example. |Six pairs, with colons between them. |The first three pairs belong to the maker. A company buys this number block from an organisation called I triple E. |The last three are counted by the company itself, card after card.",
+   "cap": ""
+  },
+  {
+   "scene": "read",
+   "say": "|Six bytes, that's two hundred and eighty one trillion possible numbers. And why are there letters in it? It's hexadecimal, counting with sixteen signs, zero to nine, and then a to f. It's only a shorter way to write bits. Two signs are exactly one byte.",
+   "cap": "First half: the maker. Second half: the card"
+  },
+  {
+   "scene": "lie",
+   "say": "And now the trick. |This one's real. |This one was invented by a phone. How can you see that? |Look at the second sign, only this one. |If it's a two, a six, an a, or an e, the address was made up by the device itself.",
+   "cap": ""
+  },
+  {
+   "scene": "lie",
+   "say": "In this place, there's one bit that says, I wasn't given by the factory, I was set here. It's not a mistake, it's allowed. Virtual machines do it, containers do it, and your phone does it, since about twenty twenty. For every wifi, it takes a different one.",
+   "cap": "Second sign 2, 6, a, e: made up"
+  },
+  {
+   "scene": "frame",
+   "say": "On the cable, the packet of this lowest layer has its own name, a frame. |First, the address of the receiver. |Then the sender. |Then a small number, what's inside. Oh eight hundred means I P. |Then the packet itself, |and at the end, a check number.",
+   "cap": ""
+  },
+  {
+   "scene": "frame",
+   "say": "|The sender has calculated it from all the bits. The receiver calculates it again. If only one bit was changed by noise, the two numbers aren't the same, and the frame's thrown away. No repair, no message. The upper layers will ask again.",
+   "cap": "To, from, type, content, check"
+  },
+  {
+   "scene": "bc",
+   "say": "Sometimes, you don't know the number, or you want to ask everybody. For that, there's a special address, |all ones. F F, six times. |Every device in the network must read such a frame. It's called a broadcast. Hello, is there a printer here?",
+   "cap": ""
+  },
+  {
+   "scene": "bc",
+   "say": "|A broadcast ends at the router. Imagine it didn't! Then every question from every home would arrive at your door. And in a big company, thousands of devices that all shout, that's already a problem. We'll solve it in lesson twelve.",
+   "cap": "ff:ff:ff:ff:ff:ff = everybody here"
+  },
+  {
+   "scene": "see",
+   "say": "Let's look at it on my test machine. |I P link shows the number, behind link, ether. |And now, I turn the card off, give it a new number, and turn it on again. |Done! It's got a new name.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "|You can do that on your own computer, without any danger. After a restart, the old one's back. But think one step further. If I can change it in one minute, everybody can. So a MAC address is a name, but it's never a proof.",
+   "cap": "A name, but never a proof"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Why does your phone lie? |In the past, a phone with wifi asked all the time, is my wifi here? With its real number, even in your pocket. |Some shops had sensors that wrote it down. |This one came on Monday, and on Tuesday, and stood at the shoes for twelve minutes. In twenty fifteen, the American consumer authority acted against such a company, because it hadn't told the people honestly.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The answer of the phone makers was simple. We invent a number. Now the shop sees thousands of phones, but never the same one twice. You find it in your wifi settings, private address, or random MAC. Leave it on.",
+   "cap": "Private address: leave it on"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. In many routers, you find a MAC filter. |Only my five devices may come in. That sounds safe. |But in wifi, the MAC addresses aren't encrypted. Everybody near you can read, number twelve is allowed. |And you've just seen how long it takes to become number twelve. One minute.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So it's like a guard who only asks for the name, and never for the passport. You can use it, but don't trust it. What really protects your wifi is good encryption, with a long password. We'll do that in lesson eleven.",
+   "cap": "A filter is no lock"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You open the menu of your router, and look at the list of connected devices. |You know your laptop. And the first three pairs of this one belong to Raspberry Pi. |But what's that? An unknown device! |Stay calm. The second sign is an a. So it's an invented address. Probably, it's simply a phone.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Turn off your phones, one after the other, and look which line disappears. If one is left that nobody knows, change the wifi password. Then all of them have to say hello again. The first half tells you the maker, the second sign tells you if it's a mask. That's detective work, and you can do it tonight.",
+   "cap": "Maker, mask, then switch off one by one"
+  },
+  {
+   "scene": "d1",
+   "say": "Why do I need a MAC address, if I've already got an I P address? |The I P address says where you are, and it changes. |The MAC says, exactly this card should take the frame, now.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can a website see my MAC address? |No. It ends at your router. |And on modern phones, even the apps don't get the real one.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can two devices have the same number? |In one network, that's a mess. Frames jump from one to the other. |In two different networks, nobody notices.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Is it forbidden to change it? |On your own device, that's normally fine. Your phone does it all the time. |But to get into a network that isn't yours, or around a block, that's not fine.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. An address begins with D six. Is it real, or invented? |Invented. The second sign is a six.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A frame goes to F F, six times. Who must read it? |Everybody in the network.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You send something to a server in another country. Which MAC address stands on the frame? |The one of your router. It's the next step.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Three pairs for the maker, three for the card. |If the second sign is two, six, a, or e, it's invented. |All F means everybody, but only until the router. |And it's a name, not a proof.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your phone. Wifi, your network, private address. And write down the second sign.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Every device has a name now. But who reads it? In every office, there's a small box with many sockets, and it learns all these names by itself, without anybody telling it. And if you put one cable in the wrong way, it can stop a whole hospital. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

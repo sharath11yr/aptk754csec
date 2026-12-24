@@ -1,0 +1,363 @@
+{
+ "id": "nw08_r6",
+ "title": "Why ARP believes everybody",
+ "yt": {
+  "title": "This 1982 rule still runs in your home #shorts",
+  "description": "A protocol made for friends, 1982.\n\nFull lesson: Networking for Cyber Security, lesson 8, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "arp"
+  ]
+ },
+ "chapters": {
+  "a": "Made for friends",
+  "end": "",
+  "hook": "Made for friends",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "who has .1?",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "router:  me!",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.65,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "a stranger:  me!",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no password, no signature",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "1982: one room, only friends",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "so: https, always",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "ARP trusts,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "https checks",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "1982",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "How can that be?",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "e-mail",
+     "sub": "trusted every sender, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "good switches",
+     "sub": "check every answer",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "There's a rule from nineteen eighty two that's running in your home, |today. And it believes everything that somebody says! |How can that be?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Your computer asks, who has number one? And the router says, me. |But if a stranger says, me, your computer believes that, too! Nobody asks for a proof. |In nineteen eighty two, a network was one room, with people who knew each other. The rule was made for friends.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Today, you sit in a cafe with strangers. That's why H T T P S is so important. It asks for a proof.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Was that the only one? |No. E mail also believed every sender, for many years. |And today, good switches check every answer. We'll look at that in the next lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Old rules trust, new rules check.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

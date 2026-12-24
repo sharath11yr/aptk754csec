@@ -1,0 +1,349 @@
+{
+ "id": "nw07_r2",
+ "title": "How a switch learns every name",
+ "yt": {
+  "title": "This box learns everyone's name by itself #shorts",
+  "description": "It reads the sender.\n\nFull lesson: Networking for Cyber Security, lesson 7, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "network switch"
+  ]
+ },
+ "chapters": {
+  "a": "The table",
+  "end": "",
+  "hook": "The table",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -2.6,
+      3.2,
+      0
+     ],
+     "at": "0",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.6,
+      3.2,
+      0
+     ],
+     "at": "0",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.6,
+       3.4,
+       0
+      ],
+      [
+       0.0,
+       3.52,
+       0.1
+      ],
+      [
+       1.6,
+       3.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "the table",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "...:11    port 1",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "...:12    port 2",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      8.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "5 minutes silent: deleted",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Say one word,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and you're known",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "green",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's watch it learn",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      2.0980000000000003,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "find a device",
+     "sub": "MAC, then port 17",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "virtual machines",
+     "sub": "a bridge in Linux",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "When you turn on a switch, it knows nobody. One minute later, |it knows every device! And nobody has told it. |Let's watch it learn.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Computer one sends something, and the switch looks at the sender. Aha, number eleven is behind socket one. It writes that down. |Computer two answers. Socket two. Written down.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|From now on, everything goes only to the right door. If the receiver is unknown, it asks at all doors. And if somebody's silent for five minutes, the line's deleted. So you can take your laptop to another desk, and nobody has to change anything.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who uses this table? |Somebody who looks for a strange device. The table says, port seventeen. |And virtual machines. In Linux, the same thing's called a bridge.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "It learns from the sender.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

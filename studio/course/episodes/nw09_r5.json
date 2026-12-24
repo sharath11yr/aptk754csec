@@ -1,0 +1,321 @@
+{
+ "id": "nw09_r5",
+ "title": "Never click this warning away",
+ "yt": {
+  "title": "NEVER ignore this browser warning #shorts",
+  "description": "Certificate warnings in public wifi.\n\nFull lesson: Networking for Cyber Security, lesson 9, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "arp spoofing"
+  ]
+ },
+ "chapters": {
+  "a": "In a foreign wifi",
+  "end": "",
+  "hook": "In a foreign wifi",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "at": "0",
+     "s": 1.7,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "not private",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "somebody plays the website",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "but has no certificate",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "close the page",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "use mobile data",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Warning?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "close the page",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "continue?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let me explain why",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "wrong clock",
+     "sub": "the date is wrong",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your own router",
+     "sub": "often normal at home",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your connection isn't private! Everybody has seen this red page, and most people click, |continue. Please don't. |Let me explain why.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Somebody between you and the website could be playing the website. |But they don't have the right certificate, the identity card. So your browser says, stop! |If you click continue, you give your password to a stranger. So close the page.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Sometimes, it's only a login page of the wifi, or a website with an old certificate. But you can't know that. So use your mobile data, and try it again.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When is it harmless? |If the clock of your computer's wrong. |And in the menu of your own router at home. But never in a foreign wifi, and never with your bank.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The warning is your friend.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

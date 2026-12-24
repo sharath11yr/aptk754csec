@@ -1,0 +1,1690 @@
+{
+ "id": "nw11",
+ "title": "Wifi security",
+ "yt": {
+  "title": "WiFi Security: WPA2 vs WPA3, Evil Twins and a Safe Home Router | Networking for Cyber Security 11",
+  "playlist": "Networking for Cyber Security",
+  "description": "Everything your wifi says can be heard through the wall. So how can it be secret? In this lesson you see how a password becomes a key without ever flying through the air, why eight digits are gone in less than a minute, and why a man got more than seven years in prison for a wifi with a false name.\n\nIn this lesson:\n- Open, WEP, WPA2, WPA3: four words in your menu\n- A key is made, and the password never flies\n- Why 8 digits last under a minute, and 5 words for ages\n- What WPA3 does better\n- The evil twin: same name, other box\n- Your home router in 6 steps\n- Real applications: a shop chain that lost 45.7 million cards over old wifi, false airport networks in Australia, and a car with an antenna in The Hague\n- Four common doubts, and three practice questions\n\nCommands in this lesson: nmcli device wifi list, iw dev wlan0 scan\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "8 DIGITS",
+    "= 42 SECONDS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "12345678",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "5 words",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "wifi security",
+   "wpa2 vs wpa3",
+   "evil twin wifi",
+   "secure home router",
+   "strong wifi password",
+   "public wifi safety",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "four": "Four words in your menu",
+  "key": "The password never flies",
+  "guess": "But it can be guessed",
+  "wpa3": "What WPA3 does better",
+  "twin": "The evil twin",
+  "home": "Your home router in six steps",
+  "app1": "Real application 1: a shop chain, and 45.7 million cards",
+  "app2": "Real application 2: false wifi on a plane",
+  "app3": "Real application 3: an antenna in the back of a car",
+  "d1": "Common doubt: My neighbour knows my password. So what?",
+  "d2": "Common doubt: Is a wifi without a password always bad?",
+  "d3": "Common doubt: Are QR codes for wifi safe?",
+  "d4": "Common doubt: May I test my neighbour's wifi?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -5.8,
+      1.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      5.8,
+      1.5,
+      0
+     ],
+     "at": "0",
+     "s": 0.6,
+     "color": "blue"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       1.8,
+       0
+      ],
+      [
+       0,
+       2.6,
+       0.1
+      ],
+      [
+       4.7,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "through the wall, to the street",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "person",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.8,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "a stranger hears it, too",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "and still: a secret",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Wifi security",
+   "n": 11,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "four": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "open",
+     "pos": [
+      -6.6,
+      2.4,
+      0
+     ],
+     "size": [
+      4.1,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.72,
+     "sub": "no lock at all",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "WEP",
+     "pos": [
+      -2.1999999999999993,
+      2.4,
+      0
+     ],
+     "size": [
+      4.1,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.72,
+     "sub": "1997, broken",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "WPA2",
+     "pos": [
+      2.200000000000001,
+      2.4,
+      0
+     ],
+     "size": [
+      4.1,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.72,
+     "sub": "2004, good password!",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "WPA3",
+     "pos": [
+      6.600000000000001,
+      2.4,
+      0
+     ],
+     "size": [
+      4.1,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "h": 0.72,
+     "sub": "2018, the best",
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "WPA (without number) = old, too",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "choose WPA3, or WPA2/WPA3 mixed",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "key": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "password",
+     "pos": [
+      -6.0,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "name of the wifi",
+     "pos": [
+      -6.0,
+      1.6,
+      0
+     ],
+     "size": [
+      4.4,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.6,
+       2.3,
+       0
+      ],
+      [
+       -2.8,
+       2.42,
+       0.1
+      ],
+      [
+       -2.0,
+       2.3,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "mix it 4096 times",
+     "pos": [
+      0.4,
+      2.3,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 24
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.9,
+       2.3,
+       0
+      ],
+      [
+       3.55,
+       2.42,
+       0.1
+      ],
+      [
+       4.2,
+       2.3,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the key",
+     "pos": [
+      6.2,
+      2.3,
+      0
+     ],
+     "size": [
+      3.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "sunshine1  ->  01e3c87792d6...",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "sunshine2  ->  0618c4e69feb...",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "4 messages: do you have the same key?",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "guess": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "one modern graphics card: 2.4 million guesses a second",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "8 digits              42 seconds",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a word + year         faster",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "4 random words        24 years",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "5 random words        188,000 years",
+     "pos": [
+      0,
+      -1.1,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "long beats complicated",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "wpa3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "no guessing at home",
+     "pos": [
+      -5.7,
+      2.4,
+      0
+     ],
+     "size": [
+      5.2,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.58,
+     "sub": "each try: ask the router",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "the past stays safe",
+     "pos": [
+      0.0,
+      2.4,
+      0
+     ],
+     "size": [
+      5.2,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.58,
+     "sub": "a new secret every time",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "no false goodbye",
+     "pos": [
+      5.7,
+      2.4,
+      0
+     ],
+     "size": [
+      5.2,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.58,
+     "sub": "nobody can throw you out",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "new certified devices: a must since July 2020",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "found 2019: some errors, repaired by updates",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "twin": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Airport Free WiFi",
+     "pos": [
+      -5.4,
+      2.7,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "the real one",
+     "pos": [
+      -5.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "Airport Free WiFi",
+     "pos": [
+      5.4,
+      2.7,
+      0
+     ],
+     "size": [
+      6.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a box in a backpack",
+     "pos": [
+      5.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "at": "0",
+     "s": 0.6,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "a name is not a proof",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your phone takes the louder one",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.3",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "login page wants your e-mail password? leave",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "home": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  update the router, automatic",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2  new password for its menu",
+     "pos": [
+      0,
+      2.42,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 45
+    },
+    {
+     "k": "block",
+     "t": "3  WPA3, or mixed",
+     "pos": [
+      0,
+      1.44,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "4  five random words",
+     "pos": [
+      0,
+      0.45999999999999996,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 45
+    },
+    {
+     "k": "block",
+     "t": "5  WPS button method: off",
+     "pos": [
+      0,
+      -0.52,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "6  guest wifi for guests, TV, lamps",
+     "pos": [
+      0,
+      -1.5000000000000004,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 45
+    },
+    {
+     "k": "text",
+     "t": "10 minutes, one time",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop, with WEP",
+     "pos": [
+      -5.6,
+      2.7,
+      0
+     ],
+     "size": [
+      5.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.0,
+       2.7,
+       0
+      ],
+      [
+       -2.3,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       -1.6,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the center",
+     "pos": [
+      0.6,
+      2.7,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.58
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       2.7,
+       0
+      ],
+      [
+       3.4,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       4.0,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "45.7 million",
+     "pos": [
+      6.6,
+      2.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "card numbers",
+     "pos": [
+      6.6,
+      2.2,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "noticed after about 17 months",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "two errors: an old lock, and no doors inside",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Australia, 2024",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "1  the crew sees a strange wifi",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "2  police: a box in the hand luggage",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "3  false login pages at airports",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "7 years and 4 months of prison",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no login page gets your e-mail password",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "car",
+     "pos": [
+      -5.4,
+      1.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "The Hague, April 2018",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "antenna under a coat",
+     "pos": [
+      -5.4,
+      0.0,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "OPCW",
+     "pos": [
+      5.4,
+      2.1,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "sub": "against chemical weapons"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.4,
+       1.8,
+       0
+      ],
+      [
+       0,
+       2.5,
+       0.1
+      ],
+      [
+       3.0,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "4 officers sent home",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the parking place is part of your network",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "inside = sees your devices",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "new password, then guests: guest wifi",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "others can listen",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "https still protects the content",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "at home, for guests: great",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a sticker on the street: careful",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. never without permission",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "your own router: yes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "WPA2 with the password 20051987. safe?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no: 8 digits, about 42 seconds",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "two networks: Hotel_Guest, Hotel_Guest",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "ask at the desk. names prove nothing",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "where does the smart lamp belong?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "into the guest wifi",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "WPA3",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "or WPA2",
+      "mixed"
+     ]
+    },
+    {
+     "big": "5 words",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "random,",
+      "long"
+     ]
+    },
+    {
+     "big": "twin",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "a name",
+      "proves nothing"
+     ]
+    },
+    {
+     "big": "guests",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "get their",
+      "own wifi"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "VLANs: one switch, many networks"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your phone talks with your router. |But the waves don't stop at your wall. They go down to the street. |So a stranger in a car can hear every single word of it.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|And still, your messages are secret, if you do it right. How can two devices agree on a secret, while everybody's listening? That's one of the most beautiful ideas in security. Let's look at it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson eleven. |Wifi security.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "In the menu of your router, you'll find four words. |Open. That's no lock at all. |W E P, from nineteen ninety seven. It was broken a few years later. Today, it falls in minutes. |W P A two, from two thousand and four. It's still good, but only with a good password. |And W P A three, from two thousand and eighteen. That's the best one today.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "|So choose W P A three. If an old device can't do it, there's a mixed mode, for both. And if your router only knows W E P, please buy a new one. It's as if your door had no lock.",
+   "cap": "WPA3, or WPA2 with a long password"
+  },
+  {
+   "scene": "key",
+   "say": "How does W P A two do it? |Your phone takes the password, and the name of the wifi, and mixes them, four thousand and ninety six times. |Out comes the key. I've calculated one for you. |And look, if I change only one sign of the password, the key's completely different. Your router does the same calculation at home.",
+   "cap": ""
+  },
+  {
+   "scene": "key",
+   "say": "|Now both of them have the same key, and nobody has sent it! With four short messages, they check, do you really have it, too? And they make a fresh key for today. The password itself never flies through the air. Isn't that clever?",
+   "cap": "Both calculate. Nobody sends"
+  },
+  {
+   "scene": "guess",
+   "say": "But W P A two has one weak point. Somebody can record these four messages, go home, and guess, as long as they want. Nobody notices it. |A modern graphics card makes about two point four million guesses in one second. |Eight digits, like a birthday or a phone number? Forty two seconds. |Four random words? On average, twenty four years. And with five words, a hundred and eighty eight thousand years.",
+   "cap": ""
+  },
+  {
+   "scene": "guess",
+   "say": "|So long is better than complicated. Take five random words, that have nothing to do with you, and put a line between them. Your grandmother can type that. And nobody can guess it.",
+   "cap": "Five random words beat P@ssw0rd!"
+  },
+  {
+   "scene": "wpa3",
+   "say": "W P A three makes three things better. |First, nobody can guess at home. For every single try, they have to ask the router. That's slow, and it's visible. |Second, if somebody finds out your password next year, they still can't read what you've sent today. |And third, the control messages are protected. So a stranger can't send your phone a false goodbye, to throw you out of the wifi.",
+   "cap": ""
+  },
+  {
+   "scene": "wpa3",
+   "say": "|Is it perfect? No. In two thousand and nineteen, researchers found errors in it. They were repaired with updates. And that's the real lesson. The best lock doesn't help, if your router never gets an update.",
+   "cap": "WPA3: every guess costs time"
+  },
+  {
+   "scene": "twin",
+   "say": "And now the other side. You've checked your password. But do you check the router? |Here's the wifi of an airport. |And here's another one, with exactly the same name, from a small box in a backpack. It's called an evil twin. |Remember, the name's only text in a shout. Everybody can shout it! And your phone simply takes the louder one.",
+   "cap": ""
+  },
+  {
+   "scene": "twin",
+   "say": "|Often, a page comes up then, and says, please log in with your e mail and its password. A real free wifi never needs the password of your e mail! If you see that, leave. And in your phone, delete old open networks, so that it doesn't join by itself.",
+   "cap": "The name proves nothing"
+  },
+  {
+   "scene": "home",
+   "say": "So let's make your own router safe. It takes ten minutes. |One, turn on the automatic updates. Two, change the password for its menu. That's not the wifi password! |Three, choose W P A three, or the mixed mode. Four, take five random words. |Five, turn off W P S, the method with the little number. That number is much easier to guess. And six, make a guest wifi, for your guests, the T V, and the lamps.",
+   "cap": ""
+  },
+  {
+   "scene": "home",
+   "say": "|You do it only one time, and it protects your family for years. If you want, write the steps down, and do it for your parents next Sunday. That's real security work!",
+   "cap": "Ten minutes for years of safety"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |A big American shop chain, T J X. Some shops still used W E P for their wifi, although it had been broken for years. |Attackers got in over the wifi of a shop, and from there, they went on to the center of the company. |In two thousand and seven, the company said, forty five point seven million card numbers were stolen. From the first visit until somebody noticed it, about seventeen months had passed.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So there were two errors. An old lock on the door, and no doors inside the house. The first one, you can now repair. For the second one, there's the next lesson.",
+   "cap": "An old lock, and no doors inside"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Australia, two thousand and twenty four. The crew of a plane sees a wifi that doesn't belong to them. They report it. |The police finds a small box in the luggage of a man. With it, he had made false free networks, at airports, and on flights. The people typed their e mail and their password into his page. |In November twenty twenty five, he got seven years and four months in prison.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "And do you see who found him? Not a machine. It was somebody from the crew, who thought, this name looks strange, and told it to somebody. You can do that, too.",
+   "cap": "Look, wonder, report"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |The Hague, in April two thousand and eighteen. A car is standing next to an international organization, that works against chemical weapons. |In the back of the car, there's an antenna, and computers, to get into the wifi of the building. |The Dutch service stopped them. Four officers of the Russian military service had to leave the country.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|For you, that means the wall isn't the border of your wifi. In a company, they ask, who could sit in our parking place? And they turn the power down, and give every worker their own certificate, and not one password for all.",
+   "cap": "Your wifi ends outside, not at the wall"
+  },
+  {
+   "scene": "d1",
+   "say": "My neighbour knows my password. Is that bad? |They're inside, with your devices, and use your address. |Change it, and give them the guest wifi.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is open wifi always bad? |Others can listen, yes. |But H T T P S still protects the content. So keep your eyes open, but don't panic.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Are Q R codes for wifi okay? |At home for your guests, they're great. |But a sticker on the street can be from anybody.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "May I test the wifi of my neighbour? |No. Never without permission. |But your own router is a perfect place to learn.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. W P A two, with a birthday as the password, eight digits. Is that safe? |No. Forty two seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. In a hotel, you see the same name two times, and one is open. What do you do? |Ask at the desk, or use your mobile data. A name proves nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You've got a new smart lamp. Which wifi does it get? |The guest wifi.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Choose W P A three, or the mixed mode. |Five random words are better than one complicated one. |The name of a wifi proves nothing. |And guests and lamps get their own network.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open the menu of your own router, and look. Which of the six steps is still missing? Do one of them today.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The guest wifi is a small wonder. It's the same box, and the same cable, but two networks that can't see each other. How does one single switch keep the guests, the cameras, and the bank data apart? With a number of four bytes. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,1618 @@
+{
+ "id": "nw09",
+ "title": "ARP spoofing",
+ "yt": {
+  "title": "ARP Spoofing: How It Works, How to See It, How to Stop It | Networking for Cyber Security 09",
+  "playlist": "Networking for Cyber Security",
+  "description": "In my own closed lab, one single false answer was enough: three of three packets went to the wrong computer. In this lesson you learn how that looks from the side of the victim, how you notice it, and how one small rule in the switch stops it completely.\n\nIn this lesson:\n- What the attack does, told from the victim's side\n- My test: 3 of 3 packets at the wrong computer\n- The man in the middle, and what he sees with and without https\n- How to notice it: one MAC with two addresses\n- The guard in the switch: DHCP snooping and ARP inspection\n- What you do in a cafe\n- Real applications: one infected server that changed hundreds of websites, a school with games in the network, and safe work in a cafe\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip neigh, arpwatch, nft (table bridge)\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "ONE FALSE",
+    "ANSWER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "me!",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "3 of 3",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "arp spoofing",
+   "arp poisoning",
+   "man in the middle",
+   "dynamic arp inspection",
+   "dhcp snooping",
+   "public wifi security",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "rule": "First, the rule of the game",
+  "how": "One false answer",
+  "mitm": "What does the person in the middle see?",
+  "see": "How to notice it",
+  "guard": "The vaccine: a guard in the switch",
+  "layers": "And if there's no guard?",
+  "app1": "Real application 1: one ill server, hundreds of websites",
+  "app2": "Real application 2: the school network",
+  "app3": "Real application 3: working in a cafe",
+  "d1": "Common doubt: Can this happen over the internet?",
+  "d2": "Common doubt: Does a wifi password protect me?",
+  "d3": "Common doubt: What is client isolation?",
+  "d4": "Common doubt: Is my antivirus enough?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.0,
+      2.0,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "you",
+     "pos": [
+      -6.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      6.0,
+      2.2,
+      0
+     ],
+     "at": "0",
+     "s": 0.7,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "the router",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       2.6,
+       0
+      ],
+      [
+       0,
+       3.1,
+       0.1
+      ],
+      [
+       4.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "green",
+     "r": 0.07,
+     "until": "0.2"
+    },
+    {
+     "k": "person",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.95,
+     "color": "red"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.6,
+       2.0,
+       0
+      ],
+      [
+       -2.8,
+       1.7,
+       0.1
+      ],
+      [
+       -0.9,
+       1.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0.9,
+       1.2,
+       0
+      ],
+      [
+       2.8,
+       1.7,
+       0.1
+      ],
+      [
+       4.8,
+       2.0,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "and you notice nothing",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "ARP spoofing",
+   "n": 9,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "rule": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "lock",
+     "pos": [
+      -5.4,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.5,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "my own closed lab: 4 computers",
+     "pos": [
+      2.2,
+      3.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in a foreign network: a crime",
+     "pos": [
+      2.2,
+      1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "with written permission: a test",
+     "pos": [
+      2.2,
+      0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "we look at it to protect",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "how": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1.12   ...:12",
+     "pos": [
+      -3.8,
+      3.2,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "the table of the victim",
+     "pos": [
+      -3.8,
+      4.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.12 is at ...:13",
+     "pos": [
+      3.8,
+      1.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "nobody has asked",
+     "pos": [
+      3.8,
+      2.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.12   ...:13",
+     "pos": [
+      -3.8,
+      0.0,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "3 pings to .12    computer 13 got: 3    computer 12 got: 0",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "mitm": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "http://     name, password, text",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "everything, and it can be changed",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "https://    x8#kQ..z!9",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only: who, when, how much",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "certificate warning = stop",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "see": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "ip neigh",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "192.168.1.12 lladdr ...:00:13",
+       "at": "0.1",
+       "d": 20,
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "192.168.1.13 lladdr ...:00:13",
+       "at": "0.1",
+       "d": 26,
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "",
+       "at": "0"
+      },
+      {
+       "t": "# arpwatch",
+       "at": "0.3",
+       "color": "soft"
+      },
+      {
+       "t": "changed ethernet address",
+       "at": "0.3",
+       "d": 16,
+       "color": "amber",
+       "hl": "0.3"
+      },
+      {
+       "t": "192.168.1.12  :12 -> :13",
+       "at": "0.3",
+       "d": 26,
+       "color": "amber"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one MAC,",
+     "pos": [
+      6.0,
+      2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "two addresses",
+     "pos": [
+      6.0,
+      1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "e-mail to",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the admin",
+     "pos": [
+      6.0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "write it down today",
+     "pos": [
+      6.0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "guard": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "port 1:  .11",
+     "pos": [
+      -5.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "port 2:  .12",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "port 3:  .13",
+     "pos": [
+      5.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "the list comes from DHCP",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "port 3 says: I am .12",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not on the list: thrown away",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "1 packet dropped    table: still ...:12",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    }
+   ]
+  },
+  "layers": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "encrypt",
+     "pos": [
+      -5.7,
+      2.4,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.58,
+     "sub": "https, ssh, VPN",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "small networks",
+     "pos": [
+      0.0,
+      2.4,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.58,
+     "sub": "guests in their own",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "fixed entry",
+     "pos": [
+      5.7,
+      2.4,
+      0
+     ],
+     "size": [
+      5.2,
+      1.9,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.58,
+     "sub": "only for the router",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ip neigh replace 192.168.1.1 lladdr ... nud permanent",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "then the false answer changed nothing",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "more than one layer, always",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "a hosting company, 2009",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -6.4,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.52,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.2,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.52,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "rack",
+     "pos": [
+      0.0,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.52,
+     "color": "blue",
+     "d": 10
+    },
+    {
+     "k": "rack",
+     "pos": [
+      3.200000000000001,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.52,
+     "color": "blue",
+     "d": 15
+    },
+    {
+     "k": "rack",
+     "pos": [
+      6.4,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.52,
+     "color": "blue",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "ill",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "healthy, but changed on the way",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "nobody found anything on the web servers",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "strange page, clean server? look at the network",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "computer room",
+     "pos": [
+      -5.2,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "the internet is gone, every day at 10",
+     "pos": [
+      -5.0,
+      1.2,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "arpwatch: .1 changed :01 -> :2e",
+     "pos": [
+      4.0,
+      2.6,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "switch table: :2e = port 14",
+     "pos": [
+      4.0,
+      1.4,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.44,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "desk 14: a pupil with a cut-off tool",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "a talk, and ARP inspection: on",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -5.6,
+      0.8,
+      0
+     ],
+     "at": "0",
+     "s": 0.78,
+     "color": "blue",
+     "lines": [
+      {
+       "t": "shop.example",
+       "at": "0.1",
+       "color": "green"
+      }
+     ],
+     "title": "",
+     "fs": 70
+    },
+    {
+     "k": "block",
+     "t": "1  look for https",
+     "pos": [
+      3.4,
+      3.2,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  never click a warning away",
+     "pos": [
+      3.4,
+      2.0500000000000003,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3  company work: VPN",
+     "pos": [
+      3.4,
+      0.9000000000000004,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4  important? use your phone",
+     "pos": [
+      3.4,
+      -0.4,
+      0
+     ],
+     "size": [
+      9.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "then a person in the middle is bored",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: only in your own network",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "they must be inside: wifi, cable, or an ill device",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "from strangers: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "from other guests: no",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "guests see only the router",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "not each other",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "many don't see it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it is in the network, not on your disk",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "router .1 and laptop .23 have the same MAC",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "suspicious: ARP spoofing?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the browser warns about a certificate, in a hotel",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "stop. no password",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "which device can stop false answers?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the switch: ARP inspection",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "1 frame",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "changes",
+      "the table"
+     ]
+    },
+    {
+     "big": "2 IPs",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "one MAC:",
+      "suspicious"
+     ]
+    },
+    {
+     "big": "switch",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "knows who",
+      "lives where"
+     ]
+    },
+    {
+     "big": "https",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "the middle sees",
+      "only noise"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "How wifi works"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your computer talks with the router. |Every page, every picture goes this way. |And then, somebody sits in the middle. Everything goes through their hands.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Your internet still works. You notice nothing. It's called a man in the middle. Today, we look at this attack like a doctor looks at an illness. How does it come, how do I see it, and what's the vaccine?",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson nine. |A R P spoofing, and how to stop it.",
+   "cap": ""
+  },
+  {
+   "scene": "rule",
+   "say": "One thing first. |Everything that you see here happened in my own lab, with four computers that have no connection to the outside. |To do this in a network that isn't yours is a crime, in nearly every country. With written permission, it's a security test.",
+   "cap": ""
+  },
+  {
+   "scene": "rule",
+   "say": "|I won't show you a tool to attack. You don't need one, to understand it. You need to know what the victim sees, and what a defender does. That's more useful, and there are far more jobs for it.",
+   "cap": "Only your own lab, or written permission"
+  },
+  {
+   "scene": "how",
+   "say": "You remember, A R P believes everything. |Here's the table of my computer eleven. Number twelve is at MAC address twelve. Correct. |Now, computer thirteen sends one answer that nobody has asked for. Number twelve, that's me! |And look. The table has changed. Without a question, and without a warning.",
+   "cap": ""
+  },
+  {
+   "scene": "how",
+   "say": "|Then I sent three pings to number twelve. Computer thirteen got three of them, and computer twelve got nothing. One frame of forty two bytes was enough. The switch did nothing wrong! It delivered exactly to the MAC address that was written on the envelope.",
+   "cap": "One frame changed the table"
+  },
+  {
+   "scene": "mitm",
+   "say": "What does such a person see? That depends on you. |With H T T P, without the S, everything. Names, texts, passwords. And they could even change the page on its way. |With H T T P S, they see only noise. They know that you talk to this website, and how much. But not what.",
+   "cap": ""
+  },
+  {
+   "scene": "mitm",
+   "say": "|If they try to play the website, your browser warns you, because they don't have the right certificate. So this warning is really important. In a foreign wifi, it can mean exactly this moment. Don't click it away. Close the page.",
+   "cap": "A certificate warning means: stop"
+  },
+  {
+   "scene": "see",
+   "say": "How do you notice it? |Look into the A R P table. |Two different I P addresses, but the same MAC address. That's strange. Normally, everybody has their own. |A small program called arpwatch does this for you. It remembers every pair, and if one changes, it sends an e mail.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "|And there's a very simple trick. In the last lesson, I asked you to write down the MAC address of your router. Now you know why! If it's suddenly another one, and nobody has bought a new router, ask why.",
+   "cap": "Two IPs, one MAC: look closer"
+  },
+  {
+   "scene": "guard",
+   "say": "And now, the vaccine. The computers believe everything. But the switch sees all of it! |So we give the switch a list. Behind socket one lives number eleven, behind socket two number twelve, behind socket three number thirteen. It learns that by itself, when the addresses are given out. |Now socket three says, I'm number twelve. |That's not on the list. So the switch throws it away.",
+   "cap": ""
+  },
+  {
+   "scene": "guard",
+   "say": "|I built this guard in my lab, with three small rules, and sent the same false answer again. One packet dropped. And the table of the victim stayed correct. On big switches, it's called dynamic A R P inspection, and it's been there for many years. Somebody only has to turn it on.",
+   "cap": "The switch knows who lives where"
+  },
+  {
+   "scene": "layers",
+   "say": "At home, or in a cafe, nobody has such a switch. What then? |First, encryption. Then the person in the middle has a box, but no key. |Second, small networks. Guests, cameras, and work, each in its own. An A R P answer never comes over the wall. |And third, you can write the router down for ever. A permanent entry. I tested that, too, and the false answer changed nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "layers",
+   "say": "|For a normal home, the first one is the most important. For a company, all of them together. If one layer fails, the next one's still there. That's how defenders think.",
+   "cap": "Encrypt, separate, inspect"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. In two thousand and nine, a security team described this case. |Many websites of one company suddenly had bad code in their pages. |But only one single server was infected. |It had told all the others by A R P, I'm the router. So the pages of the healthy servers went through it, and it put something in.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The owners looked at their web servers, and found nothing. The files were clean! If a page looks strange, but the file on the server is fine, then it's been changed on the way. So look at the network, and use H T T P S, also between your own machines.",
+   "cap": "Clean file, strange page: look at the way"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Think of a school. |Every day at ten, the internet's gone in the computer room. |The teacher starts arpwatch. At ten o'clock, there's a message. Number one, that's the router, has a new MAC address, ending with two E. |Now lesson seven. They look into the table of the switch. Two E is behind socket fourteen. And there sits a pupil, who found a tool to cut off the others from the net, because they wanted to be first in a game.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|A serious talk, and then they turned on A R P inspection. It never happened again. And do you see how the lessons work together? One table told them that something's wrong, and the other one told them where.",
+   "cap": "ARP table: what. Switch table: where"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You sit in a cafe, and want to work. You don't know who's there. |First, H T T P S. Today, nearly every page has it, and your browser tells you if not. |Second, never click a certificate warning away. |Third, for company work, use the V P N of your company. Then everything goes through a closed tube.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And for the really important things, like your bank, you can simply use the mobile data of your phone. If you do that, somebody may sit in the middle, but they'll be very bored.",
+   "cap": "In a cafe: https, no warnings, VPN"
+  },
+  {
+   "scene": "d1",
+   "say": "Can somebody do this to me over the internet? |No. A R P ends at the router. |They have to be inside, with a cable, in your wifi, or on a device that's already infected.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does the wifi password protect me? |From people outside, yes. |But all the guests in the cafe have the same password. They're inside, like you.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "What does client isolation mean in a router? |Every guest can see only the internet. |And not the other guests. Turn it on for a guest wifi. It makes this attack much harder.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Isn't my antivirus enough? |Many of them don't notice it. |The attack is in the network, and not on your disk.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. In your table, the router and a laptop have the same MAC address. What do you think? |That's suspicious. It could be A R P spoofing.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. In a hotel, your browser warns you about a certificate. What do you do? |Stop. Type no password.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Which device in a company can stop the false answers? |The switch, with A R P inspection.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |One false frame can change the table. |Two I P addresses with the same MAC are suspicious. |The switch can stop it, because it knows who lives where. |And with encryption, the person in the middle sees only noise.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now open your A R P table once more. Does every device have its own MAC address? Then everything's fine at home.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Until now, most of it was about cables. But you're probably watching this over wifi. How does your phone find the right router between thirty others? What do they say to each other, before the first page opens? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

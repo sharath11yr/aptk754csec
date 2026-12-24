@@ -121,3 +121,7 @@ Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; p
 |---|---|---|
 | nw04 one packet of 137 bytes, four and seven layers | fault from the bottom to the top (ip link, ping, nc); firewall on layer 4 lets a layer 7 attack through; cable, wifi, 5G under the same browser | own capture (14+20+32+71); IEEE Spectrum on OSI |
 | nw05 copper, glass, air, signal and noise | sea cables: 150 to 200 faults a year; slow wifi in a big house; open socket in a waiting room (802.1X) | ITU, ICPC, UN News; Cat5e/Cat6 limits from cable makers |
+| nw06 MAC, Ethernet frame, broadcast | shops that followed phones (Nomi); MAC filter is no lock; unknown device in the wifi list | FTC 2015, Apple private address, own lab |
+| nw07 switch table, loop, spanning tree, port security | hospital in Boston, 4 days with paper; a cable under the desk; mirror port | CIO magazine 2002, own lab (204,330 frames in 1 s, spanning tree, ageing 300 s) |
+| nw08 ARP question and answer, table, INCOMPLETE | printer and laptop with one address; list of own devices; server that takes over (gratuitous ARP) | RFC 826, own lab (42 bytes, 0.525 / 0.053 ms) |
+| nw09 false ARP answers, seen by the victim; ARP inspection | one infected server changed hundreds of sites; school network; work in a cafe | SANS ISC diary 6001 (2009), own closed lab (3 of 3 packets, guard dropped 1 frame) |

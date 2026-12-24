@@ -1,0 +1,419 @@
+{
+ "id": "nw07_r3",
+ "title": "Hub or switch: who hears you?",
+ "yt": {
+  "title": "Can others on the network hear you? #shorts",
+  "description": "A test with four computers.\n\nFull lesson: Networking for Cyber Security, lesson 7, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "network switch"
+  ]
+ },
+ "chapters": {
+  "a": "Listening at computer 3",
+  "end": "",
+  "hook": "Listening at computer 3",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "hub",
+     "pos": [
+      -2.3,
+      3.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "heard: everything",
+     "pos": [
+      -2.3,
+      2.7,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "switch",
+     "pos": [
+      2.3,
+      3.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "heard: 0 of 3",
+     "pos": [
+      2.3,
+      2.7,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.2,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.62,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "mon",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.62,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "mon",
+     "pos": [
+      3.2,
+      1.0,
+      0
+     ],
+     "at": "0",
+     "s": 0.62,
+     "color": "blue",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "talks",
+     "pos": [
+      -3.2,
+      -0.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "blue",
+     "at": "0",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "talks",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "blue",
+     "at": "0",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "listens",
+     "pos": [
+      3.2,
+      -0.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "only the first shout",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "still: encrypt",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Switch: better",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "still encrypt",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      0,
+      1.5125,
+      0
+     ],
+     "s": 1.875,
+     "at": "0",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I've tried it out",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "in my lab",
+     "pos": [
+      0,
+      -3.2147058823529413,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "open wifi",
+     "sub": "like a hub: all hear",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in the office",
+     "sub": "a switch in every room",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two computers talk with each other, |and you sit at the third one. Do you hear them? |I've tried it out in my lab.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|On an old hub, it hears every word. What comes in goes out at all sockets. |On a switch, it heard zero of three pings! |Only the very first question, the one to everybody, came through.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So a switch is much better. But it was built for speed, and not as a lock. There are tricks to get around it. So encrypt, always, also inside your own network.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it matter? |An open wifi is like a hub. Everybody in the room can hear it. |In the office, you've got a switch. Better, but still use encryption.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "A hub shouts, a switch delivers.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

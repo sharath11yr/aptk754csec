@@ -1,0 +1,33 @@
+"""Reels for Networking 07, written separately for the vertical screen."""
+from scenekit import *
+reel = reels(__file__, 7, "network switch", c="nw")
+L = reel(1, "One cable too many: 204,330 packets", "A broadcast storm, measured in a lab.", "One wrong cable = 204,330 packets a second")
+L.scene("a", "The loop", dict(type="stage", acc="red", items=[B("switch A", 0, 3.6, "0", (7.0, 1.2, 0.9), "blue", h=0.65), B("switch B", 0, 0.2, "0", (7.0, 1.2, 0.9), "blue", h=0.65), W([[-1.6, 2.9, 0], [-2.1, 1.9, 0.1], [-1.6, 0.9, 0]], "0.1", "red", r=0.1), W([[1.6, 0.9, 0], [2.1, 1.9, 0.1], [1.6, 2.9, 0]], "0.1", "red", r=0.1, d=14), T("round and round", 0, 1.9, "0.1", 0.55, "red", d=24), T("1 question", 0, -1.3, "0.2", 0.75, "white"), T("204,330 packets", 0, -2.5, "0.2", 1.0, "red", d=14), T("spanning tree closes one", 0, -4.0, "1.0", 0.65, "green")]),
+  "|A question to everybody goes through the first cable, and comes back through the second one. Then again, and again. These frames have no end date. |I've measured it in my lab. One question became two hundred and four thousand packets, in one second!",
+  "|The solution's called spanning tree. The switches talk with each other, and one of the two cables is closed, until it's needed.")
+END(L, "Two cables, but only one is open.", "A loop never", "ends by itself")
+L = reel(2, "How a switch learns every name", "It reads the sender.", "This box learns everyone's name by itself")
+L.scene("a", "The table", dict(type="stage", acc="green", items=[*[M("mon", -2.6 + i * 5.2, 3.2, "0", 0.8) for i in range(2)], go(-1.6, 1.6, 3.4, "0.1", "green"), T("the table", 0, 1.3, "0", 0.6, "soft"), rw("...:11    port 1", 0.2, "0.1", "green", w=8.0, h=0.68, hot=["0.1"]), rw("...:12    port 2", -1.2, "0.2", "green", w=8.0, h=0.68, hot=["0.2"]), T("5 minutes silent: deleted", 0, -3.0, "1.0", 0.65, "amber")]),
+  "|Computer one sends something, and the switch looks at the sender. Aha, number eleven is behind socket one. It writes that down. |Computer two answers. Socket two. Written down.",
+  "|From now on, everything goes only to the right door. If the receiver is unknown, it asks at all doors. And if somebody's silent for five minutes, the line's deleted. So you can take your laptop to another desk, and nobody has to change anything.")
+END(L, "It learns from the sender.", "Say one word,", "and you're known")
+L = reel(3, "Hub or switch: who hears you?", "A test with four computers.", "Can others on the network hear you?")
+L.scene("a", "Listening at computer 3", dict(type="stage", acc="blue", items=[T("hub", -2.3, 3.8, "0.1", 1.0, "red"), T("heard: everything", -2.3, 2.7, "0.1", 0.46, "red"), T("switch", 2.3, 3.8, "0.2", 1.0, "green"), T("heard: 0 of 3", 2.3, 2.7, "0.2", 0.46, "green"), *[M("mon", x, 1.0, "0", 0.62, d=i * 5) for i, x in enumerate([-3.2, 0, 3.2])], *[T(t, x, -0.2, "0", 0.48, c, d=i * 5) for i, (t, x, c) in enumerate([("talks", -3.2, "blue"), ("talks", 0, "blue"), ("listens", 3.2, "amber")])], T("only the first shout", 0, -1.7, "0.3", 0.65, "white"), T("still: encrypt", 0, -3.4, "1.0", 0.85, "green")]),
+  "|On an old hub, it hears every word. What comes in goes out at all sockets. |On a switch, it heard zero of three pings! |Only the very first question, the one to everybody, came through.",
+  "|So a switch is much better. But it was built for speed, and not as a lock. There are tricks to get around it. So encrypt, always, also inside your own network.")
+END(L, "A hub shouts, a switch delivers.", "Switch: better", "still encrypt")
+L = reel(4, "The hospital that went back to paper", "Boston, November 2002.", "A network loop sent a hospital back to PAPER")
+L.scene("a", "Boston, 2002", dict(type="stage", acc="red", items=[*[B("", -3.6 + i * 1.03, 3.4, "0.1", (0.85, 0.8, 0.8), "blue", d=i * 4) for i in range(8)], T("more and more switches in a row", 0, 2.3, "0.1", 0.52, "soft"), T("loops", 0, 1.0, "0.2", 1.1, "red"), T("4 days", 0, -0.8, "0.3", 1.5, "amber"), T("with paper and runners", 0, -2.0, "0.3", 0.6, "soft", d=12), T("small parts, routers between", 0, -3.7, "1.0", 0.6, "green")]),
+  "|The network had grown for years, with one more switch, and one more. |Then the system that closes the loops couldn't calculate it any more. Everything ran in circles. |For four days, the doctors worked with paper, and runners carried the results through the building.",
+  "|Later, they cut the network into small parts, with routers between them. A storm in one part doesn't reach the others.")
+END(L, "Keep the parts small.", "Small parts,", "small problems")
+L = reel(5, "All lights blink? Do this", "Find a network loop.", "All network lights blinking? Emergency")
+L.scene("a", "Three steps", dict(type="stage", acc="amber", items=[*[B(t, 0, 3.4 - i * 1.95, a, (8.6, 1.65, 0.9), c, h=0.6, subh=0.75, sub=u, hot=[a]) for i, (t, u, a, c) in enumerate([("1  look at the lights", "all together, very fast?", "0.1", "red"), ("2  pull the cables", "one by one, until it is quiet", "0.2", "amber"), ("3  loop protection: on", "in the menu of the switch", "0.3", "green")])], T("and be kind to the colleague", 0, -3.4, "1.0", 0.6, "white")]),
+  "|First, look at the lights. If all of them blink at the same time, very fast, that's a loop. |Second, pull out one cable after the other, until it's quiet. The last one was the bad one. |And third, turn on the loop protection.",
+  "|Mostly, somebody only wanted to help, and put in a free cable. Its other end was already in the same switch! So be kind to them. A good network must be able to stand that.")
+END(L, "Look, pull, protect.", "All blinking?", "it's a loop")
+L = reel(6, "How a defender listens to a switch", "Mirror ports.", "How defenders watch ALL network traffic")
+L.scene("a", "The mirror port", dict(type="stage", acc="green", items=[B("switch", 0, 3.5, "0", (8.4, 1.2, 0.9), "steel", h=0.65), T("delivers only to the right door", 0, 2.3, "0.1", 0.55, "soft"), W([[-2.4, 1.7, 0], [0, 1.2, 0.2], [2.4, 1.7, 0]], "0.1", "blue"), down(0, 0.9, 0.1, "0.2", "green"), B("mirror port", 0, -0.7, "0.2", (8.4, 1.4, 0.9), "green", h=0.65, subh=0.75, sub="a copy of everything", hot=["0.2"]), T("a machine looks for attacks", 0, -2.3, "0.3", 0.62, "white"), T("only with permission", 0, -3.8, "1.0", 0.72, "red")]),
+  "|A switch delivers everything only to the right door. So a defender at another socket hears nothing. |But good switches have a mirror port. It gives a copy of all the traffic to one special socket. |There, a machine looks for attacks, day and night.",
+  "|This one socket hears everything. So it belongs into a locked room, and it's only used with permission, written down.")
+END(L, "One socket hears everything.", "Mirror port:", "lock the room")
