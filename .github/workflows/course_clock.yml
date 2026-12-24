@@ -1,0 +1,19 @@
+name: Cyber course - clock for publishing
+# Waits for the posting times and starts the publisher then; ends after 5 hours and starts the next clock. The schedule below is only the safety net, if the chain ever breaks.
+# To stop publishing: disable this workflow and course_publish.yml, or empty "approved" in state/course_publish.json.
+on:
+  schedule: [{cron: "23 */3 * * *"}]
+  workflow_dispatch:
+concurrency: {group: course-clock, cancel-in-progress: false}  # only one clock at a time
+permissions: {contents: read, actions: write}
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: python3 pipeline/course_clock.py 300
+      - if: "!cancelled()"
+        run: ${{ failure() && 'sleep 900;' || '' }} for i in 1 2 3 4 5; do gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/course_clock.yml/dispatches" -f ref=main && exit 0; sleep $((i*20)); done; exit 1
