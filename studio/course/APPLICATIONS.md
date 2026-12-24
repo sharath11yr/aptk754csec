@@ -43,6 +43,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 38 ports, listening, ss -tulpn, 127.0.0.1 and 0.0.0.0, nc | MongoDB January 2017, more than 20,000 emptied databases; address already in use; bash that talks to a stranger | Trend Micro, Sophos, Rapid7, Duo; own tests |
 | 39 the tunnel, known_hosts, key pair, signature, scp | GitHub changed its RSA host key on 24 March 2023; a stranger's line in authorized_keys; password login off | github.blog; MITRE T1098.004; Wikipedia and O'Reilly on Tatu Ylonen 1995 |
 | 40 HTTP question and answer, 200 301 404 500, -L -f -O, wget -c, sha256sum | the Linux Mint ISO with a back door, 20 February 2016; a robot that watches a website with cron and curl -f; cloud address 169.254.169.254, Capital One 2019 | Trend Micro, Bitdefender, The Hacker News; Fastly, Snyk, Wiz; own tests |
+| 41 default deny, ufw in the right order, established, nftables | WannaCry 12 May 2017 through port 445; three rooms web, app, db; Docker ports go around ufw | US-CERT TA17-132A, Trend Micro; docs.docker.com packet filtering; nftables wiki |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -81,3 +82,4 @@ Facts of lesson 37: ping, TTL and light speed numbers checked
 Facts of lesson 38: ss, nc and the address error tested on this machine
 Facts of lesson 39: ssh-keygen and file rights checked
 Facts of lesson 40: exit code 22, 301 page and sha256sum tested on this machine
+Facts of lesson 41: ufw order and nft syntax checked in the docs
