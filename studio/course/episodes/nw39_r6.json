@@ -1,0 +1,386 @@
+{
+ "id": "nw39_r6",
+ "title": "Cut it in half",
+ "yt": {
+  "title": "64 suspects. Only 6 TESTS #shorts",
+  "description": "64 places, 6 tests.\n\nFull lesson: Networking for Cyber Security, lesson 39, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "fault"
+  ]
+ },
+ "chapters": {
+  "a": "Begin in the middle",
+  "end": "",
+  "hook": "Find a fault by halving",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "PC",
+     "pos": [
+      -3.9,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "database",
+     "pos": [
+      3.4,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.2,
+       2.8,
+       0
+      ],
+      [
+       4.2,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.1,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "test HERE",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      5.0,
+      1.1,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "arrives: look right",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "doesn't: look left",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "64 > 32 > 16 > 8 > 4 > 2 > 1",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "6 tests",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Half is gone,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "every time",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1/2",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "You cut it in half",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "programs: git bisect",
+     "sub": "which change broke it?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a fuse box",
+     "sub": "half on, half off",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do you find a fault, when the way is very long? With one simple trick, |and it saves you hours. |You cut it in half.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|From your computer to the database, there's the switch, the router, the firewall, the web server. Beginners begin at the front, and test one after the other. |Better, begin in the middle! Look with T C P dump, if the packet arrives there. |Yes? Then the first half's innocent, and the fault's on the right. No? Then it's on the left. And then you cut this half in half again.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With every test, half of the suspects are gone. If there are sixty four places, you only need six tests!",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else is it used? |Programmers do it with git bisect. Which change has broken it? |And electricians, with a fuse box.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "It works with everything. Begin in the middle.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,6 +1,6 @@
 # Cyber security: the playlists that are really required, in order
-1. **Linux for Cyber Security** (started): the system almost every server runs on
-2. **Networking for Cyber Security** (started): IP, ports, TCP, DNS, HTTP, packets, Wireshark
+1. **Linux for Cyber Security** (written, being rendered and published): the system almost every server runs on
+2. **Networking for Cyber Security** (written, being rendered): IP, ports, TCP, DNS, HTTP, packets, Wireshark
 3. Security Basics: threats, risk, passwords, access, common attacks and how to stop them
 4. Cryptography: hashing, encryption, certificates, HTTPS
 5. Web Security: how websites work, then the OWASP Top 10 and the fix for each one
@@ -42,7 +42,7 @@
 **Look inside**
 31. Wireshark: your first capture (made: nw31) 32. tcpdump on a server (made: nw32) 33. nmap, with permission (made: nw33)
 **Defence**
-34. Firewalls and the DMZ (made: nw34) 35. VPN and WireGuard (made: nw35) 36. Finding attacks in the network: IDS and IPS (made: nw36) 37. DDoS: how it is stopped (made: nw37) 38. Segmentation and zero trust (made: nw38) 39. Network trouble: find the fault step by step 40. Project: build a small safe network, and find the attack in the recording
+34. Firewalls and the DMZ (made: nw34) 35. VPN and WireGuard (made: nw35) 36. Finding attacks in the network: IDS and IPS (made: nw36) 37. DDoS: how it is stopped (made: nw37) 38. Segmentation and zero trust (made: nw38) 39. Network trouble: find the fault step by step (made: nw39) 40. Project: build a small safe network, and find the attack in the recording (made: nw40)
 
 # Upload plan (checked December 2026)
 - YouTube allows about 100 uploads a day through the API, in their own allowance. The other 10,000 credits a day pay for everything else: delete 50, change to public or schedule 50, add to a playlist 50. The day starts again at 13:30 IST (12:30 in US summer time).

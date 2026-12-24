@@ -1,0 +1,385 @@
+{
+ "id": "nw39_r2",
+ "title": "Four messages, four faults",
+ "yt": {
+  "title": "REFUSED is good news! Here's why #shorts",
+  "description": "What the error really says.\n\nFull lesson: Networking for Cyber Security, lesson 39, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "fault"
+  ]
+ },
+ "chapters": {
+  "a": "Read it word by word",
+  "end": "",
+  "hook": "Network errors explained",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "Network is unreachable",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      9.1,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "look at yourself",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "No route to host",
+     "pos": [
+      0,
+      1.7500000000000002,
+      0
+     ],
+     "size": [
+      9.1,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "nobody has this address",
+     "pos": [
+      0,
+      0.8499999999999999,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "Connection refused",
+     "pos": [
+      0,
+      -0.19999999999999973,
+      0
+     ],
+     "size": [
+      9.1,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "there! program is off",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "Connection timed out",
+     "pos": [
+      0,
+      -2.1499999999999995,
+      0
+     ],
+     "size": [
+      9.1,
+      0.95,
+      0.7
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "silence: a firewall",
+     "pos": [
+      0,
+      -3.05,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.4",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "don't close the window",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "The message",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "tells you where",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "error ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's read them",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "developers",
+     "sub": "refused: start the database",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in the cloud",
+     "sub": "timed out: security group",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does connection refused mean? And timed out? They sound the same, |but they're quite different faults. |Let's read them.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Network is unreachable. Your own computer doesn't know any way. So look at yourself, at your router and your address. |No route to host. Nobody has this address. Is it written correctly? |Connection refused. That's good news! The computer's there, and it answers. Only the program isn't running. |And connection timed out. Only silence. Mostly, a firewall's swallowing it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Most people read, error, and close the window. But the solution's already in these three words.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you see it? |Developers see refused every day. The database isn't started. |And in the cloud, timed out is mostly the security group.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "I've made all four in my own lab.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

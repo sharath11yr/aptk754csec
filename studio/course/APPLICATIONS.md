@@ -154,3 +154,5 @@ Facts of nw03: 1,000,000 byte photo = about 700 packets of at most 1514 bytes; p
 | nw36 IDS, IPS | Cliff Stoll, 75 cents, 1986; Equifax 2017, the certificate of the inspection box; McAfee DAT 5958, April 2010 | House report 2018, CISA alert 2010, own recording in Suricata |
 | nw37 DDoS | Estonia 2007; 7.3 Tbit/s in May 2025; HTTP/2 Rapid Reset 2023; PowerOFF 2024 | Cloudflare, Google, NCA, CFR, own lab with a limit |
 | nw38 segmentation, zero trust | Google BeyondCorp; Norsk Hydro March 2019; Uber September 2022 | Google Security Blog, Microsoft report on Hydro, InfoQ and Dark Reading, own lab (20 ways to 0) |
+| nw39 finding a fault | the 500-mile e-mail (Trey Harris); no printing on Tuesdays (Ubuntu 2008); an office without a name server | ibiblio.org/harris, Launchpad 255161, own lab with all four messages and the MTU of the tunnel |
+| nw40 project | British Airways 2018 (two months unnoticed); 14 days on average, Mandiant M-Trends 2026; your own project page | ICO, M-Trends 2026, CERT-In directions 2022, own recording of 6,675 packets |

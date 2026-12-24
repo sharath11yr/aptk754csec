@@ -1,0 +1,1716 @@
+{
+ "id": "nw40",
+ "title": "Project: Find the Attack",
+ "yt": {
+  "title": "Network Security Project: 74 Seconds of Recording. Who Did What? | Networking for Cyber Security 40",
+  "playlist": "Networking for Cyber Security",
+  "description": "The last lesson of the networking course, and you're the detective. First we build a small, safe network with everything we've learned. Then there's a stranger in it, and all we have is a recording: 6,675 packets, 74 seconds. Step by step we find out who it was, how they got in, what stopped them, and what they took anyway. Everything happened in my own closed lab.\n\nIn this lesson:\n- The network: three zones, few rules\n- The recording: first the big picture\n- Clue 1: a scan and 47 logins\n- Clue 2: the web server behaves strangely\n- Clue 3: one very big answer\n- The report, and the repair\n- Real applications: an airline that didn't notice for two months, how long attackers stay on average, and your own first project page\n- Four common doubts, and three practice questions\n\nCommands in this lesson: tshark -q -z conv,ip, http.request.method==\"POST\", suricata -r case.pcap\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "74 SECONDS",
+    "WHO DID IT?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "6,675 packets",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 0.87
+    },
+    {
+     "k": "block",
+     "t": "5 clues",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "network security project",
+   "packet analysis",
+   "incident response",
+   "wireshark challenge",
+   "blue team",
+   "network forensics",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "build": "First, we build it",
+  "big": "Step 1: the big picture",
+  "c1": "Clue 1: 200 doors, 47 keys",
+  "c2": "Clue 2: a server that takes a walk",
+  "c3": "Clue 3: one big answer",
+  "line": "The whole story in one picture",
+  "rep": "The report, and the repair",
+  "app1": "Real application 1: two months of silence",
+  "app2": "Real application 2: 14 days",
+  "app3": "Real application 3: your own page",
+  "d1": "Common doubt: Is the address .7 the thief?",
+  "d2": "Common doubt: Should I attack back?",
+  "d3": "Common doubt: Turn the server off at once?",
+  "d4": "Common doubt: And if it had been https?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap of 40 lessons",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "case.pcap      6,675 packets      74 seconds",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "who was it?",
+     "pos": [
+      -5.4,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "how did they get in?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "what is gone?",
+     "pos": [
+      5.6,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2",
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "today, YOU are the detective",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "everything recorded in my own closed lab",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "The Project",
+   "n": 40,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "build": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "internet",
+     "pos": [
+      -6.2,
+      3.0,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "DMZ: the shop",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.56,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "inside: database",
+     "pos": [
+      6.2,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "internet -> shop       80      yes",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "shop     -> database   3306    yes",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "everything else        no, and count it",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "+ a recorder at the firewall, all the time",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "big": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "Statistics > Conversations",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.21       960 packets      85 kB",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.23       912 packets      81 kB",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.22       864 packets      76 kB",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "198.51.100.7      1,451 packets   1,493 kB",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "three are like each other. one is not",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "suspect number 1: .7",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "c1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "12 s    200 different ports, in 4 seconds",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "you know this: a scan. only port 80 answers",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "soft",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "19 s    POST /login     46 x 401     no",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "28 s    POST /login      1 x 303     YES",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "user=admin & pw=sunshine1",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.3",
+     "d": 40,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "http: we can read it. and so can everybody",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "c2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "32 s   POST /admin/upload        201 saved",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "and from this moment on, the SHOP itself is strange",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "32 s   shop -> 40 PCs, ports 22, 445, 3389",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "120 knocks. the firewall: 120 x no",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "36 s   shop -> 198.51.100.66:443    5 x",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "it wants to call home. 5 x no",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3",
+     "d": 40
+    }
+   ]
+  },
+  "c3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "SELECT name FROM products     114 x        19 bytes",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "SELECT * FROM customers         1 x   682,662 bytes",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "38 s: this door was allowed. the shop needs it",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "50 s   GET /pics/x7.zip                682,660 bytes",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "12,000 customers. out through the front door",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "no alarm, no broken wall. only a size that doesn't fit",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "line": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -8.2,
+       1.4,
+       0
+      ],
+      [
+       8.2,
+       1.4,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.09,
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "12 s",
+     "pos": [
+      -7.4,
+      2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "scan",
+     "pos": [
+      -7.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.1",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "19 s",
+     "pos": [
+      -4.45,
+      2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "46 x no",
+     "pos": [
+      -4.45,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.1",
+     "d": 32
+    },
+    {
+     "k": "text",
+     "t": "28 s",
+     "pos": [
+      -1.5,
+      2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "login",
+     "pos": [
+      -1.5,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "32 s",
+     "pos": [
+      1.450000000000001,
+      2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "upload",
+     "pos": [
+      1.450000000000001,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.2",
+     "d": 32
+    },
+    {
+     "k": "text",
+     "t": "38 s",
+     "pos": [
+      4.4,
+      2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "customers",
+     "pos": [
+      4.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.3",
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "50 s",
+     "pos": [
+      7.35,
+      2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "out",
+     "pos": [
+      7.35,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.3",
+     "d": 32
+    },
+    {
+     "k": "text",
+     "t": "from the first knock to the end: 38 seconds",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "4 alarms were possible. the first one at second 15",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "rep": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "weak password      ->  long one + second factor",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "47 tries           ->  after 5: please wait",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "http               ->  https",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "sees all customers ->  the shop sees only products",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "alarm: none        ->  4 rules, and they may block",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "and tell the people whose data it was. honestly",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "2018: British Airways",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "names, cards: over 400,000 customers",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the website sent it to a false address",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "nobody noticed. for more than two months",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "a fine of 20 million pounds",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your question: where does my page send its data?",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "14 days",
+     "pos": [
+      0,
+      3.1,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "so long attackers stay, before somebody notices",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the middle of all cases of one big team, in 2025",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 80
+    },
+    {
+     "k": "text",
+     "t": "1 of 3 companies hears it from somebody else",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "your disk must remember longer than 14 days",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  a drawing",
+     "pos": [
+      -5.8,
+      2.8,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "2  the rules",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.56,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "3  the case",
+     "pos": [
+      5.8,
+      2.8,
+      0
+     ],
+     "size": [
+      5.2,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.56,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "a time line, 5 clues, 5 repairs",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "practice: free recordings of real cases, online",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "\"show me what you've done\"  -  \"here\"",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "it's a computer. not a person",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "maybe the owner knows nothing",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. forbidden, and mostly the wrong one",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "save the proof. call the police, the CERT",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "pull the network, not the power",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "without power, the memory is gone",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "no passwords, no names to read",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but 47 tries, and the same size: yes!",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "which repair would have saved the most?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the shop may only see products",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "which clue needs no reading of letters?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the sizes: who, when, how much",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "first look at a new recording?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "conversations: who isn't like the others",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "how",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "packets find",
+      "their way"
+     ]
+    },
+    {
+     "big": "see",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "them, and read",
+      "them"
+     ]
+    },
+    {
+     "big": "protect",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "zones, doors,",
+      "alarms"
+     ]
+    },
+    {
+     "big": "find",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "what doesn't",
+      "fit"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "The next course"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Here's a file. |Six thousand six hundred and seventy five packets. Seventy four seconds, in a small online shop. |Somebody was in there. Who was it? How did they get in? And what's gone?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|You've learned everything that you need for that. Addresses, ports, handshakes, D N S, H T T P, firewalls, Wireshark. Today, you put it together. You're the detective, and I only hand you the tools. Let's go!",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson forty. The last one. |The project.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "First, we build the network. You know it from lesson thirty four. |Outside, the internet. In the middle, the shop. And inside, the database. |The internet may only go to the shop, to one port. The shop may only go to the database, to one port. |Everything else is no, and it's counted.",
+   "cap": ""
+  },
+  {
+   "scene": "build",
+   "say": "|And one more thing, the most important one for today. At the firewall, there's a recorder that's always running. Without it, there'd be nothing to look at now. Security isn't only keeping people out. It's also knowing, what's happened.",
+   "cap": "Three zones, two doors, one recorder"
+  },
+  {
+   "scene": "big",
+   "say": "Step one. Don't read any packets yet! First the big picture. |Who talks to the shop? Four addresses. |Three of them look like brothers. Eighty kilobytes each, over the whole time. These are normal customers. |And the fourth one? Nearly one and a half megabytes! That's almost twenty times as much.",
+   "cap": ""
+  },
+  {
+   "scene": "big",
+   "say": "|That alone proves nothing. Maybe it's only a customer who loves big pictures. But now we've got a first suspect, dot seven. And we've turned six thousand packets into one address. In thirty seconds!",
+   "cap": "Who isn't like the others?"
+  },
+  {
+   "scene": "c1",
+   "say": "Step two. Only dot seven. What does it do, in the right order? |At second twelve, two hundred different ports in four seconds. You know this picture! A scan. The firewall lets only port eighty through. |At second nineteen, the login. Post, post, post. Forty six times, four oh one, no. |And at second twenty eight, one single three oh three. Yes! The forty seventh password was right. Sunshine one.",
+   "cap": ""
+  },
+  {
+   "scene": "c1",
+   "say": "|So that's the way in. Not a genius, not a secret hole. Only a weak password, and nobody who says stop after five tries. And we can read all that, because the shop only uses H T T P. That's another mistake for our report.",
+   "cap": "46 times no, then yes"
+  },
+  {
+   "scene": "c2",
+   "say": "Step three. |At second thirty two, dot seven uploads something. And from the same second on, the shop itself behaves strangely! |The web server knocks at forty computers inside, at the doors for S S H, files, and remote desktop. A hundred and twenty knocks. And our firewall says, a hundred and twenty times, no. |Then it wants to call somebody outside, five times. Five times no.",
+   "cap": ""
+  },
+  {
+   "scene": "c2",
+   "say": "|Here, you see what the walls are worth. In a flat network, the stranger would now be on forty computers. And a web server that knocks at doors is the loudest alarm that there is. A web server only answers. It never takes a walk.",
+   "cap": "A web server never takes a walk"
+  },
+  {
+   "scene": "c3",
+   "say": "Step four, the sad part. Was that all? |Look at the conversation with the database. A hundred and fourteen times, the shop asks for the products, and gets nineteen bytes. |And once, at second thirty eight, it asks for all the customers. Six hundred and eighty two thousand bytes. This door was allowed, the shop needs it! |And twelve seconds later, dot seven loads a picture folder. Nearly exactly the same size.",
+   "cap": ""
+  },
+  {
+   "scene": "c3",
+   "say": "|So the customers went out through the front door, as a normal download. Twelve thousand of them. The walls did their work, and still, something's gone. That's how it often is in real life. You didn't find it because of an alarm, but because of a number, that didn't fit.",
+   "cap": "The same size: that's the proof"
+  },
+  {
+   "scene": "line",
+   "say": "And now we put everything on one line. That's the most important picture in every report. |A scan, and forty six wrong passwords. |The right one, and an upload. |The customers, and out. |From the first knock to the end, it took thirty eight seconds.",
+   "cap": ""
+  },
+  {
+   "scene": "line",
+   "say": "|I've given the same recording to Suricata, with four rules of my own. Scan, many logins, a server that walks around, a server that calls outside. All four of them rang! And the first one, at second fifteen. That's seventeen seconds before the upload. So a machine could've stopped it. A human couldn't.",
+   "cap": "Put it on one line of time"
+  },
+  {
+   "scene": "rep",
+   "say": "Now, we write the report. Not who's guilty, but what we change. |A long password, with a second factor. And after five tries, please wait. |H T T P S, so that nobody reads along. |The shop must never be allowed to see all the customers at once. It only needs the products. This one line would've saved the most! |And the four alarms, and they may block, too.",
+   "cap": ""
+  },
+  {
+   "scene": "rep",
+   "say": "|And then comes the hardest part. You tell the people, whose data it was. Honestly, and quickly. In Europe, you've got seventy two hours to tell the authority. In India, a cyber attack must even be reported within six hours. So don't begin to look for the phone number then!",
+   "cap": "Repair, report, tell them"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Exactly this work, but for real. |In twenty eighteen, British Airways loses the data of more than four hundred thousand customers, with names, and cards. |Somebody had changed the website a little. What you typed in went also to a false address, which looked nearly like the real one. And for more than two months, nobody noticed. |In the end, there's a fine of twenty million pounds.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Think of our clue number two. A server that suddenly talks to a new address! One look at the list, who do we talk to, would've been enough. So look at this list, once a week. Do I know all of them?",
+   "cap": "A new address? Ask why"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two, a number. |Fourteen days. The team of Mandiant looks at hundreds of attacks every year. And in twenty twenty five, the attackers were inside for fourteen days, before somebody noticed. That's the middle of all cases. |And about every third company didn't find it out itself. Somebody else had to call them!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So for your project, that means, if your recorder only keeps three days, then the most important part's already gone. Not all the packets, that's too much. But who talked to whom, when, and how much, keep that for months. That's small, and it was exactly what found our thief.",
+   "cap": "Keep: who, when, how much"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is you. |Make a page out of this project. A drawing of your network. The rules, and why. And the case. |With a time line, the clues, and the repairs. You don't need expensive machines. Three small virtual computers are enough, or only one recording. |And for more practice, there are free recordings of real attacks on the internet, made for learners. Take one every week.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And one day, somebody asks you in an interview. What have you already done? And you don't say, I've watched forty videos. You say, here, look. I've built this, broken it, and found the thief. That's worth more than many certificates.",
+   "cap": "Build it, break it, write it down"
+  },
+  {
+   "scene": "d1",
+   "say": "So is dot seven the thief? |It's a computer, and not a person. |Maybe it was taken over, too, and its owner knows nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "May I attack back? |No! It's forbidden, and you mostly hit the wrong one. |Save the recording, and call the police, or the C E R T.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Should I turn the server off at once? |Better, pull the network, and not the power. |Without power, everything in its memory's gone. And that's often proof.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "And if the shop had used H T T P S? |Then you couldn't read the password. |But the many tries, and the same size? You'd still see them!",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your last three questions. One. Which repair would've saved the most? |The shop may only see the products, not the customers.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Two. Which clue works, even if everything's encrypted? |The sizes. Who, when, and how much.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "And three. You get a new recording. What do you look at first? |The conversations. Who isn't like the others?",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Forty lessons, in four sentences. |You know, how a packet finds its way through the whole world. |You can make it visible, and read it. |You can protect a network, with zones, doors, and alarms. |And you can find, what doesn't fit.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Do you remember lesson one? There, a network was only a cable between two computers. Today, you've read an attack, second by second. That wasn't luck. You did that, step by step. Be proud of it!",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "That was networking for cyber security. In the Linux course, you've learned the computer, and here, the way between them. Now you've got both hands free for the next course. Build your project, and write it down. And then, see you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

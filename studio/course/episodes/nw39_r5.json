@@ -1,0 +1,358 @@
+{
+ "id": "nw39_r5",
+ "title": "No printing on Tuesdays",
+ "yt": {
+  "title": "The printer is on strike on TUESDAYS #shorts",
+  "description": "A true bug report.\n\nFull lesson: Networking for Cyber Security, lesson 39, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "fault"
+  ]
+ },
+ "chapters": {
+  "a": "A real bug report",
+  "end": "",
+  "hook": "Faults with a pattern",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Monday: prints",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Tuesday: nothing",
+     "pos": [
+      0,
+      2.7,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "red",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "Wednesday: prints",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "CreationDate: (Tue",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a program reads \"Tue\"",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "\"not for the printer!\"",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "WHEN does it happen?",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "and when not?",
+     "pos": [
+      0,
+      -4.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "When does it happen?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "And when not?",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "Tue ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "every day at 3",
+     "sub": "is it the backup?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "wifi in the evening",
+     "sub": "all neighbours are at home",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Can a printer be on strike on Tuesdays? It really happened, |and this story teaches you how to find a strange fault. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Somebody writes to Ubuntu, a Linux system. My wife says, our printer doesn't print on Tuesdays. Everybody smiles. But she's right! |In every file for the printer, there's the date. And on Tuesdays, there's T U E in it. |A small program looked at these letters, and thought, oh, that's a quite different kind of file. That's not for the printer!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|She'd done the most important thing. She'd watched, when it happens, and when it doesn't. So ask that, too. Only in the morning? Only with this one customer?",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else? |Slow, every day at three? That's the backup. |Bad wifi, only in the evening? All your neighbours are at home.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The pattern leads you to the fault.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

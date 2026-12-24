@@ -1,0 +1,1491 @@
+{
+ "id": "nw39",
+ "title": "Find the Fault, Step by Step",
+ "yt": {
+  "title": "Network Troubleshooting: Six Steps That Find Nearly Every Fault | Networking for Cyber Security 39",
+  "playlist": "Networking for Cyber Security",
+  "description": "\"The internet doesn't work.\" That can be a cable, an address, a router, a name, a firewall or a program. Beginners try everything at once. Professionals ask six short questions, always in the same order. In my lab I broke my network in every way and wrote down exactly what the computer says each time.\n\nIn this lesson:\n- \"It doesn't work\": three questions first\n- Six steps, from the cable to the program\n- Four messages, four different faults\n- Small packets go, big ones don't\n- Cut it in half\n- One change at a time\n- Real applications: a mail that only flew 500 miles, a printer that was on strike on Tuesdays, and a VPN that only worked for small things\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip a, ip route get, ping, dig, curl -v, ping -M do -s 1472\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "NO INTERNET",
+    "6 STEPS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "where?",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "found",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "network troubleshooting",
+   "no route to host",
+   "connection refused",
+   "connection timed out",
+   "mtu problem",
+   "500 mile email",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "ask": "First ask, then touch",
+  "six": "Six steps",
+  "msg": "The message tells you nearly everything",
+  "mtu": "Small ones go, big ones don't",
+  "half": "Cut it in half",
+  "one": "One change at a time",
+  "app1": "Real application 1: the mail that flew 500 miles",
+  "app2": "Real application 2: no printing on Tuesdays",
+  "app3": "Real application 3: 20 minutes in an office",
+  "d1": "Common doubt: Ping doesn't answer. Is it dead?",
+  "d2": "Common doubt: Why does a restart often help?",
+  "d3": "Common doubt: Is it always DNS?",
+  "d4": "Common doubt: And if I don't find it?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "\"The internet doesn't work!\"",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "cable?   address?   router?   name?   firewall?   program?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "beginner: tries everything, at the same time",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "professional: six questions, always the same order",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Find the Fault",
+   "n": 39,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "ask": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   what exactly do you see?     the message, word by word",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "2   since when? what was changed?",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "3   only you, or everybody? only here, or everywhere?",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "only one PC: look at the PC.  all: look at the middle",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "these three questions save you half an hour",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "six": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  is the line up?          ip link       state UP",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "2  do I have an address?    ip a          not 169.254...",
+     "pos": [
+      0,
+      2.48,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "3  router reachable?        ping 192.168.1.1",
+     "pos": [
+      0,
+      1.46,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "4  the world reachable?     ping 1.1.1.1",
+     "pos": [
+      0,
+      0.43999999999999995,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "5  is the name found?       dig example.com",
+     "pos": [
+      0,
+      -0.5800000000000001,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "block",
+     "t": "6  does the door answer?    curl -v https://...",
+     "pos": [
+      0,
+      -1.5999999999999996,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.6",
+     "mono": true,
+     "h": 0.46
+    },
+    {
+     "k": "text",
+     "t": "the first NO is your fault",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "msg": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "Network is unreachable     I don't know any way",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "No route to host           nobody has this address",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "Connection refused         there! but the door is shut",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "Connection timed out       silence: a firewall",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "four messages, four different faults",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "mtu": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "$ ping -M do -s 1392 10.0.2.10      works",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "$ ping -M do -s 1393 10.0.2.10      too long, mtu=1420",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one single byte too much!",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "ping works. the login works. the page stays white",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a tunnel is narrower than the street",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "half": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "PC",
+     "pos": [
+      -7.0,
+      2.7,
+      0
+     ],
+     "size": [
+      2.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "switch",
+     "pos": [
+      -4.2,
+      2.7,
+      0
+     ],
+     "size": [
+      2.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.46,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      -1.4000000000000004,
+      2.7,
+      0
+     ],
+     "size": [
+      2.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.46,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "firewall",
+     "pos": [
+      1.3999999999999986,
+      2.7,
+      0
+     ],
+     "size": [
+      2.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.46,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "web",
+     "pos": [
+      4.199999999999999,
+      2.7,
+      0
+     ],
+     "size": [
+      2.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.46,
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "database",
+     "pos": [
+      7.0,
+      2.7,
+      0
+     ],
+     "size": [
+      2.4,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.46,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "^",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "test HERE first: does it arrive in the middle?",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "yes: the fault is on the right.   no: on the left",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "64 places: only 6 tests",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "one": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "change ONE thing",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "block",
+     "t": "test",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.7,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "didn't help? put it BACK",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "else: two faults instead of one",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "write it down: when, what, result",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "\"firewall off for a test\": and never on again",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "\"we can't send mail more than 500 miles\"",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a university in the USA. everybody laughs",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "he tests it: near works. far away doesn't!",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "an update had set the waiting time to nearly 0",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "3 thousandths of a second. how far does light get?",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "558 miles",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "\"my wife says the printer doesn't work on Tuesdays\"",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a real bug report for Ubuntu, 2008",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "%%CreationDate: (Tue ...",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the date was in the file. a small program read \"Tue\"",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "white",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "and thought: that's not for the printer",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "ask: WHEN does it happen? and when not?",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "09:00   \"no internet!\"   who else?  all 30 people",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "09:02   ping router: ok      ping 1.1.1.1: ok",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "09:03   dig example.com: timed out     <- first NO",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "09:05   name server: disk full, program stopped",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "09:15   old logs away, started, works",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "and an alarm at 80 % full. so it never comes back",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "not always: many block ping",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "test the real door, too: curl",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "new address, empty memory, new start",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but the cause is still there",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a joke of all administrators. and often true",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "step 5. test it, don't believe it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "explain it to somebody. aloud",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "while you're talking, you'll find it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "ping 1.1.1.1 works. dig doesn't",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the name server: step 5",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Connection refused",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "it's there! start the program",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "my address: 169.254.17.3",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "nobody gave me one: DHCP",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "ask",
+     "color": "violet",
+     "at": "0.1",
+     "lines": [
+      "what, since",
+      "when, who"
+     ]
+    },
+    {
+     "big": "6",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "steps: the",
+      "first no"
+     ]
+    },
+    {
+     "big": "1/2",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "cut the way",
+      "in half"
+     ]
+    },
+    {
+     "big": "1",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "change",
+      "at a time"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "The project: find the attack"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "The telephone rings. |The internet doesn't work! |That can be a cable, an address, the router, a name, the firewall, or only the program. |Beginners restart everything, change five things at the same time, and hope. And if it works again, they don't know why.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Professionals aren't cleverer. They only have an order. Six short questions, always the same ones. And after two minutes, they know where the fault is. Today, you'll learn this order.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirty nine. |Find the fault. Step by step.",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "Before you touch anything, ask three things. |First, what exactly do you see? Not, it doesn't work. But the message, word by word. |Second, since when? And what was changed there? |Third, is it only you, or everybody? Only this website, or all of them? |If it's only one computer, look at this computer. If it's everybody, look at what they've got in common. The switch, the router, the name server.",
+   "cap": ""
+  },
+  {
+   "scene": "ask",
+   "say": "|These three questions cost one minute, and save you half an hour. And very often, the answer to the second one is already the solution. Nothing was changed! Only the new firewall, yesterday evening.",
+   "cap": "What? Since when? Who else?"
+  },
+  {
+   "scene": "six",
+   "say": "And now the six steps. From the bottom to the top. |One. Is the line up at all? Cable in, wifi connected? |Two. Have I got an address? If it begins with one six nine, two five four, nobody's given me one. |Three. Can I reach my own router? |Four. Can I reach the world, by its number? |Five. Is the name found? |And six. Does the door answer, and the program behind it?",
+   "cap": ""
+  },
+  {
+   "scene": "six",
+   "say": "|And now the trick. The first no is your fault! If the router doesn't answer, then don't think about D N S. And if step four works, but step five doesn't, then it's only the name. That's the most common one of all. The internet's there, only the phone book's missing.",
+   "cap": "The first no is the fault"
+  },
+  {
+   "scene": "msg",
+   "say": "I've broken my lab in four ways, and written down, what the computer says. Read these messages very carefully! |Network is unreachable. I took away the way to the router. So your own computer doesn't know any way. The fault's at your place. |No route to host. I called an address that nobody's got. After three seconds, the computer gives up. |Connection refused. Good news! The computer's there, and answers. Only the program isn't running. |And connection timed out. Only silence. Mostly, a firewall's swallowing it.",
+   "cap": ""
+  },
+  {
+   "scene": "msg",
+   "say": "|Most people read, error, and close the window. But in these three words, there's already the solution. Refused, look at the program. Timed out, look at the firewall. Unreachable, look at yourself.",
+   "cap": "Read the message, word by word"
+  },
+  {
+   "scene": "mtu",
+   "say": "And now a really nasty one, in my own tunnel from the lesson about V P N. |I send a ping with one thousand three hundred and ninety two bytes. It works. |One byte more, and it's too long! In the tunnel, there's less space, because of the second envelope. |And what does the user see? The ping works. The login works. But the big page stays white, forever. You could look for days!",
+   "cap": ""
+  },
+  {
+   "scene": "mtu",
+   "say": "|So remember this picture. Small things work, big things hang. Then it's nearly always the size of the packets, the M T U. And you find the limit with this one command. And look out, if somebody's blocked all I C M P, then nobody can tell the sender, that it's too big.",
+   "cap": "Small yes, big no: MTU"
+  },
+  {
+   "scene": "half",
+   "say": "If the way's long, there's a second trick. |From the computer to the database, there are six stations. Beginners begin at the front, and test one after the other. |Better, begin in the middle! With T C P dump, you look, if the packet arrives at the router. |Yes? Then the first half's innocent, and the fault's on the right. No? Then it's on the left. And then you cut this half in half again.",
+   "cap": ""
+  },
+  {
+   "scene": "half",
+   "say": "|With every test, half of the suspects are gone. If there are sixty four places, you only need six tests! And it works not only in networks. A long program, a string of lights, a list of settings, always begin in the middle.",
+   "cap": "Each test: half is gone"
+  },
+  {
+   "scene": "one",
+   "say": "And a rule for your hands. |Change one thing. And test. |Didn't it help? Then put it back! If you change five things, and it works, you don't know why. And if you leave them all, you've soon got two faults instead of one. |And write it down. When, what, and what happened. After two hours, you won't remember it any more.",
+   "cap": ""
+  },
+  {
+   "scene": "one",
+   "say": "|And be very careful with one sentence. I'll only switch the firewall off for a test. That's okay, for one minute. But many big holes began exactly like this. It worked, everybody was happy, and nobody ever switched it on again.",
+   "cap": "One change, test, put it back"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one, the most famous fault in the world. |A professor calls Trey Harris, the administrator of a university. We can't send mails further than five hundred miles! Of course, that's nonsense. A mail doesn't know any miles. |But he tests it. Near cities, it works. Far away ones, it doesn't! |Then he finds it. After an update, a program was reading a wrong settings file. And so, it only waited for the other side for about three thousandths of a second.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And how far does light come in three thousandths of a second? Five hundred and fifty eight miles! So every server further away was too late. The professor was right. So never say, that can't be. Say, show me, and measure it.",
+   "cap": "Never say: that can't be"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |A man writes a bug report, for the Linux system Ubuntu. My wife says, that our printer doesn't work on Tuesdays. Everybody smiles. |But she's right! In every file for the printer, there's the date. And on Tuesdays, there's T U E in it. A small program looked at the file, to find out what it is. |And it saw T U E at a certain place, and thought, oh, that's a file of a quite different kind. That's not for the printer.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|She'd done the most important thing. She'd watched, when it happens, and when it doesn't. So ask that, too. Only in the morning? Only when it rains? Only with this one customer? The pattern leads you to the fault.",
+   "cap": "When does it happen? When not?"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three, how it goes on a normal day. |Nine o'clock, no internet! Who else? All thirty people. So it's something in the middle. |The router answers. The world answers, by its number. |And the name? Timed out. That's the first no! |So the administrator looks at the name server. The disk's full, and the program's stopped. |Old logs away, start it again, and at a quarter past nine, everybody's working.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|But now comes what makes a real professional. They don't go home. They ask, why was it full? And how will I notice it before, the next time? An alarm at eighty percent. So the same fault never comes twice.",
+   "cap": "Repair it, then prevent it"
+  },
+  {
+   "scene": "d1",
+   "say": "Ping doesn't answer. Is the server dead? |Not always, many simply block it. |So also test the real door, with curl.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Why does a restart help so often? |New address, empty memory, everything begins again. |But you haven't found the cause. So it'll come back.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "They say, it's always D N S. Is that true? |It's a joke of all administrators, and very often, it's true. |But it's step five. Test it, don't believe it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "And if I simply don't find it? |Explain it to somebody, aloud. Even to a rubber duck. |While you're talking, you'll often find it yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The world answers by its number, but dig doesn't work. Where's the fault? |The name server. Step five.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Connection refused. Good, or bad? |The computer's there. Look, why the program isn't running.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your address begins with one six nine, two five four. What does that mean? |Nobody's given you one. Look at D H C P.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Ask first. What, since when, and who else? |Six steps, and the first no is the fault. |Cut a long way in half. |And only one change at a time.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now a game for two. One of you breaks something at home. Pulls out a cable, or writes a wrong name server into the settings. And the other one finds it, with the six steps. Then you change places. That's how you really learn it!",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One lesson's left. And now, you'll do everything yourself. We build a small, safe network. Then there's a visitor in it, and we've only got a recording. Who was it? How did they get in? And what did they take? Next, the big project. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}
