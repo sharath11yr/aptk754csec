@@ -46,6 +46,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 41 default deny, ufw in the right order, established, nftables | WannaCry 12 May 2017 through port 445; three rooms web, app, db; Docker ports go around ufw | US-CERT TA17-132A, Trend Micro; docs.docker.com packet filtering; nftables wiki |
 | 42 shebang, chmod +x, variables, $1, quotes, set -euo pipefail | the iTunes 2.0 installer of November 2001, two missing quotation marks; Steam for Linux January 2015, an empty name; the morning report | Slashdot, TidBITS, Mac Observer; The Register, PCWorld; own tests |
 | 43 if, exit code 0, tests, for, while read, functions | a disk guard for all servers; a small guard like fail2ban; 19 July 2024, one update for more than 8 million computers at once | CrowdStrike report; Microsoft blog; own tests |
+| 44 count, from where, against whom, Accepted, what then, the story | password spraying, found by Microsoft in January 2024; a honeypot with about 20 million tries in about 100 days; new sign-in mails and impossible travel | Microsoft blog 25 January 2024; SANS Internet Storm Center; own example log |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -87,3 +88,4 @@ Facts of lesson 40: exit code 22, 301 page and sha256sum tested on this machine
 Facts of lesson 41: ufw order and nft syntax checked in the docs
 Facts of lesson 42: all scripts tested on this machine
 Facts of lesson 43: 0 means yes, the file named 3 and the loops tested on this machine
+Facts of lesson 44: own log of 419 lines, all commands tested on it
