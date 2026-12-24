@@ -1,0 +1,1556 @@
+{
+ "id": "nw15",
+ "title": "NAT",
+ "yt": {
+  "title": "NAT Explained: How One IP Address Serves Your Whole Home | Networking for Cyber Security 15",
+  "playlist": "Networking for Cyber Security",
+  "description": "Millions of homes use the same addresses, 192.168.1. Still, every answer finds the right phone. In my lab, two computers asked the same server, at the same time, with the same port number 50000. Watch what the router did: it changed one of them to 7865, and wrote it down in a table.\n\nIn this lesson:\n- Three groups of private addresses\n- Why nobody on the internet can answer to 192.168.1.11\n- The trick: change the sender, write it in a table\n- My recording: 50000 becomes 7865\n- Coming in from outside: no line in the table, no entry\n- Port forwarding and UPnP: doors that you open yourself\n- Real applications: a family with 20 devices and one address, thousands of people behind one address at a mobile provider, and a camera with an open door\n- Four common doubts, and three practice questions\n\nCommands in this lesson: conntrack -L, nft masquerade, tcpdump\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "1 ADDRESS",
+    "20 DEVICES"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "50000",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "7865",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "nat explained",
+   "private ip address",
+   "port forwarding",
+   "cgnat",
+   "192.168.1.1",
+   "masquerade",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "private": "Addresses that only live inside",
+  "trick": "The trick of the router",
+  "proof": "My recording: twice the same number",
+  "in": "And from outside?",
+  "forward": "Doors that you open yourself",
+  "app1": "Real application 1: a family and 20 devices",
+  "app2": "Real application 2: thousands behind one address",
+  "app3": "Real application 3: a camera with an open door",
+  "d1": "Common doubt: How do I see my public address?",
+  "d2": "Common doubt: Can two devices inside have the same address?",
+  "d3": "Common doubt: Does NAT make games worse?",
+  "d4": "Common doubt: Does IPv6 need NAT?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.6,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.65,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -4.4,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.65,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "your home: 192.168.1.23",
+     "pos": [
+      -5.5,
+      0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "phone",
+     "pos": [
+      4.4,
+      2.0,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.65,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "phone",
+     "pos": [
+      6.6,
+      2.0,
+      0
+     ],
+     "at": "0.2",
+     "s": 0.65,
+     "color": "blue",
+     "d": 5
+    },
+    {
+     "k": "text",
+     "t": "my home: 192.168.1.23",
+     "pos": [
+      5.5,
+      0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the same address?!",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "so who gets the answer?",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "NAT",
+   "n": 15,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "private": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.0.0/16      65,536      at home",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "10.0.0.0/8          16.7 million   companies, cloud",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      15.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "172.16.0.0/12       1 million      often Docker",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "free for everybody, and used by everybody",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "on the internet: thrown away",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "trick": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -7.0,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.6,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      3.6,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "h": 0.62
+    },
+    {
+     "k": "rack",
+     "pos": [
+      7.0,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.5,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "from 192.168.1.11",
+     "pos": [
+      -4.6,
+      0.8,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "from 203.0.113.5",
+     "pos": [
+      4.6,
+      0.8,
+      0
+     ],
+     "size": [
+      7.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -5.8,
+       2.6,
+       0
+      ],
+      [
+       -3.9,
+       2.72,
+       0.1
+      ],
+      [
+       -2.0,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.0,
+       2.6,
+       0
+      ],
+      [
+       3.95,
+       2.72,
+       0.1
+      ],
+      [
+       5.9,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the table:   .11  <->  this connection",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "NAT = network address translation",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "proof": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "inside",
+     "pos": [
+      -4.4,
+      3.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "outside",
+     "pos": [
+      4.4,
+      3.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": ".11 : 50000",
+     "pos": [
+      -4.4,
+      2.7,
+      0
+     ],
+     "size": [
+      6.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": ".12 : 50000",
+     "pos": [
+      -4.4,
+      1.5,
+      0
+     ],
+     "size": [
+      6.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "d": 18
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.5 : 50000",
+     "pos": [
+      4.4,
+      2.7,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.5 : 7865",
+     "pos": [
+      4.4,
+      1.5,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the server sees one address, two numbers",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "answer to 7865?  ->  computer 12",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "in": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      6.4,
+      2.0,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.9,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "a stranger",
+     "pos": [
+      6.4,
+      0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.0,
+       2.3,
+       0
+      ],
+      [
+       3.65,
+       2.42,
+       0.1
+      ],
+      [
+       2.3,
+       2.3,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "not in my table",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -6.0,
+      2.2,
+      0
+     ],
+     "at": "0",
+     "s": 0.85,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "not reached",
+     "pos": [
+      -6.0,
+      0.8,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "useful, but NOT a firewall",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the bad link you click goes out from inside",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "1.0",
+     "d": 60
+    }
+   ]
+  },
+  "forward": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "port 8080 from outside  ->  192.168.1.50 : 80",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      15.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "port forwarding: a fixed line in the table",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "UPnP",
+     "pos": [
+      -4.8,
+      0.7,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "a program opens a door by itself",
+     "pos": [
+      2.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "turn it off, if you can",
+     "pos": [
+      2.6,
+      -0.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "better: a VPN into your home",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "router",
+     "fs": 42,
+     "lines": [
+      {
+       "t": "conntrack -L",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "src=.11 sport=50000 -> dport=50000",
+       "at": "0.1",
+       "d": 18,
+       "color": "green"
+      },
+      {
+       "t": "src=.12 sport=50000 -> dport=7865",
+       "at": "0.1",
+       "d": 26,
+       "color": "amber",
+       "hl": "0.1"
+      },
+      {
+       "t": "...  1,900 lines",
+       "at": "0.2",
+       "color": "soft"
+      },
+      {
+       "t": "table full, dropping packet",
+       "at": "0.3",
+       "color": "red",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1 page = 30 lines",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "20 devices",
+     "pos": [
+      6.0,
+      1.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "full? restart helps",
+     "pos": [
+      6.0,
+      0.2,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "now you know why",
+     "pos": [
+      6.0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -7.2,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 0
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -5.7,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 4
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -4.2,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 8
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -2.7,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 12
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -1.2000000000000002,
+      2.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.45,
+     "color": "blue",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "provider: 1 address",
+     "pos": [
+      4.0,
+      2.5,
+      0
+     ],
+     "size": [
+      6.4,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.58,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "thousands of people",
+     "pos": [
+      -4.2,
+      0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "who was 203.0.113.5 at 20:15?",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "without the port number: nobody can say",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "log: time + address + PORT",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "camera .50",
+     "pos": [
+      -5.4,
+      2.6,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "port forwarded, password: admin",
+     "pos": [
+      -4.8,
+      1.3,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "red",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "minutes later:",
+     "pos": [
+      4.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "robots knock",
+     "pos": [
+      4.0,
+      2.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.2",
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "1  close the port, UPnP off",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2  new password, update",
+     "pos": [
+      0,
+      -0.8500000000000001,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "3  look at it over a VPN",
+     "pos": [
+      0,
+      -1.9000000000000001,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 56
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "router menu, or ask a website",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "your PC only knows the private one",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: inside, each one needs its own",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in two homes: no problem",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "friends cannot call you directly",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a server in the middle helps",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: enough addresses for all",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then the firewall is really needed",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "10.20.30.40: private or public?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "private: it starts with 10",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "blue",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "two PCs, both use port 50000. what now?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the router changes one",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a port forwarding that nobody knows",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "close it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "private",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "192.168, 10,",
+      "172.16"
+     ]
+    },
+    {
+     "big": "table",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "who asked",
+      "for what"
+     ]
+    },
+    {
+     "big": "ports",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "tell them",
+      "apart"
+     ]
+    },
+    {
+     "big": "doors",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "open ones are",
+      "for everybody"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "DHCP: who gives the addresses?"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Look at your phone. |Its address is one nine two, dot one six eight, dot one, dot twenty three. |And mine? Exactly the same! And millions of other phones in the world, too.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|So if a website sends its answer to this address, who gets it? You, or me? Nobody! And still, it works, a thousand times a day. Your router does a small magic trick, and I've recorded it. After this video, you'll see it, too.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fifteen. |N A T. One address for the whole home.",
+   "cap": ""
+  },
+  {
+   "scene": "private",
+   "say": "There are three groups of addresses that only live inside. They're called private. |One nine two, dot one six eight. That's what most homes have. |Ten, dot something. Companies and clouds like it, because it's huge. And one seven two, dot sixteen, that's often Docker. |Everybody may use them, without asking anybody. So everybody has them.",
+   "cap": ""
+  },
+  {
+   "scene": "private",
+   "say": "|But that has a price. On the internet, nobody knows where they are. If a packet to such an address comes to a provider, it's thrown away. It's like a letter with only the words, second floor, left door. In which house?",
+   "cap": "Private = only inside"
+  },
+  {
+   "scene": "trick",
+   "say": "Here's what the router does. |My computer sends a packet. On it stands, from one nine two, dot one six eight, dot one, dot eleven. |The router crosses this out, and writes its own public address. For the server, it looks as if the router had asked. |And then the router writes down in a table, this connection belongs to number eleven.",
+   "cap": ""
+  },
+  {
+   "scene": "trick",
+   "say": "|When the answer comes, it looks into the table, changes the address back, and gives it to number eleven. It's like the secretary of a big company. All the letters go out with the address of the company, and she knows who has written what. It's called network address translation, N A T.",
+   "cap": "Cross out, write down, change back"
+  },
+  {
+   "scene": "proof",
+   "say": "But what happens, if two computers ask the same server? |I made it difficult, on purpose. Both of them use the same port, fifty thousand. |Computer eleven goes out first. The router keeps the number. |And now computer twelve. Fifty thousand is already taken! So look, the router changes it to seven eight six five.",
+   "cap": ""
+  },
+  {
+   "scene": "proof",
+   "say": "|In the log of the server, there's twice the same visitor. But the answers go to two different numbers, and so each one finds its way back. There are more than sixty thousand of these numbers for every server. That's how a whole company fits behind one address.",
+   "cap": "The port number tells them apart"
+  },
+  {
+   "scene": "in",
+   "say": "And what if a stranger from outside wants to come in? |They only know the address of the router. They knock there. |The router looks into its table. Nobody has asked for that. So it doesn't know who should get it. The packet ends here.",
+   "cap": ""
+  },
+  {
+   "scene": "in",
+   "say": "|That's a nice side effect. But N A T isn't a firewall, and it wasn't made for security. If you click on a bad link, the connection goes out from inside, and it's written into the table, like all the others. So you still need a real firewall, and a clear head.",
+   "cap": "NAT hides, but it does not protect"
+  },
+  {
+   "scene": "forward",
+   "say": "But sometimes, you want somebody to come in. For a game, or for your own small server. |Then you write a fixed line into the table. Everything that comes to port eighty eighty goes to number fifty. That's port forwarding. |And there's also U P n P. With it, a program can open such a door by itself, without asking you. It's comfortable, but a bad program can do it, too. So turn it off, if you don't need it.",
+   "cap": ""
+  },
+  {
+   "scene": "forward",
+   "say": "|And remember, a door is open for everybody, not only for your friends. Robots find it, often after a few minutes. So for your own things at home, take a V P N. One door, with a really good lock.",
+   "cap": "An open port is open for everybody"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. A family with phones, a T V, two laptops, and lamps. |On a Linux router, you can look at the table. There are my two lines from the test. |One modern page can open thirty connections. With twenty devices, you quickly get a table with thousands of lines. |And a small cheap router has only a small table. If it's full, new pages don't open, while the old ones still work.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|You know the famous advice, turn it off and on again. Now you know one reason why it helps. The table's empty again! But if you need that every week, look for the device that opens so many connections. Maybe it's ill.",
+   "cap": "A full table: new pages fail"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Your mobile provider does the same, but with a big table. |Thousands of people share one public address, at the same time. |Now the police asks, who was this address, at a quarter past eight? |And the provider says, that was thousands of people! Europol has complained about this for years. Innocent people can come under suspicion.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|For you as a defender, there are two lessons. In your logs, always write the port number, too, and the exact time. And if you block one address, you may lock out a whole city quarter, because of one bad person.",
+   "cap": "One address can be thousands of people"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. Somebody wants to see the camera at home from their phone. |So they forward a port, and leave the password, admin. |After a short time, robots from the whole world are knocking. They look for exactly this, day and night. And then strangers look into the living room. |Here's the repair. Close the port. Give it a new password, and an update. And look at it only over a V P N.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "And how do you find open doors? Look into the menu of your router, under port forwarding, or U P n P. Do you know every line there? If not, delete it, and see if anybody complains.",
+   "cap": "Check your router: know every open door"
+  },
+  {
+   "scene": "d1",
+   "say": "How do I see my public address? |In the menu of the router, or a website tells you. |Your computer itself only knows the private one.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can two devices in my home have the same one? |No. Inside, everybody needs their own. |But in two different homes, that's no problem.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Why does my game say, strict N A T? |Your friends can't call you directly. |So games take a server in the middle. Both of you call it from inside.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Do we need N A T with I P version six? |No, there are enough addresses for everybody. |But then, the firewall in your router really has to do its job.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Ten, dot twenty, dot thirty, dot forty. Private, or public? |Private. It starts with ten.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Two computers go out with the same port number. What does the router do? |It changes one of them, and writes it into the table.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. In your router, there's a port forwarding, and nobody in the family knows it. What do you do? |Close it.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Private addresses only live inside. |The router changes the sender, and writes it into a table. |The port numbers keep the connections apart. |And a door that you open is open for everybody.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own address inside, and then at the public one. Two different numbers? Then N A T is working for you, right now.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "But who gave your phone the number twenty three? You've never typed it in! There's somebody in your network who gives addresses to everybody. And in my lab, a wrong one was simply faster, and three of five new devices believed it. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

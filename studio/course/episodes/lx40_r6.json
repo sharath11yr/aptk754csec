@@ -16,7 +16,7 @@
  "chapters": {
   "a": "What does it send?",
   "end": "",
-  "hook": "What does it send?",
+  "hook": "curl -v",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -434,7 +434,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "You type an address, press enter, |and a page is there. What did your browser say to the server? |Let's listen to the two of them.",
+   "say": "What does your browser really say to a website? Curl, minus V, |in Linux shows you every line of it. |Let's listen to the two of them.",
    "cap": ""
   },
   {

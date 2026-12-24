@@ -1,0 +1,345 @@
+{
+ "id": "nw15_r5",
+ "title": "The camera with the open door",
+ "yt": {
+  "title": "Strangers can watch YOUR camera. Check this #shorts",
+  "description": "Port forwarding done wrong.\n\nFull lesson: Networking for Cyber Security, lesson 15, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "nat"
+  ]
+ },
+ "chapters": {
+  "a": "Three steps",
+  "end": "",
+  "hook": "Port forwarding",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "port open + password: admin",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "robots find it",
+     "pos": [
+      0,
+      2.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "1  close the port",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.6,
+     "subh": 0.8,
+     "sub": "UPnP: off",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2  new password",
+     "pos": [
+      0,
+      -0.30000000000000004,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.6,
+     "subh": 0.8,
+     "sub": "and an update",
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "3  VPN",
+     "pos": [
+      0,
+      -1.9000000000000001,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.6,
+     "subh": 0.8,
+     "sub": "one door, a good lock",
+     "d": 52
+    },
+    {
+     "k": "text",
+     "t": "know every open door",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Know every",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "open door",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "camera",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's close it",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "home server",
+     "sub": "the same: only by VPN",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "office",
+     "sub": "remote desktop: never open",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What's port forwarding? You open a door in your router, for example for a camera. And then, strangers can knock, |too. |Let's close it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|To see the camera from their phone, somebody opened a port in the router. And the password's still, admin. |Robots look for that all over the world, day and night. |So close the port, and turn off U P n P. Give the camera a new password, and an update. And look at it only over a V P N.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then open the menu of your router. Do you know every open port there? If not, delete it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What else shouldn't be open? |Your home server, with your photos. |And in an office, remote desktop. That's one of the favourite doors of attackers.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "An open port is open for everybody.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

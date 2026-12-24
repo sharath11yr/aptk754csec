@@ -1,0 +1,1785 @@
+{
+ "id": "nw17",
+ "title": "Routing",
+ "yt": {
+  "title": "Routing Explained: How a Packet Finds Japan Without a Map | Networking for Cyber Security 17",
+  "playlist": "Networking for Cyber Security",
+  "description": "No router in the world knows the whole way. Each one only knows the next step. I built a small internet with four routers: we follow a packet through it, cut a cable in the middle, and send a packet into a circle, where it was seen 47 times before it died.\n\nIn this lesson:\n- The gateway: the door out of your street\n- The routing table: a short list, read line by line\n- Hop by hop: nobody knows the whole way\n- The most exact line wins - measured\n- A cable is cut: the second way takes over\n- The circle: 47 times the same packet\n- Real applications: a laptop in two networks at once, a shop with two internet lines, and a VPN that takes only a part of your data\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip route, ip route get, traceroute, ip route add\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "NO MAP",
+    "HOW THEN?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "next",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "hop",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "routing explained",
+   "default gateway",
+   "routing table",
+   "ip route",
+   "longest prefix match",
+   "how routers work",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "gateway": "The door out of your street",
+  "table": "The short list",
+  "hops": "Step by step through my internet",
+  "exact": "The most exact line wins",
+  "second": "I cut the cable",
+  "circle": "The circle",
+  "app1": "Real application 1: two networks at once",
+  "app2": "Real application 2: a shop with two lines",
+  "app3": "Real application 3: a VPN for only a part",
+  "d1": "Common doubt: Is a gateway something else than a router?",
+  "d2": "Common doubt: Does the answer take the same way back?",
+  "d3": "Common doubt: How big is the biggest table?",
+  "d4": "Common doubt: Can my Linux PC be a router?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -7.0,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "rack",
+     "pos": [
+      7.0,
+      1.6,
+      0
+     ],
+     "at": "0",
+     "s": 0.6,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "R1",
+     "pos": [
+      -3.6,
+      2.2,
+      0
+     ],
+     "size": [
+      1.6,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "R2",
+     "pos": [
+      -1.2000000000000002,
+      2.2,
+      0
+     ],
+     "size": [
+      1.6,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 8
+    },
+    {
+     "k": "block",
+     "t": "R3",
+     "pos": [
+      1.1999999999999997,
+      2.2,
+      0
+     ],
+     "size": [
+      1.6,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "R4",
+     "pos": [
+      3.599999999999999,
+      2.2,
+      0
+     ],
+     "size": [
+      1.6,
+      1.1,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "I don't know the way",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "I don't know the way",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "and it still arrives",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Routing",
+   "n": 17,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "gateway": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -6.4,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "to 192.168.1.12",
+     "pos": [
+      1.8,
+      3.2,
+      0
+     ],
+     "size": [
+      7.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "my street: straight to it",
+     "pos": [
+      1.8,
+      2.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "to 203.0.113.80",
+     "pos": [
+      1.8,
+      1.0,
+      0
+     ],
+     "size": [
+      7.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "not my street: to the gateway",
+     "pos": [
+      1.8,
+      0.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "letter: to 203.0.113.80",
+     "pos": [
+      -3.8,
+      -1.7,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "envelope: MAC of the router",
+     "pos": [
+      4.4,
+      -1.7,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "blue",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "table": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "router R1",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "ip route",
+       "p": "$",
+       "at": "0",
+       "type": true
+      },
+      {
+       "t": "10.0.1.0/24  dev r0",
+       "at": "0.1",
+       "color": "green",
+       "hl": "0.1"
+      },
+      {
+       "t": "10.0.12.0/24 dev r1",
+       "at": "0.1",
+       "d": 12,
+       "color": "green"
+      },
+      {
+       "t": "203.0.113.0/24 via 10.0.12.2",
+       "at": "0.2",
+       "color": "amber",
+       "hl": "0.2"
+      },
+      {
+       "t": "default via 10.0.12.2",
+       "at": "0.3",
+       "color": "blue",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I live here",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "next step",
+     "pos": [
+      6.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "everything else",
+     "pos": [
+      6.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "4 lines!",
+     "pos": [
+      6.0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "hops": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "pc",
+     "pos": [
+      -7.4,
+      2.4,
+      0
+     ],
+     "size": [
+      2.2,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "R1",
+     "pos": [
+      -4.0,
+      2.4,
+      0
+     ],
+     "size": [
+      2.2,
+      1.0,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "R2",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      2.2,
+      1.0,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "R3",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      2.2,
+      1.0,
+      0.8
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "R4",
+     "pos": [
+      4.0,
+      2.4,
+      0
+     ],
+     "size": [
+      2.2,
+      1.0,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "web",
+     "pos": [
+      7.4,
+      2.4,
+      0
+     ],
+     "size": [
+      2.2,
+      1.0,
+      0.8
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.2,
+       2.4,
+       0
+      ],
+      [
+       -5.2,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.6,
+       0
+      ],
+      [
+       -1.2,
+       3.3,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       2.2,
+       0
+      ],
+      [
+       -1.2,
+       1.3,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.2,
+       3.3,
+       0
+      ],
+      [
+       2.8,
+       2.6,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       1.2,
+       1.3,
+       0
+      ],
+      [
+       2.8,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       5.2,
+       2.4,
+       0
+      ],
+      [
+       6.2,
+       2.4,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "steel",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "1   10.0.1.1     R1",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2   10.0.12.2    R2",
+     "pos": [
+      0,
+      -0.98,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "3   10.0.24.4    R4",
+     "pos": [
+      0,
+      -1.76,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 52
+    },
+    {
+     "k": "block",
+     "t": "4   10.0.9.80    the server",
+     "pos": [
+      0,
+      -2.54,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.42,
+     "d": 78
+    },
+    {
+     "k": "text",
+     "t": "TTL 64 -> 61",
+     "pos": [
+      6.6,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "exact": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "to 203.0.113.80",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "203.0.112.0/22    1024 addresses   way A",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.0/24     256 addresses   way B",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "same list, one line more: the wrong server answers",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.54,
+     "color": "red",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.0/25     128 addresses   way A",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "order does not matter. exact beats big",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "second": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "10.0.9.0/24 via R2   metric 10",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "10.0.9.0/24 via R3   metric 20",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "smaller number = better way",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 46
+    },
+    {
+     "k": "text",
+     "t": "cable to R2: cut",
+     "pos": [
+      -4.6,
+      -0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "over R3: it works",
+     "pos": [
+      4.6,
+      -0.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "by hand: static.   by themselves: OSPF, BGP",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "circle": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "R1",
+     "pos": [
+      -4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      3.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.75
+    },
+    {
+     "k": "block",
+     "t": "R2",
+     "pos": [
+      4.6,
+      2.6,
+      0
+     ],
+     "size": [
+      3.0,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.75
+    },
+    {
+     "k": "text",
+     "t": "to R2, please",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.8,
+       3.0,
+       0
+      ],
+      [
+       0.0,
+       3.12,
+       0.1
+      ],
+      [
+       2.8,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "to R1, please",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.1",
+     "d": 26
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       2.1,
+       0
+      ],
+      [
+       0.0,
+       2.22,
+       0.1
+      ],
+      [
+       -2.8,
+       2.1,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "amber",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "1 ping, seen 47 times on one cable",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Time to live exceeded",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "without the counter: forever",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "laptop",
+     "fs": 42,
+     "lines": [
+      {
+       "t": "ip route",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "default via 192.168.1.1",
+       "at": "0.1",
+       "d": 10,
+       "color": "green"
+      },
+      {
+       "t": "dev cable  metric 100",
+       "at": "0.1",
+       "d": 14,
+       "color": "green"
+      },
+      {
+       "t": "default via 172.20.10.1",
+       "at": "0.1",
+       "d": 30,
+       "color": "amber"
+      },
+      {
+       "t": "dev wifi   metric 600",
+       "at": "0.1",
+       "d": 34,
+       "color": "amber"
+      },
+      {
+       "t": "ip route get 203.0.113.80",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "via 192.168.1.1 dev cable",
+       "at": "0.2",
+       "d": 16,
+       "color": "blue",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "100 beats 600",
+     "pos": [
+      6.0,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "cable is dead?",
+     "pos": [
+      6.0,
+      0.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "then it still wins",
+     "pos": [
+      6.0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.42,
+     "color": "red",
+     "at": "1.0",
+     "d": 24
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "card machine",
+     "pos": [
+      -6.2,
+      2.4,
+      0
+     ],
+     "size": [
+      4.8,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      -0.6,
+      2.4,
+      0
+     ],
+     "size": [
+      3.2,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "fibre    10",
+     "pos": [
+      5.2,
+      3.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "mobile   20",
+     "pos": [
+      5.2,
+      1.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "blue",
+     "at": "0.1",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "the digger cuts the fibre",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "cable plugged in, but dead: test with ping",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "pull the plug once, and look",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "10.20.0.0/16   via VPN",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "default        via 192.168.1.1",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "work: through the tunnel",
+     "pos": [
+      -4.6,
+      0.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "violet",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "video: straight out",
+     "pos": [
+      4.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "split tunnel: fast, but half of it is unseen",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a false line leads around the VPN: 2024",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "gateway = the router of your street",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "same box, other name",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "not always",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "every direction decides for itself",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "about 1 million lines",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in the big routers of the internet",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "net.ipv4.ip_forward = 1",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "all four in my lab are Linux",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "10.0.0.0/8 or 10.5.0.0/16, for 10.5.1.1?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "/16: it is more exact",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "neighbours work, the internet does not",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "look for the default line",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "traceroute: A, B, A, B, A, B",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "a loop: two routers disagree",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "next",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "only the",
+      "next step"
+     ]
+    },
+    {
+     "big": "exact",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "beats big"
+     ]
+    },
+    {
+     "big": "2 ways",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "the smaller",
+      "metric first"
+     ]
+    },
+    {
+     "big": "TTL",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "ends every",
+      "circle"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "BGP: how the internet finds its way"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your laptop wants to talk to a server in Japan. |Between them, there are maybe fifteen routers. |And if you ask one of them for the way, it says, sorry, I don't know the way.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|And still, the packet arrives, in less than a second. How's that possible? I've built my own small internet, with four routers. Today, we'll walk through it. Then I'll cut a cable, and at the end, I'll send a packet into a circle.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson seventeen. |Routing. The next step is enough.",
+   "cap": ""
+  },
+  {
+   "scene": "gateway",
+   "say": "Your computer first asks one single question. Is it in my street? |Number twelve? Yes. So straight to it, with A R P, and the switch. |And two oh three? No. So give it to the gateway. That's only another word for the router in your street, the door out.",
+   "cap": ""
+  },
+  {
+   "scene": "gateway",
+   "say": "|And now something important that many people mix up. On the letter, there's still the address of the server. Only on the envelope around it, there's the MAC address of the router. The letter stays the same, but the envelope is changed at every step.",
+   "cap": "IP stays, MAC changes at every hop"
+  },
+  {
+   "scene": "table",
+   "say": "And here's the list inside a router. It's called the routing table. |These streets are directly at my door. I live there. |For this network, give it to my neighbour, ten, dot zero, dot twelve, dot two. |And default means, everything else. If you don't know it, give it there.",
+   "cap": ""
+  },
+  {
+   "scene": "table",
+   "say": "|Four lines, and that's enough for the whole world! It's like the signs on the motorway. There's no sign with every street in Tokyo. There's only a sign, airport, this way. And at the airport, there are new signs.",
+   "cap": "Not the way, only the next step"
+  },
+  {
+   "scene": "hops",
+   "say": "This is my small internet. Four routers, and in the middle, there are two ways. |With traceroute, I make every step visible. First comes R one. It says, for this, go to R two. R two says, go to R four. And R four says, oh, this one lives in my street. There's the server!",
+   "cap": ""
+  },
+  {
+   "scene": "hops",
+   "say": "|Every router has looked at the packet for a tiny moment, read one line, and passed it on. And everyone has counted the number on it down by one. Sixty four became sixty one. So with this number, you can see from far away, how many routers were on the way.",
+   "cap": "Every router: one look, one step"
+  },
+  {
+   "scene": "exact",
+   "say": "And what if two lines fit? I tested that, with two servers. |First, there was only one line, a big network of a thousand addresses, on way A. The right server answered. |Then I added a line for a smaller part of it, on way B. And at once, another server answered! |So I added an even smaller one, on way A. And the right one was back.",
+   "cap": ""
+  },
+  {
+   "scene": "exact",
+   "say": "|The rule is, the most exact line wins. The sign, city centre, beats the sign, all directions. Remember this rule well. With exactly this trick, a whole country once took YouTube off the internet, by mistake. That's the next lesson.",
+   "cap": "The longest prefix wins"
+  },
+  {
+   "scene": "second",
+   "say": "Now I take the scissors. |In R one, there are two lines for the same goal. One over R two, with the number ten, and one over R three, with the number twenty. The smaller number is the better way. |I cut the cable to R two. The first line disappears, the second one takes over, and the server answers again, over R three.",
+   "cap": ""
+  },
+  {
+   "scene": "second",
+   "say": "|I wrote these lines by hand. With four routers, that's okay. But with four thousand? So routers talk to each other. They tell their neighbours what they can reach. Inside a company, that's often a protocol called O S P F, and between the companies of the world, it's B G P.",
+   "cap": "Two ways: one may break"
+  },
+  {
+   "scene": "circle",
+   "say": "And now I make a mistake, on purpose. |R one says, go to R two. And R two says, go to R one. Like in an office, where everybody sends you to the next door! |I sent one single ping, and I listened on the cable between them. I saw it pass forty seven times. |Then the counter was at zero, and a router threw it away. Time to live exceeded.",
+   "cap": ""
+  },
+  {
+   "scene": "circle",
+   "say": "|Without this counter, it would run forever, and the next one, too, until nothing works any more. Do you remember the circle in the switches, in lesson seven? There, no counter helped us. Up here, there is one.",
+   "cap": "The same two routers again and again = a loop"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Your laptop has a cable, and wifi from your phone. |So there are two doors, with two numbers. One hundred for the cable, and six hundred for the wifi. |If you want to know which way it takes, ask it. I P route get. It takes the cable.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Now imagine the cable's plugged in, but there's no internet behind it. The laptop still takes it, because the smaller number wins! That's why it sometimes helps to pull out the cable. You've just deleted a line in the routing table, by hand.",
+   "cap": "ip route get: which way, really?"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. In a shop, without internet, nobody can pay by card. |So the router has two lines, a fast one with fibre, and a slow one over mobile. |Outside, a digger cuts the fibre. The router changes over, and the queue keeps moving. |But be careful. Often, the cable to the box is still fine, and only behind it, everything's dead. So a good router sends a ping through each line, all the time.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And the most important thing? Test it. One evening, after closing time, pull the plug of the fibre, and look. Many companies only notice on the bad day, that their second line was never paid.",
+   "cap": "A second way that you never tested is not one"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. You work from home, with a V P N. |In your list, there's now one more line. Ten, dot twenty goes into the tunnel, and all the rest goes straight out. |So your work is protected, and your video doesn't have to go through the company. |That's called a split tunnel. It's fast, but the company doesn't see the other half.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And do you remember the most exact line wins? In twenty twenty four, researchers showed that a false D H C P server can send your computer such exact lines, and lead data around the V P N. It's called TunnelVision. So the protection of the last lesson helps here, too.",
+   "cap": "A route decides what the VPN protects"
+  },
+  {
+   "scene": "d1",
+   "say": "Is a gateway something else than a router? |No, it's the router in your street, as your computer sees it. |The same box, with another name.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does the answer come back on the same way? |Not always. |Every router decides again for the way back. And that's quite normal.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "How big can such a list get? |In the big routers of the internet, there are about one million lines. |They don't have a default. They have to know everybody.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can my own computer be a router? |Yes. One switch in Linux, I P forward, and it passes packets on. |All four routers in my lab are only Linux.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Two lines fit, slash eight, and slash sixteen. Which one wins? |Slash sixteen. It's more exact.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You can reach all your neighbours, but nothing on the internet. What do you check first? |If there's a default line, and if it's the right one.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Traceroute shows A, B, A, B, and so on. What's that? |A loop. Two routers send it to each other.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Every router only knows the next step. |If several lines fit, the most exact one wins. |With two ways, one of them may break. |And the counter ends every circle.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type I P route on your computer. On Windows, it's route print. Can you find your default line? That's your door to the world.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "My four routers belong to me. But the real internet belongs to about eighty thousand companies, and they have to believe each other! In the year two thousand and eight, one of them said something wrong, and YouTube was gone, in the whole world. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -16,7 +16,7 @@
  "chapters": {
   "a": "What do you do first?",
   "end": "",
-  "hook": "What do you do first?",
+  "hook": "systemctl status",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -428,7 +428,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Failed. A red word, |and your heart beats faster. What's the first thing you do? Not the internet. |Let's go in three steps.",
+   "say": "What do you do when a Linux service says, failed? Don't search the internet first. Ask systemctl status, |and the journal. |Let's go in three steps.",
    "cap": ""
   },
   {

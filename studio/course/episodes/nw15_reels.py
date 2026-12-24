@@ -1,0 +1,33 @@
+"""Reels for Networking 15, written separately for the vertical screen."""
+from scenekit import *
+reel = reels(__file__, 15, "nat", c="nw")
+L = reel(1, "Your IP is the same as mine", "Private addresses and NAT.", "Your phone and mine have the SAME IP")
+L.scene("a", "The router's trick", dict(type="stage", acc="amber", items=[M("phone", 0, 3.5, "0", 0.6), rw("from 192.168.1.23", 1.9, "0.1", "blue", w=8.6, h=0.62, hot=["0.1"]), down(0, 1.3, 0.7, "0.1", "amber", d=14), B("router", 0, 0.0, "0.1", (5.0, 1.1, 0.9), "amber", h=0.62, d=18), down(0, -0.7, -1.3, "0.2", "green"), rw("from 203.0.113.5", -1.9, "0.2", "green", w=8.6, h=0.62, hot=["0.2"]), T("written in a table", 0, -3.2, "0.3", 0.65, "white"), T("answer: changed back", 0, -4.2, "1.0", 0.65, "green")]),
+  "|Your phone sends a packet, with its private address on it. |The router crosses that out, and writes its own public address. For the website, it looks as if the router had asked. |And then it writes into a table, who it was.",
+  "|When the answer comes, the router looks into the table, changes the address back, and gives it to your phone. It's like a secretary who knows who has written which letter.")
+END(L, "Inside: the same. Outside: the router.", "Millions share", "192.168.1.x")
+L = reel(2, "50000 becomes 7865", "NAT recorded in a lab.", "Two PCs, one port: watch the router")
+L.scene("a", "My recording", dict(type="stage", acc="green", items=[T("inside", 0, 4.3, "0.1", 0.55, "blue"), rw(".11 : 50000", 3.4, "0.1", "blue", w=7.6, h=0.68), rw(".12 : 50000", 2.2, "0.1", "blue", w=7.6, h=0.68, d=22), T("outside", 0, 0.8, "0.2", 0.55, "green"), rw("203.0.113.5 : 50000", -0.1, "0.2", "green", w=9.0, h=0.6), rw("203.0.113.5 : 7865", -1.3, "0.3", "amber", w=9.0, h=0.6, hot=["0.3"]), T("7865 = computer 12", 0, -3.4, "1.0", 0.75, "white")]),
+  "|Both computers ask the same server, and both use the port number fifty thousand. |The first one goes out. The router keeps the number. |But for the second one, it's already taken. So the router changes it, to seven eight six five!",
+  "|The server sees one address, but two numbers. When an answer comes to seven eight six five, the router knows, this is for computer twelve. That's how a whole company fits behind one address.")
+END(L, "One address, thousands of numbers.", "The port number", "tells them apart")
+L = reel(3, "Why turning the router off and on helps", "The NAT table is full.", "Why does RESTARTING the router work?")
+L.scene("a", "The table", dict(type="stage", acc="amber", items=[T("1 page = 30 lines", 0, 3.8, "0.1", 0.7, "white"), T("x 20 devices", 0, 2.8, "0.1", 0.7, "white", d=16), *[rw(t, 1.4 - i * 0.98, "0.2", c, w=8.6, h=0.54, d=i * 8) for i, (t, c) in enumerate([(".11  50000   shop", "blue"), (".12  7865    mail", "blue"), (".23  41200   video", "blue"), ("... full", "red")])], T("new pages: no", 0, -3.0, "0.2", 0.68, "red", d=36), T("restart = empty table", 0, -4.2, "1.0", 0.7, "green")]),
+  "|One modern page opens about thirty connections, and you have twenty devices. For every connection, the router writes a line into a table. |But a cheap router only has a small table. When it's full, new pages don't open. And the old ones still work. Very strange!",
+  "|You turn it off and on, and the table's empty again. That's one reason why it helps. But if you need it every week, look for the device that opens so many.")
+END(L, "Not magic, only an empty table.", "Off, on:", "empty table")
+L = reel(4, "One IP address, thousands of people", "Carrier-grade NAT.", "Your IP is shared with THOUSANDS of people")
+L.scene("a", "Your mobile provider", dict(type="stage", acc="blue", items=[*[M("phone", -3.4 + (i % 5) * 1.7, 3.6 - (i // 5) * 1.75, "0.1", 0.36, d=i * 3) for i in range(10)], B("1 public address", 0, 0.1, "0.1", (8.4, 1.2, 0.9), "amber", h=0.62, d=34), T("who was it at 20:15?", 0, -1.4, "0.2", 0.68, "blue"), T("nobody knows", 0, -2.4, "0.2", 0.8, "red", d=24), T("log the port, too", 0, -4.0, "1.0", 0.75, "green")]),
+  "|There aren't enough addresses. So your mobile provider puts thousands of customers behind a single one, at the same time. |The police asks, who was it, at a quarter past eight? And without the port number, nobody can say that. Europol has warned about it for years.",
+  "|So in your own logs, always write down the port, and the exact time. And be careful with blocking. One blocked address can be half a city.")
+END(L, "An address is not a person.", "Time, address,", "and port")
+L = reel(5, "The camera with the open door", "Port forwarding done wrong.", "Strangers can watch YOUR camera. Check this")
+L.scene("a", "Three steps", dict(type="stage", acc="red", items=[T("port open + password: admin", 0, 3.9, "0.1", 0.6, "red"), T("robots find it", 0, 2.9, "0.2", 0.75, "amber"), *[B(t, 0, 1.3 - i * 1.6, "0.3", (8.8, 1.4, 0.9), "green", h=0.6, subh=0.8, sub=u, d=i * 26) for i, (t, u) in enumerate([("1  close the port", "UPnP: off"), ("2  new password", "and an update"), ("3  VPN", "one door, a good lock")])], T("know every open door", 0, -3.9, "1.0", 0.68, "white")]),
+  "|To see the camera from their phone, somebody opened a port in the router. And the password's still, admin. |Robots look for that all over the world, day and night. |So close the port, and turn off U P n P. Give the camera a new password, and an update. And look at it only over a V P N.",
+  "|Then open the menu of your router. Do you know every open port there? If not, delete it.")
+END(L, "An open port is open for everybody.", "Know every", "open door")
+L = reel(6, "192.168, 10, 172.16: only for inside", "The three private ranges.", "These 3 IP ranges DON'T exist on the internet")
+L.scene("a", "Three groups", dict(type="stage", acc="blue", items=[*[B(t, 0, 3.5 - i * 1.85, a, (8.8, 1.6, 0.9), c, h=0.78, mono=True, subh=0.72, sub=u, d=k) for i, (t, u, a, c, k) in enumerate([("192.168.x.x", "at home", "0.1", "blue", 0), ("10.x.x.x", "companies and clouds", "0.2", "green", 0), ("172.16 - 172.31", "often Docker", "0.2", "violet", 40)])], T("internet: thrown away", 0, -2.4, "0.3", 0.72, "red"), T("a log shows 10.0.4.7? inside!", 0, -4.0, "1.0", 0.6, "amber")]),
+  "|One nine two, dot one six eight. That's your home. |Ten, dot something, that's what companies and clouds like. And one seven two, sixteen to thirty one, that's often Docker. |On the internet, nobody knows them. A packet to such an address is thrown away.",
+  "|And here's why a defender loves them. If the attack in your log comes from ten, dot zero, dot four, dot seven, then the attacker is already inside your own network!")
+END(L, "Three groups, only for inside.", "192.168, 10,", "and 172.16")

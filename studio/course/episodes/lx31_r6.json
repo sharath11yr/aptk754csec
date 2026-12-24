@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Why did it stop?",
   "end": "",
-  "hook": "Why did it stop?",
+  "hook": "nohup and tmux",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -242,29 +242,16 @@
     },
     {
      "k": "text",
-     "t": "Let's save it, before",
+     "t": "Let's save it",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.7142857142857143,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "you go home",
-     "pos": [
-      0,
-      -3.0214285714285714,
-      0.4
-     ],
-     "h": 0.7142857142857143,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -358,7 +345,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Three hours of copying, |and you close your laptop after one. What happens to the copy? |Let's save it, before you go home.",
+   "say": "Did you know that your work on a Linux server stops, when you close your laptop? The shell sends a last signal. With tmux, |it goes on. |Let's save it.",
    "cap": ""
   },
   {

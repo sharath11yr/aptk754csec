@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Who opened the door?",
   "end": "",
-  "hook": "Who opened the door?",
+  "hook": "Docker and the firewall",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -255,16 +255,29 @@
     },
     {
      "k": "text",
-     "t": "Let's see who",
+     "t": "Let's see who made",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 1.05,
+     "h": 0.8333333333333334,
      "color": "green",
      "at": "0.2",
      "d": 6
+    },
+    {
+     "k": "text",
+     "t": "this door",
+     "pos": [
+      0,
+      -3.158333333333333,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
     }
    ]
   },
@@ -367,7 +380,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Your firewall says, this door is closed. A stranger opens it, |and walks in. Is the firewall broken? No. Somebody made a second door. |Let's see who.",
+   "say": "Did you know that Docker goes around your Linux firewall? U F W says closed, |and the port is open. |Let's see who made this door.",
    "cap": ""
   },
   {

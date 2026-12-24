@@ -1,0 +1,346 @@
+{
+ "id": "nw14_r5",
+ "title": "Your VPN fails at home? Look here",
+ "yt": {
+  "title": "VPN won't work at home? This is why #shorts",
+  "description": "Two networks with the same addresses.\n\nFull lesson: Networking for Cyber Security, lesson 14, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "subnet"
+  ]
+ },
+ "chapters": {
+  "a": "Two times the same street",
+  "end": "",
+  "hook": "VPN and the same subnet",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "home",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      8.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62,
+     "subh": 0.8,
+     "sub": "192.168.1.0/24"
+    },
+    {
+     "k": "block",
+     "t": "office",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      8.4,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.62,
+     "subh": 0.8,
+     "sub": "192.168.1.0/24",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "where is .50?",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "both have one",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "home: take 192.168.77.0",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "companies: plan it",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Same street?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "change yours",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "VPN ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look at this",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "containers",
+     "sub": "Docker takes a street, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "two shops",
+     "sub": "every shop its own number",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your V P N is connected at home, |but you can't reach the server? Maybe both networks use the same subnet. |Look at this.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Your home and your office use the same street. |So where's the server number fifty? Your computer looks for it at home, and doesn't find it! |The solution. Change your home network in the router, for example to dot seventy seven.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And companies have the same problem, when one buys the other. Then somebody has to give new addresses to hundreds of computers. So don't take dot one. Everybody has that one!",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else does it happen? |With Docker. It also takes a street for itself, and sometimes, it's the one of your office. |So companies give every shop its own number.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Don't take the street that everybody has.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,1605 @@
+{
+ "id": "nw13",
+ "title": "IPv4 addresses",
+ "yt": {
+  "title": "IPv4 Explained: What the Four Numbers in an IP Address Mean | Networking for Cyber Security 13",
+  "playlist": "Networking for Cyber Security",
+  "description": "192.168.1.11 is only one single number: 3232235787. If you ping that number, the same computer answers. In this lesson you learn to read the four parts, which addresses are special, why the world ran out of them, and why an IP address is not a home address.\n\nIn this lesson:\n- Four numbers, 32 switches: on and off\n- Street and house: network part and device part\n- Special addresses: 127.0.0.1, 169.254, 0.0.0.0\n- One address in disguise: 3232235787\n- The packet: from, to, and a counter against endless loops\n- 4.3 billion were not enough\n- Real applications: a farm in Kansas that was blamed for the whole internet, a visitor in a log file, and what an address costs in the cloud\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip -4 a, ping, whois, python3 ipaddress\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "4 NUMBERS",
+    "= 1 NUMBER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "3232235787",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "same PC!",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "ipv4 explained",
+   "ip address",
+   "ip address meaning",
+   "binary ip address",
+   "apipa 169.254",
+   "ipv4 exhaustion",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "bits": "Four numbers, 32 switches",
+  "parts": "The street and the house",
+  "special": "Addresses with a special job",
+  "disguise": "An address in disguise",
+  "packet": "On the letter: from, to, and a counter",
+  "out": "4.3 billion were not enough",
+  "app1": "Real application 1: a farm in Kansas",
+  "app2": "Real application 2: who is knocking at my server?",
+  "app3": "Real application 3: an address costs money",
+  "d1": "Common doubt: Does my IP address change?",
+  "d2": "Common doubt: Can somebody hack me with my IP?",
+  "d3": "Common doubt: Why do I see another IP on a website?",
+  "d4": "Common doubt: Is 0 allowed at the end?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "ping 3232235787",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.75
+    },
+    {
+     "k": "block",
+     "t": "64 bytes from 192.168.1.11",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "text",
+     "t": "a telephone number? no",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "one and the same address",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "how can that be?",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "IPv4",
+   "n": 13,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "bits": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "192",
+     "pos": [
+      -5.7,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.8,
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "168",
+     "pos": [
+      -1.9000000000000004,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.8,
+     "mono": true,
+     "d": 6
+    },
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      1.8999999999999995,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.8,
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "11",
+     "pos": [
+      5.699999999999998,
+      3.0,
+      0
+     ],
+     "size": [
+      3.4,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.8,
+     "mono": true,
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "11000000",
+     "pos": [
+      -5.7,
+      1.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "0.1",
+     "mono": true,
+     "d": 8
+    },
+    {
+     "k": "text",
+     "t": "10101000",
+     "pos": [
+      -1.9000000000000004,
+      1.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "0.3",
+     "mono": true,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "00000001",
+     "pos": [
+      1.8999999999999995,
+      1.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "0.3",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "00001011",
+     "pos": [
+      5.699999999999998,
+      1.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "0.3",
+     "mono": true,
+     "d": 26
+    },
+    {
+     "k": "text",
+     "t": "128 + 64 = 192",
+     "pos": [
+      -5.0,
+      0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "8 switches: 0 to 255",
+     "pos": [
+      3.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "4 x 8 = 32 bits",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "192.168.1.300 ? does not exist",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "parts": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1",
+     "pos": [
+      -3.0,
+      2.9,
+      0
+     ],
+     "size": [
+      8.2,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.9,
+     "mono": true,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".11",
+     "pos": [
+      4.4,
+      2.9,
+      0
+     ],
+     "size": [
+      4.4,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.9,
+     "mono": true,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the network = the street",
+     "pos": [
+      -3.0,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the device = the house",
+     "pos": [
+      4.4,
+      1.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.12   same street: straight to it",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.7    other street: to the router",
+     "pos": [
+      0,
+      -1.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "where is the border? /24",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "special": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "127.0.0.1         myself, never leaves the PC",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "169.254.x.x       nobody gave me an address",
+     "pos": [
+      0,
+      2.25,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0           all my addresses",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "255.255.255.255   everybody in my network",
+     "pos": [
+      0,
+      -0.04999999999999982,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "server listens on 0.0.0.0? the whole network can knock",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "disguise": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "192 x 16777216  +  168 x 65536  +  1 x 256  +  11",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      16.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "= 3232235787",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "http://3232235787/login",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a link that hides where it goes",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "a number instead of a name? do not click",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "packet": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "from",
+     "pos": [
+      -5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.65,
+     "sub": "4 bytes"
+    },
+    {
+     "k": "block",
+     "t": "to",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.65,
+     "sub": "4 bytes",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "TTL 64",
+     "pos": [
+      5.4,
+      2.8,
+      0
+     ],
+     "size": [
+      4.8,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.65,
+     "sub": "the counter",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "64",
+     "pos": [
+      -6.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "63",
+     "pos": [
+      -3.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "62",
+     "pos": [
+      0.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "61",
+     "pos": [
+      3.0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "... 0 = thrown away",
+     "pos": [
+      6.2,
+      0.9,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "no promise: it may get lost",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "and no proof: the sender can be false",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "out": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "4,294,967,296",
+     "pos": [
+      0,
+      3.3,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "2 x 2 x 2 ... 32 times",
+     "pos": [
+      0,
+      2.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "1970s:  enough for an experiment!",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "February 2011:   the last big blocks are gone",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "November 2019:   Europe has none left",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "d": 34
+    },
+    {
+     "k": "text",
+     "t": "more phones than addresses: sharing, and IPv6",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.2,
+      1.3,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.9,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "a quiet farm",
+     "pos": [
+      -6.2,
+      -0.4,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "somewhere in the USA?",
+     "pos": [
+      2.2,
+      3.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "= the middle of the map",
+     "pos": [
+      2.2,
+      2.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "blue",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "600 million addresses",
+     "pos": [
+      2.2,
+      1.2,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "police, angry people, for years",
+     "pos": [
+      2.2,
+      0.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "an IP address is not a home address",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "own server",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "grep 'Failed' auth.log",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "Failed password from 203.0.113.9",
+       "at": "0.1",
+       "d": 18,
+       "color": "red",
+       "hl": "0.1"
+      },
+      {
+       "t": "whois 203.0.113.9",
+       "p": "$",
+       "at": "0.2",
+       "type": true
+      },
+      {
+       "t": "netname:  EXAMPLE-NET",
+       "at": "0.2",
+       "d": 18,
+       "color": "amber"
+      },
+      {
+       "t": "country:  ...",
+       "at": "0.2",
+       "d": 26,
+       "color": "amber"
+      },
+      {
+       "t": "abuse:    abuse@example.net",
+       "at": "0.3",
+       "color": "green",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "block",
+     "pos": [
+      6.0,
+      2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "report",
+     "pos": [
+      6.0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.3",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "never hack back",
+     "pos": [
+      6.0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -6.0,
+      1.5,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.65,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "100 servers, each with a public address",
+     "pos": [
+      1.6,
+      3.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "0.005 $ x 24 h x 30 days x 100",
+     "pos": [
+      1.8,
+      2.1,
+      0
+     ],
+     "size": [
+      10.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "= 360 $ every month",
+     "pos": [
+      1.8,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "only 2 need one: 7.20 $",
+     "pos": [
+      1.8,
+      -0.3,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "cheaper, and 98 doors less",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "at home: often, yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a server: fixed",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "alone: no. every website sees it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "open doors + old software: yes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "inside: 192.168...",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "outside: the one of your router",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": ".0 = the name of the network",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": ".255 = everybody (with /24)",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "10.0.256.7. what is wrong?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "256 is too big: only 0 to 255",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "your laptop has 169.254.12.5",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "nobody gave it an address",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a database only for the PC itself",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "127.0.0.1",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "green",
+     "at": "2.1",
+     "mono": true
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "32 bits",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "4 x 0 to 255,",
+      "one number"
+     ]
+    },
+    {
+     "big": "2 parts",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "street",
+      "and house"
+     ]
+    },
+    {
+     "big": "127",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "myself. 169.254:",
+      "no address"
+     ]
+    },
+    {
+     "big": "a hint",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "not a proof,",
+      "not a home"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Subnet and CIDR: /24 without pain"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "I type ping, and then a very strange number. |Three billion, two hundred and thirty two million, and something. It looks like a telephone number. |And one of my lab computers answers! One nine two, dot one six eight, dot one, dot eleven.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Both of them are the same address. The computer sees one big number, and we see four small ones. Today, we open it up. And after this, you'll never look at an I P address in the same way again.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson thirteen. |I P version four. The address of the internet.",
+   "cap": ""
+  },
+  {
+   "scene": "bits",
+   "say": "An I P address has four numbers with dots between them. |Behind each number, there are eight small switches, on or off. For one hundred and ninety two, the first two are on. |A hundred and twenty eight, plus sixty four. If all eight are off, you've got zero. If all are on, two hundred and fifty five. More isn't possible. |So four times eight. That's thirty two switches, thirty two bits.",
+   "cap": ""
+  },
+  {
+   "scene": "bits",
+   "say": "|Now you see mistakes at once. Dot three hundred? That can't exist. In films, you often see such addresses, and now you can smile. They do it on purpose, like false telephone numbers.",
+   "cap": "32 bits. Each number: 0 to 255"
+  },
+  {
+   "scene": "parts",
+   "say": "And now, the most important idea. An I P address has two parts. |The first one is the network. That's the street. |The second one is the device. That's the number of the house. |Before your computer sends anything, it asks only one question. Is that my street? Yes? Then directly. No? Then over the router.",
+   "cap": ""
+  },
+  {
+   "scene": "parts",
+   "say": "|But where does the street end, and where does the house begin? You can't see that in the address. That's why there's a small number behind it, slash twenty four. It means, the first twenty four bits are the street. We'll count with it in the next lesson, slowly.",
+   "cap": "Network part + device part"
+  },
+  {
+   "scene": "special",
+   "say": "Some addresses have a special job. You'll meet them again and again. |One two seven, dot zero, dot zero, dot one. That's always myself. These packets never leave the computer. |One six nine, dot two five four. That means help! I've asked for an address, and nobody has answered. |Four zeros. In a server, it means, on all my addresses. |And four times two five five is a shout to everybody.",
+   "cap": ""
+  },
+  {
+   "scene": "special",
+   "say": "|For a defender, there's a big difference. A database that listens on one two seven can only be reached from inside of the computer. With four zeros, everybody in the network can knock. So look at it, with S S, minus T L N.",
+   "cap": "127 = only me. 0.0.0.0 = all doors"
+  },
+  {
+   "scene": "disguise",
+   "say": "Back to our strange number. |You simply multiply and add. One nine two, times sixteen million, and so on. Out comes three billion, two hundred and thirty two million. For the computer, that's the normal form. The four numbers are only for us. |And this is sometimes used for tricks. Somebody sends you a link with such a number, so that you can't see where it leads.",
+   "cap": ""
+  },
+  {
+   "scene": "disguise",
+   "say": "|So here's a simple rule for every e mail. A real bank has a name in its address. If there's only a number, with or without dots, don't click on it. And if you write a filter yourself, turn every address into the number first, and then compare.",
+   "cap": "Compare the number, not the text"
+  },
+  {
+   "scene": "packet",
+   "say": "What does the I P layer write on the letter? Twenty bytes. |The most important things are from, and to. |And then there's a small counter, the time to live. My computer starts with sixty four. Every router takes one away. |At zero, the packet's thrown away. Do you remember the loop from lesson seven? Here, it can't go on for ever.",
+   "cap": ""
+  },
+  {
+   "scene": "packet",
+   "say": "|But I P makes no promises. A packet may get lost. For that, there's T C P, later. And it gives no proof, either. The sender on the letter can be false, like on a real envelope. Keep that in mind, we'll need it for the attacks.",
+   "cap": "IP: delivers, but promises nothing"
+  },
+  {
+   "scene": "out",
+   "say": "How many addresses are there? |Two times two, thirty two times. A bit less than four point three billion. |In the nineteen seventies, that was more than enough. Vint Cerf, one of the fathers of the internet, said later, it was only for an experiment! |In February twenty eleven, the last big blocks were given out. And in November twenty nineteen, Europe had none left.",
+   "cap": ""
+  },
+  {
+   "scene": "out",
+   "say": "|So how does it still work? With two ideas. Many devices share one address, that's lesson fifteen. And there's a new version with endless addresses, I P version six, in lesson twenty. Until then, old addresses are bought and sold, like land.",
+   "cap": "4.3 billion: all given out"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |A family lives on a quiet farm in Kansas. And for years, the police comes, and angry people, who say, you've stolen my money! Nobody knows why. |The reason was a list. A company says for every I P address, where it is. And if it only knew, somewhere in the U S A, it wrote down a point near the middle of the map. The farm! More than six hundred million addresses pointed to it. |In twenty sixteen, the family went to court. Then the point was moved, into a lake.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Remember this, when you work with logs. An I P address tells you the provider, and maybe the city. It's a hint, and never a proof. And it's never a reason to ring at somebody's door.",
+   "cap": "IP location = a guess"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. You look into the log of your own server. |Somebody tries one password after the other. There's the address. |Now you ask, whois? This shows you, to whom the block of addresses belongs. Mostly it's a provider, or a cloud. |And there's a line with abuse. That's the address where you can report it. So block it, and write a short, friendly message, with the time and the log lines.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|But never attack back. Very often, it's the infected computer of somebody who doesn't know anything about it. The address shows you the last machine, and not the person behind it.",
+   "cap": "whois: block, report, never hack back"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |A company has a hundred servers in the cloud, and every one has its own public address. |Since twenty twenty four, the biggest cloud takes half a cent per hour for each of them. That's three hundred and sixty dollars a month, only for the addresses! |So they look closer. Only two servers must be reached from outside. The others can stay inside.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Now it's about seven dollars. And the best thing is the security. Ninety eight servers can't be reached from the internet any more. Sometimes, saving money and being safe is the same thing.",
+   "cap": "Fewer public addresses: cheaper, safer"
+  },
+  {
+   "scene": "d1",
+   "say": "Does my address change? |At home, often, for example after a restart of the router. |A server has a fixed one, or nobody would find it.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Can somebody hack me, if they know my address? |The address alone isn't enough. Every website sees it. |It gets dangerous with open doors, and old software behind them.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Why does a website show me another address? |Inside, your computer has one nine two, dot one six eight. |Outside, everybody sees the one of your router. That's lesson fifteen.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Can a device have a zero at the end? |With slash twenty four, zero is the name of the network. |And two five five is everybody. So two hundred and fifty four are left.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Ten, dot zero, dot two five six, dot seven. What's wrong here? |Two hundred and fifty six is too big. It ends at two five five.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Your laptop has the address one six nine, dot two five four. What has happened? |Nobody has given it an address. Look at the cable, or the router.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A database should only be reached from the computer itself. On which address does it listen? |One two seven, dot zero, dot zero, dot one.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |An address has thirty two bits, four numbers from zero to two five five. |It has two parts, the street and the house. |One two seven is me, and one six nine, dot two five four means, no address. |And an address is only a hint, never a proof.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type I P, minus four, A, or on Windows, ipconfig. Read your own address. Which part is the street, and which one is the house?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Slash twenty four, slash twenty six, slash thirty. Many students are afraid of this in every exam. But it's only a line that you move to the left, or to the right. In the next video, we'll do it with a cake. You'll see, after that, you can do it in your head. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

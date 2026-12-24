@@ -1,0 +1,348 @@
+{
+ "id": "nw13_r5",
+ "title": "Somebody is attacking your server: do this",
+ "yt": {
+  "title": "Someone attacks your server? Do THIS #shorts",
+  "description": "whois, block, report.\n\nFull lesson: Networking for Cyber Security, lesson 13, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "ip address"
+  ]
+ },
+ "chapters": {
+  "a": "Your own server",
+  "end": "",
+  "hook": "whois: who owns this IP?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "Failed password",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65
+    },
+    {
+     "k": "block",
+     "t": "from 203.0.113.9",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.65,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "whois 203.0.113.9",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "abuse@example.net",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.65,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "block, then report",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "never hack back",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Block, report,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "stay calm",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "red",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.5000000000000002,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.7,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Here's how",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "fail2ban",
+     "sub": "blocks by itself",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "lock",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 1.36,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "SSH key",
+     "sub": "passwords: off",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do you find out, who's behind an I P address that attacks your server? With whois. And then you block, |and report. |Here's how.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Your log is full of this line. Failed password, from this address, again and again. |Type whois, and the address. You'll see, which provider it belongs to. And there's a line with abuse. |So block the address, and write to them, with the time, and the lines of the log.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And never attack back! Mostly, it's the infected computer of somebody who doesn't know anything about it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How does it get easier? |With a program like fail to ban. It blocks by itself, after a few false tries. |And best of all, use a key, and turn the passwords off.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Calm, and with notes.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

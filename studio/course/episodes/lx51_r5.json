@@ -16,7 +16,7 @@
  "chapters": {
   "a": "The switch",
   "end": "",
-  "hook": "The switch",
+  "hook": "kernel.modules_disabled",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -197,29 +197,16 @@
     },
     {
      "k": "text",
-     "t": "Would you dare to",
+     "t": "Let's press it",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 0.8823529411764706,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "press it?",
-     "pos": [
-      0,
-      -3.8147058823529414,
-      0.4
-     ],
-     "h": 0.8823529411764706,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -313,7 +300,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Root can do everything. Really everything? There's one switch |in the kernel that even root can't turn back. |Would you dare to press it?",
+   "say": "Can you lock the Linux kernel, so that even root can't load a module any more? There's one switch, |and it only turns one way. |Let's press it.",
    "cap": ""
   },
   {

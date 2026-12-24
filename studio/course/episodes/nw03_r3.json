@@ -16,7 +16,7 @@
  "chapters": {
   "a": "A lost packet",
   "end": "",
-  "hook": "A lost packet",
+  "hook": "Packet loss",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -296,29 +296,16 @@
     },
     {
      "k": "text",
-     "t": "Something was lost",
+     "t": "Let's hear it",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.8333333333333334,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "on the way",
-     "pos": [
-      0,
-      -3.158333333333333,
-      0.4
-     ],
-     "h": 0.8333333333333334,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -421,7 +408,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "You're in a video call, |and suddenly your friend sounds like a robot. Is it the microphone? No! |Something was lost on the way.",
+   "say": "Why does your friend sound like a robot in a video call? It's not the microphone, |it's packet loss. Some small pieces never arrived. |Let's hear it.",
    "cap": ""
   },
   {

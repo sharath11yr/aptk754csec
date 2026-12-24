@@ -1,0 +1,377 @@
+{
+ "id": "nw18_r2",
+ "title": "80,000 networks and no boss",
+ "yt": {
+  "title": "Who is the BOSS of the internet? Nobody #shorts",
+  "description": "Autonomous systems.\n\nFull lesson: Networking for Cyber Security, lesson 18, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "bgp"
+  ]
+ },
+ "chapters": {
+  "a": "They tell each other",
+  "end": "",
+  "hook": "BGP: who runs the internet?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "a cloud",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "these addresses live with me",
+     "subh": 0.72
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       0.02,
+       2.55,
+       0.1
+      ],
+      [
+       0,
+       2.2,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "a big provider",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      8.2,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.62,
+     "sub": "I can reach them",
+     "subh": 0.72
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       0.8,
+       0
+      ],
+      [
+       0.02,
+       0.45,
+       0.1
+      ],
+      [
+       0,
+       0.1,
+       0
+      ]
+     ],
+     "at": "0.3",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "your provider",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      8.2,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.62,
+     "sub": "go over my neighbour",
+     "subh": 0.72
+    },
+    {
+     "k": "text",
+     "t": "1 million networks in the list",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "built on trust",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0",
+     "d": 24
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No boss,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "only neighbours",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "AS 65001",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "RIPEstat",
+     "sub": "look up your provider",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a big company",
+     "sub": "two providers, one number",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What's B G P? The language, that eighty thousand networks use to tell each other the way. That's the internet, |and it has no boss. |Let's look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A cloud says to its neighbour, these addresses live with me. |The neighbour says, I can reach them, and passes it on. |And at some point, your provider knows it, too. That's how the news goes around the world.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The big routers know about one million networks like that. And the strange thing is, the whole system was built on trust. If your neighbour says it, it must be true.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where can you see it? |On free websites, like RIPE stat. Look up your own provider. |And big companies have their own number, too, so they can use two providers.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Many networks, and they talk.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

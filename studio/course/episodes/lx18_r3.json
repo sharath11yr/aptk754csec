@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Why does nobody notice?",
   "end": "",
-  "hook": "Why does nobody notice?",
+  "hook": "pipefail",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -272,19 +272,6 @@
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "the pipe",
-     "pos": [
-      0,
-      -3.2147058823529413,
-      0.4
-     ],
-     "h": 0.8823529411764706,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -387,7 +374,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "The backup says, all right, every single night. And one day you open it, |and it's empty. How can that happen? |Let's look inside the pipe.",
+   "say": "Did you know that a Linux pipe can say, all right, |although the first command has failed? That's how backups are empty for months. |Let's look inside.",
    "cap": ""
   },
   {

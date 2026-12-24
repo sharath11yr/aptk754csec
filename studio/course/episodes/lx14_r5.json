@@ -16,7 +16,7 @@
  "chapters": {
   "a": "How does the kernel stop it?",
   "end": "",
-  "hook": "How does the kernel stop it?",
+  "hook": "Symlink attack",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -255,42 +255,29 @@
     },
     {
      "k": "text",
-     "t": "Let's learn how this",
+     "t": "Let's learn who",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 0.75,
+     "h": 1.0,
      "color": "green",
      "at": "0.2",
      "d": 6
     },
     {
      "k": "text",
-     "t": "trap works, and who",
+     "t": "stops this",
      "pos": [
       0,
-      -3.6625,
+      -3.95,
       0.4
      ],
-     "h": 0.75,
+     "h": 1.0,
      "color": "green",
      "at": "0.2",
      "d": 10
-    },
-    {
-     "k": "text",
-     "t": "stops it",
-     "pos": [
-      0,
-      -4.525,
-      0.4
-     ],
-     "h": 0.75,
-     "color": "green",
-     "at": "0.2",
-     "d": 14
     }
    ]
   },
@@ -393,7 +380,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "A signpost in the wrong place |can make root destroy its own file. |Let's learn how this trap works, and who stops it.",
+   "say": "Did you know that a soft link in Linux can be |a trap? It can bring root to overwrite its own file. |Let's learn who stops this.",
    "cap": ""
   },
   {

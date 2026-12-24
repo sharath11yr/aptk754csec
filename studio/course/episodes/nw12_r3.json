@@ -16,7 +16,7 @@
  "chapters": {
   "a": "The label",
   "end": "",
-  "hook": "The label",
+  "hook": "The VLAN tag",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -245,13 +245,13 @@
     },
     {
      "k": "text",
-     "t": "With only four bytes",
+     "t": "Let's look at it",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.75,
+     "h": 0.9375,
      "color": "green",
      "at": "0.2",
      "d": 6
@@ -348,7 +348,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Four networks run through one single cable, and nothing gets mixed up. How does the frame know, |where it belongs? |With only four bytes.",
+   "say": "How does a V LAN frame know, to which network it belongs? It carries a small tag, |with only four bytes. |Let's look at it.",
    "cap": ""
   },
   {

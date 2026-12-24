@@ -1,0 +1,1622 @@
+{
+ "id": "nw16",
+ "title": "DHCP",
+ "yt": {
+  "title": "DHCP Explained: Who Gives Your Phone Its IP Address? | Networking for Cyber Security 16",
+  "playlist": "Networking for Cyber Security",
+  "description": "You have never typed an IP address into your phone. A small service does it for you with four messages. But the first answer wins: in my lab, a false server gave a wrong router to three of five new devices. With one rule in the switch, it was zero of five.\n\nIn this lesson:\n- Four messages: discover, offer, request, ack\n- Not only the address: router, DNS, mask, time\n- The lease: a flat for rent\n- When nobody answers: 169.254\n- The false server that was faster\n- DHCP snooping: only one door may answer\n- Real applications: a guest wifi that is full at 11 o'clock, a printer with a fixed place, and a small router that somebody brought to the office\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ip a, dhclient -v, dnsmasq, journalctl -u NetworkManager\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "WRONG ROUTER",
+    "3 OF 5"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "me first!",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "0 of 5",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "dhcp explained",
+   "dora process",
+   "dhcp lease",
+   "rogue dhcp server",
+   "dhcp snooping",
+   "ip address assignment",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "dora": "Four messages",
+  "more": "The whole welcome package",
+  "lease": "An address is only rented",
+  "none": "When nobody answers",
+  "rogue": "The false server",
+  "guard": "Only one door may answer",
+  "app1": "Real application 1: the wifi that is full at eleven",
+  "app2": "Real application 2: a fixed place for the printer",
+  "app3": "Real application 3: the router from home",
+  "d1": "Common doubt: Does every router do this?",
+  "d2": "Common doubt: Can I ask for my old address?",
+  "d3": "Common doubt: Fixed or DHCP: which is safer?",
+  "d4": "Common doubt: How do I renew it?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -5.4,
+      1.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "I am new. who am I?",
+     "pos": [
+      1.8,
+      2.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "you are .113",
+     "pos": [
+      1.8,
+      1.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "and who said that?",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "DHCP",
+   "n": 16,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "dora": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  Discover   is there anybody?      (to all)",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  Offer      take .113              ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3  Request    I would like .113      (to all)",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4  Ack        yes, for one hour      ",
+     "pos": [
+      0,
+      -0.1499999999999999,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "D O R A     342 bytes each, 4 seconds in my lab",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "more": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "address",
+     "pos": [
+      -5.7,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.56,
+     "sub": "192.168.1.113",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "mask",
+     "pos": [
+      0.0,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.56,
+     "sub": "/24",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "router",
+     "pos": [
+      5.7,
+      3.0,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.56,
+     "sub": "192.168.1.1",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "DNS",
+     "pos": [
+      -5.7,
+      0.8999999999999999,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.56,
+     "sub": "192.168.1.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "time",
+     "pos": [
+      0.0,
+      0.8999999999999999,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.56,
+     "sub": "3600 seconds",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "more",
+     "pos": [
+      5.7,
+      0.8999999999999999,
+      0
+     ],
+     "size": [
+      5.2,
+      1.7,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.3",
+     "h": 0.56,
+     "sub": "time server, boot",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "who controls this, controls where you go",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "lease": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "0 min",
+     "pos": [
+      -6.2,
+      2.9,
+      0
+     ],
+     "size": [
+      3.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "30 min: again, please",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      8.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "60 min: over",
+     "pos": [
+      6.4,
+      2.9,
+      0
+     ],
+     "size": [
+      4.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -6.2,
+       1.8,
+       0
+      ],
+      [
+       0,
+       1.85,
+       0
+      ],
+      [
+       6.4,
+       1.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "violet",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "half of the time: ask quietly for more",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "02:00:00:00:00:14   192.168.1.113   ends 08:26",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "this list = who was where, and when",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "none": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "hello?",
+     "pos": [
+      -6.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "hello?",
+     "pos": [
+      -3.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "hello?",
+     "pos": [
+      0.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "hello?",
+     "pos": [
+      3.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.1",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "...",
+     "pos": [
+      6.4,
+      3.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "0.1",
+     "d": 48
+    },
+    {
+     "k": "block",
+     "t": "169.254.88.12",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      8.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1  cable, wifi: connected?",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2  others, too? then the server",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "3  pool empty?",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 52
+    }
+   ]
+  },
+  "rogue": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "real server .1",
+     "pos": [
+      -5.0,
+      3.1,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "false server .13",
+     "pos": [
+      5.0,
+      3.1,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.58,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "device 1   .139   router .1",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      11.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "device 2   .200   router .13",
+     "pos": [
+      0,
+      0.88,
+      0
+     ],
+     "size": [
+      11.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "device 3   .201   router .13",
+     "pos": [
+      0,
+      -0.040000000000000036,
+      0
+     ],
+     "size": [
+      11.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "device 4   .202   router .13",
+     "pos": [
+      0,
+      -0.9600000000000002,
+      0
+     ],
+     "size": [
+      11.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 48
+    },
+    {
+     "k": "block",
+     "t": "device 5   .143   router .1",
+     "pos": [
+      0,
+      -1.8800000000000001,
+      0
+     ],
+     "size": [
+      11.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 64
+    },
+    {
+     "k": "text",
+     "t": "the faster one wins",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "guard": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "port 5: server",
+     "pos": [
+      -5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "offers allowed",
+     "pos": [
+      -5.2,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "all other ports",
+     "pos": [
+      5.2,
+      3.0,
+      0
+     ],
+     "size": [
+      5.8,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "offers thrown away",
+     "pos": [
+      5.2,
+      1.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "false offers dropped:  15",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "wrong router:  0 of 5",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6,
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "DHCP snooping",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "a cafe: 100 addresses, 24 hours each",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "8:00    20 guests    80 free",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "10:00   70 guests    30 free",
+     "pos": [
+      0,
+      1.45,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "11:00  100 were here  0 free",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 26
+    },
+    {
+     "k": "text",
+     "t": "only 15 people are sitting there!",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "lease 1 hour, not 24",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "02:a4:..:7f   ->   always 192.168.1.50",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a reservation, in the router",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "by hand in the printer:",
+     "pos": [
+      -4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "nobody knows it. doubles",
+     "pos": [
+      -4.6,
+      -0.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "reserved in one list:",
+     "pos": [
+      4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "all in one place",
+     "pos": [
+      4.6,
+      -0.3,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.3",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "moving 40 printers? change one list",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.6,
+      1.6,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.85,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "more sockets, please",
+     "pos": [
+      -6.2,
+      0.1,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "old router from home",
+     "pos": [
+      0.2,
+      2.9,
+      0
+     ],
+     "size": [
+      6.4,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.55,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "half of the office: offline",
+     "pos": [
+      5.4,
+      1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "ip route   ->   default via 192.168.0.1  ???",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "wrong router? find its MAC, then the port",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "at home: yes, it is built in",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "in a company: a server",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: Request, without Discover",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "that is why it stays the same",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "fixed is not safer",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "anybody can type an address",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Linux: dhclient -r, dhclient",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "Windows: ipconfig /renew",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "what are the four messages?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "Discover, Offer, Request, Ack",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "full guest wifi, but only few people",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "make the lease shorter",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "your router is suddenly .13. what is that?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "a false DHCP server?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "DORA",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "four",
+      "messages"
+     ]
+    },
+    {
+     "big": "lease",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "rented,",
+      "not owned"
+     ]
+    },
+    {
+     "big": "first",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "the faster",
+      "one wins"
+     ]
+    },
+    {
+     "big": "snooping",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "one door",
+      "may answer"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Gateway and routing"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your phone comes into a new wifi. It has no address, and it knows nobody. |So it shouts into the dark. I'm new here! Who am I? |And somebody answers. You're number one hundred and thirteen.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Very friendly. But who was that? In my lab, I let two servers answer, a real one, and a false one. And three of five devices took the wrong one! Today, we look at this friendly voice, and at how to protect it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson sixteen. |D H C P. Who gives the addresses?",
+   "cap": ""
+  },
+  {
+   "scene": "dora",
+   "say": "I've recorded it. There are four messages. |Discover. Is there anybody who gives out addresses? That goes to everybody, because the device doesn't know anyone yet. |Offer. Take one hundred and thirteen. |Request. Yes, please, I'd like to have this one. Again to everybody, so that other servers know, they weren't chosen. |And acknowledge. Okay, it's yours, for one hour.",
+   "cap": ""
+  },
+  {
+   "scene": "dora",
+   "say": "|The first letters are D, O, R, A. Dora! This way, you'll never forget it. In real networks, it takes less than a second. In my lab, it took some more, because the server first checks if somebody already uses this address.",
+   "cap": "DORA: discover, offer, request, ack"
+  },
+  {
+   "scene": "more",
+   "say": "In the offer, there's much more than an address. It's a whole welcome package. |Your address, and the mask, so that you know your street. |The router, that's your way out. And the D N S server, the one who translates names into addresses. |And the time, how long all this is true for you. Three thousand six hundred seconds, one hour.",
+   "cap": ""
+  },
+  {
+   "scene": "more",
+   "say": "|Stop here for a moment. The router, and the D N S. This package decides which way all your data takes! If somebody false gives you this package, they sit in the middle, and you've thanked them for it.",
+   "cap": "Address, mask, router, DNS, time"
+  },
+  {
+   "scene": "lease",
+   "say": "An address isn't a present. It's rented, like a flat. That's called a lease. |You get it for one hour. |After half of the time, your phone quietly asks, may I stay? And mostly, the answer's yes. That's why your address often stays the same for months. |If you leave, the time runs out, and somebody else gets it. The server writes all of this into a list.",
+   "cap": ""
+  },
+  {
+   "scene": "lease",
+   "say": "|For a defender, this list is gold. In a log, you find an address, dot one thirteen, yesterday at half past seven. Who was it? The list of the D H C P server tells you which device had it at this time. So keep it for a while, and look after it well.",
+   "cap": "The lease list: who was .113?"
+  },
+  {
+   "scene": "none",
+   "say": "What if nobody answers? |Your computer shouts again and again, and waits longer every time. |Then it gives up, and takes an address by itself, one six nine, dot two five four. You remember, that's the call for help from lesson thirteen. |Now go through it calmly. Is the cable in? Do the others have it, too? Then it's the server. Or is it running, but it has no free address left?",
+   "cap": ""
+  },
+  {
+   "scene": "none",
+   "say": "And one trick. Give one computer a fixed address by hand, only for a test. If the internet works then, the network's fine, and only the service for the addresses is sleeping.",
+   "cap": "169.254: search for the DHCP server"
+  },
+  {
+   "scene": "rogue",
+   "say": "Now my test, in my own closed lab. |There's the real server, and there's a second one, on computer thirteen. Then I let five new devices come in, one after the other. |The first one gets the right router. The second, the third, and the fourth get router thirteen. The false one! And the fifth is right again.",
+   "cap": ""
+  },
+  {
+   "scene": "rogue",
+   "say": "|Three of five. Why? The devices take the first offer, and there's no check. It's like at the station. You ask for a taxi, and you get into the first car. And most of the time, it isn't even an attack. Somebody has only plugged in their old router.",
+   "cap": "The first offer wins, without a check"
+  },
+  {
+   "scene": "guard",
+   "say": "And the protection is wonderfully simple. The switch knows, where the real server is. |Only at this one socket, offers are allowed. |At all the others, every offer is thrown away. A normal computer never has to give out addresses! |I repeated my test with this rule. Fifteen false packets were dropped, and all five devices got the right router.",
+   "cap": ""
+  },
+  {
+   "scene": "guard",
+   "say": "|It's called D H C P snooping. And while it's listening, it writes the list for the A R P guard of lesson nine. Who lives behind which socket? You see, how the pieces fit together? First this one, then the other one.",
+   "cap": "DHCP snooping: 0 of 5"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |A cafe. The wifi has a hundred addresses, and each one is rented for twenty four hours. |At ten o'clock, seventy guests have been there. At eleven, a hundred. And from now on, nobody gets in any more! |But there are only fifteen people in the room. The others are long gone, and they've taken their addresses with them.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The solution costs nothing. Rent them for one hour, and not for a whole day. In an office, eight hours are good, because the same people stay. And for a big event, take a bigger network. Every guest has a phone, a watch, and a laptop.",
+   "cap": "Many guests: a short lease"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. The printer should always have the same address, or nobody can print. |So you make a reservation. This MAC address always gets number fifty. |You could also type it into the printer by hand. But then nobody knows about it, and one day, there are two number fifties. You know that from lesson eight. |With a reservation, everything's in one single list.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And if the whole company moves into a new network, you don't go to forty printers. You change one list, turn them off and on, and you're finished before lunch.",
+   "cap": "Reserve it, don't type it"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. In an office, somebody needs more sockets. |So they bring their old router from home, and plug it in. They only wanted to help. |But this router also gives out addresses! Every device that comes in now, may get the wrong package. After an hour, half of the office is offline, and the other half works. |How do you see it? Look at your router. One nine two, dot one six eight, dot zero, dot one? That isn't ours!",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And now you're a detective with three lessons in your pocket. A R P shows you its MAC address. The table in the switch shows you the socket. And at this socket, there's a small box, and a very surprised colleague.",
+   "cap": "Check the router address first"
+  },
+  {
+   "scene": "d1",
+   "say": "Does my router do that? |At home, yes, it's built in. |In a company, there's often a server for it, and better two of them.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does my phone remember its old address? |Yes. It comes back, and asks directly, may I have it again? |So mostly, you get the same one.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Is it safer to turn it off, and type everything by hand? |No. |An attacker can also type an address. You only make work for yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How do I get a new one? |On Linux, for example with dhclient. |On Windows with ipconfig, slash renew. Or simply turn the wifi off and on.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. What are the four messages called? Think of a girl's name. |Discover, offer, request, and acknowledge. Dora.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The guest wifi is full, but there are only a few people. What do you change? |The time. Make the lease shorter.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your router was always number one. Today it's number thirteen, and nobody knows why. What could it be? |A false D H C P server.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Four messages, Dora, and you've got an address, a router, and D N S. |The address is only rented. |The first offer wins, and nobody checks it. |So in a company, only one door may answer.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at your own device. Who's your router, and until when is your address rented? On Windows, ipconfig, slash all shows you both.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now your phone knows its router. But how does this router know the way to a server in Japan? There's no map of the internet inside it, only a short list. And from router to router, the packet asks for the way again and again. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -32,9 +32,9 @@
 **The big picture**
 1. What is a network? (made: nw01) 2. What happens when you open a website (made: nw02) 3. Packets: why everything is cut into pieces (made: nw03) 4. Layers: OSI and TCP/IP without fear (made: nw04) 5. Cable, light and radio: how a bit travels (made: nw05)
 **Inside your building**
-6. MAC addresses and Ethernet (made: nw06) 7. How a switch works (made: nw07) 8. ARP: who has this address? (made: nw08) 9. ARP spoofing, and how to stop it (made: nw09) 10. How wifi works 11. Wifi security: WPA2, WPA3 and open wifi 12. VLANs: one switch, many networks
+6. MAC addresses and Ethernet (made: nw06) 7. How a switch works (made: nw07) 8. ARP: who has this address? (made: nw08) 9. ARP spoofing, and how to stop it (made: nw09) 10. How wifi works (made: nw10) 11. Wifi security: WPA2, WPA3 and open wifi (made: nw11) 12. VLANs: one switch, many networks (made: nw12)
 **Addresses and ways**
-13. IPv4 addresses 14. Subnet masks and CIDR 15. Private addresses and NAT 16. DHCP: how you get an address 17. The gateway and routing 18. BGP: how the internet finds its way 19. ICMP: ping and traceroute 20. IPv6
+13. IPv4 addresses (made: nw13) 14. Subnet masks and CIDR (made: nw14) 15. Private addresses and NAT (made: nw15) 16. DHCP: how you get an address (made: nw16) 17. The gateway and routing (made: nw17) 18. BGP: how the internet finds its way (made: nw18) 19. ICMP: ping and traceroute 20. IPv6
 **Doors and conversations**
 21. Ports and sockets 22. TCP: the three-way handshake 23. TCP: nothing gets lost 24. UDP and QUIC
 **Names, web and mail**

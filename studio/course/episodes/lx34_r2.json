@@ -16,7 +16,7 @@
  "chapters": {
   "a": "What is different at night?",
   "end": "",
-  "hook": "What is different at night?",
+  "hook": "Why cron jobs fail",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -329,7 +329,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "In the evening, your script works. In the night, it doesn't. Does it need sleep? No, |it's just alone. |Let's see what's missing.",
+   "say": "Why does your Linux script work by hand, but not in cron? Cron has nearly no PATH, |and another folder. |Let's see what's missing.",
    "cap": ""
   },
   {

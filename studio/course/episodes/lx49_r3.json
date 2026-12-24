@@ -16,7 +16,7 @@
  "chapters": {
   "a": "What's wrong here?",
   "end": "",
-  "hook": "What's wrong here?",
+  "hook": "Alarm: website starts a shell",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -230,42 +230,16 @@
     },
     {
      "k": "text",
-     "t": "Did you know that this",
+     "t": "Let's build it",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.6818181818181818,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "is one of the best",
-     "pos": [
-      0,
-      -2.9840909090909093,
-      0.4
-     ],
-     "h": 0.6818181818181818,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
-    },
-    {
-     "k": "text",
-     "t": "alarms there is?",
-     "pos": [
-      0,
-      -3.768181818181818,
-      0.4
-     ],
-     "h": 0.6818181818181818,
-     "color": "green",
-     "at": "0.2",
-     "d": 14
     }
    ]
   },
@@ -359,7 +333,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "On your web server, at night, |the website starts a shell. Is that normal? |Did you know that this is one of the best alarms there is?",
+   "say": "Should a website start a shell on your Linux server? Never! |And that's why it's one of the best alarms there is. |Let's build it.",
    "cap": ""
   },
   {

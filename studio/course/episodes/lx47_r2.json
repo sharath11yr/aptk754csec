@@ -16,7 +16,7 @@
  "chapters": {
   "a": "One name",
   "end": "",
-  "hook": "One name",
+  "hook": "setfacl",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -204,16 +204,29 @@
     },
     {
      "k": "text",
-     "t": "There is none",
+     "t": "Let's write one name",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 1.05,
+     "h": 0.75,
      "color": "green",
      "at": "0.2",
      "d": 6
+    },
+    {
+     "k": "text",
+     "t": "on the list",
+     "pos": [
+      0,
+      -3.6625,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
     }
    ]
   },
@@ -316,7 +329,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Your colleague needs one file. Only this one, |and only to read. So which number do you give to C H mod? |There is none!",
+   "say": "How do you give one single person access to a file |in Linux? C H mod can't do it. But setfacl can. |Let's write one name on the list.",
    "cap": ""
   },
   {

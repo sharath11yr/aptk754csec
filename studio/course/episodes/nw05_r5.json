@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Behind the plant",
   "end": "",
-  "hook": "Behind the plant",
+  "hook": "Open network sockets",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -218,16 +218,29 @@
     },
     {
      "k": "text",
-     "t": "Look behind the plant",
+     "t": "Let's look behind",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 0.7142857142857143,
+     "h": 0.8823529411764706,
      "color": "green",
      "at": "0.2",
      "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the plant",
+     "pos": [
+      0,
+      -3.8147058823529414,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
     }
    ]
   },
@@ -330,7 +343,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "A doctor's office has a perfect wifi password. And still, |everybody in the waiting room could get in. Can you guess how? |Look behind the plant!",
+   "say": "Did you know that an open network socket in the wall can |be worse than a bad wifi password? Everybody can plug in there. |Let's look behind the plant!",
    "cap": ""
   },
   {

@@ -1,0 +1,339 @@
+{
+ "id": "nw14_r6",
+ "title": "Too small in the cloud",
+ "yt": {
+  "title": "This cloud network was TOO SMALL #shorts",
+  "description": "/28 has 11 addresses, not 16.\n\nFull lesson: Networking for Cyber Security, lesson 14, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "subnet"
+  ]
+ },
+ "chapters": {
+  "a": "10.0.1.0/28",
+  "end": "",
+  "hook": "Subnet size in the cloud",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "16",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "- 5 for the cloud",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "= 11",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 1.4,
+     "color": "red",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "server 12: no address",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "/24  =  251 free",
+     "pos": [
+      0,
+      -2.8,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "inside, they are free",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.0",
+     "d": 14
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Think big",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "from the start",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's count",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Kubernetes",
+     "sub": "every pod needs one",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "guest wifi",
+     "sub": "200 phones, 250 places",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How big should a subnet be in the cloud? With slash twenty eight, you get sixteen addresses, |and only eleven are for you. |Let's count.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Slash twenty eight, that's sixteen addresses. |But at Amazon, for example, five in every subnet belong to the cloud. So only eleven are left. |Then comes the biggest shopping day of the year. The system wants to start more servers, and number twelve gets no address!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And you can't simply make it bigger later. So take a slash twenty four from the beginning. Inside, addresses don't cost anything.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it get full? |With Kubernetes. Every little pod needs its own address. |And in the guest wifi of a school. Two hundred phones, and every pupil also brings a watch.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Count, then take more.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -12,7 +12,7 @@ L.scene("a", "One air for all", dict(type="stage", acc="amber", items=[B("router
   "|And one old laptop, far away, talks very slowly. While it's talking, the whole family has to wait. So put it closer, or give it a cable.")
 END(L, "Bars are not speed.", "One talks,", "all others wait")
 L = reel(3, "570 wifi boxes stopped a famous show", "The iPhone 4 keynote, 2010.", "When WiFi failed in front of the world")
-L.scene("a", "June 2010", dict(type="stage", acc="red", items=[M("phone", 0, 3.0, "0", 1.0), T("the page does not load", 0, 0.9, "0.1", 0.65, "red"), T("570", 0, -0.7, "0.2", 1.9, "amber"), T("wifi boxes in one room", 0, -2.0, "0.2", 0.6, "soft", d=8), T("please turn them off", 0, -3.0, "0.3", 0.65, "white"), T("important? cable!", 0, -4.1, "1.0", 0.75, "green")]),
+L.scene("a", "June 2010", dict(type="stage", acc="red", items=[M("phone", 0, 3.3, "0", 0.8), T("the page does not load", 0, 0.9, "0.1", 0.65, "red"), T("570", 0, -0.7, "0.2", 1.9, "amber"), T("wifi boxes in one room", 0, -2.0, "0.2", 0.6, "soft", d=8), T("please turn them off", 0, -3.0, "0.3", 0.65, "white"), T("important? cable!", 0, -4.1, "1.0", 0.75, "green")]),
   "|He shows the new phone, and the page doesn't load. |Then he tells them the reason. There are five hundred and seventy wifi base stations in this room! Many visitors had brought their own small hotspot. |So he asked the people to turn them off.",
   "|The air belongs to everybody. If you've got an important presentation, take a cable. Or have a video of it on your laptop.")
 END(L, "Too many voices, and nobody understands.", "Important?", "take a cable")

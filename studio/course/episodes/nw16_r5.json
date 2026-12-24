@@ -1,0 +1,371 @@
+{
+ "id": "nw16_r5",
+ "title": "Who was 192.168.1.113 yesterday?",
+ "yt": {
+  "title": "Which device did it? This list KNOWS #shorts",
+  "description": "The lease list as evidence.\n\nFull lesson: Networking for Cyber Security, lesson 16, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dhcp"
+  ]
+ },
+ "chapters": {
+  "a": "The list of the server",
+  "end": "",
+  "hook": "The DHCP lease list",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "alarm: .113 at 19:30",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": ".112  ..:2b  18-20h",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": ".113  ..:14  19-20h",
+     "pos": [
+      0,
+      1.15,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 10,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".114  ..:9c  19-21h",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      9.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "device ..:14",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "then: the switch table, port 4",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "keep the list for weeks",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No list,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "no answer",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": ".113 ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "So let's play",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "detective",
+     "pos": [
+      0,
+      -4.0075,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "SOC",
+     "sub": "address becomes a device",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "lost laptop",
+     "sub": "when was it here last?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do you find out, |which device had an I P address yesterday? The D H C P server has a list. |So let's play detective.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|There was an alarm, and all you have is an address, and a time. But addresses change! |So look into the list of the D H C P server. It wrote down, who had which address, and when. |At half past seven, it was the device that ends with fourteen. And the table of the switch shows you the socket.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So keep this list for some weeks. On the day when you need it, it's gold.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who needs this list? |A security team. It turns every address into a device. |And if a laptop is lost, you can see, when it was here for the last time.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Address and time, then you know the device.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

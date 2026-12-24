@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Search for DENIED",
   "end": "",
-  "hook": "Search for DENIED",
+  "hook": "AppArmor: DENIED",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -221,29 +221,16 @@
     },
     {
      "k": "text",
-     "t": "There's one word",
+     "t": "Let's read this line",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 0.9375,
+     "h": 0.75,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "that helps you",
-     "pos": [
-      0,
-      -3.8781250000000003,
-      0.4
-     ],
-     "h": 0.9375,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -346,7 +333,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "On Ubuntu, a program can't open a file. The rights are fine, |the owner's fine. What's going on? |There's one word that helps you.",
+   "say": "Does a program on Ubuntu fail, although all the rights are fine? Then look for the word, denied, |from AppArmor. |Let's read this line.",
    "cap": ""
   },
   {

@@ -16,7 +16,7 @@
  "chapters": {
   "a": "How do you make it better?",
   "end": "",
-  "hook": "How do you make it better?",
+  "hook": "systemd-analyze security",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -226,29 +226,16 @@
     },
     {
      "k": "text",
-     "t": "Let's make it better,",
+     "t": "Let's make it better",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 0.7142857142857143,
+     "h": 0.75,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "line by line",
-     "pos": [
-      0,
-      -3.621428571428572,
-      0.4
-     ],
-     "h": 0.7142857142857143,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -342,7 +329,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Your service gets a mark, like at school. Nine point zero, |unsafe. That's a bad mark! |Let's make it better, line by line.",
+   "say": "Did you know that Linux can give your services a mark for security? With systemd analyze. Mine got nine point zero, |unsafe. |Let's make it better.",
    "cap": ""
   },
   {

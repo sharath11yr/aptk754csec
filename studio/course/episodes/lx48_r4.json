@@ -16,7 +16,7 @@
  "chapters": {
   "a": "And now?",
   "end": "",
-  "hook": "And now?",
+  "hook": "setenforce 0",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -388,7 +388,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Your program doesn't work, you search on the internet, and the first answer says, |switch the guard off. Should you do it? |Let's think.",
+   "say": "Do you know the advice, setenforce zero? It turns the guard SELinux off, |for the whole server. Should you do it? |Let's think.",
    "cap": ""
   },
   {

@@ -16,7 +16,7 @@
  "chapters": {
   "a": "137",
   "end": "",
-  "hook": "137",
+  "hook": "Container: exit 137",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -240,29 +240,16 @@
     },
     {
      "k": "text",
-     "t": "What does it want to",
+     "t": "Let's read it",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.75,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "tell you?",
-     "pos": [
-      0,
-      -3.0625,
-      0.4
-     ],
-     "h": 0.75,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -365,7 +352,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Your container was running fine, |and suddenly it's gone. There's only a number. One hundred and thirty seven. |What does it want to tell you?",
+   "say": "Did your Docker container suddenly stop, with the number one hundred thirty seven? It took too much memory, |and the kernel killed it. |Let's read it.",
    "cap": ""
   },
   {

@@ -1,0 +1,367 @@
+{
+ "id": "nw14_r3",
+ "title": "Same cable, but unreachable",
+ "yt": {
+  "title": "Same cable, but they CAN'T talk. Why? #shorts",
+  "description": "A wrong subnet mask.\n\nFull lesson: Networking for Cyber Security, lesson 14, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "subnet"
+  ]
+ },
+ "chapters": {
+  "a": "My two lab computers",
+  "end": "",
+  "hook": "A wrong subnet mask",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -2.7,
+      3.3,
+      0
+     ],
+     "at": "0",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      2.7,
+      3.3,
+      0
+     ],
+     "at": "0",
+     "s": 0.8,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": ".11/26",
+     "pos": [
+      -2.7,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": ".77/26",
+     "pos": [
+      2.7,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "unreachable",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "0 to 63",
+     "pos": [
+      -2.7,
+      -0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "64 to 127",
+     "pos": [
+      2.7,
+      -0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "two streets, no router",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "strange fault? the mask!",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Look at",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the mask",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      0,
+      -0.30000000000000004,
+      0
+     ],
+     "s": 2.125,
+     "at": "0",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new printer",
+     "sub": "mask typed by hand",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "DHCP",
+     "sub": "gives the mask, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two computers on the same cable, |and they can't talk to each other? Then look at the subnet mask. I tried it in my lab. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|I send a ping, and I get, network is unreachable. |The reason is slash twenty six. The first street goes from zero to sixty three. The second one starts at sixty four. |So for them, that's two different streets, and there's no router between them!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|With slash twenty four, it worked at once. So if a device can reach some computers, but not the others, look at the mask first, and then at the cable.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it happen? |With a new printer, when somebody types the mask by hand. |With D H C P, it doesn't happen. The mask comes together with the address.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One small number, a whole day of searching.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

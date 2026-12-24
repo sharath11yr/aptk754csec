@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Not a bug",
   "end": "",
-  "hook": "Not a bug",
+  "hook": "Secure Boot",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -273,13 +273,13 @@
     },
     {
      "k": "text",
-     "t": "Please don't",
+     "t": "Let's sign the driver",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 1.05,
+     "h": 0.7142857142857143,
      "color": "green",
      "at": "0.2",
      "d": 6
@@ -385,7 +385,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "You install a graphics driver on Linux, and get this strange message. Everybody says, |switch Secure Boot off! Should you? |Please don't.",
+   "say": "Does Linux say, key was rejected by service, for your graphics driver? That's Secure Boot, |and it protects your kernel. |Let's sign the driver.",
    "cap": ""
   },
   {

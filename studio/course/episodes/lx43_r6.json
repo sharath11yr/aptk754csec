@@ -16,7 +16,7 @@
  "chapters": {
   "a": "How does a guard think?",
   "end": "",
-  "hook": "How does a guard think?",
+  "hook": "A bash guard for SSH",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -245,29 +245,16 @@
     },
     {
      "k": "text",
-     "t": "Let's build a guard that",
+     "t": "Let's build it",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.625,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "doesn't sleep, either",
-     "pos": [
-      0,
-      -2.91875,
-      0.4
-     ],
-     "h": 0.625,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -361,7 +348,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Four hundred and twelve wrong passwords from one |address. A person would get tired. A robot doesn't. |Let's build a guard that doesn't sleep, either.",
+   "say": "Can a small bash script stop password robots? Yes. It counts wrong logins, and blocks the address. That's how the famous tool fail2ban works, |too. |Let's build it.",
    "cap": ""
   },
   {

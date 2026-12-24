@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Where was it?",
   "end": "",
-  "hook": "Where was it?",
+  "hook": "Docker volumes",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -404,7 +404,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "A student deletes a container, |and starts a new one. The program's there. But all the data is gone! Where was it? |Let's look at the layers.",
+   "say": "Where does your data go, when you delete a Docker container? It's gone, too, |if you have no volume. |Let's look at the layers.",
    "cap": ""
   },
   {

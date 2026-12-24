@@ -16,7 +16,7 @@
  "chapters": {
   "a": "How do you see it?",
   "end": "",
-  "hook": "How do you see it?",
+  "hook": "The passwd file",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -234,7 +234,7 @@
     },
     {
      "k": "text",
-     "t": "Let's try",
+     "t": "Let's find a",
      "pos": [
       0,
       -2.8000000000000003,
@@ -244,6 +244,19 @@
      "color": "green",
      "at": "0.2",
      "d": 6
+    },
+    {
+     "k": "text",
+     "t": "hidden one",
+     "pos": [
+      0,
+      -4.0075,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
     }
    ]
   },
@@ -337,7 +350,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Three accounts, |and one of them is a hidden door with the power of root. Can you find it in ten seconds? |Let's try.",
+   "say": "Do you know the file, etc passwd, in Linux? Every account is in it. And user number zero is always root, |whatever its name is. |Let's find a hidden one.",
    "cap": ""
   },
   {

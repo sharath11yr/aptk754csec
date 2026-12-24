@@ -16,7 +16,7 @@
  "chapters": {
   "a": "What does it tell you?",
   "end": "",
-  "hook": "What does it tell you?",
+  "hook": "Exit code 137",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -252,29 +252,16 @@
     },
     {
      "k": "text",
-     "t": "Let's read it like a",
+     "t": "Let's read it",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.75,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "detective",
-     "pos": [
-      0,
-      -3.0625,
-      0.4
-     ],
-     "h": 0.75,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -377,7 +364,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Your container is dead, |and the only thing that it left is a number. One hundred thirty seven. |Let's read it like a detective.",
+   "say": "Do you know the exit code one hundred thirty seven, from Docker and Linux? It says, |somebody has killed your program with signal nine. |Let's read it.",
    "cap": ""
   },
   {

@@ -16,7 +16,7 @@
  "chapters": {
   "a": "Which one is safer?",
   "end": "",
-  "hook": "Which one is safer?",
+  "hook": "Firewall: default deny",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -308,7 +308,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Allow everything, and forbid the bad things. Or forbid everything, |and allow the good things. Which one would you choose? |Let's think it through.",
+   "say": "What's the best rule for a firewall? Close everything, |and then open only what you need. That's called default deny. |Let's think it through.",
    "cap": ""
   },
   {

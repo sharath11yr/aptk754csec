@@ -1,0 +1,1761 @@
+{
+ "id": "nw14",
+ "title": "Subnets",
+ "yt": {
+  "title": "Subnetting Made Easy: /24, /26 and CIDR in Your Head | Networking for Cyber Security 14",
+  "playlist": "Networking for Cyber Security",
+  "description": "Two computers on the same cable, and they can't reach each other: network is unreachable. The only difference is a small number behind the address. In this lesson you learn to cut a network like a cake, and to answer every exam question in four short steps, without a calculator.\n\nIn this lesson:\n- The small number is a line between street and house\n- A cake with 256 pieces: every cut makes two halves\n- Four steps for every question: size, start, end, count\n- The mask 255.255.255.192 is the same line\n- Two addresses are always gone\n- My test: same cable, unreachable\n- Real applications: a firewall rule for one office, two companies with the same addresses, and a cloud network that was too small\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ipcalc, python3 ipaddress, ip route\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "SUBNETTING",
+    "WITHOUT PAIN"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "/26 = 64",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "4 steps",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "subnetting made easy",
+   "cidr explained",
+   "subnet mask",
+   "how to subnet",
+   "/24 /26",
+   "network address broadcast address",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "line": "The number is a line",
+  "cake": "A cake with 256 pieces",
+  "steps": "Every question in four steps",
+  "mask": "The mask is the same line",
+  "lab": "Now we understand the riddle",
+  "app1": "Real application 1: a rule for one office",
+  "app2": "Real application 2: two houses with the same number",
+  "app3": "Real application 3: too small in the cloud",
+  "d1": "Common doubt: Do I have to calculate it by hand?",
+  "d2": "Common doubt: What is /30 good for?",
+  "d3": "Common doubt: What is /16 and /8?",
+  "d4": "Common doubt: Is a smaller subnet safer?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -5.4,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "mon",
+     "pos": [
+      5.4,
+      2.4,
+      0
+     ],
+     "at": "0",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -4.2,
+       2.7,
+       0
+      ],
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       4.2,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0",
+     "color": "blue",
+     "r": 0.08
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.11/26",
+     "pos": [
+      -5.2,
+      0.7,
+      0
+     ],
+     "size": [
+      6.4,
+      0.9,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "192.168.1.77/26",
+     "pos": [
+      5.2,
+      0.7,
+      0
+     ],
+     "size": [
+      6.4,
+      0.9,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "network is unreachable",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "same cable!",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "with /24 it works",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Subnets",
+   "n": 14,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "line": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "192.168.1.",
+     "pos": [
+      -2.2,
+      3.0,
+      0
+     ],
+     "size": [
+      8.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.9,
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "77",
+     "pos": [
+      4.4,
+      3.0,
+      0
+     ],
+     "size": [
+      4.0,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.9,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "24 bits: the street",
+     "pos": [
+      -2.2,
+      1.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "8 bits: the house",
+     "pos": [
+      4.7,
+      1.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.25,
+       4.0,
+       0.7
+      ],
+      [
+       2.26,
+       3.0,
+       0.72
+      ],
+      [
+       2.25,
+       2.2,
+       0.7
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "/24",
+     "pos": [
+      2.25,
+      0.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "8 bits = 2 x 2 x 2 ... = 256 houses",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "line to the right: smaller streets, but more of them",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cake": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "/24     256",
+     "pos": [
+      0.0,
+      3.3,
+      0
+     ],
+     "size": [
+      15.0,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "/25   128",
+     "pos": [
+      -3.8,
+      2.1,
+      0
+     ],
+     "size": [
+      7.3999999999999995,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.5,
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "/25   128",
+     "pos": [
+      3.799999999999999,
+      2.1,
+      0
+     ],
+     "size": [
+      7.3999999999999995,
+      1.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.5,
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "/26  64",
+     "pos": [
+      -5.699999999999999,
+      0.9,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.5,
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "/26  64",
+     "pos": [
+      -1.9000000000000004,
+      0.9,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.5,
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "/26  64",
+     "pos": [
+      1.9000000000000004,
+      0.9,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.5,
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "/26  64",
+     "pos": [
+      5.699999999999999,
+      0.9,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.5,
+     "mono": true,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      -6.6499999999999995,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      -4.75,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 35
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      -2.8499999999999996,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      -0.9500000000000002,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 45
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      0.9499999999999993,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      2.8499999999999996,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 55
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      4.75,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "32",
+     "pos": [
+      6.65,
+      -0.3,
+      0
+     ],
+     "size": [
+      1.7,
+      1.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.325,
+     "mono": true,
+     "d": 65
+    },
+    {
+     "k": "text",
+     "t": "256   128   64   32   16   8   4",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "steps": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "192.168.1.77/26",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "block",
+     "t": "1  size      /26 = 64",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2  start     0  64  128  192    ->  64",
+     "pos": [
+      0,
+      1.58,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3  end       the next is 128    ->  127",
+     "pos": [
+      0,
+      0.56,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4  devices   64 - 2 = 62    .65 to .126",
+     "pos": [
+      0,
+      -0.45999999999999996,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the cake piece of .77",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "mask": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "/24   255.255.255.0      256",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "/25   255.255.255.128    128",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "/26   255.255.255.192     64",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "/27   255.255.255.224     32",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "256 - 192 = 64",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "CIDR, 1993: before it, only 3 sizes",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "lab": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "0-63",
+     "pos": [
+      -5.699999999999999,
+      3.2,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.5,
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "64-127",
+     "pos": [
+      -1.9000000000000004,
+      3.2,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.5,
+     "mono": true,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "128-191",
+     "pos": [
+      1.9000000000000004,
+      3.2,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.5,
+     "mono": true,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "192-255",
+     "pos": [
+      5.699999999999999,
+      3.2,
+      0
+     ],
+     "size": [
+      3.5999999999999996,
+      1.0,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0.1",
+     "h": 0.5,
+     "mono": true,
+     "d": 15
+    },
+    {
+     "k": "text",
+     "t": ".11",
+     "pos": [
+      -5.7,
+      2.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": ".77",
+     "pos": [
+      -1.9,
+      2.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "d": 26
+    },
+    {
+     "k": "text",
+     "t": "two streets, no router: unreachable",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "only one side wrong: 0 received",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "the answer does not find its way back",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.3",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "wrong mask = strange faults",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "server",
+     "pos": [
+      -6.0,
+      2.3,
+      0
+     ],
+     "size": [
+      4.0,
+      1.5,
+      0.9
+     ],
+     "color": "steel",
+     "at": "0",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "allow 203.0.113.16/28",
+     "pos": [
+      2.6,
+      3.0,
+      0
+     ],
+     "size": [
+      10.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "16 addresses: our office",
+     "pos": [
+      2.6,
+      2.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "allow 203.0.113.16/2",
+     "pos": [
+      2.6,
+      0.8,
+      0
+     ],
+     "size": [
+      10.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "one 8 missing = 1 billion addresses",
+     "pos": [
+      2.6,
+      -0.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "/32 = exactly one.   /0 = the whole world",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "company A",
+     "pos": [
+      -5.2,
+      2.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6,
+     "sub": "192.168.1.0/24"
+    },
+    {
+     "k": "block",
+     "t": "company B",
+     "pos": [
+      5.2,
+      2.8,
+      0
+     ],
+     "size": [
+      5.6,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.6,
+     "sub": "192.168.1.0/24",
+     "d": 12
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.2,
+       2.8,
+       0
+      ],
+      [
+       0.0,
+       2.92,
+       0.1
+      ],
+      [
+       2.2,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "where is .50?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "both have one",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "A: 10.10.0.0/16      B: 10.20.0.0/16",
+     "pos": [
+      0,
+      -0.6,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "text",
+     "t": "home and office the same? the VPN gets confused, too",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "subnet  10.0.1.0/28",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "16 addresses",
+     "pos": [
+      -4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1",
+     "d": 12
+    },
+    {
+     "k": "text",
+     "t": "- 5 for the cloud",
+     "pos": [
+      0.4,
+      1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "= 11",
+     "pos": [
+      4.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.2",
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "Black Friday: 12 servers needed",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "better: 10.0.1.0/24   =  251",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "inside, addresses cost nothing",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "at work: ipcalc",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "in your head: to see mistakes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "4 - 2 = 2 devices",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a line between two routers",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "/16 = 65,536",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "/8 = 16.7 million",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "fewer neighbours: yes, a little",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "only rules between them protect",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "how many devices fit into a /27?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "32 - 2 = 30",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "10.0.0.200/26: start and end?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": ".192 to .255",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "blue",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "mask 255.255.255.240: how big?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "256 - 240 = 16",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "line",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "street left,",
+      "house right"
+     ]
+    },
+    {
+     "big": "halves",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "256 128 64",
+      "32 16 8 4"
+     ]
+    },
+    {
+     "big": "4 steps",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "size, start,",
+      "end, minus 2"
+     ]
+    },
+    {
+     "big": "/0",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "is the",
+      "whole world"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Private addresses and NAT"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two computers, connected by the same cable. |Their addresses look like good neighbours. Dot eleven, and dot seventy seven. |I send a ping. And I get, network is unreachable!",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Then I change only one thing, slash twenty six to slash twenty four. And it works! So what's this little number? For many people, it's the most hated topic in the whole exam. Today, we do it with a cake. I promise you, it's easy.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson fourteen. |Subnets, without pain.",
+   "cap": ""
+  },
+  {
+   "scene": "line",
+   "say": "An I P address has thirty two bits. You know that already. |The small number says, how many of them belong to the street. |Slash twenty four means, twenty four bits are the street, and what's left is the house. |Eight bits are left. Two times two, eight times, that's two hundred and fifty six houses.",
+   "cap": ""
+  },
+  {
+   "scene": "line",
+   "say": "|And now you can move this line. To the right, the streets get smaller, but you get more of them. To the left, the street gets longer. That's all! Subnetting is only moving a line.",
+   "cap": "The /number = bits for the street"
+  },
+  {
+   "scene": "cake",
+   "say": "Take a cake with two hundred and fifty six pieces. |That's a slash twenty four. |One cut through the middle. Now you've got two halves, with a hundred and twenty eight. That's slash twenty five. |Cut every half once more. Four parts with sixty four, slash twenty six. And again, eight parts with thirty two, slash twenty seven.",
+   "cap": ""
+  },
+  {
+   "scene": "cake",
+   "say": "|So one step on the line means, half the size, and double the number. You only have to remember this row. Two fifty six, one twenty eight, sixty four, thirty two, sixteen, eight, four. Say it two times aloud, and you'll know it for ever.",
+   "cap": "One step more = half the size"
+  },
+  {
+   "scene": "steps",
+   "say": "And now, a real exam question. In which network is one nine two, dot one six eight, dot one, dot seventy seven, slash twenty six? |Step one, the size. Slash twenty six, that's sixty four. |Step two, count in steps of sixty four. Zero, sixty four, a hundred and twenty eight. Where does seventy seven fit in? It starts at sixty four. |Step three, the end. The next piece begins at one twenty eight, so this one ends at one twenty seven.",
+   "cap": ""
+  },
+  {
+   "scene": "steps",
+   "say": "|Step four. The first one, sixty four, is the name of the network. The last one is the shout to everybody. So two are gone, and sixty two are left for devices. From sixty five to a hundred and twenty six. Finished! And no calculator.",
+   "cap": "Size, start, end, minus two"
+  },
+  {
+   "scene": "mask",
+   "say": "In Windows and in old menus, there's no slash. |There, you see the subnet mask. Two five five, two five five, two five five, zero. That's exactly the same as slash twenty four. |One twenty eight is twenty five, one ninety two is twenty six, two twenty four is twenty seven. |And a trick. Two hundred and fifty six, minus the last number, gives you the size. Two five six, minus one ninety two, is sixty four!",
+   "cap": ""
+  },
+  {
+   "scene": "mask",
+   "say": "|This way of writing with a slash is called cider, C I D R. It's from nineteen ninety three. Before that, there were only three sizes. A company with three hundred computers had to take sixty five thousand addresses! You see, why they ran out.",
+   "cap": "256 minus the mask = the size"
+  },
+  {
+   "scene": "lab",
+   "say": "Back to my two computers. |Dot eleven is in the first piece, dot seventy seven in the second one. For them, that's another street! |They ask for a router, but there's no router. So, unreachable. Although the cable's perfect. |And if only one side has the wrong mask, it gets really strange. The question arrives, but the answer isn't sent back. I tested it. Zero received.",
+   "cap": ""
+  },
+  {
+   "scene": "lab",
+   "say": "|So if one device in the office can reach some computers, but not the others, look at the mask! It's one wrong number, and people search for a whole day in the cable.",
+   "cap": "Some reachable, some not? Look at the mask"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. A company wants only its own office to reach the server. |So in the firewall, they write the address, slash twenty eight. That's sixteen addresses. Perfect. |But somebody's in a hurry, and forgets the eight. Slash two. |Now a quarter of the whole internet may come in. More than one billion addresses! And nobody sees it, because the office still works.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So two numbers you should always remember. Slash thirty two is exactly one address. And slash zero is the whole world. If you see a slash zero in a rule, stop, and ask, should really everybody get in here?",
+   "cap": "/32 = one. /0 = everybody"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |Company A buys company B, and connects both networks. |And nothing works. Because both of them took the same street, dot one, dot zero! Where's printer number fifty now? There are two of them. |So somebody has to give new addresses to a whole company. That costs weeks. With a plan, A gets ten dot ten, and B ten dot twenty.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|You can have this at home, too. If your home network has the same addresses as your office, your V P N doesn't know where to go. So for a company, never take one nine two, dot one six eight, dot one. Everybody has that one!",
+   "cap": "Plan your streets, before you build"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |Somebody builds a small network in the cloud, and wants to be very tidy. |Slash twenty eight. Sixteen addresses, that's enough for eight servers, isn't it? |But at Amazon, for example, five addresses in every subnet are taken by the cloud itself. So eleven are left. |Then comes the biggest shopping day of the year. The system wants to start more servers. And number twelve doesn't get an address!",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And you can't simply make such a network bigger later. So think big from the beginning. Slash twenty four has two hundred and fifty one free ones. Inside, addresses cost nothing. Only the public ones are expensive.",
+   "cap": "Count what you need, then take more"
+  },
+  {
+   "scene": "d1",
+   "say": "Do I really have to do it by hand? |At work, a program does it, like I P calc. |But if you can do it in your head, you see mistakes that others don't see.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What's slash thirty good for? |Four, minus two, that's two devices. |Perfect for a line between two routers.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "And slash sixteen, or slash eight? |Slash sixteen has sixty five thousand addresses. |Slash eight has nearly seventeen million. The same cake, only much bigger.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Is a small subnet safer? |There are fewer neighbours, that helps. |But only the rules between them really protect you. Remember the door from lesson twelve.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. How many devices fit into a slash twenty seven? |Thirty two, minus two, is thirty.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Ten, dot zero, dot zero, dot two hundred, slash twenty six. Where does the network start, and where does it end? Count in steps of sixty four. |It starts at one ninety two, and ends at two five five.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The mask ends with two hundred and forty. How big is this network? |Two hundred and fifty six, minus two hundred and forty, is sixteen.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The slash is a line between the street and the house. |Every step to the right makes two halves. |Size, start, end, and minus two. |And slash zero is the whole world.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now invent five addresses with a slash, and solve them. Then check yourself with I P calc. After five of them, you'll never be afraid of it again.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One nine two, dot one six eight, dot one. My network has it, your network has it, and millions of others, too. So how does an answer from the internet find exactly your phone? Your router plays a wonderful trick. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

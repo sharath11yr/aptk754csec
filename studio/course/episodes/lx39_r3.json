@@ -16,7 +16,7 @@
  "chapters": {
   "a": "How do they get in?",
   "end": "",
-  "hook": "How do they get in?",
+  "hook": "authorized_keys",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -243,29 +243,16 @@
     },
     {
      "k": "text",
-     "t": "Let's look into one",
+     "t": "Let's look",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.7894736842105263,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "small file",
-     "pos": [
-      0,
-      -3.1078947368421055,
-      0.4
-     ],
-     "h": 0.7894736842105263,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -359,7 +346,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "New password, strong and long. And the next night, |the attacker is back! What did you forget? |Let's look into one small file.",
+   "say": "Do you know the file, authorized keys, in Linux? An attacker writes one line into it, |and a new password doesn't help any more. |Let's look.",
    "cap": ""
   },
   {

@@ -16,7 +16,7 @@
  "chapters": {
   "a": "The log",
   "end": "",
-  "hook": "The log",
+  "hook": "Attackers stop auditd",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -224,16 +224,29 @@
     },
     {
      "k": "text",
-     "t": "Let's find it",
+     "t": "Let's protect the",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 1.05,
+     "h": 0.8823529411764706,
      "color": "green",
      "at": "0.2",
      "d": 6
+    },
+    {
+     "k": "text",
+     "t": "camera",
+     "pos": [
+      0,
+      -3.8147058823529414,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
     }
    ]
   },
@@ -327,7 +340,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Imagine you're a thief, and there's one camera in the room. What do you do first? In a computer, |this camera has another name. |Let's find it.",
+   "say": "What does an attacker turn off first in Linux? The log service, |auditd. So its silence must be an alarm. |Let's protect the camera.",
    "cap": ""
   },
   {

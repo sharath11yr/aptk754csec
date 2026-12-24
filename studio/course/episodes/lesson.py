@@ -14,6 +14,7 @@ SHORT = [("does not", "doesn't"), ("do not", "don't"), ("did not", "didn't"), ("
 def natural(t):
     for a, b in SHORT: t = re.sub(rf"\b{a}\b(?![.,?!])", b, t)
     return t
+OPEN = {k: (t, h) for f in sorted((pathlib.Path(__file__).parent / "longer").glob("openings_*.txt")) for k, t, h in (l.split("|", 2) if l.count("|") == 2 else (l.split("|", 1)[0], *l.split("|", 1)[1].rsplit("|", 1)) for l in f.read_text().splitlines() if l and l[0] != "#")}
 class Lesson:
     def __init__(s, file, id, title, yt, portrait=False, speed=0.95):
         s.p = pathlib.Path(file).with_suffix(".json"); s.ep = dict(id=id, title=title, yt=yt, chapters={}, sets={}, kokoro_voice="af_heart", speed=speed, beats=[], early=[])
@@ -38,6 +39,7 @@ class Lesson:
         f = s.p.parent / "longer" / f"{s.ep['id'][:4]}.py"; n = s.ep["id"].split("_r")[-1]
         if not s.ep.get("portrait") or not f.exists(): return
         g = {}; exec(f.read_text(), g); m = g["R"].get(int(n)); assert m, f"{s.ep['id']}: nothing in {f.name}"
+        topic = OPEN[f"{s.ep['id'][:4]} {n}"]; m["hook"] = topic[1]  # the owner's rule: the first sentence says what the reel is about, and the topic stands on the screen from the first moment
         for old, new in m.get("cut", []):
             hit = [b for b in s.ep["beats"] if natural(old) in b["say"]]; assert len(hit) == 1, f"{s.ep['id']}: {old!r} is there {len(hit)} times"; hit[0]["say"] = hit[0]["say"].replace(natural(old), natural(new)).strip()
         ch = list(s.ep["chapters"].values())[0]; body, end = [b for b in s.ep["beats"] if b["scene"] != "end"], [b for b in s.ep["beats"] if b["scene"] == "end"]; acc = list(s.ep["sets"].values())[0].get("acc", "green"); s.ep["beats"] = []
@@ -52,7 +54,7 @@ class Lesson:
                 [dict(k="person", pos=[-5.5, -3.4, 0], s=1.7, color="blue", at="0", until="0.2", to=[dict(at="0", pos=[-1.3, -3.4, 0], len=26)]), *[dict(k="text", t="?", pos=[1.0 + q * 1.1, -1.9 - q * 0.8, 0.3], h=1.5 - q * 0.3, color="amber", at="0.1", d=q * 7, flat=False, until="0.2") for q in range(3)]], []][v]
         if v == 2:
             for o in big: o.pop("rot", None); o["to"] = [dict(at="0", pos=[0, o["pos"][1] - 2.2, 3.0], len=40), dict(at="0.2", pos=o["pos"][:2] + [0.8], len=24)]
-        s.scene("hook", m.get("ch", ch), dict(type="stage", acc=acc, items=[*big, *more, *[dict(k="text", t=l, pos=[0, gy - (0.6 if v == 2 else 0) - i * 1.15 * gh, 0.4], h=gh, color="green", at="0.2", d=6 + i * 4) for i, l in enumerate(gl)]]), hook)
+        s.scene("hook", topic[0], dict(type="stage", acc=acc, items=[*big, *more, *[dict(k="text", t=l, pos=[0, gy - (0.6 if v == 2 else 0) - i * 1.15 * gh, 0.4], h=gh, color="green", at="0.2", d=6 + i * 4) for i, l in enumerate(gl)]]), hook)
         s.ep["beats"] += body; U = m["uses"]; g3 = {2: (2.2, -2.2), 3: (3.2, -0.2, -3.6)}[len(U)]
         s.scene("uses", m.get("uch", "Where is it used?"), dict(type="stage", acc=acc, items=[q for i, (k, a, b, c) in enumerate(U) for q in (
             model(k, -3.05 - 0.15 * (k == "disk"), g3[i], f"0.{i + 1}", 0.52 if k == "disk" else 0.68, c, rot=[0, 0.25, 0]), dict(k="block", t=a, sub=b, subh=0.68, pos=[1.35, g3[i], 0], size=[5.6, 2.5, 0.9], color=c, at=f"0.{i + 1}", d=5, h=0.68, hot=[f"0.{i + 1}"]))]), m["say"])

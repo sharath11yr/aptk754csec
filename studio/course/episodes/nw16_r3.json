@@ -1,0 +1,382 @@
+{
+ "id": "nw16_r3",
+ "title": "The wifi is full, but the room is empty",
+ "yt": {
+  "title": "WiFi FULL, but the room is EMPTY? #shorts",
+  "description": "Lease time.\n\nFull lesson: Networking for Cyber Security, lesson 16, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dhcp"
+  ]
+ },
+ "chapters": {
+  "a": "A cafe at 11 o'clock",
+  "end": "",
+  "hook": "DHCP lease time",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "100 addresses",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "rented for 24 hours",
+     "pos": [
+      0,
+      3.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": " 8:00   80 free",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "10:00   30 free",
+     "pos": [
+      0,
+      0.4500000000000002,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "11:00    0 free",
+     "pos": [
+      0,
+      -0.6999999999999997,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "d": 32
+    },
+    {
+     "k": "text",
+     "t": "they left, and kept them",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "1 hour, not 24",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Many guests:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "short lease",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "0 free",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's count",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      2.0980000000000003,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "school, event",
+     "sub": "plan 3 devices per person",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "office",
+     "sub": "8 hours is fine",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Why is a cafe wifi sometimes full, although the room is empty? Because of the D H C P lease, |the time for one address. |Let's count.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The router has a hundred addresses, and every guest rents one for twenty four hours. |At eight, there are eighty free. At ten, thirty. At eleven, zero! |Most of the guests are long gone, but they've taken their address with them.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So make the time shorter. One hour is enough for a cafe. In an office, eight hours are good. It costs nothing, and you only change one number.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where should you think of it? |At a school, or an event. Plan three devices per person. |And in an office, eight hours are fine, because the same people come back.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "An address is rented, not owned.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -16,7 +16,7 @@
  "chapters": {
   "a": "The label",
   "end": "",
-  "hook": "The label",
+  "hook": "SELinux: error 403",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -241,29 +241,16 @@
     },
     {
      "k": "text",
-     "t": "Something that you",
+     "t": "Let's make it visible",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.8333333333333334,
+     "h": 0.7142857142857143,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "can't see",
-     "pos": [
-      0,
-      -3.158333333333333,
-      0.4
-     ],
-     "h": 0.8333333333333334,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -366,7 +353,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "The page is there. The rights are right. And the browser still says, |forbidden! What did we forget? |Something that you can't see.",
+   "say": "Why does your Linux website say, four hundred and three, although the rights are correct? SELinux looks at a label, |too. |Let's make it visible.",
    "cap": ""
   },
   {

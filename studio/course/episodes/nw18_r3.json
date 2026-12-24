@@ -1,0 +1,374 @@
+{
+ "id": "nw18_r3",
+ "title": "The wrong server after 94 milliseconds",
+ "yt": {
+  "title": "I hijacked MY OWN server in 94 ms #shorts",
+  "description": "A BGP hijack in a closed lab.\n\nFull lesson: Networking for Cyber Security, lesson 18, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "bgp"
+  ]
+ },
+ "chapters": {
+  "a": "My closed lab",
+  "end": "",
+  "hook": "BGP hijack in a lab",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "real one:   /22",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.68
+    },
+    {
+     "k": "block",
+     "t": "wrong one:  /24",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "94 ms",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 1.6,
+     "color": "red",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "same address, other server",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "signature: invalid!",
+     "pos": [
+      0,
+      -2.2,
+      0
+     ],
+     "size": [
+      8.6,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only in your own lab",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "RPKI:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "check the owner",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "94 ms",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "half of all routes",
+     "sub": "are signed today",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "isbgpsafeyet.com",
+     "sub": "test your provider",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What's a B G P hijack? Somebody says, this address is mine, and the internet believes it. I tried it, |in my own closed lab. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|One network is the real owner of the address, and my visitor gets the right page. |Then a second one says, a part of this is mine. After ninety four milliseconds, my visitor lands on the wrong server! |And now I turn on the check. The signature doesn't fit, my router throws the wrong news away, and the right page is back.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Please do this only on your own machines, without a line to outside. On the real internet, you'd hit thousands of people.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Is it used? |About half of all routes were signed in twenty twenty four. |And there's a website, is B G P safe yet, where you can test your own provider.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Without a check, everybody believes it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

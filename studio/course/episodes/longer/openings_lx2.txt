@@ -1,0 +1,132 @@
+lx31 1|The kill command|What happens when we type kill in Linux? It doesn't kill at all. It sends a message to the program, please stop. Let's listen to it.
+lx31 2|kill -9|Did you know that kill, minus nine, in Linux can break your data? The program gets no time to save anything. Let's see what happens inside.
+lx31 3|Ctrl Z and fg|Did you ever press control and Z in Linux, and your program was gone? It isn't dead, it only sleeps. Two letters bring it back. Let's see.
+lx31 4|Exit code 137|Do you know the exit code one hundred thirty seven, from Docker and Linux? It says, somebody has killed your program with signal nine. Let's read it.
+lx31 5|SIGHUP: reload|How do you give a Linux server new settings, without throwing out the visitors? With a signal, called hangup, or reload. Let's do it quietly.
+lx31 6|nohup and tmux|Did you know that your work on a Linux server stops, when you close your laptop? The shell sends a last signal. With tmux, it goes on. Let's save it.
+lx32 1|systemd restarts a service|What does systemd do in Linux? It's process number one, and it starts a broken service again, at three in the morning. Let's meet it.
+lx32 2|systemctl start or enable|Start, or enable. Do you know the difference in systemctl? One is for now, the other one is for after the next reboot. Let's compare.
+lx32 3|Your own systemd service|How do you make your own service in Linux? With systemd, it's one small text file with a few lines. Let's write it together.
+lx32 4|Malware as a service|Did you know that malware in Linux often hides as a systemd service? You stop it, you reboot, and it's back. Let's look at its hiding place.
+lx32 5|systemd-analyze security|Did you know that Linux can give your services a mark for security? With systemd analyze. Mine got nine point zero, unsafe. Let's make it better.
+lx32 6|systemctl status|What do you do when a Linux service says, failed? Don't search the internet first. Ask systemctl status, and the journal. Let's go in three steps.
+lx33 1|apt update or upgrade|What happens when we type A P T update in Linux? It doesn't update a single program! It only gets the new list. Let's see.
+lx33 2|The xz backdoor|Do you know the X Z backdoor, in Linux? One person noticed that S S H was half a second slower, and saved millions of servers. Let's hear it.
+lx33 3|How apt checks packages|Did you know that A P T in Linux often loads programs without H T T P S? It's still safe, because of a signature. Let's check it.
+lx33 4|Updates and Equifax|Why are updates so important? At Equifax, the repair was free, and two months old, when the data of millions was stolen. Let's look at the calendar.
+lx33 5|Typosquatting|Do you know typosquatting? You install a package, you type one letter wrong, and you get malware with nearly the same name. Let's read this line again.
+lx33 6|dpkg -S|How do you find out, which package a file in Linux belongs to? D P K G, minus capital S, tells you. And a stranger belongs to nobody. Let's ask.
+lx34 1|Read a cron line|Can you read a cron line in Linux, thirty, two, star, star, one? It's a time. Every administrator must know it. Let's learn it in one minute.
+lx34 2|Why cron jobs fail|Why does your Linux script work by hand, but not in cron? Cron has nearly no PATH, and another folder. Let's see what's missing.
+lx34 3|The star in cron|Did you know that one star in cron can start your backup sixty times? Somebody wanted two o'clock, and got every minute of it. Let's find it.
+lx34 4|Malware in cron|Did you know that malware in Linux loves cron? You kill it, and sixty seconds later, it's back. Let's look at the clock.
+lx34 5|An alarm for cron jobs|How do you notice that a cron job in Linux doesn't run any more? You need an alarm that rings when nothing comes. Let's build it.
+lx34 6|crontab -r|Did you know that crontab, minus R, in Linux deletes your whole list, without asking? And E, for edit, is the key next to it. Let's be prepared.
+lx35 1|df and du|D F says, the Linux disk is full, and D U finds nothing. Did you ever see that? A deleted file is still open. Let's find it.
+lx35 2|Why we unmount|Why must you eject a U S B stick, in Linux and in Windows? Because the last data is still in the memory. Let's look into it.
+lx35 3|Disk encryption: LUKS|Did you know that your login password doesn't protect your disk? A thief takes it out, and reads everything. Only encryption helps. Let's think like the thief.
+lx35 4|mount: where is my stick?|Where's your U S B stick in Linux? There's no letter E or F. It's mounted as a folder, in the tree. Let's look into it.
+lx35 5|Found USB sticks|Would you plug in a U S B stick that you've found? Attackers put them in car parks, with the word, salaries. Let's see what's inside.
+lx35 6|df -h and du -sh|How do you find out, what fills your disk in Linux? With D F and D U, in ten seconds. Let's follow the biggest number.
+lx36 1|Read a log line|Can you read a log line in Linux? Time, computer, program, message. It tells you, who logged in at ten past two. Let's cut it up.
+lx36 2|Logs and time zones|Did you know that a Linux server often writes its logs in U T C? So ten past two isn't your ten past two. Let's see.
+lx36 3|journalctl filters|What does journalctl do in Linux? It shows you all the logs. And with three filters, a million lines become twenty. Let's take a sieve.
+lx36 4|Logs on a second server|What happens if an attacker deletes the logs in Linux? If a copy was sent to a second server, nothing is lost. Let's look for it.
+lx36 5|Passwords in logs|Did you know that Twitter once wrote passwords into its own logs, by mistake? The hashes were perfect, but the log came first. Let's look one step earlier.
+lx36 6|How long to keep logs|How long do you keep your logs in Linux? An attacker is inside for about fourteen days, before somebody sees it. Let's count your pages.
+lx37 1|No internet: 4 commands|No internet in Linux? Then type four commands, I P, ping, ping, and a name. They show you, where it's broken. Let's go from near to far.
+lx37 2|Private IP addresses|Did you notice that you and your friend have the same I P address at home? It's a private one, and your router translates it. Let's see how.
+lx37 3|TTL in ping|What does T T L mean, in every ping in Linux? It's a counter, and every router takes one away. Let's travel with the packet.
+lx37 4|No answer to ping|Does no answer to a ping mean, that the server is dead? No! Many firewalls just don't answer it. Let's ask differently.
+lx37 5|Routing and Facebook|Do you know why Facebook disappeared for six hours, in twenty twenty one? The routes to it were gone, and no server was broken. Let's look.
+lx37 6|Ping time in games|What's the ping in your game, eighty milliseconds? It's the way to the server and back, and light isn't faster. Let's calculate.
+lx38 1|0.0.0.0|What does zero, zero, zero, zero mean, when a Linux program listens there? The whole world may knock. Twenty thousand databases learned it. Let's see.
+lx38 2|Address already in use|Did Linux ever tell you, address already in use? Another program is sitting on this port. S S shows you its name. Let's ask.
+lx38 3|What is a port?|What's a port in a computer? It's like a door with a number, and there are more than sixty five thousand. Let's walk around the house.
+lx38 4|ss: open connections|How do you see, who your Linux server is talking to, right now? With S S. And one unknown address can be an attacker. Let's listen.
+lx38 5|Refused or timeout|Connection refused, or timeout. Do you know the difference? One is a clear no, and the other one is a wall. Let's hear what they mean.
+lx38 6|One port, many visitors|How can a thousand people use the same port of a web server? Every connection has four numbers, not one. Let's look at them.
+lx39 1|SSH keys|How does S S H log you in with a key, without sending any password? The secret never leaves your desk. Let's take the key.
+lx39 2|The first SSH question|What does S S H ask you at the first login, are you sure you want to continue? You always type yes. Let's read it once.
+lx39 3|authorized_keys|Do you know the file, authorized keys, in Linux? An attacker writes one line into it, and a new password doesn't help any more. Let's look.
+lx39 4|SSH: host key changed|Did S S H ever warn you, the host identification has changed? Thousands saw it with GitHub. An attack? Let's find out.
+lx39 5|SSH key: chmod 600|Does S S H say, your key is too open? Then other users can read it. One command, C H mod six hundred, repairs it. Let's see.
+lx39 6|SSH without passwords|How do you stop the robots that guess S S H passwords, day and night? You turn passwords off, and use only keys. Let's write two lines.
+lx40 1|HTTP codes with curl|What do four hundred four and five hundred mean on a website? One is your fault, and one is theirs. Curl shows you both. Let's read them.
+lx40 2|Check a download: sha256sum|How do you know that your download is the real one? With a checksum in Linux. Even a good website once had a back door. Let's compare.
+lx40 3|curl -L|Did curl in Linux ever give you a tiny file, and not your big download? It's a redirect, and curl doesn't follow it alone. Let's follow it.
+lx40 4|SSRF and the cloud address|Do you know one six nine, dot two five four, twice, in the cloud? It gives out keys, and attackers trick servers into asking it. Let's see how.
+lx40 5|curl as a guard|How do you notice that your website is down, before your customers do? With curl in one line, every minute. Let's put up a guard.
+lx40 6|curl -v|What does your browser really say to a website? Curl, minus V, in Linux shows you every line of it. Let's listen to the two of them.
+lx41 1|Firewall: don't lock yourself out|Do you want to turn on the firewall on your Linux server? Then allow S S H first, or you lock yourself out! Let's do it in the right order.
+lx41 2|Firewall: default deny|What's the best rule for a firewall? Close everything, and then open only what you need. That's called default deny. Let's think it through.
+lx41 3|Docker and the firewall|Did you know that Docker goes around your Linux firewall? U F W says closed, and the port is open. Let's see who made this door.
+lx41 4|Stateful firewall|If your firewall blocks everything from outside, how do websites still come in? It remembers your questions. That's called stateful. Let's look at its notebook.
+lx41 5|WannaCry and one open port|Do you know WannaCry? It went into a hundred and fifty countries, and nobody had to click. It used one open port. Let's find the door.
+lx41 6|Firewall: only one address|Can a firewall open a port for only one computer? Yes, and that's how you protect a database in Linux. Let's write this short line.
+lx42 1|Your first bash script|What's a bash script? A text file with Linux commands, one under the other. In one minute, you'll have your first one. Let's open an empty file.
+lx42 2|Quotes in bash|Why do we put variables in quotes, in bash? Without them, one space in a name once deleted the music of real people. Let's see why.
+lx42 3|A script deleted 34 million files|Do you know the script that deleted thirty four million files, at Kyoto University? Bash was still reading it, while somebody changed it. Let's read it.
+lx42 4|set -euo pipefail|What does the line, set, minus E U O, pipefail, do in bash? It makes the script stop at the first mistake. Let's teach it to stop.
+lx42 5|Start your own script|Why does Linux say, permission denied, to your own script? A new file has no X. That's a safety belt. Let's open it.
+lx42 6|bash -x|How do you find a mistake in a bash script? With bash, minus X. It shows you every line, as bash sees it. Let's turn the light on.
+lx43 1|The for loop|What does a for loop do in bash? It asks fifty servers the same question, and you type it only once. Let's write a loop.
+lx43 2|Exit code 0|Did you know that zero means yes in Linux? Every command gives back a number, and only zero is good. Let's count the ways to fail.
+lx43 3|Compare numbers in bash|How do you ask bash, if five is greater than three? Not with this sign, because it's an arrow. You get a new file! Let's see why.
+lx43 4|Test first: CrowdStrike|What can your bash script learn from CrowdStrike, July twenty twenty four? Don't change all machines at the same time. Let's look.
+lx43 5|Quiet scripts|When should a Linux script send you a message? Only when something's wrong. If it writes every day, you stop reading. Let's make it better.
+lx43 6|A bash guard for SSH|Can a small bash script stop password robots? Yes. It counts wrong logins, and blocks the address. That's how the famous tool fail2ban works, too. Let's build it.
+lx44 1|auth.log: Failed or Accepted|How do you see in Linux, if an attacker got in? In the auth log, failed is only noise. Accepted is important. Let's search for it.
+lx44 2|Count the attackers|Who's attacking your Linux server? One line with grep, sort, and uniq shows you every address, and how often it tried. Let's count.
+lx44 3|After a hack: more than the password|Is a new password enough, after your Linux server was hacked? No. The attacker has often left a second door. Let's look at the first sixty seconds.
+lx44 4|Password spraying in the log|How do you see password spraying in a Linux log? Not by address, but by the number of different names. Let's ask another question.
+lx44 5|Hacked server: first steps|What do you do first, when your Linux server is hacked? Don't turn it off! The best evidence is in the memory. Let's do it like a detective.
+lx44 6|Impossible travel|Do you know the alarm, impossible travel? You're in Mumbai at nine, and in Paris at twenty past nine. No plane is that fast. Let's see how it works.
+lx45 1|Mirai: default passwords|Do you know Mirai? This malware took over more than half a million cameras and routers, with only sixty two default passwords. Let's look at the list.
+lx45 2|Offline backup: Maersk|Why do you need a backup that's offline? At Maersk, a virus deleted all servers, and one in Ghana survived, without power. Let's go there.
+lx45 3|Linux hardening list|What do you do first with a new Linux server? The first robots come after minutes. So there's a list with nine steps. Let's go through it.
+lx45 4|Turn off what you don't need|Which services run on your Linux server, that nobody needs? Mine had one for printers! Every service is one more door. Let's clean up.
+lx45 5|sshd -t|How do you change the S S H settings of a Linux server, without locking yourself out? S S H D, minus T, tests them first. Let's do it safely.
+lx45 6|Ansible and golden images|How do you make a thousand Linux servers safe? Not one by one. You build one good one, and copy it. Let's see how.
+lx46 1|The rsync command|What does rsync do in Linux? It copies only what has changed. For six megabytes, it sent only twenty four kilobytes. Let's look inside.
+lx46 2|tar -xzf|What do the letters mean in tar, minus X Z F? Every Linux user has copied this line. Extract, zip, file. Let's read them.
+lx46 3|gzip|Did you know that gzip in Linux can make a file bigger? A photo is already pressed, and there's no more air in it. Let's test it.
+lx46 4|rsync and the slash|Did you know that one slash at the end changes your rsync backup in Linux? With it, or without it, you get two different folders. Let's compare.
+lx46 5|An open rsync server|Did you know that an rsync server without a password shows everything to everybody? In twenty eighteen, millions of files of a state were found like that. Here's how.
+lx46 6|A mirror is not a backup|Is a copy with rsync, minus delete, a backup? No, it's a mirror. If you delete a folder, it deletes it, too! Let's see what helps.
+lx47 1|ACL: the + in ls -l|Did you ever see a plus at the end of a line, in L S, minus L? It means there's an A C L. Let's find out what it hides.
+lx47 2|setfacl|How do you give one single person access to a file in Linux? C H mod can't do it. But setfacl can. Let's write one name on the list.
+lx47 3|The ACL mask|Why does an A C L in Linux say yes, and Ravi still can't open the file? There's a mask, and it's stronger than the list. Let's look.
+lx47 4|Linux capabilities|What are capabilities in Linux? The power of root, cut into forty one pieces. A program gets only the one that it needs. Let's take one.
+lx47 5|A backdoor with capabilities|Did you know that a back door in Linux can hide in a capability? The search for SUID doesn't see it. But getcap does. Let's search.
+lx47 6|Root in a container|Is root in a Docker container the real root? It says, I'm root. But many of its powers are taken away. Let's try.
+lx48 1|SELinux and AppArmor|Can Linux say no, even to root? Yes, with a guard like SELinux or AppArmor. The web server may not read the passwords. Let's see.
+lx48 2|SELinux on Android|Did you know that SELinux runs on your Android phone, right now? It checks every step of every app. Let's meet it.
+lx48 3|SELinux: error 403|Why does your Linux website say, four hundred and three, although the rights are correct? SELinux looks at a label, too. Let's make it visible.
+lx48 4|setenforce 0|Do you know the advice, setenforce zero? It turns the guard SELinux off, for the whole server. Should you do it? Let's think.
+lx48 5|SELinux stopped an escape|Did you know that SELinux stopped an escape from containers, in twenty nineteen? A hole called runC was open everywhere else. Let's see why.
+lx48 6|AppArmor: DENIED|Does a program on Ubuntu fail, although all the rights are fine? Then look for the word, denied, from AppArmor. Let's read this line.
+lx49 1|auditd: who read the file?|How do you see in Linux, who has read a file? Normal logs don't show it. You need auditd, and one rule. Let's ask the kernel.
+lx49 2|auditd: the AUID|Five people become root on a Linux server. Who has deleted the report? Auditd keeps the first login name, the A U I D. Let's see it.
+lx49 3|Alarm: website starts a shell|Should a website start a shell on your Linux server? Never! And that's why it's one of the best alarms there is. Let's build it.
+lx49 4|Logs for 12 months: PCI DSS|Did you know that shops must keep their logs for twelve months, if you pay by card? The rule is called P C I D S S. Here's the story.
+lx49 5|Attackers stop auditd|What does an attacker turn off first in Linux? The log service, auditd. So its silence must be an alarm. Let's protect the camera.
+lx49 6|Normal logs or auditd|Normal logs, or auditd. What's the difference in Linux? A program writes its own diary, but the kernel is a witness. Let's compare them.
+lx50 1|Containers and virtual machines|What's the difference between a container and a virtual machine? One was ready in four milliseconds, the other one needs half a minute. Let's compare them.
+lx50 2|A container by hand|What's a Docker container, really? Only normal Linux tools, like namespaces. So today, we build one by hand. Here we go.
+lx50 3|Container: exit 137|Did your Docker container suddenly stop, with the number one hundred thirty seven? It took too much memory, and the kernel killed it. Let's read it.
+lx50 4|Docker volumes|Where does your data go, when you delete a Docker container? It's gone, too, if you have no volume. Let's look at the layers.
+lx50 5|Kubernetes without a password|Did you know that Tesla had a Kubernetes panel without a password? Strangers used it to earn coins. No trick was needed. Let's look.
+lx50 6|Docker: the same everywhere|Why do people use Docker? Because of this sentence, it works on my machine! With a container, it works everywhere. Let's see how.
+lx51 1|Rootkits|What's a rootkit in Linux? Malware in the kernel, that makes your own computer lie to you. The process list says, all fine. Let's open the kernel.
+lx51 2|Find a rootkit|How do you find a rootkit in Linux, if even the kernel hides it? You ask two witnesses, and compare the answers. Let's do it.
+lx51 3|The kernel.org break-in|Did you know that kernel dot org, the home of the Linux kernel, was hacked in twenty eleven? Did they change the source? Let's see how it ended.
+lx51 4|Secure Boot|Does Linux say, key was rejected by service, for your graphics driver? That's Secure Boot, and it protects your kernel. Let's sign the driver.
+lx51 5|kernel.modules_disabled|Can you lock the Linux kernel, so that even root can't load a module any more? There's one switch, and it only turns one way. Let's press it.
+lx51 6|lsmod|What happens when we type L S mod in Linux? You see all the modules in your kernel, the drivers for wifi, sound, and disks. Let's do it.
+lx52 1|A Linux project for your CV|How do you show in an interview, that you know Linux? Not with a sentence, but with a small project of your own. Let's show it.
+lx52 2|Chaos Monkey at Netflix|Do you know Chaos Monkey from Netflix? It turns off their own servers, on a normal working day, to test if everything goes on. Let's see why.
+lx52 3|Website down: 3 commands|Your website is down on a Linux server. What do you type first? Systemctl, journalctl, and curl. Only three commands. Let's stay calm.
+lx52 4|A runbook|What's a runbook? A page with clear steps, for the night when your Linux server is down, and your head is empty. Let's write one.
+lx52 5|Test your backup|Have you ever tested your Linux backup? If you've never brought a file back from it, then it's only a hope. Let's test it.
+lx52 6|Who owns the website files?|Who should own the files of your website in Linux? Not the web server! Many guides are wrong, and that helps attackers. Let's change it.

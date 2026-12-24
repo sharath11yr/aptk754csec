@@ -1,0 +1,1445 @@
+{
+ "id": "nw18",
+ "title": "BGP",
+ "yt": {
+  "title": "BGP Explained: How One Company Took YouTube Off the Internet | Networking for Cyber Security 18",
+  "playlist": "Networking for Cyber Security",
+  "description": "The internet is made of about 80,000 networks, and they tell each other the way with BGP. In 2008, one of them said something wrong, and YouTube was gone in much of the world. I repeated this mistake in a closed lab: the wrong server answered after less than a tenth of a second. Then I turned on the protection.\n\nIn this lesson:\n- 80,000 networks, each with its own number\n- How they tell each other: I can reach this\n- 24 February 2008: YouTube disappears\n- My closed lab: the mistake in 94 milliseconds\n- RPKI: who may announce an address?\n- When a company takes itself off the internet\n- Real applications: Facebook that deleted its own way, the 26 hours of Rogers in Canada, and the stolen way to a crypto wallet\n- Four common doubts, and three practice questions\n\nCommands in this lesson: bird, birdc show route, whois -h whois.radb.net\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "YOUTUBE",
+    "GONE"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "/24",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "why?",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "bgp explained",
+   "bgp hijacking",
+   "youtube pakistan 2008",
+   "rpki",
+   "autonomous system",
+   "facebook outage bgp",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "as": "80,000 networks",
+  "tell": "They pass it on",
+  "youtube": "What happened to YouTube",
+  "lab": "The same in my closed lab",
+  "rpki": "Who may say it?",
+  "app1": "Real application 1: Facebook deletes its own way",
+  "app2": "Real application 2: a missing filter in Canada",
+  "app3": "Real application 3: the stolen way to a wallet",
+  "d1": "Common doubt: Can I use BGP at home?",
+  "d2": "Common doubt: Is every wrong route an attack?",
+  "d3": "Common doubt: Can I watch it live?",
+  "d4": "Common doubt: OSPF or BGP?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "24 February 2008",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "YouTube",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      7.0,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "h": 1.0
+    },
+    {
+     "k": "text",
+     "t": "not reachable",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "no server broken. nobody hacked",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "one wrong sentence",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "BGP",
+   "n": 18,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "as": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "your provider",
+     "pos": [
+      -5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.55,
+     "sub": "AS 65001",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "a big cloud",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.55,
+     "sub": "AS 65002",
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "a university",
+     "pos": [
+      5.4,
+      3.0,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.55,
+     "sub": "AS 65003",
+     "d": 28
+    },
+    {
+     "k": "text",
+     "t": "AS = autonomous system",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "about 80,000 of them, and no boss",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "about 1 million networks in the list",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "1994: BGP version 4. still in use",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "tell": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "AS 65002",
+     "pos": [
+      6.4,
+      2.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "AS 65001",
+     "pos": [
+      -0.2,
+      2.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "AS 64999",
+     "pos": [
+      -6.6,
+      2.9,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "I have 203.0.112.0/22",
+     "pos": [
+      4.2,
+      1.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       4.3,
+       2.9,
+       0
+      ],
+      [
+       3.0999999999999996,
+       3.02,
+       0.1
+      ],
+      [
+       1.9,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "I can reach it, too",
+     "pos": [
+      -3.8,
+      1.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -2.3,
+       2.9,
+       0
+      ],
+      [
+       -3.4,
+       3.02,
+       0.1
+      ],
+      [
+       -4.5,
+       2.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "203.0.112.0/22   path: 65001 65002",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a shorter path is often the better one",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "everybody believes the neighbour",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "youtube": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "18:47   Pakistan Telecom:  208.65.153.0/24",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only for its own country. but it got out",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "YouTube had:            208.65.152.0/22",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "/24 is more exact than /22. it wins!",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "20:07   YouTube: /24     20:18   two times /25",
+     "pos": [
+      0,
+      -0.5,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "21:01   the provider stops it",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5
+    }
+   ]
+  },
+  "lab": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "AS 65002   203.0.112.0/22   the real server",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "AS 65003   203.0.113.0/24   the wrong one",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "94 ms",
+     "pos": [
+      -4.6,
+      0.7,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and the visitor gets the wrong server",
+     "pos": [
+      2.8,
+      0.7,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "AS 65002   two times /25   the real one is back",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      14.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "only my own machines, no line to outside",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "rpki": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "signed:  203.0.112.0/22  only AS 65002, max /22",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      15.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ROA, in the RPKI",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "203.0.113.0/24 from 65003   ->   invalid",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "thrown away. the real server answers",
+     "pos": [
+      0,
+      -0.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "more than half of all routes are signed",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "but it only checks the owner, not the way",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "amber",
+     "at": "1.0",
+     "d": 60
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "4 October 2021",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "1  a command turns off the backbone",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "2  the DNS servers say: take us off",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "3  BGP: the way to them is withdrawn",
+     "pos": [
+      0,
+      0.3999999999999999,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "nobody finds facebook.com. about 6 hours",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "and the tools to repair it? the same network!",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Rogers, 8 July 2022",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "a filter is deleted in a router",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "all routes of the internet flood the core",
+     "pos": [
+      0,
+      1.45,
+      0
+     ],
+     "size": [
+      12.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "12 million customers. phones, cards, emergency calls",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "14 hours to find the reason",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a limit for every neighbour: max. routes",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "April 2018, about 2 hours",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "block",
+     "t": "1  false routes for Amazon's DNS",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "2  the name leads to a false website",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "3  browser: certificate not valid!",
+     "pos": [
+      0,
+      0.3999999999999999,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "who clicked 'continue' lost their coins",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "the red warning was the last guard",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: you have one provider",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one default route is enough",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "mostly typing mistakes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the result looks the same",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "bgp.he.net, RIPEstat",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "free: look up your provider",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "OSPF: inside one company",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "BGP: between the companies",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "blue",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "what is an AS?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one network with its own number",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "you have /22. somebody announces your /24",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the /24 wins. it is more exact",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "what does a ROA say?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "which AS may announce this address",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "AS",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "80,000",
+      "networks"
+     ]
+    },
+    {
+     "big": "BGP",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "they tell",
+      "each other"
+     ]
+    },
+    {
+     "big": "trust",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "no check",
+      "inside"
+     ]
+    },
+    {
+     "big": "RPKI",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "the owner",
+      "signs"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Ping and traceroute"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "The twenty fourth of February, two thousand and eight. |In big parts of the world, YouTube is gone. |No server is broken, and nobody has broken in.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|A company on the other side of the world has only said one wrong sentence. I know the way to YouTube! And the others believed it. How can that happen? I've repeated it, in my own closed lab. And I'll show you what protects us today.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson eighteen. |B G P. How the networks of the world find each other.",
+   "cap": ""
+  },
+  {
+   "scene": "as",
+   "say": "The internet isn't one network. It's made of many. |Your provider, a big cloud, a university. Everyone has its own network, and its own number. |They're called autonomous systems, and there are about eighty thousand of them. Nobody is the boss!",
+   "cap": ""
+  },
+  {
+   "scene": "as",
+   "say": "|So how do they know the way? They tell each other. And the language for that's B G P, the border gateway protocol. The version that we use comes from the nineties. And the big routers know about one million networks with it.",
+   "cap": "Internet = many networks that talk"
+  },
+  {
+   "scene": "tell",
+   "say": "Look at how it works. |The cloud says to its neighbour, these addresses live with me. |The neighbour passes it on. I can reach them, over me. |So the news goes around the world, and the path gets longer. First sixty five thousand and one, then sixty five thousand and two. If there are several ways, the shorter one often wins.",
+   "cap": ""
+  },
+  {
+   "scene": "tell",
+   "say": "|And now comes the weak point. In the beginning, everybody knew everybody. So B G P has no check inside. If your neighbour says, I've got this address, then you believe it. Do you remember A R P? The same trust, only as big as the world.",
+   "cap": "BGP: no check inside"
+  },
+  {
+   "scene": "youtube",
+   "say": "It's Sunday evening. Pakistan wants to block YouTube, but only at home. |So Pakistan Telecom tells its routers a wrong way, for a small part of YouTube's addresses. |But this sentence gets out, to its provider. And the provider believes it, and passes it on to the world. |You know the rule from the last lesson. YouTube had slash twenty two, and this was slash twenty four. The more exact one wins!",
+   "cap": ""
+  },
+  {
+   "scene": "youtube",
+   "say": "|After one hour and twenty minutes, YouTube answered with the same trick, with slash twenty four, and then with two halves, slash twenty five. |And a little after nine, the provider stopped the wrong news. About two hours, only because of one sentence. And it was a mistake, not an attack.",
+   "cap": "More exact wins, even if it is wrong"
+  },
+  {
+   "scene": "lab",
+   "say": "I've rebuilt it, with three networks on my own machine, and no line to outside. |The real owner announces its slash twenty two, and my visitor gets the real page. |Now the other one announces a slash twenty four, that isn't theirs. |After ninety four milliseconds, my visitor gets the wrong server. In the browser, there's still the same address!",
+   "cap": ""
+  },
+  {
+   "scene": "lab",
+   "say": "|Then the owner answered with two halves, slash twenty five, and the right page was back. But please understand me well. You never try this on a real network. It's forbidden, and you'd hit thousands of people. In a closed lab, it's a great exercise.",
+   "cap": "Only in a closed lab"
+  },
+  {
+   "scene": "rpki",
+   "say": "And how do we stop that today? With a signature. |The owner signs, these addresses, only from my number, and not smaller than slash twenty two. That's called a R O A, in the R P K I. |I turned this check on in my lab, and sent the wrong news again. Invalid! My router threw it away, and the visitor got the right page.",
+   "cap": ""
+  },
+  {
+   "scene": "rpki",
+   "say": "|In May twenty twenty four, half of all the routes in the world had such a signature, and it's growing. But not every provider looks at it. And it only checks who the owner is, not if the path is true. So it's a very good belt, but not yet the airbag.",
+   "cap": "RPKI: a signature for the owner"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. Facebook, October twenty twenty one. Nobody has attacked. |During a repair, one command turns off the connections between all their data centres. |Their D N S servers notice, we're alone here. So they do what they were built for, and say, don't send anybody to us. |With B G P, the way to them disappears from the internet. And for nearly six hours, nobody finds Facebook, Instagram, and WhatsApp.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And why did it take so long? The engineers couldn't get in from far away, because their own tools needed the same network. They had to drive there. So a lesson for every company. Your emergency door must not hang on the thing that burns.",
+   "cap": "Keep a second way for the repair"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Canada, July twenty twenty two. |At the big provider Rogers, a filter is deleted by mistake, during an update. |Now the routers inside get far too many routes. That's more than they can carry, and they fall over. |More than twelve million customers are offline. Phones, internet, and for many of them, even the emergency number.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|A report says, it took fourteen hours to find the reason, because the way to the log files was broken, too. |What helps? A limit. If a neighbour, who normally sends ten routes, suddenly sends a hundred thousand, then close the line. It's one line of settings.",
+   "cap": "A limit for every neighbour"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. And sometimes, it's an attack. In April twenty eighteen, somebody wanted the coins of people who used a certain wallet website. |They announced false routes, for the D N S servers of Amazon. |So the name of the website led to a copy, on another server. |But the attackers didn't have a real certificate. The browser showed a red warning. And some people clicked, continue.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|Do you see how the lessons fit together? The way was stolen, the name was false. But the certificate wasn't fooled. That's why I tell you again and again. If this red page comes, stop, and close it. It was the last guard, and it did its job.",
+   "cap": "Never click the certificate warning away"
+  },
+  {
+   "scene": "d1",
+   "say": "Do I need that at home? |No. You've got one provider. |One default route is enough for you. It's for providers, and big companies with several lines.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is every wrong route an attack? |No, mostly it's a mistake. |But for the visitors, it looks the same.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can I look at that myself? |Yes, there are free websites for it, for example RIPE stat. |Look up your provider, and see its number and its neighbours.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What's the difference to O S P F? |O S P F finds the best way inside one company. |B G P works between companies, and there, money and contracts count, too.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. What's an A S? |One network on the internet, with its own number.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Your addresses are announced as slash twenty two. Now somebody announces a slash twenty four of it. Who wins? |They do, because it's more exact.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. What's written in a R O A? |Which network may announce these addresses.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The internet is about eighty thousand networks. |With B G P, they tell each other, who they can reach. |In the beginning, nobody checked that. |Today, the owner can sign it, with R P K I.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "And when a big service is gone the next time, you won't say, they've been hacked. You'll ask, is the route still there? That's how a network person thinks.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "And how do you see from your own chair, if a way is broken, and where? With two small commands that are more than thirty years old. One of them was written in a single evening, and it's named after the sound of a submarine. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

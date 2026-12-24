@@ -39,7 +39,7 @@ export const Course3D: React.FC<{ ep: any; bare?: boolean }> = ({ ep, bare }) =>
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(3,5,8,.5) 100%)" }} />
     <AbsoluteFill style={{ background: BG, opacity: cut }} />
     {!bare && <>
-    {sc.title && <div style={P ? { position: "absolute", left: 90, right: 90, top: 210, textAlign: "center", color: "#eef2f7", fontSize: 58, fontWeight: 700, lineHeight: 1.18 } : { position: "absolute", left: 64, top: 46, display: "flex", alignItems: "center", gap: 16, color: "#dfe9f8", fontSize: 28, fontWeight: 500 }}>
+    {sc.title && <div style={P ? { position: "absolute", left: 90, right: 90, top: sc.id === "hook" ? 180 : 210, textAlign: "center", color: sc.id === "hook" ? "#ffc25c" : "#eef2f7", fontSize: sc.id === "hook" ? 84 : 58, fontWeight: 700, lineHeight: 1.18 } : { position: "absolute", left: 64, top: 46, display: "flex", alignItems: "center", gap: 16, color: "#dfe9f8", fontSize: 28, fontWeight: 500 }}>
       {!P && <span style={{ width: 8, height: 34, borderRadius: 4, background: Set.acc }} />}{sc.title}</div>}
     <div style={P ? { position: "absolute", left: 0, right: 0, top: 130, textAlign: "center", color: "#a9bbd6", fontSize: 30, fontWeight: 700, letterSpacing: 4 } : { position: "absolute", right: 64, top: 50, color: "#a9bbd6", fontSize: 26, fontWeight: 700, letterSpacing: 3 }}>GETYR CYBERSEC</div>
     {beat.cap && <div style={{ position: "absolute", left: 0, right: 0, bottom: P ? 340 : 58, display: "flex", justifyContent: "center", opacity: cp * (1 - cut), transform: `translateY(${(1 - cp) * 16}px)` }}>

@@ -16,7 +16,7 @@
  "chapters": {
   "a": "The second guard",
   "end": "",
-  "hook": "The second guard",
+  "hook": "SELinux and AppArmor",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -388,7 +388,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Somebody breaks into a web server, becomes root, and wants the file with all passwords. And Linux says, |no! How is that possible? |Let's see.",
+   "say": "Can Linux say no, even to root? Yes, |with a guard like SELinux or AppArmor. The web server may not read the passwords. |Let's see.",
    "cap": ""
   },
   {

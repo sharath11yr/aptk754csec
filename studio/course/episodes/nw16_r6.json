@@ -1,0 +1,387 @@
+{
+ "id": "nw16_r6",
+ "title": "The router from home",
+ "yt": {
+  "title": "One old router took the office OFFLINE #shorts",
+  "description": "A second DHCP server in the office.\n\nFull lesson: Networking for Cyber Security, lesson 16, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dhcp"
+  ]
+ },
+ "chapters": {
+  "a": "The detective work",
+  "end": "",
+  "hook": "Two DHCP servers",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "old router from home",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.6,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "gives out addresses, too",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "1  who is my router?",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.58,
+     "subh": 0.8,
+     "sub": "192.168.0.1 ? not ours",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2  arp -a",
+     "pos": [
+      0,
+      -0.7000000000000001,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.58,
+     "subh": 0.8,
+     "sub": "its MAC address",
+     "d": 34
+    },
+    {
+     "k": "block",
+     "t": "3  the switch table",
+     "pos": [
+      0,
+      -2.3000000000000003,
+      0
+     ],
+     "size": [
+      8.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.58,
+     "subh": 0.8,
+     "sub": "socket 17",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "be friendly",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Strange router?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "find the box",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "half",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's find it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "test machine",
+     "sub": "a VM can do it, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "protection",
+     "sub": "DHCP snooping: on",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Did you know that one old router from home can turn off |half an office? It brings a second D H C P server. |Let's find it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Somebody needed more sockets, and plugged in their old router. But this one gives out addresses, too! |So look at your router address. That's not ours! Then A R P shows you its MAC address. |And the table in the switch tells you, it's behind socket seventeen.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|There's a small box under a desk, and a very surprised colleague. They only wanted to help. So be friendly, and turn on the protection.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else does it come from? |From a test machine on a laptop. It can also give out addresses. |With D H C P snooping, all of this can't happen any more.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Three tables, one culprit.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

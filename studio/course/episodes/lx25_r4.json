@@ -16,7 +16,7 @@
  "chapters": {
   "a": "What is wrong?",
   "end": "",
-  "hook": "What is wrong?",
+  "hook": "Permissions of an SSH key",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -284,26 +284,26 @@
     },
     {
      "k": "text",
-     "t": "Let's see what it's",
+     "t": "Let's fix the",
      "pos": [
       0,
       -2.2,
       0.4
      ],
-     "h": 0.7894736842105263,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
     },
     {
      "k": "text",
-     "t": "afraid of",
+     "t": "permissions",
      "pos": [
       0,
-      -3.1078947368421055,
+      -3.4075,
       0.4
      ],
-     "h": 0.7894736842105263,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 10
@@ -448,7 +448,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "You have the right key, |and the door stays closed. The program even warns you about your own key. |Let's see what it's afraid of.",
+   "say": "Did S S H ever ignore your key in Linux? If others can read it, |S S H doesn't trust it any more. |Let's fix the permissions.",
    "cap": ""
   },
   {

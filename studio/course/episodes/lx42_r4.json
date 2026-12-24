@@ -16,7 +16,7 @@
  "chapters": {
   "a": "How do you stop it?",
   "end": "",
-  "hook": "How do you stop it?",
+  "hook": "set -euo pipefail",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -411,7 +411,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "Bash makes a mistake, and just goes on, |as if nothing had happened. That can cost you all your pictures. |Let's teach it to stop.",
+   "say": "What does the line, set, minus E U O, pipefail, |do in bash? It makes the script stop at the first mistake. |Let's teach it to stop.",
    "cap": ""
   },
   {

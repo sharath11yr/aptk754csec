@@ -16,7 +16,7 @@
  "chapters": {
   "a": "How do you see it?",
   "end": "",
-  "hook": "How do you see it?",
+  "hook": "A fake ls in the PATH",
   "uses": "Where is it used?"
  },
  "sets": {
@@ -215,29 +215,16 @@
     },
     {
      "k": "text",
-     "t": "Let's try it, on a",
+     "t": "Let's try it",
      "pos": [
       0,
       -2.8000000000000003,
       0.4
      ],
-     "h": 0.8333333333333334,
+     "h": 1.05,
      "color": "green",
      "at": "0.2",
      "d": 6
-    },
-    {
-     "k": "text",
-     "t": "test machine",
-     "pos": [
-      0,
-      -3.7583333333333337,
-      0.4
-     ],
-     "h": 0.8333333333333334,
-     "color": "green",
-     "at": "0.2",
-     "d": 10
     }
    ]
   },
@@ -340,7 +327,7 @@
  "beats": [
   {
    "scene": "hook",
-   "say": "What if L S isn't really L S? What |if somebody has put another program in its place? |Let's try it, on a test machine.",
+   "say": "Did you know that somebody can put a fake L S into your PATH in Linux? You type the right name, |and the wrong program starts. |Let's try it.",
    "cap": ""
   },
   {
