@@ -100,7 +100,7 @@ L.scene("practice", "Try it yourself: three questions", dict(type="stage", acc="
   "Question two. Permission denied. What's missing? |The X. C H mod, plus X.",
   "Question three. You want a file name with today's date. |Dollar, brackets, and date inside.")
 L.scene("recap", "Recap", dict(type="cards", acc="green", items=[
-    dict(big="#!", color="amber", at="0.1", lines=["who shall", "read this file"]), dict(big="set -euo", color="red", at="0.2", lines=["stop at the", "first mistake"]), dict(big='"$name"', color="green", at="0.3", lines=["always in", "quotation marks"]), dict(big="$( )", color="blue", at="0.4", lines=["the answer of", "a command"])]),
+    dict(big="#!", color="amber", at="0.1", lines=["who shall", "read this file"]), dict(big="set -euo", color="red", at="0.2", lines=["stop at the", "first mistake"]), dict(size=0.5, big='"$name"', color="green", at="0.3", lines=["always in", "quotation marks"]), dict(big="$( )", color="blue", at="0.4", lines=["the answer of", "a command"])]),
   "Let us put it together. |The first line says who reads the file. |The second one stops at the first mistake. |Every dollar goes into quotation marks. |And dollar with brackets takes the answer of a command.",
   "Now write your own morning report, with three lines that you really want to know every day.")
 L.scene("end", "", dict(type="end", next="If, loops and functions"),
