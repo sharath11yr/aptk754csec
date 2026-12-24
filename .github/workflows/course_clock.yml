@@ -15,5 +15,6 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: main}
       - run: python3 pipeline/course_clock.py 300
+      - {if: failure(), run: sleep 900}  # a broken clock must not restart itself without a pause
       - if: "!cancelled()"
-        run: ${{ failure() && 'sleep 900;' || '' }} for i in 1 2 3 4 5; do gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/course_clock.yml/dispatches" -f ref=main && exit 0; sleep $((i*20)); done; exit 1
+        run: for i in 1 2 3 4 5; do gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/course_clock.yml/dispatches" -f ref=main && exit 0; sleep $((i*20)); done; exit 1
