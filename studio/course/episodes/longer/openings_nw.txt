@@ -118,3 +118,39 @@ nw20 3|IPv6 and your firewall|Did you know that your firewall can be on, and you
 nw20 4|How a phone gets its IPv6 address|How does your phone get its I P version six address? Nobody gives it one. It invents half of it! Let's see how.
 nw20 5|The IPv6 hole in Windows|Did you know that Windows had a hole in I P version six, and nobody had to click on anything? Let's see what we learn.
 nw20 6|IPv6 subnets|How do subnets work in I P version six? It's much easier than before. There's only one size. Let's cut an address in half.
+nw21 1|What is a port?|What's a port in a network? Your computer has one address, but fifty programs. The port brings every packet to the right one. Let's look.
+nw21 2|One port, 1000 visitors|How can a thousand people use the same port of a web server, at the same time? I've looked at it in my lab. Here's the answer.
+nw21 3|8 important ports|Which network ports should you know by heart? There are thousands of them, but for your first interview, eight are enough. Here they are.
+nw21 4|Open, closed, filtered|What happens when you knock on a port? There are only three answers, and each one tells you something else. I've tested them all.
+nw21 5|ss: your open ports|How do you see, which ports are open on your own computer? With one command, S S. Let's read it, line by line.
+nw21 6|Port 443 and malware|Did you know that malware likes to use port four hundred and forty three, the port of the web? But something gives it away. Look.
+nw22 1|The TCP three-way handshake|What's the T C P handshake? Before two computers talk, they say hello, three times. But why three, and not two? Let's listen to them.
+nw22 2|SYN flood and SYN cookies|What's a SYN flood? An attack, that only says hello, and never finishes. In my own closed lab, nine packets were enough. Look.
+nw22 3|Find a fault in the handshake|Is it the network, or the server? The T C P handshake tells you. There are only four pictures. Let's look at them.
+nw22 4|The first big SYN flood|Did you know that a SYN flood stopped a whole internet provider, in nineteen ninety six? With very few packets. Here's the story.
+nw22 5|The handshake costs time|Why is a website slow, although your internet is fast? One reason is the T C P handshake over the ocean. Let's count.
+nw22 6|FIN and RST|What does it mean, connection reset by peer? In T C P, there are two ways to say goodbye, and this is the rude one. Let's see.
+nw23 1|TCP: nothing gets lost|How does T C P make sure that nothing gets lost? I built a network that throws packets away on purpose. Let's see what happens.
+nw23 2|TCP: a packet gets lost|What happens in T C P, at the moment when a packet gets lost? I've recorded it. Let's read these four lines together.
+nw23 3|Congestion control|What happens if too many computers send at once? In nineteen eighty six, the internet nearly stood still. Then came congestion control.
+nw23 4|The TCP window|Why is a very fast line slow over the ocean? The reason is the T C P window. We can even calculate it. Let's do that.
+nw23 5|TCP slow start|Did you notice that a download starts slowly, and then gets faster? That's T C P slow start. It does that on purpose. Look.
+nw23 6|TCP retransmissions|How do you find a bad cable, if everything still works? With the T C P retransmissions. One command counts them. Let's look.
+nw24 1|TCP or UDP?|What's the difference between T C P and U D P? You don't need a long list. You only need one single question. Here it is.
+nw24 2|UDP: no error message|What happens in U D P, if a packet gets lost? Nothing! Nobody tells you. I've tested it with a thousand packets. Look.
+nw24 3|What is QUIC?|Have you ever heard of QUIC? YouTube probably uses it on your phone, instead of T C P. It can do three things better. Let's see.
+nw24 4|UDP amplification attack|What's an amplification attack? A tiny question, with a wrong sender, and a giant answer. It works because of U D P. Let's see how.
+nw24 5|The attack on GitHub, 2018|How did GitHub survive one of the biggest U D P attacks, in February twenty eighteen? It took only minutes. Here's the story.
+nw24 6|Check your open UDP ports|Could your own server help an attacker, without your knowledge? Look at the open U D P ports. One command is enough.
+nw25 1|What is DNS?|What's D N S? You type a name, but a computer only knows numbers. So somebody has to translate it. Let's follow this question.
+nw25 2|DNS cache and TTL|Did you notice that a website opens faster the second time? One reason is the D N S cache, and a small number in it. Let's look.
+nw25 3|6 DNS records|What's inside of D N S? Not only addresses! There are six kinds of records that you should know. Let's go through them.
+nw25 4|DNS and Amazon's cloud, 2025|How can an empty line in D N S stop half of the web? That happened at Amazon, in October twenty twenty five. Here's the story.
+nw25 5|DNS errors|What does it mean, D N S error? There are two of them, and only one is your fault. Let's look at the difference.
+nw25 6|Private DNS|Who can see which websites you visit? Your D N S questions tell it. Normally, they're not encrypted! Let's change that.
+nw26 1|DNSSEC, tested|What is D N S SEC good for? In my own closed lab, I changed the address of a shop in D N S. One resolver noticed it, the other one didn't.
+nw26 2|DNS poisoning and Kaminsky|What is D N S cache poisoning? In two thousand and eight, one man found out that nearly every resolver could be fooled. Here's the story.
+nw26 3|Subdomain takeover|What's a subdomain takeover? Your own name shows the page of a stranger. And nobody has been hacked! Let's see how it happens.
+nw26 4|DNS hijacking|What is D N S hijacking? Somebody changes the address behind your name. Mostly, they only need one password. Let's look at a real case.
+nw26 5|DNS tunnel|What is a D N S tunnel? Data leaves a company, hidden in a simple question. It really happened. Let's look at one.
+nw26 6|A DNS filter at home|Did you know that D N S can protect all your devices at home, for free? You only change one line in your router. Let's do it.

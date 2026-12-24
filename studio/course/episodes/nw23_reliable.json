@@ -1,0 +1,1731 @@
+{
+ "id": "nw23",
+ "title": "TCP: nothing lost",
+ "yt": {
+  "title": "How TCP Never Loses a Byte (I Threw Away Every 20th Packet) | Networking for Cyber Security 23",
+  "playlist": "Networking for Cyber Security",
+  "description": "I built a small network that throws away every twentieth packet, and sent five million bytes through it. Not one byte was missing at the end. In this lesson we look into the recording, and see the exact moment when a packet gets lost, and how the other side says: I've got the rest, only the first piece is missing.\n\nIn this lesson:\n- Every byte has a number\n- The recording: one packet dies\n- ACK 1, and I have 205 to 7445\n- The window: don't pour too fast\n- Slow start: feeling for the limit\n- What 20 percent loss does to the speed\n- Real applications: the day in 1986 when the internet nearly stood still, a fast line that is slow over the ocean, and a bad cable found with one command\n- Four common doubts, and three practice questions\n\nCommands in this lesson: nstat -az | grep Retrans, ss -ti, tcpdump\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "LOST?",
+    "NEVER!"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "1 : 205",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "ack 1",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "tcp reliability",
+   "tcp retransmission",
+   "tcp window",
+   "congestion control",
+   "sack",
+   "packet loss",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "num": "Every byte has a number",
+  "die": "The recording: one packet dies",
+  "when": "How does it know?",
+  "win": "The window: don't pour too fast",
+  "slow": "Feeling for the limit",
+  "meas": "What does loss cost?",
+  "app1": "Real application 1: the internet stands still",
+  "app2": "Real application 2: a fast line that is slow",
+  "app3": "Real application 3: the bad cable",
+  "d1": "Common doubt: Is my file safe against changes?",
+  "d2": "Common doubt: Does TCP guarantee that it arrives?",
+  "d3": "Common doubt: Why isn't a video call TCP?",
+  "d4": "Common doubt: Is a retransmission an attack?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "1",
+     "pos": [
+      -6.4,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "2",
+     "pos": [
+      -4.800000000000001,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 5
+    },
+    {
+     "k": "block",
+     "t": "3",
+     "pos": [
+      -3.2,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 10
+    },
+    {
+     "k": "block",
+     "t": "4",
+     "pos": [
+      -1.5999999999999996,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 15
+    },
+    {
+     "k": "block",
+     "t": "5",
+     "pos": [
+      0.0,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "6",
+     "pos": [
+      1.5999999999999996,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 25
+    },
+    {
+     "k": "block",
+     "t": "7",
+     "pos": [
+      3.200000000000001,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "8",
+     "pos": [
+      4.800000000000001,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 35
+    },
+    {
+     "k": "block",
+     "t": "9",
+     "pos": [
+      6.4,
+      2.8,
+      0
+     ],
+     "size": [
+      1.35,
+      1.3,
+      0.8
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.7,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "every 20th packet: thrown away",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "sent 5,000,000 bytes",
+     "pos": [
+      -4.2,
+      -0.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "arrived 5,000,000",
+     "pos": [
+      4.4,
+      -0.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "the same, down to the last bit",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Nothing gets lost",
+   "n": 23,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "num": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "a book, sent page by page",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "1 : 205",
+     "pos": [
+      -5.7,
+      2.3,
+      0
+     ],
+     "size": [
+      3.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.52,
+     "mono": true,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "205 : 7445",
+     "pos": [
+      -1.9000000000000004,
+      2.3,
+      0
+     ],
+     "size": [
+      3.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.52,
+     "mono": true,
+     "d": 12
+    },
+    {
+     "k": "block",
+     "t": "7445 : 13237",
+     "pos": [
+      1.8999999999999995,
+      2.3,
+      0
+     ],
+     "size": [
+      3.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.52,
+     "mono": true,
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "13237 ...",
+     "pos": [
+      5.699999999999998,
+      2.3,
+      0
+     ],
+     "size": [
+      3.5,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.52,
+     "mono": true,
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "wrong order? sort them",
+     "pos": [
+      -4.2,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "twice? throw one away",
+     "pos": [
+      4.2,
+      0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "ack 7445   =   I have everything BEFORE 7445",
+     "pos": [
+      0,
+      -0.8,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no answer means: send it again",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.1"
+    }
+   ]
+  },
+  "die": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "web -> me    seq 1:205        lost!",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "web -> me    seq 205:7445     arrived",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "me -> web    ack 1   sack {205:7445}",
+     "pos": [
+      0,
+      1.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "web -> me    seq 1:205        again",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "me -> web    ack 13237",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "1.1",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "1.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "all this in 0.1 milliseconds, in my lab",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.1",
+     "d": 20
+    }
+   ]
+  },
+  "when": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "3 x the same ACK",
+     "pos": [
+      -4.4,
+      2.7,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "the later ones arrive:",
+     "pos": [
+      -4.4,
+      1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "send at once",
+     "pos": [
+      -4.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "silence",
+     "pos": [
+      4.4,
+      2.7,
+      0
+     ],
+     "size": [
+      6.6,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "nothing comes back:",
+     "pos": [
+      4.4,
+      1.3,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "wait for the alarm clock",
+     "pos": [
+      4.4,
+      0.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "0.2 s   0.4 s   0.8 s   1.6 s",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "each time, double the patience",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "win": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "sender",
+     "pos": [
+      -5.8,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "receiver",
+     "pos": [
+      5.8,
+      2.8,
+      0
+     ],
+     "size": [
+      4.4,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.3,
+       2.8,
+       0
+      ],
+      [
+       0.0,
+       2.92,
+       0.1
+      ],
+      [
+       3.3,
+       2.8,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "win 64240    I have room for this many bytes",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "win 0        stop! my glass is full",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "the receiver sets the speed",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "slow": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      -6.6,
+      0.8,
+      0
+     ],
+     "size": [
+      1.8,
+      0.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "20",
+     "pos": [
+      -4.3999999999999995,
+      0.95,
+      0
+     ],
+     "size": [
+      1.8,
+      0.9,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "40",
+     "pos": [
+      -2.1999999999999993,
+      1.2,
+      0
+     ],
+     "size": [
+      1.8,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "80",
+     "pos": [
+      8.881784197001252e-16,
+      1.55,
+      0
+     ],
+     "size": [
+      1.8,
+      2.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "160",
+     "pos": [
+      2.200000000000001,
+      2.0,
+      0
+     ],
+     "size": [
+      1.8,
+      3.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.5,
+     "d": 56
+    },
+    {
+     "k": "block",
+     "t": "lost!",
+     "pos": [
+      4.4,
+      2.1,
+      0
+     ],
+     "size": [
+      1.8,
+      3.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.5,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "112",
+     "pos": [
+      6.600000000000001,
+      1.7,
+      0
+     ],
+     "size": [
+      1.8,
+      2.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.5,
+     "d": 14
+    },
+    {
+     "k": "text",
+     "t": "double, double, double ... too much: less",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "nobody tells you how wide the road is",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "meas": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "5 MB, three tries each, in my lab",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": " 0 %      0.01   0.02   0.01  s",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": " 5 %      0.03   0.02   0.22  s",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "20 %      0.66   2.06   0.02  s",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "every file: complete",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "on a real line, 1 % already hurts",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "October 1986, Berkeley",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "32,000 bit/s    ->    40 bit/s",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "two buildings, 400 yards apart",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "everybody sent again, and again, and again",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the answer: slow down when something is lost",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "line: 1000 Mbit/s    copy: 2.6 Mbit/s",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "window 65,535 bytes.  way: 200 ms",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "one glass per trip: 65,535 x 8 / 0.2 s",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "= 2.6 million bit per second",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "window scaling must be ON",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.2,
+     "at": "0",
+     "title": "server",
+     "fs": 44,
+     "lines": [
+      {
+       "t": "nstat -az | grep Retrans",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "TcpRetransSegs      142",
+       "at": "0.1",
+       "d": 20,
+       "color": "red",
+       "hl": "0.2"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "142 sent again",
+     "pos": [
+      5.8,
+      2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "20,000 sent: 0.7 %",
+     "pos": [
+      5.8,
+      1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "change the cable",
+     "pos": [
+      5.8,
+      -0.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "look again",
+     "pos": [
+      5.8,
+      -1.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0",
+     "d": 24
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "against accidents: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "against attackers: no. TLS, hashes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "or it tells you: connection lost",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it never lies silently",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "an old word is useless",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "better a gap than waiting",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: it is daily life",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "only a sudden jump is a sign",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "ack 5000. what has arrived?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "everything before byte 5000",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "window 0. who is slow?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the receiver, not the network",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "ack 1   sack {205:7445}",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "2",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "only the first piece is missing",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "number",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "every byte",
+      "has one"
+     ]
+    },
+    {
+     "big": "ack",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "I have all",
+      "before it"
+     ]
+    },
+    {
+     "big": "window",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "how full is",
+      "the glass?"
+     ]
+    },
+    {
+     "big": "slower",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "when something",
+      "is lost"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "UDP: just send it"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "I did something mean. |I built a small network that throws away about every twentieth packet, on purpose. |And then I sent a file through it, five million bytes. Do you want to guess how many were missing at the end?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|None. I compared both files, and they were the same, down to the last bit. And nobody told my program about the lost ones. It never noticed! Who has repaired that? T C P. And today, we'll watch it at work.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty three. |T C P. Nothing gets lost.",
+   "cap": ""
+  },
+  {
+   "scene": "num",
+   "say": "Imagine, you're sending a book to a friend, page by page, each one in its own envelope. |What would you do? You'd write a number on every page. |T C P does that, too, but it counts the bytes. This packet has the bytes from two hundred and five, up to seven thousand four hundred and forty five. |Do they arrive in the wrong order? Sort them. Does one come twice? Throw it away.",
+   "cap": ""
+  },
+  {
+   "scene": "num",
+   "say": "|And your friend writes back, I've got everything before number seven thousand four hundred and forty five. That's the ACK. |And if no answer comes, you send the page again. That's all! Numbers, answers, and patience.",
+   "cap": "Numbers + ACK + send again"
+  },
+  {
+   "scene": "die",
+   "say": "And now we look at a real one. This is from my recording. |The server sends the very first piece, one to two hundred and five. And my network throws it away. |The next piece arrives. |And now read this answer slowly. ACK one. That means, I'm still waiting for the very first byte! And SACK, two hundred and five, to seven thousand. But I've already got this one here.",
+   "cap": ""
+  },
+  {
+   "scene": "die",
+   "say": "|So the server knows exactly what's missing. It doesn't send everything again, only this one small piece. |And at once, the answer jumps up to thirteen thousand. Thank you, now I've got everything! The program behind it never felt a thing.",
+   "cap": "SACK: only this piece is missing"
+  },
+  {
+   "scene": "when",
+   "say": "But when does the sender know, that something is lost? There are two ways. |The fast one. The same ACK comes three times. So the later pieces are arriving, but one is missing. Send it, at once! |And the slow one. Nothing comes back at all. Then there's an alarm clock. When it rings, the piece is sent again.",
+   "cap": ""
+  },
+  {
+   "scene": "when",
+   "say": "|And each time, it waits twice as long. Zero point two seconds, zero point four, zero point eight. Why? If the line is overloaded, then shouting louder and louder makes it worse. So T C P becomes more patient. That's quite a wise idea, not only for computers!",
+   "cap": "Fast: 3 same ACKs. Slow: the clock"
+  },
+  {
+   "scene": "win",
+   "say": "And now the opposite. What if everything arrives, but too fast? |Think of a big jug and a small glass. |So in every answer, there's one more number, the window. I still have room for sixty four thousand bytes. |And if the program is slow and doesn't read, it gets smaller and smaller, down to zero. Stop! My glass is full. And the sender waits.",
+   "cap": ""
+  },
+  {
+   "scene": "win",
+   "say": "|So if you see window zero in a recording, the network isn't guilty. The program on the receiving side is too slow. Its disk is full, or it's hanging. That's a wonderful clue, and most people overlook it.",
+   "cap": "win 0: the receiver is too slow"
+  },
+  {
+   "scene": "slow",
+   "say": "And how fast may it send at all? Nobody knows how wide the road is. |So T C P feels its way. It begins with about ten packets. All arrived? Then twenty, forty, eighty, a hundred and sixty. |Until one gets lost! Aha, that was too much. |So it goes down a bit, and then slowly up again.",
+   "cap": ""
+  },
+  {
+   "scene": "slow",
+   "say": "|That's called congestion control. And it's happening right now, in billions of connections. Nobody's directing them, and still, they share the road, more or less fairly. For me, that's one of the most beautiful ideas in the whole internet.",
+   "cap": "Lost packet = too fast"
+  },
+  {
+   "scene": "meas",
+   "say": "But safety has a price. I've measured it, three times each. |Without loss, five million bytes need about one hundredth of a second in my lab. |With five percent, sometimes it's the same, and sometimes it takes ten times as long. |With twenty percent, once it took two seconds, more than a hundred times longer. And once, it was simply lucky. But every single file was complete.",
+   "cap": ""
+  },
+  {
+   "scene": "meas",
+   "say": "|My lab is tiny. On a real way over many cities, one percent already hurts, because every repair needs the whole way, there and back. So if somebody says, it works, but it's slow, then look for lost packets.",
+   "cap": "Slow, but complete"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |October nineteen eighty six. The internet is still small. |Between two buildings in Berkeley, only a few hundred metres apart, the speed falls. From thirty two thousand bits per second, to forty. Not forty thousand. Forty! |What had happened? The line was full, packets got lost, and every computer sent them again, at once. So it got even fuller. It's like a crowd at a door, where everybody's pushing.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|A man called Van Jacobson looked at it, and found the solution that you've just seen. If something's lost, slow down. It was built into T C P, and without that, there'd be no internet today, as you know it.",
+   "cap": "1988: congestion control"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |A company in Chennai copies its backup to the United States. The line has a thousand megabits. But the copy only runs with two point six! |Is the line broken? No. An old firewall in between has removed one option, and so the window can't get bigger than sixty five thousand bytes. |So the sender pours one glass, and then waits two hundred milliseconds for the answer. Calculate it. That's exactly two point six.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|The option is called window scaling, and it makes the glass bigger, up to one gigabyte. It's agreed in the handshake, so in a recording, you must look at the very first two packets. That's a mistake that some people have searched for weeks!",
+   "cap": "Big way = big window needed"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. One server feels slow. Nobody has an error message. |Linux counts, how often it had to send something again. |A hundred and forty two! Is that a lot? |Compare it with all the packets that were sent. Below one in a thousand is normal inside a building. Here, it's seven times as much.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So you change the cable, and look at it again. If the number doesn't rise any more, you've found it. Without T C P, the files would've been broken, and everybody would've noticed at once. Because it repairs so well, it hides the fault. So look at this number, sometimes!",
+   "cap": "TCP repairs, and hides the fault"
+  },
+  {
+   "scene": "d1",
+   "say": "Does T C P protect me against attackers? |Only against accidents. |An attacker on the way can change a packet, and calculate the check sum again. For that, you need T L S.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does everything always arrive? |No. If somebody cuts the cable, nothing helps. |But then your program gets an error. T C P never quietly leaves something out.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Why don't video calls use it? |If a word is two seconds late, nobody needs it any more. |A small gap is better than waiting. We'll see that in the next lesson.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Wireshark marks it in black. Is it an attack? |No, that's daily life. |Only if there are suddenly a lot of them, look for the reason.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Your friend says, ACK five thousand. What has arrived? |Everything before the byte with the number five thousand.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. In the recording, there's window zero. Who's too slow? |The receiver. Its program isn't reading.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. ACK one, and SACK two hundred and five to seven thousand. What's missing? |Only the first piece, one to two hundred and four. The rest is already there.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Every byte has a number. |An ACK says, I've got everything before this one. |The window says, how much room is left. |And if something gets lost, slow down.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at the number on your own machine, with nstat. How often did your computer have to send something again today? You've never noticed it, have you?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "T C P is careful, polite, and patient. But sometimes you don't have the time for that. In a game, on the phone, in a live stream. Then you take somebody who says, I'll just send it, good luck! And this one is also the favourite tool for the biggest attacks in the world. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

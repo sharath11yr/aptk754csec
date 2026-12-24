@@ -1,0 +1,421 @@
+{
+ "id": "nw25_r1",
+ "title": "What is DNS?",
+ "yt": {
+  "title": "4 questions before EVERY website #shorts",
+  "description": "Four questions for one name.\n\nFull lesson: Networking for Cyber Security, lesson 25, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dns"
+  ]
+ },
+ "chapters": {
+  "a": "My own small internet",
+  "end": "",
+  "hook": "What is DNS?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "your resolver",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      8.8,
+      1.55,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.68,
+     "sub": "I'll run around for you",
+     "subh": 0.76,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "root",
+     "pos": [
+      0,
+      1.75,
+      0
+     ],
+     "size": [
+      8.8,
+      1.55,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.68,
+     "sub": "ask the one for .example",
+     "subh": 0.76,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".example",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.8,
+      1.55,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.68,
+     "sub": "ask the one for the shop",
+     "subh": 0.76,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "shop.example",
+     "pos": [
+      0,
+      -1.75,
+      0
+     ],
+     "size": [
+      8.8,
+      1.55,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "h": 0.68,
+     "sub": "that's me! 203.0.113.80",
+     "subh": 0.76,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "all together: 1.4 ms",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Root, ending,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "owner",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "name ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Let's follow this",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "question",
+     "pos": [
+      0,
+      -3.2147058823529413,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "every app",
+     "sub": "asks before it starts",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "dig +trace",
+     "sub": "see all the steps",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What's D N S? You type a name, |but a computer only knows numbers. So somebody has to translate it. |Let's follow this question.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Your computer asks its resolver. That's a servant, who runs around for you. |It asks the root. I don't know the shop, but for dot example, ask over there. |There, they say, I don't know it either, ask the owner. |And the owner says, that's me, and this is my address!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|I've recorded that in my own small internet, and it took one point four milliseconds. Nobody knows all the names in the world. Everybody only knows, who knows more. That's the whole trick.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it happen? |In every app on your phone, all day long. |And you can watch it, with dig, plus trace.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "From the root to the owner, step by step.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

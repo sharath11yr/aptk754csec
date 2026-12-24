@@ -1,0 +1,378 @@
+{
+ "id": "nw26_r6",
+ "title": "A free guard for your whole home",
+ "yt": {
+  "title": "One setting protects ALL your devices #shorts",
+  "description": "Protective DNS.\n\nFull lesson: Networking for Cyber Security, lesson 26, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dnssec"
+  ]
+ },
+ "chapters": {
+  "a": "In your router",
+  "end": "",
+  "hook": "A DNS filter at home",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "bank-login-secure...",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "on the bad list?",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "does not exist",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.7
+    },
+    {
+     "k": "text",
+     "t": "the click goes nowhere",
+     "pos": [
+      0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "router: DNS 9.9.9.9",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "phone, printer, TV",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "all protected at once",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "9.9.9.9 in",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the router",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "9.9.9.9",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's do it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "with children",
+     "sub": "filters for families",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "schools, companies",
+     "sub": "their own block list",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Did you know that D N S can protect all your devices at home, |for free? You only change one line in your router. |Let's do it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Somebody clicks on a link in a false mail. But before the page opens, the computer must ask for its address. And this name is on a list of dangerous names. |So the resolver says, doesn't exist. The click goes nowhere! |You can have that for free. Write nine nine nine nine into your router, as D N S server.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Now it protects the phone, the printer, and even the television. It doesn't catch everything, because new false names appear every day. But it only takes two minutes.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who else uses it? |Families. There are filters for children, too. |And schools, and companies. They have their own list of names.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The cheapest guard that I know.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

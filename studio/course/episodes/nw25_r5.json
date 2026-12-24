@@ -1,0 +1,359 @@
+{
+ "id": "nw25_r5",
+ "title": "NXDOMAIN or SERVFAIL?",
+ "yt": {
+  "title": "Two DNS errors. One is YOUR fault #shorts",
+  "description": "Two DNS errors.\n\nFull lesson: Networking for Cyber Security, lesson 25, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dns"
+  ]
+ },
+ "chapters": {
+  "a": "Read the word",
+  "end": "",
+  "hook": "DNS errors",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "NXDOMAIN",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      8.8,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.85,
+     "mono": true,
+     "sub": "this name does not exist",
+     "subh": 0.62,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "check your spelling",
+     "pos": [
+      0,
+      1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "SERVFAIL",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.8,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.85,
+     "mono": true,
+     "sub": "I could not find out",
+     "subh": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a server is broken",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "ping 9.9.9.9 works?",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "then it is DNS",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.0",
+     "d": 24
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "No name,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "or broken?",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "error?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look at the",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "difference",
+     "pos": [
+      0,
+      -3.8147058823529414,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Windows",
+     "sub": "nslookup name",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "restart the router, then test",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does it mean, D N S error? There are two of them, |and only one is your fault. |Let's look at the difference.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|N X domain. I've looked everywhere, and this name doesn't exist. So you've probably mistyped it. |SERVFAIL. I couldn't find it out. That's not your fault. One of the servers is broken, or its answer was nonsense.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|And if nothing works at all, make this small test. Ping nine nine nine nine. If the number answers, but no name works, then your internet's fine, and it's D N S. Then try another resolver.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where can you use it? |On Windows, the command is nslookup. |And at home, this test shows you, if it's the router, the provider, or only the names.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One word tells you where to look.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

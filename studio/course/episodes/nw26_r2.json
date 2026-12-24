@@ -1,0 +1,336 @@
+{
+ "id": "nw26_r2",
+ "title": "The man who saved DNS",
+ "yt": {
+  "title": "One man found a hole in the WHOLE internet #shorts",
+  "description": "Dan Kaminsky, July 2008.\n\nFull lesson: Networking for Cyber Security, lesson 26, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dnssec"
+  ]
+ },
+ "chapters": {
+  "a": "July 2008",
+  "end": "",
+  "hook": "DNS poisoning and Kaminsky",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "a question has a number",
+     "pos": [
+      0,
+      3.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "65,536",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "try again and again: it fits",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "number x random port",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "4 billion",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "green",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "8 July: all together",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "one day, one update",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "1.0",
+     "d": 20
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Find it, tell it,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "repair it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "2008",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Here's the story",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "found a hole?",
+     "sub": "tell the maker first",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your resolver",
+     "sub": "keep it up to date",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What is D N S cache poisoning? In two thousand and eight, |one man found out that nearly every resolver could be fooled. |Here's the story.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Every D N S question had only one secret number, and there are only sixty five thousand of them. |Dan Kaminsky found a way to try it again and again, until a false answer fits. |The repair was simple. Also take a random port, every time. Now there are about four billion possibilities.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|But he didn't publish it. He quietly called the big companies. And on July eighth, all of them brought out the update together, on the same day.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "What do we learn? |If you find a hole, tell the maker first, and give them time. |And keep your resolver up to date. Such holes come back, in new forms.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "That's what good security research looks like.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

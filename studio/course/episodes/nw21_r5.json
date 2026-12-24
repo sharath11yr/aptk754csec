@@ -1,0 +1,356 @@
+{
+ "id": "nw21_r5",
+ "title": "Which doors are open on your PC?",
+ "yt": {
+  "title": "Which doors on your PC are OPEN right now? #shorts",
+  "description": "ss -tlnp, line by line.\n\nFull lesson: Networking for Cyber Security, lesson 21, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "ports"
+  ]
+ },
+ "chapters": {
+  "a": "ss -tlnp",
+  "end": "",
+  "hook": "ss: your open ports",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "ss -tlnp",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.75,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "127.0.0.1:3306",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.64,
+     "mono": true,
+     "subh": 0.74,
+     "sub": "only this computer. good",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:22",
+     "pos": [
+      0,
+      0.30000000000000004,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.64,
+     "mono": true,
+     "subh": 0.74,
+     "sub": "everybody may knock",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:8000",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.64,
+     "mono": true,
+     "subh": 0.74,
+     "sub": "python3 ... who started that?",
+     "d": 0
+    },
+    {
+     "k": "text",
+     "t": "no reason? close it",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "ss -tlnp",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "explain each line",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      0,
+      0.07499999999999996,
+      0
+     ],
+     "s": 0.7000000000000001,
+     "at": "0",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -2.125,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        0.07499999999999996,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's read it,",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "line by line",
+     "pos": [
+      0,
+      -4.0075,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "new server",
+     "sub": "first command of the day",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Windows",
+     "sub": "netstat -ano",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How do you see, which ports are open on your own computer? With one command, |S S. |Let's read it, line by line.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Type S S, minus T L N P. One two seven, zero, zero, one means, only this computer itself can reach it. Good for a database. |Zero, zero, zero, zero means, everybody may knock. |And here, port eight thousand, a small test program. Somebody has forgotten it, and it's open for the whole network!",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|T is for T C P, L for listening, N for numbers, and P for the program. For every line, you should know, why it's there. If nobody knows it, close it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When should you do it? |On every server that you get, as the first command. |And on Windows, it's called netstat, minus A N O.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Every open door needs a reason.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

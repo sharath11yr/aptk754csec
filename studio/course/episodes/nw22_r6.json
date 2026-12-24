@@ -1,0 +1,367 @@
+{
+ "id": "nw22_r6",
+ "title": "Connection reset by peer",
+ "yt": {
+  "title": "\"Connection reset by peer\": what NOW? #shorts",
+  "description": "FIN and RST.\n\nFull lesson: Networking for Cyber Security, lesson 22, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "tcp"
+  ]
+ },
+ "chapters": {
+  "a": "Two ways to say goodbye",
+  "end": "",
+  "hook": "FIN and RST",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "FIN",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      8.6,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.95,
+     "sub": "I'm finished. you, too?",
+     "subh": 0.62
+    },
+    {
+     "k": "block",
+     "t": "RST",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      8.6,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.95,
+     "sub": "over! at once!",
+     "subh": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "program crashed?",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "restarted?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.3",
+     "d": 18
+    },
+    {
+     "k": "text",
+     "t": "a firewall in between?",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.3",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "look into the server's log",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "RST: they",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "hung up",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "reset!",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "closed port",
+     "sub": "refused = RST, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "after an update",
+     "sub": "all lines are cut",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does it mean, connection reset by peer? In T C P, there are two ways to say goodbye, |and this is the rude one. |Let's see.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Normally, both sides say goodbye. That's called FIN. I'm finished. Are you, too? |But there's also RST, reset. Somebody has slammed the phone down. |Why? The program on the other side has crashed, or somebody has restarted it, or a firewall in between has cut the line.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So don't search on your own computer first. The other side has hung up! Look into the log of the server, at exactly this second. There, you'll mostly find the reason.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you meet it? |At a closed port. Refused is a reset, too. |And during an update of a server. Then all the open lines are cut at once.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Peer means, the other side.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

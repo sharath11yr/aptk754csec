@@ -1,0 +1,406 @@
+{
+ "id": "nw23_r5",
+ "title": "Why a download starts slowly",
+ "yt": {
+  "title": "Why does every download START slowly? #shorts",
+  "description": "Slow start and congestion control.\n\nFull lesson: Networking for Cyber Security, lesson 23, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "reliable"
+  ]
+ },
+ "chapters": {
+  "a": "Feeling for the limit",
+  "end": "",
+  "hook": "TCP slow start",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "10",
+     "pos": [
+      -3.4,
+      0.95,
+      0
+     ],
+     "size": [
+      1.2,
+      0.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.55,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "20",
+     "pos": [
+      -2.04,
+      1.2,
+      0
+     ],
+     "size": [
+      1.2,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.55,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "40",
+     "pos": [
+      -0.6799999999999997,
+      1.6,
+      0
+     ],
+     "size": [
+      1.2,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.55,
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "80",
+     "pos": [
+      0.6800000000000002,
+      2.1,
+      0
+     ],
+     "size": [
+      1.2,
+      3.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.55,
+     "d": 48
+    },
+    {
+     "k": "block",
+     "t": "!",
+     "pos": [
+      2.0400000000000005,
+      2.4,
+      0
+     ],
+     "size": [
+      1.2,
+      3.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.55,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "56",
+     "pos": [
+      3.400000000000001,
+      1.7999999999999998,
+      0
+     ],
+     "size": [
+      1.2,
+      2.4,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.55,
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "all arrived? double it",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "0.1",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "lost? less, then slowly up",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "nobody tells you",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "how wide the road is",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "10, 20, 40, 80,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "too much!",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "10, 20, 40",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "website",
+     "sub": "10 packets: about 14 KB",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "1000 photos",
+     "sub": "pack them into one file",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Did you notice that a download starts slowly, |and then gets faster? That's T C P slow start. It does that on purpose. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It begins with only about ten packets. Did they all arrive? Then twenty, forty, eighty. |And then one gets lost! Aha, that was too much. |So it goes down a bit, and slowly up again.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Nobody tells your computer how wide the road is, and it changes every second. So it has to feel its way. Billions of connections do that at the same time, and so they share the road, without any police. That's why many small files are slower than one big one. Each one begins from the bottom.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How can you use it? |A website should show something with the first fourteen kilobytes. |And a thousand photos? Pack them into one file first.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Slowly begin, quickly double, carefully brake.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

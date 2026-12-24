@@ -1,0 +1,366 @@
+{
+ "id": "nw23_r2",
+ "title": "The moment a packet dies",
+ "yt": {
+  "title": "Watch a packet DIE and come back #shorts",
+  "description": "SACK in a real recording.\n\nFull lesson: Networking for Cyber Security, lesson 23, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "reliable"
+  ]
+ },
+ "chapters": {
+  "a": "From my recording",
+  "end": "",
+  "hook": "TCP: a packet gets lost",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "seq 1:205",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      8.9,
+      1.45,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.6,
+     "mono": true,
+     "subh": 0.78,
+     "sub": "lost on the way",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "seq 205:7445",
+     "pos": [
+      0,
+      1.9500000000000002,
+      0
+     ],
+     "size": [
+      8.9,
+      1.45,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "mono": true,
+     "subh": 0.78,
+     "sub": "arrives",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "ack 1  sack 205:7445",
+     "pos": [
+      0,
+      0.30000000000000027,
+      0
+     ],
+     "size": [
+      8.9,
+      1.45,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.6,
+     "mono": true,
+     "subh": 0.78,
+     "sub": "only the first one is missing",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "seq 1:205",
+     "pos": [
+      0,
+      -1.3499999999999992,
+      0
+     ],
+     "size": [
+      8.9,
+      1.45,
+      0.9
+     ],
+     "color": "green",
+     "at": "1.0",
+     "h": 0.6,
+     "mono": true,
+     "subh": 0.78,
+     "sub": "sent again",
+     "hot": [
+      "1.0"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "ack 13237: all here!",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "SACK: only this",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "is missing",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "sack",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's read these four",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "lines together",
+     "pos": [
+      0,
+      -3.621428571428572,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Wireshark",
+     "sub": "marks it in black",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "mobile network",
+     "sub": "saves your data",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What happens in T C P, |at the moment when a packet gets lost? I've recorded it. |Let's read these four lines together.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The server sends the first piece, byte one to two hundred and five. And it gets lost. |The second one arrives. |Now look at the answer. ACK one, I'm still waiting for the first byte. And SACK, but I've already got this one here.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So the server sends only the small missing piece again, not everything. |And the next answer jumps up to thirteen thousand. Now it's complete! In my lab, that took a tenth of a millisecond.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you see that? |In Wireshark. It marks such packets in black. |And it helps on your phone, because it isn't sending everything twice.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "One small word saves the whole rest.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

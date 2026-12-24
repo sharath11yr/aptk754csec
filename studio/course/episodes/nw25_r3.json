@@ -1,0 +1,415 @@
+{
+ "id": "nw25_r3",
+ "title": "6 DNS records you should know",
+ "yt": {
+  "title": "Read ANY domain with these 6 words #shorts",
+  "description": "A, AAAA, CNAME, MX, TXT, NS.\n\nFull lesson: Networking for Cyber Security, lesson 25, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dns"
+  ]
+ },
+ "chapters": {
+  "a": "Six kinds of lines",
+  "end": "",
+  "hook": "6 DNS records",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "A",
+     "pos": [
+      0,
+      3.9,
+      0
+     ],
+     "size": [
+      8.8,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.7,
+     "mono": true,
+     "sub": "the address",
+     "subh": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "AAAA",
+     "pos": [
+      0,
+      2.58,
+      0
+     ],
+     "size": [
+      8.8,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.7,
+     "mono": true,
+     "sub": "the long address, IPv6",
+     "subh": 0.8,
+     "d": 34
+    },
+    {
+     "k": "block",
+     "t": "CNAME",
+     "pos": [
+      0,
+      1.2599999999999998,
+      0
+     ],
+     "size": [
+      8.8,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.7,
+     "mono": true,
+     "sub": "another name for it",
+     "subh": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "MX",
+     "pos": [
+      0,
+      -0.06000000000000005,
+      0
+     ],
+     "size": [
+      8.8,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.7,
+     "mono": true,
+     "sub": "who takes the mail",
+     "subh": 0.8,
+     "d": 34
+    },
+    {
+     "k": "block",
+     "t": "TXT",
+     "pos": [
+      0,
+      -1.3800000000000003,
+      0
+     ],
+     "size": [
+      8.8,
+      1.2,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.7,
+     "mono": true,
+     "sub": "a note for others",
+     "subh": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "NS",
+     "pos": [
+      0,
+      -2.7000000000000006,
+      0
+     ],
+     "size": [
+      8.8,
+      1.2,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.7,
+     "mono": true,
+     "sub": "who is responsible",
+     "subh": 0.8,
+     "d": 34
+    },
+    {
+     "k": "text",
+     "t": "dig name MX",
+     "pos": [
+      0,
+      -4.2,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "A, AAAA, CNAME,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "MX, TXT, NS",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "A MX TXT",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's go through them",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "mail problem",
+     "sub": "look at MX and TXT",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a new domain",
+     "sub": "who is behind it? NS",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What's inside of D N S? Not only addresses! |There are six kinds of records that you should know. |Let's go through them.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A, the address of the server. And A with four A's, the long one, for I P version six. |CNAME, that's only another name, look over there. And M X, who takes the mail. |T X T, a note, for example, who may send mail in this name. And N S, who's responsible for it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Try it with dig, the name, and then the type. Everybody may ask that, the book is public. So never write a secret into a T X T line!",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "When do you need them? |When mail doesn't arrive, look at M X and T X T. |And with a strange domain, look at N S, to see who's responsible.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Six words, and you can read every domain.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

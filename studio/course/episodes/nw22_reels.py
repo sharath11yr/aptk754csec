@@ -1,0 +1,33 @@
+"""Reels for Networking 22, written separately for the vertical screen."""
+from scenekit import *
+reel = reels(__file__, 22, "tcp", c="nw")
+L = reel(1, "Why TCP says hello three times", "SYN, SYN-ACK, ACK.", "Why does TCP say hello 3 TIMES?")
+L.scene("a", "Like a bad phone line", dict(type="stage", acc="green", items=[*[B(t, 0, 3.4 - i * 1.9, f"0.{i + 1}", (8.8, 1.65, 0.9), c, h=0.78, subh=0.78, sub=u, hot=[f"0.{i + 1}"]) for i, (t, u, c) in enumerate([("SYN", "can you hear me?", "blue"), ("SYN-ACK", "yes! can you hear me, too?", "green"), ("ACK", "yes!", "blue")])], T("now both know:", 0, -2.8, "1.0", 0.62, "soft"), T("both ways work", 0, -3.8, "1.0", 0.85, "white", d=12)]),
+  "|SYN. Can you hear me? |SYN ACK. Yes! Can you hear me, too? |ACK. Yes! And only now, they begin to talk.",
+  "|And why aren't two enough? After the second message, you know that both ways work. But the server doesn't know it yet! Maybe its answer got lost. The third one tells it. So three is the smallest number that works. Two would be too few, and four would be too many.")
+END(L, "Hello. Hello, too. Okay!", "SYN, SYN-ACK,", "ACK")
+L = reel(2, "9 half hellos locked my server", "SYN flood in a closed lab.", "9 packets LOCKED my server")
+L.scene("a", "My closed lab", dict(type="stage", acc="red", items=[T("only SYN, never ACK", 0, 4.0, "0.1", 0.65, "soft"), *[B("?", -3.0 + (i % 5) * 1.5 + (0.75 if i > 4 else 0), 2.6 - (i // 5) * 1.5, "0.1", (1.25, 1.2, 0.8), "red", h=0.8, d=i * 6) for i in range(9)], T("visitors: 0 of 5", 0, -0.6, "0.2", 0.9, "red"), rw("tcp_syncookies = 1", -2.0, "0.3", "green", w=8.8, h=0.66, hot=["0.3"]), T("visitors: 5 of 5", 0, -3.3, "0.3", 0.95, "green", d=30)]),
+  "|I say hello to my own small server, nine times, but I never finish the greeting. It waits, and keeps a place for each one. |And then normal visitors come. Five times, no. Everything's full! |Now I turn on SYN cookies, and do the same again. Five of five come in!",
+  "Because now the server doesn't write anything down. It hides the note in its answer, and a real visitor brings it back. Like the ticket for your coat in the theatre.")
+END(L, "Who remembers nothing can't be filled up.", "SYN cookies:", "on")
+L = reel(3, "Whose fault is it? 4 pictures", "Read the handshake in a recording.", "Server or network? The handshake KNOWS")
+L.scene("a", "Which step is missing?", dict(type="stage", acc="blue", items=[*[B(t, 0, 3.5 - i * 1.75, f"0.{i + 1}", (8.9, 1.55, 0.9), c, h=0.72, mono=True, subh=0.76, sub=u, hot=[f"0.{i + 1}"]) for i, (t, u, c) in enumerate([("[S] [S] [S]", "no answer: firewall?", "red"), ("[S] [R.]", "the program is down", "amber"), ("[S] [S.] [S.]", "one direction is broken", "violet"), ("[S] [S.] [.]", "network fine! ask the program", "green")])], T("no more guessing", 0, -3.8, "1.0", 0.78, "white")]),
+  "|S, S, S, and nobody answers. Your hello gets lost, probably in a firewall. |S, and then R. The computer's there, but the program isn't running. |S, and then the answer, again and again. One direction is broken. |And if all three are there, the network's fine.",
+  "|Then ask the program! With one small recording, two teams don't have to argue any more. Look for the step that's missing, and you know where to search.")
+END(L, "The missing step shows you the place.", "S, S-dot,", "dot")
+L = reel(4, "The attack that stopped a provider in 1996", "Panix and the SYN flood.", "150 packets a second STOPPED a provider")
+L.scene("a", "New York, September 1996", dict(type="stage", acc="amber", items=[T("150", 0, 3.3, "0.1", 1.9, "red"), T("SYN per second", 0, 1.9, "0.1", 0.65, "soft", d=10), T("mail: down for hours", 0, 0.5, "0.2", 0.7, "white"), T("false senders", 0, -0.7, "0.3", 0.75, "amber"), T("nobody to block", 0, -1.6, "0.3", 0.6, "soft", d=14), T("then: SYN cookies", 0, -3.6, "1.0", 0.88, "green")]),
+  "|Panix was one of the first internet providers in New York. Somebody sent them only a hundred and fifty SYN messages per second. That's nearly nothing! |But every one of them kept a place in the waiting room. The mail was down for hours. |And all the senders were false, so there was nobody to block.",
+  "|In the same month, people on a mailing list had the idea of the SYN cookies. The server simply remembers nothing. Today, it's in every Linux. Good protection often begins with a really bad day.")
+END(L, "A small attack, a big idea.", "Bad day,", "good idea")
+L = reel(5, "Why a faster line doesn't help", "Each handshake is a round trip.", "Fast internet, slow website? THIS is why")
+L.scene("a", "Mumbai to Virginia", dict(type="stage", acc="violet", items=[*[B(t, 0, 3.5 - i * 1.6, f"0.{i + 1}", (8.6, 1.4, 0.9), c, h=0.66, sub=u, subh=0.74) for i, (t, u, c) in enumerate([("hello", "200 ms", "blue"), ("the lock (TLS)", "200 ms", "amber"), ("first piece of the page", "200 ms", "green")])], T("= 600 ms", 0, -1.6, "0.3", 1.1, "red", d=20), T("server near you: 5 ms each", 0, -3.0, "1.0", 0.62, "green"), T("and keep the line open", 0, -4.0, "1.0", 0.58, "white", d=40)]),
+  "|There and back, that's about two hundred milliseconds. And first, they have to say hello. |Then comes the lock, two hundred more. |And then the first piece of the page. More than half a second! A faster line doesn't help, the way is too long.",
+  "|So big websites put a server near you. And the browser keeps the line open, so it only has to say hello once. Politeness costs time, but only over an ocean.")
+END(L, "Not the width, the length of the way counts.", "Every hello:", "one round trip")
+L = reel(6, "Connection reset by peer", "FIN and RST.", "\"Connection reset by peer\": what NOW?")
+L.scene("a", "Two ways to say goodbye", dict(type="stage", acc="red", items=[B("FIN", 0, 3.3, "0.1", (8.6, 1.8, 0.9), "green", h=0.95, sub="I'm finished. you, too?", subh=0.62), B("RST", 0, 1.1, "0.2", (8.6, 1.8, 0.9), "red", h=0.95, sub="over! at once!", subh=0.62, hot=["0.2"]), T("program crashed?", 0, -0.7, "0.3", 0.68, "amber"), T("restarted?", 0, -1.6, "0.3", 0.68, "amber", d=18), T("a firewall in between?", 0, -2.5, "0.3", 0.68, "amber", d=36), T("look into the server's log", 0, -4.0, "1.0", 0.65, "white")]),
+  "|Normally, both sides say goodbye. That's called FIN. I'm finished. Are you, too? |But there's also RST, reset. Somebody has slammed the phone down. |Why? The program on the other side has crashed, or somebody has restarted it, or a firewall in between has cut the line.",
+  "|So don't search on your own computer first. The other side has hung up! Look into the log of the server, at exactly this second. There, you'll mostly find the reason.")
+END(L, "Peer means, the other side.", "RST: they", "hung up")

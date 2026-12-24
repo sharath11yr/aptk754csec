@@ -1,0 +1,410 @@
+{
+ "id": "nw23_r1",
+ "title": "I threw away every 20th packet",
+ "yt": {
+  "title": "I THREW AWAY every 20th packet. Result? #shorts",
+  "description": "5 million bytes, none missing.\n\nFull lesson: Networking for Cyber Security, lesson 23, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "reliable"
+  ]
+ },
+ "chapters": {
+  "a": "In my own lab",
+  "end": "",
+  "hook": "TCP: nothing gets lost",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "5 % thrown away",
+     "pos": [
+      0,
+      3.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "sent:    5,000,000",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.66
+    },
+    {
+     "k": "block",
+     "t": "arrived: 5,000,000",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.66,
+     "d": 20,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1  a number on every byte",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "2  I have everything up to here",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "3  no answer? send it again",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "your program never notices",
+     "pos": [
+      0,
+      -4.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Lost?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Send it again",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "5 % lost",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Let's see what happens",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "wifi at home",
+     "sub": "packets get lost every day",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "backup",
+     "sub": "complete, or an error",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How does T C P make sure that nothing gets |lost? I built a network that throws packets away on purpose. |Let's see what happens.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|My small network throws away about five of a hundred packets, on purpose. |I send a file with five million bytes. And all of them arrive! I've compared both files. |How? Every byte has a number. The other side says, I've got everything up to here. And if this answer doesn't come, it's sent again.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The program never notices it. It only gets a perfect file. So most people don't know that packets get lost all day long, also in your home, right now.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it help you? |On your wifi. There, packets get lost every day. |And with a backup. It's complete, or you get an error. Never something in between.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Numbers, answers, and patience.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

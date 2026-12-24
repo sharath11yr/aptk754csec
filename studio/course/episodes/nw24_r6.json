@@ -1,0 +1,355 @@
+{
+ "id": "nw24_r6",
+ "title": "Is your server a helper?",
+ "yt": {
+  "title": "Is YOUR server helping attackers? Check #shorts",
+  "description": "ss -ulnp, check it.\n\nFull lesson: Networking for Cyber Security, lesson 24, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "udp"
+  ]
+ },
+ "chapters": {
+  "a": "ss -ulnp",
+  "end": "",
+  "hook": "Check your open UDP ports",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "ss -ulnp",
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "size": [
+      7.0,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.75,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:11211",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.66,
+     "mono": true,
+     "subh": 0.74,
+     "sub": "memcached: close it now",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "0.0.0.0:123",
+     "pos": [
+      0,
+      0.30000000000000004,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.66,
+     "mono": true,
+     "subh": 0.74,
+     "sub": "time: for the whole world?",
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "127.0.0.1:53",
+     "pos": [
+      0,
+      -1.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.66,
+     "mono": true,
+     "subh": 0.74,
+     "sub": "DNS, only for myself. good",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "close it, or limit it",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "ss -ulnp",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "check today",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "One command is enough",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Windows",
+     "sub": "netstat -ano -p udp",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in the cloud",
+     "sub": "check the firewall, too",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Could your own server help an attacker, |without your knowledge? Look at the open U D P ports. |One command is enough.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|S S, minus U L N P. The U stands for U D P. |Port eleven thousand two hundred and eleven, open for everybody? That's memcached. Close it, right now! |One hundred and twenty three, that's the time. Does the whole world need to ask you? And this is good. D N S, but only for the computer itself.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|If something really has to be open, then limit, how many answers one address gets. That's called rate limiting. Most owners never notice that their server helped in an attack.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where else? |On Windows, it's netstat, minus A N O. |And in the cloud, look into the firewall rules, too. Two locks are better than one.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Two seconds, and you know it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

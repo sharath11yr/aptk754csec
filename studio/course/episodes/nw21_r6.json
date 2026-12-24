@@ -1,0 +1,409 @@
+{
+ "id": "nw21_r6",
+ "title": "Malware loves port 443",
+ "yt": {
+  "title": "Why malware LOVES port 443 #shorts",
+  "description": "The beacon: look at the rhythm.\n\nFull lesson: Networking for Cyber Security, lesson 21, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "ports"
+  ]
+ },
+ "chapters": {
+  "a": "The heartbeat",
+  "end": "",
+  "hook": "Port 443 and malware",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "443 out: allowed",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.68
+    },
+    {
+     "k": "block",
+     "t": "-> 203.0.113.66:443",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "02:01",
+     "pos": [
+      -3.3,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 0,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "02:02",
+     "pos": [
+      -1.0999999999999996,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 10,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "02:03",
+     "pos": [
+      1.1000000000000005,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 20,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "02:04",
+     "pos": [
+      3.3000000000000007,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.3",
+     "d": 30,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "every 60 seconds, 212 bytes",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.3",
+     "d": 44
+    },
+    {
+     "k": "text",
+     "t": "nobody surfs like that",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "look at the rhythm",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Not the port,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "the rhythm",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": ":443",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Look",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "firewall log",
+     "sub": "same time, same size?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      -3.2880000000000003,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "free tool: RITA",
+     "sub": "finds such rhythms",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Did you know that malware likes to use port four hundred and forty three, |the port of the web? But something gives it away. |Look.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Every company lets port four hundred and forty three go out, or nobody could use the web. |So the malware calls home on exactly this port. The firewall says, okay! |But look at the time. Every sixty seconds, day and night, always the same size. That's no person, that's a heartbeat.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It's called a beacon. So a defender doesn't only look at the number of the door. They look at who goes through it, how often, and how much they carry.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do you find it? |Sort your firewall log by time. Same distance, same size? |And there are free tools for it, like RITA. They search for exactly this rhythm.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The door looks normal, the rhythm doesn't.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

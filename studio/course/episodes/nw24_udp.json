@@ -1,0 +1,1450 @@
+{
+ "id": "nw24",
+ "title": "UDP and QUIC",
+ "yt": {
+  "title": "UDP vs TCP, QUIC, and Why the Biggest Attacks Use UDP | Networking for Cyber Security 24",
+  "playlist": "Networking for Cyber Security",
+  "description": "UDP doesn't greet, doesn't wait, and doesn't repeat. In my test, 49 of 1,000 packets were gone, and nobody said a word. So why do video calls, games and even YouTube use it? And how did a single small question make an answer that was up to 51,000 times bigger, and hit GitHub with 1.35 terabits a second?\n\nIn this lesson:\n- Only 8 bytes in front of your data\n- My test: 951 of 1,000 arrived\n- Who wants speed more than order?\n- QUIC: the new way of YouTube and Google\n- Small question, giant answer\n- How not to become a helper\n- Real applications: a phone call without waiting, a video that doesn't stop when you leave the house, and the attack on GitHub in 2018\n- Four common doubts, and three practice questions\n\nCommands in this lesson: ss -ulnp, nc -u, dig, curl --http3\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "SEND &",
+    "FORGET"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "951 / 1000",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "8 bytes",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "udp explained",
+   "udp vs tcp",
+   "quic",
+   "http3",
+   "amplification attack",
+   "reflection ddos",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "eight": "Only 8 bytes",
+  "test": "My test: 1,000 postcards",
+  "who": "Who wants that?",
+  "quic": "QUIC: the best of both",
+  "amp": "Small question, giant answer",
+  "app1": "Real application 1: the attack on GitHub",
+  "app2": "Real application 2: don't be a helper",
+  "app3": "Real application 3: YouTube on the train",
+  "d1": "Common doubt: Is UDP faster than TCP?",
+  "d2": "Common doubt: Is UDP insecure?",
+  "d3": "Common doubt: Can I scan UDP ports?",
+  "d4": "Common doubt: Do both use the same ports?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.2,
+      1.7,
+      0
+     ],
+     "at": "0",
+     "s": 0.9,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "\"I will arr... at five\"",
+     "pos": [
+      1.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one small piece is lost",
+     "pos": [
+      1.6,
+      2.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "TCP:  stop! wait! send it again!",
+     "pos": [
+      1.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "UDP:  forget it. go on!",
+     "pos": [
+      1.6,
+      -0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "sometimes, late is worse than never",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "UDP and QUIC",
+   "n": 24,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "eight": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "from port",
+     "pos": [
+      -6.0,
+      2.9,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.56,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "to port",
+     "pos": [
+      -2.0,
+      2.9,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.56,
+     "d": 16
+    },
+    {
+     "k": "block",
+     "t": "length",
+     "pos": [
+      2.0,
+      2.9,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.56,
+     "d": 32
+    },
+    {
+     "k": "block",
+     "t": "check sum",
+     "pos": [
+      6.0,
+      2.9,
+      0
+     ],
+     "size": [
+      3.8,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.56,
+     "d": 48
+    },
+    {
+     "k": "text",
+     "t": "8 bytes. that's all",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1",
+     "d": 66
+    },
+    {
+     "k": "block",
+     "t": "TCP    hello  number  ack  window  order  goodbye",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "UDP    -",
+     "pos": [
+      0,
+      -1.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "a postcard: write, throw into the box, done",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "test": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "sent       1000",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.68
+    },
+    {
+     "k": "block",
+     "t": "arrived     951",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "missing: 34  44  46  49  87  107 ...",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "error message: none",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "same network with TCP: 0 missing, but later",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "who": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "video calls",
+     "pos": [
+      -5.8,
+      2.9,
+      0
+     ],
+     "size": [
+      5.4,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "a gap is better than waiting",
+     "subh": 0.62,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "games",
+     "pos": [
+      0.0,
+      2.9,
+      0
+     ],
+     "size": [
+      5.4,
+      1.8,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "only the newest place counts",
+     "subh": 0.62,
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "DNS",
+     "pos": [
+      5.8,
+      2.9,
+      0
+     ],
+     "size": [
+      5.4,
+      1.8,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "one question, one answer",
+     "subh": 0.62,
+     "d": 52
+    },
+    {
+     "k": "block",
+     "t": "DHCP",
+     "pos": [
+      -5.8,
+      0.6999999999999997,
+      0
+     ],
+     "size": [
+      5.4,
+      1.8,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.62,
+     "sub": "I have no address yet",
+     "subh": 0.62,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "time (NTP)",
+     "pos": [
+      0.0,
+      0.6999999999999997,
+      0
+     ],
+     "size": [
+      5.4,
+      1.8,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.62,
+     "sub": "late time is wrong time",
+     "subh": 0.62,
+     "d": 26
+    },
+    {
+     "k": "block",
+     "t": "VPN",
+     "pos": [
+      5.8,
+      0.6999999999999997,
+      0
+     ],
+     "size": [
+      5.4,
+      1.8,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.62,
+     "sub": "TCP is already inside",
+     "subh": 0.62,
+     "d": 52
+    },
+    {
+     "k": "text",
+     "t": "old news is worthless? take UDP",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "quic": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "TCP",
+     "pos": [
+      -4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "hello, then the lock, then the page",
+     "pos": [
+      -4.6,
+      2.0,
+      0.3
+     ],
+     "h": 0.44,
+     "color": "soft",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "one lost piece: ALL wait",
+     "pos": [
+      -4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "red",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "QUIC, over UDP",
+     "pos": [
+      4.6,
+      3.0,
+      0
+     ],
+     "size": [
+      6.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "hello and lock in one",
+     "pos": [
+      4.6,
+      2.0,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "soft",
+     "at": "0.2",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "only ONE picture waits",
+     "pos": [
+      4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "HTTP/3 = the web over QUIC.   port 443, UDP",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "text",
+     "t": "wifi to mobile: the video goes on",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.1"
+    }
+   ]
+  },
+  "amp": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "attacker",
+     "pos": [
+      -6.2,
+      2.9,
+      0
+     ],
+     "size": [
+      4.2,
+      1.3,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "open server",
+     "pos": [
+      0.2,
+      2.9,
+      0
+     ],
+     "size": [
+      4.6,
+      1.3,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "victim",
+     "pos": [
+      6.4,
+      2.9,
+      0
+     ],
+     "size": [
+      3.8,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "\"I am the victim. tell me everything!\"",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "DNS     28 to 54 x",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "NTP     557 x",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "memcached   up to 51,000 x",
+     "pos": [
+      0,
+      -1.7,
+      0
+     ],
+     "size": [
+      10.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5,
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "no hello = nobody checks the sender",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "28 February 2018",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "1.35 terabits per second",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "from thousands of open memcached servers",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "offline: only for minutes",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the traffic was led through a cleaning company",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "then: memcached switches UDP off",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.0,
+      -1.7,
+      0
+     ],
+     "s": 1.26,
+     "at": "0",
+     "title": "server",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "ss -ulnp",
+       "p": "$",
+       "at": "0.1",
+       "type": true
+      },
+      {
+       "t": "0.0.0.0:11211   memcached",
+       "at": "0.2",
+       "color": "red",
+       "hl": "0.2"
+      },
+      {
+       "t": "0.0.0.0:123     ntpd",
+       "at": "0.2",
+       "d": 20,
+       "color": "amber"
+      },
+      {
+       "t": "127.0.0.1:53    resolver",
+       "at": "0.3",
+       "color": "green",
+       "hl": "0.3"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "why open?",
+     "pos": [
+      6.0,
+      2.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "only for myself",
+     "pos": [
+      6.0,
+      0.8,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "close it",
+     "pos": [
+      6.0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "limit it",
+     "pos": [
+      6.0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0",
+     "d": 24
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.4,
+      1.7,
+      0
+     ],
+     "at": "0.1",
+     "s": 0.95,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "station wifi   ->   mobile   ->   tunnel",
+     "pos": [
+      2.0,
+      3.1,
+      0
+     ],
+     "size": [
+      11.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "TCP: new address = new connection",
+     "pos": [
+      2.0,
+      1.8,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "QUIC: same number, go on!",
+     "pos": [
+      2.0,
+      0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "stops while playing: 15 to 18 % less",
+     "pos": [
+      2.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "blocked UDP 443? it falls back to TCP",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "it does not wait. that's all",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the cable is the same",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "it checks nothing by itself",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "QUIC, WireGuard: over UDP, very safe",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "slow: silence means everything",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "open? lost? blocked? nobody knows",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "53/tcp and 53/udp",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "two different doors",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a bank transfer: TCP or UDP?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "TCP: nothing may be missing",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "why does amplification need UDP?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no hello: a false sender works",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "0.0.0.0:11211/udp on your server",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "memcached, open: close it now",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "8",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "bytes, and",
+      "no hello"
+     ]
+    },
+    {
+     "big": "late",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "is worse",
+      "than never"
+     ]
+    },
+    {
+     "big": "QUIC",
+     "color": "violet",
+     "at": "0.3",
+     "lines": [
+      "complete, and",
+      "over UDP"
+     ]
+    },
+    {
+     "big": "51,000",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "times: close",
+      "open servers"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "DNS: the phone book"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You're on the phone. |And in one word, a tiny piece is missing. I will arr... at five. You still understand it, don't you? |So what should the phone do? |Stop, wait, and ask for the piece again? Then you'd hear it two seconds later, in the middle of the next sentence! No. Forget it, go on.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Sometimes, late is worse than never. For that, there's U D P. It's tiny, it's fast, and it doesn't care. And exactly that's why it's also the favourite tool for the biggest attacks in the world.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty four. |U D P. Just send it.",
+   "cap": ""
+  },
+  {
+   "scene": "eight",
+   "say": "Let's look at what's written on it. |From which port, to which port, how long, and a check sum. Eight bytes. That's all! |Now compare it with T C P. A greeting, numbers, answers, a window, the right order, a goodbye. |U D P has nothing of that. No greeting. No number. No answer.",
+   "cap": ""
+  },
+  {
+   "scene": "eight",
+   "say": "|T C P is like a registered letter. U D P is like a postcard. You write it, throw it into the box, and go home. Did it arrive? You don't know. If you want to know, your program must take care of that itself.",
+   "cap": "TCP: registered letter. UDP: postcard"
+  },
+  {
+   "scene": "test",
+   "say": "Do you remember my mean network, that throws away five percent? |This time, I send a thousand small U D P packets through it. |Nine hundred and fifty one arrive. Forty nine are gone. Number thirty four, forty four, forty six, and so on. |And who tells me? Nobody. My program said, everything's sent! And that was true.",
+   "cap": ""
+  },
+  {
+   "scene": "test",
+   "say": "|That sounds bad, doesn't it? But look at it another way. The other nine hundred and fifty one didn't have to wait for one single moment. With T C P, everything behind a lost piece must stand and wait, until it's repaired.",
+   "cap": "Nobody tells you. But nobody waits"
+  },
+  {
+   "scene": "who",
+   "say": "And who uses something like that? More than you think! |Video calls, because a gap is better than waiting. Games, because only the newest position counts. Where you were half a second ago, that's not interesting for anybody. And D N S. One short question, one short answer. For that, you don't need a greeting. |D H C P, because you don't even have an address yet. The clock, because a late time is a wrong time. And many V P Ns, because T C P is already running inside.",
+   "cap": ""
+  },
+  {
+   "scene": "who",
+   "say": "|So ask yourself one question. If a piece comes late, is it still worth something? With a bank transfer, yes, take T C P. With a goal in a live game? Take U D P.",
+   "cap": "Late = worthless? UDP"
+  },
+  {
+   "scene": "quic",
+   "say": "Some years ago, people at Google asked, can't we have both? Fast, and complete? |With T C P, first comes the hello, then the lock, then the page. And if one piece gets lost, everything waits. |So they built something new, called QUIC. It runs over U D P, and it does the hello, and the lock, in one step. |It has its own numbers, and its own repairs. But if one picture is missing a piece, only this picture waits, and the others go on.",
+   "cap": ""
+  },
+  {
+   "scene": "quic",
+   "say": "|Since twenty twenty two, the web has its own version for that, H T T P three. YouTube, Google, and Instagram use it on your phone, today. |And if you leave the house, and your wifi ends, the conversation goes on over the mobile network. It doesn't hang on your address, but on its own number.",
+   "cap": "HTTP/3 = QUIC = UDP 443"
+  },
+  {
+   "scene": "amp",
+   "say": "And now to the dark side. |U D P has no greeting. So nobody checks, who's really asking. |So an attacker writes a wrong sender on the postcard. The address of the victim! And asks, please send me everything that you know. |The server's polite, and answers, to the victim. And the answer is much bigger than the question. With D N S, up to fifty four times. With old time servers, five hundred and fifty seven times. And with an open memcached server, up to fifty one thousand times!",
+   "cap": ""
+  },
+  {
+   "scene": "amp",
+   "say": "|With T C P, that doesn't work, because the second hello would go to the victim, and the third one never comes. Now you see, what the handshake is also good for. It proves that you really live at your address.",
+   "cap": "Wrong sender + big answer = amplification"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |February twenty eighth, twenty eighteen. GitHub, where millions of programmers keep their code, is attacked. |One point three five terabits per second. At that time, the biggest attack that had been made public. And the attacker didn't need a giant network. The open servers of other people did the work! |But GitHub was only away for some minutes. Their traffic was led through a company that washes it, and only lets the clean part through.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And then something good happened. The makers of memcached changed one single thing. U D P is off, from the start. Who doesn't need it, doesn't have it. One small default setting protects the whole world.",
+   "cap": "One default setting, less danger"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. And could your server be such a helper? |Look at it. S S, minus U L N P. U for U D P. |A memcached, open for everybody? Close it, right now. A time server? Does it need to answer the whole world? |And this is how it should look. The D N S resolver only listens for the computer itself.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|If a service really has to be open, then limit, how many answers it gives to one address. That's called rate limiting. And if you're a provider, don't let postcards with a wrong sender leave your network. That's lesson eighteen, only the other way round.",
+   "cap": "ss -ulnp: every line needs a reason"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |You're watching a video at the station, and the train leaves. |The wifi ends, and the phone gets another address. With T C P, the connection's dead. A new one, a new hello, a new lock. With QUIC, the number of the conversation stays the same, and the video goes on. |Google measured it in twenty seventeen. The videos on YouTube stopped fifteen to eighteen percent less often.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|And there's something in it for you as a defender, too. Some old firewalls only understand T C P. They don't see, what's going on in there. So some companies block U D P four hundred and forty three. Then the browser simply goes back to T C P, and nobody notices.",
+   "cap": "The conversation has its own number"
+  },
+  {
+   "scene": "d1",
+   "say": "Is U D P faster? |It doesn't wait, that's all. |The cable and the light in it are the same.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "So is U D P bad? |It only checks nothing by itself. |But QUIC and WireGuard run over U D P, and they're very safe.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Can I scan U D P doors? |Yes, but it's slow, because silence can mean everything. |Open, lost, or blocked? We'll do it with permission, in lesson thirty three.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Do they share their ports? |No. Fifty three with T C P, and fifty three with U D P, |are two different doors. So write both into your firewall.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A bank transfer. T C P, or U D P? |T C P. Nothing may be missing there.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Why do these amplification attacks need U D P? |Because without a greeting, nobody checks the sender.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. On your server, U D P port eleven thousand two hundred and eleven is open for everybody. What's that? |A memcached. Close it, right now.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |U D P has eight bytes, and no greeting. |It's right, where late is worse than never. |QUIC puts the safety on top again. |And open U D P servers are helpers for attackers.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type S S, minus U L N P. Which postcards does your computer receive? Can you explain every line?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "And the most famous postcard in the world has only one question on it. Where does this name live? You send it hundreds of times every day, before every website, before every app. And whoever answers it, decides where you land. D N S, the phone book of the internet. That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

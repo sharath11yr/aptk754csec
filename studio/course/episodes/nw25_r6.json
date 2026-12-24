@@ -1,0 +1,335 @@
+{
+ "id": "nw25_r6",
+ "title": "Who sees which sites you visit?",
+ "yt": {
+  "title": "The café wifi can read THIS about you #shorts",
+  "description": "DNS, DoH and DoT.\n\nFull lesson: Networking for Cyber Security, lesson 25, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dns"
+  ]
+ },
+ "chapters": {
+  "a": "An open postcard",
+  "end": "",
+  "hook": "Private DNS",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "UDP 53",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.6,
+      1.7,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.85,
+     "sub": "everybody on the way reads it",
+     "subh": 0.62
+    },
+    {
+     "k": "text",
+     "t": "not WHAT, but WHERE",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "DoH / DoT",
+     "pos": [
+      0,
+      0.2,
+      0
+     ],
+     "size": [
+      8.6,
+      1.7,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.85,
+     "sub": "in an envelope",
+     "subh": 0.62
+    },
+    {
+     "k": "text",
+     "t": "only the resolver reads it",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "you choose who you trust",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Private DNS:",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "on",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "s": 1.25,
+     "at": "0",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's change that",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8823529411764706,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Android",
+     "sub": "settings: private DNS",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a company",
+     "sub": "may want its own resolver",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Who can see which websites you visit? Your D N S questions tell it. Normally, |they're not encrypted! |Let's change that.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Normally, your D N S question is an open postcard. The wifi in the cafe can read it, and your provider, too. Not what you do on the website, but which one you visit. |But there's an envelope for it, D N S over H T T P S. You can turn it on in your browser, or on your phone, as private D N S.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Are you invisible then? No. The resolver still knows it. So you're only choosing, who may know it.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where do you find it? |On Android, in the network settings, as private D N S. |But on a company computer, ask first. There, the defenders need to see the questions.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Not hidden, but in better hands.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

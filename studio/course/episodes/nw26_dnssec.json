@@ -1,0 +1,1342 @@
+{
+ "id": "nw26",
+ "title": "DNS attacks",
+ "yt": {
+  "title": "DNS Attacks and DNSSEC: I Changed an Address in My Own Lab | Networking for Cyber Security 26",
+  "playlist": "Networking for Cyber Security",
+  "description": "In my own closed lab, I changed the address of a shop in DNS. The normal resolver believed it at once. The one with DNSSEC said: signature crypto failed. In this lesson you see how a false answer gets in, what stops it, and why the most dangerous DNS attacks today don't need any trick at all: a stolen password, or a forgotten line.\n\nIn this lesson:\n- The first answer wins: the weakness\n- 65,536 numbers, and the big repair of 2008\n- DNSSEC: the test in my lab\n- A forgotten name that somebody else picks up\n- The account behind all your names\n- Secrets that travel inside of questions\n- Real applications: governments whose names were redirected in 2019, a page of the CDC that showed strange things in 2025, and the clue in the SolarWinds case\n- Four common doubts, and three practice questions\n\nCommands in this lesson: dig name +dnssec, dig name CNAME, delv name\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "WHO CHANGED",
+    "THIS NAME?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": ".80 -> .66",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "SERVFAIL",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "dns poisoning",
+   "dnssec explained",
+   "dns hijacking",
+   "subdomain takeover",
+   "dns tunneling",
+   "protective dns",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "first": "The first answer wins",
+  "kam": "Guess the number",
+  "sec": "DNSSEC: the signature",
+  "limit": "What it can't do",
+  "filter": "DNS as a protection",
+  "app1": "Real application 1: the account behind the names",
+  "app2": "Real application 2: the forgotten line",
+  "app3": "Real application 3: secrets in the question",
+  "d1": "Common doubt: Is DNSSEC the same as DoH?",
+  "d2": "Common doubt: Do I have to turn DNSSEC on?",
+  "d3": "Common doubt: My browser opens strange pages. DNS?",
+  "d4": "Common doubt: Can I test poisoning on real servers?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop.example   A   203.0.113.80",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "shop.example   A   203.0.113.66",
+     "pos": [
+      0,
+      1.7,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "same name. another house",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "0.2",
+     "d": 36
+    },
+    {
+     "k": "text",
+     "t": "resolver 1: here you are!",
+     "pos": [
+      -4.2,
+      -1.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "resolver 2: STOP",
+     "pos": [
+      4.4,
+      -1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "DNS attacks",
+   "n": 26,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "first": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "resolver",
+     "pos": [
+      -6.0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.0,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "the real server",
+     "pos": [
+      5.6,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "h": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -3.8,
+       3.0,
+       0
+      ],
+      [
+       -0.5,
+       3.12,
+       0.1
+      ],
+      [
+       2.8,
+       3.0,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "question, number 5964",
+     "pos": [
+      -0.5,
+      3.7,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       2.8,
+       2.1,
+       0
+      ],
+      [
+       -0.5,
+       2.22,
+       0.1
+      ],
+      [
+       -3.8,
+       2.1,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "answer, number 5964",
+     "pos": [
+      -0.5,
+      1.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "somebody faster, with the same number?",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "he is believed. and it is remembered!",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "cache poisoning",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "kam": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "number                 65,536",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "July 2008, Dan Kaminsky: try it again and again",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "number x random port   ~ 4 billion",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "58026   62032   14359   13874",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "8 July 2008: all big makers, the same day",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "sec": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "shop.example  A      203.0.113.80",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "shop.example  RRSIG  sbYTacT6PjNg...",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54,
+     "d": 30,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the root signs .example, .example signs the shop",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "I change .80 to .66",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      9.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "without check:  203.0.113.66",
+     "pos": [
+      -4.2,
+      -1.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "with check:  SERVFAIL",
+     "pos": [
+      4.4,
+      -1.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "green",
+     "at": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "\"signature crypto failed\"",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.1",
+     "d": 30
+    }
+   ]
+  },
+  "limit": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "DNSSEC: signed, not hidden",
+     "pos": [
+      0,
+      3.5,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "everybody can still read the question",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "shop-example.com is signed, too!",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a false name can have a real signature",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "one mistake with the keys: you are offline",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and the last guard is still HTTPS",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "filter": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "bank-login-secure.example   on the list",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the resolver says: does not exist",
+     "pos": [
+      0,
+      1.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the click goes nowhere",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "9.9.9.9   or a filter at home, in the company",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "one place protects every phone, printer, TV",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "2017 to 2019: \"Sea Turtle\"",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "1  steal the password for the DNS account",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "2  change one line, for some hours",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "3  read mail passwords. change it back",
+     "pos": [
+      0,
+      0.4,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "40 organisations in 13 countries",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "2FA on this account. alarm for every change",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "test-app.example  CNAME  old-site.cloud",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.55
+    },
+    {
+     "k": "block",
+     "t": "old-site.cloud    deleted. free for anybody!",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "a stranger takes it. YOUR name shows HIS page",
+     "pos": [
+      0,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "2025: names of the US health agency CDC",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "first delete the line, then the server",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "normal:   www.shop.example",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "strange:  7sbvaemscs0mc925tb99.appsync.example",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the name itself is the message",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "SolarWinds, 2020: the victim's name was in it",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "long, random, always new, one domain: look at it",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "DNSSEC: is it genuine?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "DoH: can others read it?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "blue",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "as a visitor: your resolver does it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "as an owner: yes, sign your name",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "check the DNS entry in the router",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "new password, new firmware",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: never. only in your own lab",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "mine has no line to outside",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "why does a random port help?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "two numbers to guess, not one",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "changed line, old signature. result?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "SERVFAIL, if the resolver checks",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "you delete a cloud server. first?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "the line in DNS",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "guess",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "first answer",
+      "wins"
+     ]
+    },
+    {
+     "big": "sign",
+     "color": "green",
+     "at": "0.2",
+     "lines": [
+      "DNSSEC: is",
+      "it genuine?"
+     ]
+    },
+    {
+     "big": "account",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "2FA, and an",
+      "alarm"
+     ]
+    },
+    {
+     "big": "log",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "questions tell",
+      "stories"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "HTTP: what a browser really says"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "In my own small internet, there's a shop. |This is its address. |And now I change it. Eighty becomes sixty six. The name's still right, but behind it, there's another house.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|One resolver says, here you are, and brings the visitor to the wrong place. |And the other one says, stop! There's something wrong here. What does the second one have, that the first one doesn't? We'll find out, in my closed lab. Never do that with names that aren't yours!",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty six. |Attacks on D N S, and how to stop them.",
+   "cap": ""
+  },
+  {
+   "scene": "first",
+   "say": "Let's look at the question again. It goes out as a postcard, over U D P. |And there's a number on it, five nine six four. |The right answer must have the same number. That was the whole protection! |So if somebody sends a false answer, faster than the real server, and with the right number, then it's believed. And the resolver remembers it, for everybody who asks later.",
+   "cap": ""
+  },
+  {
+   "scene": "first",
+   "say": "|That's called cache poisoning. You don't attack one person, but the phone book of a whole city. Thousands of people type the right name, and get to the wrong house.",
+   "cap": "Poison the cache = everybody is wrong"
+  },
+  {
+   "scene": "kam",
+   "say": "How hard is it to guess this number? |There are only sixty five thousand five hundred and thirty six of them. |In two thousand and eight, a man called Dan Kaminsky found a way to try it again and again, until it fits. That was a danger for the whole internet. |So what was the repair? Also take a random port, every time. Then the attacker must guess two numbers at once. That makes about four billion. Look, in my recording, each question comes from another port!",
+   "cap": ""
+  },
+  {
+   "scene": "kam",
+   "say": "|And he didn't publish it. He quietly called the big companies. And on July eighth, all of them brought out the update, on the same day. That's what good security research looks like.",
+   "cap": "2008: random port + random number"
+  },
+  {
+   "scene": "sec",
+   "say": "But a number is only a number. It'd be better, if the answer itself were signed. That's D N S SEC. |Next to every line, there's a signature. Only the owner can make it, because only they have the key. |And who says that this key is right? The level above. The root signs for the ending, and the ending signs for the shop. |So in my lab, I've changed the address, but of course I can't make a new signature.",
+   "cap": ""
+  },
+  {
+   "scene": "sec",
+   "say": "|The resolver without the check says, sixty six, here you are. |And the one with the check says, SERVFAIL. In its log, I read, signature crypto failed. The visitor gets no page at all, and that's much better than a false one!",
+   "cap": "Better no answer than a false one"
+  },
+  {
+   "scene": "limit",
+   "say": "So is everything fine now? Not quite. |It's signed, but it isn't hidden. Everybody on the way can still read it. For that, you need the envelope of the last lesson. |And if somebody buys a name that only looks similar, then the signature's perfectly right. It's only the wrong shop! |And if you make a mistake with your own keys, you switch yourself off. That's happened to whole countries.",
+   "cap": ""
+  },
+  {
+   "scene": "limit",
+   "say": "|That's why many names still aren't signed. But remember lesson eighteen. Even if somebody leads you to the wrong house, they don't have the certificate. So take the red warning in your browser seriously.",
+   "cap": "DNSSEC + HTTPS: two guards"
+  },
+  {
+   "scene": "filter",
+   "say": "And now, let's turn it around. If everybody asks before they go, then that's the perfect place for a guard! |Somebody clicks on a link in a false mail. Before anything happens, the computer asks for the name. And it's on a list of dangerous names. |So the resolver simply says, doesn't exist. And the click goes nowhere. |You can have that for free. Nine nine nine nine does it, and you can also run your own filter at home.",
+   "cap": ""
+  },
+  {
+   "scene": "filter",
+   "say": "|You only change it in one place, in the router. And it protects the phone, the printer, and the television. It doesn't catch everything. But it's the cheapest guard that I know.",
+   "cap": "Protective DNS: one place, all devices"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |A group that was called Sea Turtle attacked ministries, and energy companies. |And they didn't guess any numbers. They stole the password for the account, in which the names are managed. Then they simply changed one line. |For a few hours, the mail went over their server. They read the passwords, and changed the line back. At least forty organisations, in thirteen countries.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|In January twenty nineteen, the American government gave an emergency order. Check all your D N S lines. Change the passwords, and turn on the second factor. This account is the key for your whole house. And many people protect it worse than their photos.",
+   "cap": "Protect the DNS account first"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |A team tests a new app. They make a name for it, and it points to a server in the cloud. |Two years later, the test's over, and they delete the server. But nobody deletes the line in D N S! So it points to a name that's free now. |And somebody else rents exactly this name. Now the address of the company shows the page of a stranger. In twenty twenty five, that happened with names of the American health agency, C D C. They led to fraud pages.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|So the order's important. First delete the line, and then the server. And twice a year, go through the whole list. Does this name still point to something that's ours? That's boring work, and it's worth gold.",
+   "cap": "First the line, then the server"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. In a company, nobody may go out to the internet. But D N S questions still work. |A normal question looks like this. |And here's a strange one. A long, random word in front. This word is the message! Whoever runs this domain gets every question, and reads it. |In the big SolarWinds case, in twenty twenty, the malware did it like that. In the question, there was the hidden name of the victim. And with old D N S logs, researchers could find out later, who'd been hit.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So keep these logs. And look for names that are long, and random, and always new, and all of them under one domain. In many cases, D N S is the only place, where you can see the attacker at all.",
+   "cap": "Long + random + one domain = alarm"
+  },
+  {
+   "scene": "d1",
+   "say": "Is D N S SEC the same as D O H? |No. D N S SEC asks, is it genuine? |And D O H asks, can others read it?",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Do I have to do something for it? |As a visitor, no. A good resolver checks it for you. |But if you own a name, turn it on, at the company where you've bought it.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I get strange pages, on all devices. Is it D N S? |Maybe. Look into your router, which resolver is written there. |If it's a strange one, reset it, and take a new password.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "May I try that with real servers? |No, never. That's a crime, and it hits people who don't know you. |Build your own small internet. It only takes three programs.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Why does a random port help? |Because the attacker must guess two numbers at the same time.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. Somebody has changed the line, but the signature's the old one. What does a resolver with D N S SEC say? |SERVFAIL.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You want to delete an old server in the cloud. What do you do first? |Delete the line in D N S.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |The first answer with the right numbers wins. |D N S SEC checks if it's genuine. |Protect the account, and clean up old lines. |And keep the logs, because questions tell stories.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now look at a name that you own, or at the one of your school. Dig, the name, plus D N S SEC. Do you find an R R SIG? Then it's signed.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now we know where the house is, and that it's the right one. The door opens. And what do the browser and the server say to each other? It's plain text! You could type it yourself, with your own hands. We'll do exactly that in the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

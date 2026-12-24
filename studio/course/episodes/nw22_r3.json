@@ -1,0 +1,389 @@
+{
+ "id": "nw22_r3",
+ "title": "Whose fault is it? 4 pictures",
+ "yt": {
+  "title": "Server or network? The handshake KNOWS #shorts",
+  "description": "Read the handshake in a recording.\n\nFull lesson: Networking for Cyber Security, lesson 22, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "tcp"
+  ]
+ },
+ "chapters": {
+  "a": "Which step is missing?",
+  "end": "",
+  "hook": "Find a fault in the handshake",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "[S] [S] [S]",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      8.9,
+      1.55,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.72,
+     "mono": true,
+     "subh": 0.76,
+     "sub": "no answer: firewall?",
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "[S] [R.]",
+     "pos": [
+      0,
+      1.75,
+      0
+     ],
+     "size": [
+      8.9,
+      1.55,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.72,
+     "mono": true,
+     "subh": 0.76,
+     "sub": "the program is down",
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "[S] [S.] [S.]",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      8.9,
+      1.55,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.72,
+     "mono": true,
+     "subh": 0.76,
+     "sub": "one direction is broken",
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "[S] [S.] [.]",
+     "pos": [
+      0,
+      -1.75,
+      0
+     ],
+     "size": [
+      8.9,
+      1.55,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "h": 0.72,
+     "mono": true,
+     "subh": 0.76,
+     "sub": "network fine! ask the program",
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no more guessing",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "S, S-dot,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "dot",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "[S] [S.] [.]",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look at them",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "tcpdump",
+     "sub": "shows [S] and [S.]",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "violet",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Wireshark",
+     "sub": "says SYN and SYN, ACK",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Is it the network, |or the server? The T C P handshake tells you. There are only four pictures. |Let's look at them.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|S, S, S, and nobody answers. Your hello gets lost, probably in a firewall. |S, and then R. The computer's there, but the program isn't running. |S, and then the answer, again and again. One direction is broken. |And if all three are there, the network's fine.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Then ask the program! With one small recording, two teams don't have to argue any more. Look for the step that's missing, and you know where to search.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Which tool shows it? |On a server, tcpdump. |And on your own computer, Wireshark. It writes the names next to it, SYN, and SYN ACK.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The missing step shows you the place.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

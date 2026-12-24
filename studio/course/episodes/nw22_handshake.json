@@ -1,0 +1,1448 @@
+{
+ "id": "nw22",
+ "title": "TCP handshake",
+ "yt": {
+  "title": "TCP Three-Way Handshake Explained (and How a SYN Flood Breaks It) | Networking for Cyber Security 22",
+  "playlist": "Networking for Cyber Security",
+  "description": "SYN, SYN-ACK, ACK. Everybody learns these three words, but why exactly three? I recorded a real handshake, and then I left the greeting unfinished: nine half greetings were enough to lock everybody else out of my small lab server. With one setting, five of five visitors came in again.\n\nIn this lesson:\n- Why two messages are not enough\n- SYN, SYN-ACK, ACK in a real recording\n- What the numbers are for\n- Half open: the waiting room is full\n- SYN cookies: 0 of 5 becomes 5 of 5\n- FIN and RST: two ways to say goodbye\n- Real applications: the attack that shut down an internet provider in 1996, a connection that hangs, and the ocean between you and a server\n- Four common doubts, and three practice questions\n\nCommands in this lesson: tcpdump 'tcp port 80', ss -tan state syn-recv, sysctl net.ipv4.tcp_syncookies\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "SYN?",
+    "HELLO?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "SYN",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "x 9 = full",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.14
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "tcp three way handshake",
+   "syn ack",
+   "syn flood",
+   "syn cookies",
+   "tcp explained",
+   "tcp connection states",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why exactly three?",
+  "rec": "A real greeting",
+  "wait": "The waiting room",
+  "cookie": "The solution: remember nothing",
+  "bye": "Two ways to say goodbye",
+  "app1": "Real application 1: a provider goes silent",
+  "app2": "Real application 2: which step is missing?",
+  "app3": "Real application 3: the ocean in between",
+  "d1": "Common doubt: Does UDP have a handshake?",
+  "d2": "Common doubt: Does SYN mean that somebody attacks me?",
+  "d3": "Common doubt: Is the greeting encrypted?",
+  "d4": "Common doubt: What is TIME-WAIT?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.2,
+      1.8,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "person",
+     "pos": [
+      6.2,
+      1.8,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "green"
+    },
+    {
+     "k": "text",
+     "t": "Can you hear me?",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Yes! Can you hear me, too?",
+     "pos": [
+      0,
+      2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Yes!",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a phone call... and every website",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "TCP handshake",
+   "n": 22,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "why": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   SYN        I hear nothing yet",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "2   SYN-ACK    I hear you. do you hear me?",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "the server does not know if its answer arrives!",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "3   ACK        yes, I hear you, too",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "now BOTH know that BOTH ways work",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "rec": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": ".11:56152 > .12:80     Flags [S]    seq 3230227732",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".12:80 > .11:56152     Flags [S.]   seq 2480911771  ack ...733",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.4,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": ".11:56152 > .12:80     Flags [.]    ack ...772",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      15.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "...732 + 1 = ...733: I expect your next byte",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a random start: a stranger cannot guess it",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "1.1"
+    }
+   ]
+  },
+  "wait": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "SYN arrived, ACK not yet",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      -6.0,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      -4.5,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 7
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      -3.0,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      -1.5,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 21
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      0.0,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      1.5,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 35
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      3.0,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 42
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      4.5,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 49
+    },
+    {
+     "k": "block",
+     "t": "?",
+     "pos": [
+      6.0,
+      2.4,
+      0
+     ],
+     "size": [
+      1.25,
+      1.3,
+      0.8
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "d": 56
+    },
+    {
+     "k": "text",
+     "t": "SYN-RECV: 9 half greetings",
+     "pos": [
+      0,
+      1.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "red",
+     "at": "0.2",
+     "d": 66
+    },
+    {
+     "k": "block",
+     "t": "a normal visitor:  no.  no.  no.  no.  no.",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.55,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "my small lab server had 8 places",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cookie": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "net.ipv4.tcp_syncookies = 1",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no place in the list: the note goes INTO the answer",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the visitor brings it back",
+     "pos": [
+      0,
+      1.1,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "blue",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "same 9 half greetings.  visitors:  5 of 5",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      12.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "on in Linux today, when the list is full",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "bye": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "FIN",
+     "pos": [
+      -4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.9
+    },
+    {
+     "k": "text",
+     "t": "I'm finished. are you, too?",
+     "pos": [
+      -4.6,
+      1.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "polite, both sides say it",
+     "pos": [
+      -4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.1",
+     "d": 24
+    },
+    {
+     "k": "block",
+     "t": "RST",
+     "pos": [
+      4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      5.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.9
+    },
+    {
+     "k": "text",
+     "t": "over! at once!",
+     "pos": [
+      4.6,
+      1.4,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "\"connection reset by peer\"",
+     "pos": [
+      4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.48,
+     "color": "soft",
+     "at": "0.2",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "a closed door answers with RST, too",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "6 September 1996, Panix, New York",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "about 150 SYN a second",
+     "pos": [
+      0,
+      2.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a phone line could send that!",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "mail down for hours, later login and web",
+     "pos": [
+      0,
+      0.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the senders were false. nobody could block them",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "after that: SYN cookies",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "[S]  [S]  [S]              nobody answers: firewall?",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "[S]  [R.]                  door closed: program down",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "[S]  [S.]  [S.]  [S.]      the way back is broken",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "[S]  [S.]  [.]  ...        network fine: ask the program",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      15.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "4 pictures, and the guessing is over",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "Mumbai",
+     "pos": [
+      -5.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "Virginia",
+     "pos": [
+      5.6,
+      3.0,
+      0
+     ],
+     "size": [
+      4.4,
+      1.3,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "about 200 ms, there and back",
+     "pos": [
+      0,
+      2.0,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "amber",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "hello 200  +  lock 200  +  page 200  =  600 ms",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the line can be as fast as it likes",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "server in Mumbai: 5 ms each",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "keep the line open: say hello only once",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "white",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: it just talks",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "lesson 24",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: every connection starts so",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "thousands, and no ACK: yes",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "no: everybody on the way sees it",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "encryption (TLS) starts after it",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the line stays reserved, 60 s",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "for late packets. all normal",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the three messages, please",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "SYN,  SYN-ACK,  ACK",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "[S] [S] [S] and nothing else",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the hello is lost: firewall?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "ss shows 5,000 x SYN-RECV",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "a SYN flood",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "3",
+     "color": "green",
+     "at": "0.1",
+     "lines": [
+      "SYN, SYN-ACK,",
+      "ACK"
+     ]
+    },
+    {
+     "big": "number",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "a random",
+      "start"
+     ]
+    },
+    {
+     "big": "flood",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "half greetings",
+      "fill the list"
+     ]
+    },
+    {
+     "big": "cookie",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "remember",
+      "nothing"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "TCP: nothing gets lost"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Think of a phone call with a bad line. |Can you hear me? |Yes! Can you hear me, too? |Yes! And only now, you begin to talk.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|Your computer does exactly the same. Before every website, every mail, every login. Three short messages. And if somebody stops after the second one, a server can break down. Today, I'll show you both. The greeting, and the attack on it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty two. |The T C P handshake. Hello, hello, okay.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Why aren't two messages enough? |The first one is called SYN, from synchronise. After that, the server knows, the way from you to me works. |The second one is called SYN ACK. Now you know, both ways work. But the server doesn't know it yet! Maybe its answer got lost. |So there's a third one, ACK, from acknowledge. Okay, I've heard you.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "|And only now, both of them know, that both directions work. Three is the smallest number for that. Two would be too few, four would be too many. So somebody has really thought about this!",
+   "cap": "Three: the smallest number that works"
+  },
+  {
+   "scene": "rec",
+   "say": "This is a real recording from my lab, with tcpdump. |S, in brackets, that's the SYN. And with it comes a big number, that ends with seven three two. |S and a dot. That's SYN and ACK in one. The server sends its own number, and says, seven three three. |And the dot alone is the ACK.",
+   "cap": ""
+  },
+  {
+   "scene": "rec",
+   "say": "|Do you see it? Seven three two, plus one. That means, I've got everything up to here, send me the next byte. |And why don't they begin with zero? Because a stranger could guess it, and speak in your name. In the nineties, somebody really did that. So the start is random.",
+   "cap": "[S]  [S.]  [.]"
+  },
+  {
+   "scene": "wait",
+   "say": "Between the second and the third message, there's a gap. |The server has said, I hear you, and now it waits. It must remember that, in a list. It's like a waiting room. |In my closed lab, I've sent only the first part, and never the last one. Nine times. |And then a normal visitor tried it, five times. No, no, no, no, no. Everything was full!",
+   "cap": ""
+  },
+  {
+   "scene": "wait",
+   "say": "|My server was small, with eight places, so nine were enough. A big one has thousands. But the idea is the same. The attacker doesn't need a big line. They only have to say hello, and then go silent. That's called a SYN flood.",
+   "cap": "Half greetings fill the waiting room"
+  },
+  {
+   "scene": "cookie",
+   "say": "And now comes a wonderful idea. |It's called SYN cookies. If the waiting room is full, the server doesn't write anything down any more. |It hides the note in its own answer, in this big number. A real visitor brings it back with the third message. And then the server checks, yes, that's from me. |I turned it on, and tried the same again. Nine half greetings, and five of five visitors came in!",
+   "cap": ""
+  },
+  {
+   "scene": "cookie",
+   "say": "|It's like the ticket for your coat in the theatre. The person there doesn't have to remember your face. You bring the number back. In Linux, that's on today, when the list gets full. So check it on your server, it only takes a second.",
+   "cap": "The note travels with the visitor"
+  },
+  {
+   "scene": "bye",
+   "say": "And how do they say goodbye? |With FIN, the polite way. I'm finished. Are you, too? Yes. And then both of them hang up. |And with RST, reset. That's like slamming the phone down. Over, at once! In your program, you then read, connection reset by peer.",
+   "cap": ""
+  },
+  {
+   "scene": "bye",
+   "say": "|You already know the RST. If you knock at a closed port, it's exactly this answer, refused. But if it comes in the middle of a conversation, ask why. A program has crashed, or a firewall in between has cut the line.",
+   "cap": "FIN = goodbye. RST = slammed door"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |September nineteen ninety six. Panix is one of the first internet providers in New York. |Somebody sends them SYN messages, about a hundred and fifty per second. That's nearly nothing! |But their mail is down for hours, and later, login and websites, too. And because all the senders were false, they couldn't block anybody.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|It was one of the first big attacks of this kind. And it moved people. In the same month, the idea of the SYN cookies was born. You see, good protection often begins with a really bad day.",
+   "cap": "1996: Panix, 150 SYN per second"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. The website doesn't open. The network team says, it's the server. The server team says, it's the network. |Make a recording, and look at the greeting. S, S, S, and nobody answers. Your hello gets lost, probably in a firewall. |S, and then R. The computer's there, but the program isn't running. |S, and then again and again S with a dot. The answer doesn't reach you, or your ACK doesn't reach them. |And if all three are there, the network's fine. Ask the program!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Four pictures, and you don't have to argue any more. This is the most useful thing that you can do with a recording. So remember it well, we'll do it with Wireshark in lesson thirty one.",
+   "cap": "Look for the missing step"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |You're in Mumbai, and the server is in Virginia, in the United States. There and back, that's about two hundred milliseconds. |Now count. Two hundred for the hello, two hundred more for the lock, and two hundred for the first piece of the page. More than half a second, and nothing has happened yet! A faster line doesn't help, because the way is too long.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So big websites put a server near you. Then it's only a few milliseconds each. And the browser keeps the line open, and uses it again, so that it only has to say hello once. You see, politeness costs time, but only over an ocean.",
+   "cap": "Every hello costs one round trip"
+  },
+  {
+   "scene": "d1",
+   "say": "Does U D P do that, too? |No. It just starts to talk. |We'll look at that in lesson twenty four.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "I see many SYN in my log. Is that an attack? |Every normal connection begins like that. |Only if there are thousands, and the third message never comes, then it's one.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Is that encrypted? |No, everybody on the way can see it. |The encryption begins right after it. That's T L S, in lesson twenty eight.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What does TIME WAIT mean in S S? |The conversation's over, but Linux keeps the place for one more minute. |If a late packet comes, it doesn't land in a new conversation. That's normal.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. What are the three messages called? |SYN, SYN ACK, and ACK.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. In your recording, there's only S, S, S. What happened? |Nobody answers your hello. Probably, a firewall throws it away.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. S S shows five thousand times SYN RECV. What's that? |Half greetings. That's a SYN flood.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Three messages, and both sides know that it works. |Everyone starts with a random number. |Half greetings fill the waiting room. |And a SYN cookie means, the server doesn't have to remember anything.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now record one website with tcpdump, and look for the three lines. S, S with a dot, and the dot. If you find them, you've read T C P for the first time.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Now they've greeted each other, and the data starts to flow. But on the way, packets get lost. In my lab, I threw away every twentieth packet, on purpose. And still, not one single byte was missing at the end! How's that possible? That's the next video. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

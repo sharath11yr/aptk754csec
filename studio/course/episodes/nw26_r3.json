@@ -1,0 +1,411 @@
+{
+ "id": "nw26_r3",
+ "title": "The forgotten line in your DNS",
+ "yt": {
+  "title": "Your company's name on a STRANGER'S page #shorts",
+  "description": "Subdomain takeover, CDC 2025.\n\nFull lesson: Networking for Cyber Security, lesson 26, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "dnssec"
+  ]
+ },
+ "chapters": {
+  "a": "A test that nobody cleaned up",
+  "end": "",
+  "hook": "Subdomain takeover",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "test.example",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.72
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       3.2,
+       0
+      ],
+      [
+       0.02,
+       2.85,
+       0.1
+      ],
+      [
+       0,
+       2.5,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "blue",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "old-site.cloud",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      8.4,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.72,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "deleted. now it's free!",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "a stranger rents it",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your name, his page",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "white",
+     "at": "0.3",
+     "d": 24
+    },
+    {
+     "k": "text",
+     "t": "1  delete the line",
+     "pos": [
+      0,
+      -3.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "2  then the server",
+     "pos": [
+      0,
+      -4.1,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0",
+     "d": 24
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "First the line,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "then the server",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "test.",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's see how it",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "happens",
+     "pos": [
+      0,
+      -3.278125,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -3.05,
+      1.112,
+      0
+     ],
+     "s": 1.1560000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your list",
+     "sub": "every CNAME: still ours?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bug bounty",
+     "sub": "often reported, with permission",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What's a subdomain takeover? Your own name shows the |page of a stranger. And nobody has been hacked! |Let's see how it happens.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A team makes a name for a test, and it points to a server in the cloud. |Two years later, they delete the server. But nobody deletes the line in D N S! |So a stranger rents exactly this free name. Now your own address shows their page, and everybody trusts it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|In twenty twenty five, that happened to the American health agency, C D C. So first delete the line, and then the server. And go through the whole list twice a year.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "How do you find it? |Go through your list. Every CNAME, is it still ours? |And many people report such lines in bug bounty programs, of course with permission.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Old names never die by themselves.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

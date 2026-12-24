@@ -1,0 +1,1479 @@
+{
+ "id": "nw25",
+ "title": "DNS",
+ "yt": {
+  "title": "How DNS Works: I Built My Own Mini Internet of Names | Networking for Cyber Security 25",
+  "playlist": "Networking for Cyber Security",
+  "description": "Computers only know numbers, but you type names. Who translates? I built a small internet with its own root server, and recorded every question. Four questions for one name, in 1.4 milliseconds. Then I asked again, and got the answer at once. In this lesson you see why, and why one empty line in DNS took down half of the web in October 2025.\n\nIn this lesson:\n- Who knows all the names? Nobody\n- Root, .example, shop: the recording\n- Cache and TTL: why the second time is fast\n- A, AAAA, CNAME, MX, TXT, NS\n- NXDOMAIN and SERVFAIL are not the same\n- Who sees your questions?\n- Real applications: Amazon's cloud in October 2025, moving a website without a break, and the day when Twitter had no address\n- Four common doubts, and three practice questions\n\nCommands in this lesson: dig name, dig +trace name, dig name MX, resolvectl query name\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#networking #cybersecurity #computernetworks",
+  "thumb": {
+   "lines": [
+    "WHO IS",
+    "shop.example?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "4 questions",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": true,
+     "h": 1.03
+    },
+    {
+     "k": "block",
+     "t": "1.4 ms",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "NET"
+  },
+  "tags": [
+   "networking",
+   "dns explained",
+   "how dns works",
+   "dns resolver",
+   "dns records",
+   "ttl",
+   "dig command",
+   "computer networks",
+   "network security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "tree": "Nobody knows everything",
+  "rec": "Four questions, recorded",
+  "cache": "The second time",
+  "types": "More than an address",
+  "err": "Two different errors",
+  "see": "Who sees your questions?",
+  "app1": "Real application 1: an empty line in the cloud",
+  "app2": "Real application 2: moving house without a break",
+  "app3": "Real application 3: the day Twitter had no address",
+  "d1": "Common doubt: Is 8.8.8.8 the DNS?",
+  "d2": "Common doubt: Are there really only 13 root servers?",
+  "d3": "Common doubt: Does the hosts file still work?",
+  "d4": "Common doubt: The internet is down. is it DNS?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -5.8,
+      2.2,
+      0
+     ],
+     "at": "0",
+     "s": 1.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "shop.example",
+     "pos": [
+      1.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.6,
+      1.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "203.0.113.80",
+     "pos": [
+      1.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.3",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "nobody in the world knows all of them",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "DNS",
+   "n": 25,
+   "at": "0.1",
+   "course": "NETWORKING FOR CYBER SECURITY"
+  },
+  "tree": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "root   .",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      4.6,
+      1.1,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": ".com",
+     "pos": [
+      -5.6,
+      1.4,
+      0
+     ],
+     "size": [
+      3.2,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": ".in",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      3.2,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 14
+    },
+    {
+     "k": "block",
+     "t": ".example",
+     "pos": [
+      5.6,
+      1.4,
+      0
+     ],
+     "size": [
+      4.0,
+      1.1,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.6,
+     "d": 28
+    },
+    {
+     "k": "block",
+     "t": "shop.example",
+     "pos": [
+      5.2,
+      -0.4,
+      0
+     ],
+     "size": [
+      5.6,
+      1.1,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "everyone only knows who knows more",
+     "pos": [
+      -2.8,
+      -0.5,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "read the name from right to left",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "amber",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "rec": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "you       -> resolver    A? shop.example",
+     "pos": [
+      0,
+      3.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "block",
+     "t": "resolver  -> root        ask .14 for .example",
+     "pos": [
+      0,
+      2.45,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "resolver  -> .example    ask .15 for the shop",
+     "pos": [
+      0,
+      1.4,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "resolver  -> shop        A 203.0.113.80",
+     "pos": [
+      0,
+      0.35,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.48,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "resolver  -> you         A 203.0.113.80",
+     "pos": [
+      0,
+      -0.7,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "1.0",
+     "mono": true,
+     "h": 0.48
+    },
+    {
+     "k": "text",
+     "t": "all together: 1.4 ms, in my lab",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "1.0",
+     "d": 30
+    }
+   ]
+  },
+  "cache": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "first time     shop.example  300  A",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "1.3 s later    shop.example  298  A",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "no root, no .example, no shop was asked",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "TTL 300: you may remember it for 5 minutes",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "without this, the root would drown",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "types": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "A       203.0.113.80         the address",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "AAAA    2001:db8::80         the long address",
+     "pos": [
+      0,
+      2.62,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.46,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "CNAME   www -> shop.example  another name for it",
+     "pos": [
+      0,
+      1.6400000000000001,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "MX      10 mail.shop...      who takes the mail",
+     "pos": [
+      0,
+      0.6600000000000001,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.46,
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "TXT     v=spf1 mx -all       a note for others",
+     "pos": [
+      0,
+      -0.31999999999999984,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "d": 0
+    },
+    {
+     "k": "block",
+     "t": "NS      ns.shop.example      who is responsible",
+     "pos": [
+      0,
+      -1.3000000000000003,
+      0
+     ],
+     "size": [
+      14.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.46,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "dig shop.example MX",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0",
+     "mono": true
+    }
+   ]
+  },
+  "err": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "nix.shop.example    ->   NXDOMAIN",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I looked. this name does not exist. typo?",
+     "pos": [
+      0,
+      1.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "block",
+     "t": "shop.example        ->   SERVFAIL",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      12.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "I could not find out. somebody is broken",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "0 answers + NOERROR: name yes, this type no",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "blue",
+     "at": "1.0"
+    }
+   ]
+  },
+  "see": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "UDP 53",
+     "pos": [
+      -4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "an open postcard",
+     "pos": [
+      -4.6,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.1",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "the wifi and the provider read it",
+     "pos": [
+      -4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "block",
+     "t": "DoH, DoT",
+     "pos": [
+      4.6,
+      2.8,
+      0
+     ],
+     "size": [
+      6.2,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "in an envelope",
+     "pos": [
+      4.6,
+      1.4,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.2",
+     "d": 16
+    },
+    {
+     "k": "text",
+     "t": "only the resolver reads it",
+     "pos": [
+      4.6,
+      0.5,
+      0.3
+     ],
+     "h": 0.45,
+     "color": "soft",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "one of them always knows where you go",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.65,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "20 October 2025, Amazon, us-east-1",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "dynamodb.us-east-1...    A    (nothing)",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      13.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the servers were running. nobody found them",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "white",
+     "at": "0.2",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "two robots: a slow one with an old plan, a cleaner",
+     "pos": [
+      0,
+      0.0,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "shops, games, doorbells: up to 15 hours of trouble",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "\"it is always DNS\"",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "today        TTL 86400 -> 300",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "tomorrow     new address, both servers run",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "+ 10 minutes everybody is there",
+     "pos": [
+      0,
+      0.6,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "forgot step 1?  one day of half the visitors",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "red",
+     "at": "0.3",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "then: TTL up again, old server off",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "21 October 2016",
+     "pos": [
+      0,
+      3.7,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "Twitter  Netflix  Spotify  Reddit  PayPal",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54,
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "all of them used the same DNS company",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "about 100,000 cameras and routers attack it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "their own servers were fine",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "green",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "two DNS companies, not one",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "one servant of many",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the real books are with the owners",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "13 names, but about 2,000 machines",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one address, in many cities",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes, and it comes first",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "/etc/hosts",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "soft",
+     "at": "0.2",
+     "mono": true
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "ping 9.9.9.9 works, names do not",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.75,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then yes: it is DNS",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "who is asked first for shop.example?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "your resolver. it asks the root",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "TTL 86400. new address today",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "some see the old one for a day",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "NXDOMAIN or SERVFAIL: a typo?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.85,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "NXDOMAIN",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "blue",
+     "at": "2.1",
+     "mono": true
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "tree",
+     "color": "violet",
+     "at": "0.1",
+     "lines": [
+      "root, ending,",
+      "owner"
+     ]
+    },
+    {
+     "big": "TTL",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "how long to",
+      "remember"
+     ]
+    },
+    {
+     "big": "6",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "types you",
+      "should know"
+     ]
+    },
+    {
+     "big": "2",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "errors: no name,",
+      "or broken"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Attacks on DNS"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You type a name. |Shop dot example. |But your computer can't do anything with it. It only knows numbers. |So before every website, there's a question. Where does this name live?",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|There are hundreds of millions of names, and nobody in the world knows all of them. No company, no computer. And still, you get your answer in a few milliseconds. How? I wanted to see it with my own eyes. So I built my own small internet of names.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty five. |D N S. The phone book that nobody owns.",
+   "cap": ""
+  },
+  {
+   "scene": "tree",
+   "say": "D N S is a tree. |At the top, there's the root. It doesn't know your shop. It only knows, who's responsible for the endings. |Dot com, dot in, dot example. And they don't know your shop's address, either. They only know, who's responsible for this one name. |And there, at the server of the shop itself, is the real answer.",
+   "cap": ""
+  },
+  {
+   "scene": "tree",
+   "say": "|It's like asking for the way in a foreign city. The first one says, the station's over there, ask there. The next one says, platform four. Everybody only knows, who knows more than they do. And you read a name from the right side to the left.",
+   "cap": "Everyone knows who knows more"
+  },
+  {
+   "scene": "rec",
+   "say": "And here's my recording. |My computer only asks one single time. It asks its resolver, that's the servant who runs around for you. |The resolver asks the root. Where's shop dot example? I don't know, but for dot example, ask number fourteen. |It asks number fourteen. I don't know, but for the shop, ask number fifteen. |It asks number fifteen. And this one says, yes, that's me! Two hundred and three, zero, one thirteen, eighty.",
+   "cap": ""
+  },
+  {
+   "scene": "rec",
+   "say": "|And the resolver brings the answer back to you. All together, that took one point four milliseconds in my lab. In the real world, this servant is at your provider, or it's a public one, like eight eight eight eight, or nine nine nine nine.",
+   "cap": "The resolver runs around for you"
+  },
+  {
+   "scene": "cache",
+   "say": "And now, I ask the same again. |The first time, there's the number three hundred in the answer. |One second later, it says two hundred and ninety eight. And in the recording, nobody else was asked! The resolver has simply remembered it. |This number is called T T L, time to live. Here, it means, you may remember this for five minutes. It counts down, and at zero, it has to ask again.",
+   "cap": ""
+  },
+  {
+   "scene": "cache",
+   "say": "|That's called a cache. Without it, billions of people would ask the root for every single click. With it, the root is asked only rarely. The whole phone book of the world lives from remembering, and from forgetting at the right time.",
+   "cap": "TTL: how long you may remember it"
+  },
+  {
+   "scene": "types",
+   "say": "And in this book, there's more than only addresses. |A is the normal address, and A with four A's is the long one, for I P version six. |CNAME means, that's only another name, look over there. And M X says, who takes the mail for this name. |T X T is a note, for example, who may send mail in my name. And N S says, who's responsible.",
+   "cap": ""
+  },
+  {
+   "scene": "types",
+   "say": "|If you want to see one of them, write it behind the name. Dig, shop dot example, M X. Six types, and you can read nearly every zone in the world.",
+   "cap": "A, AAAA, CNAME, MX, TXT, NS"
+  },
+  {
+   "scene": "err",
+   "say": "And if it doesn't work, there are two errors, and they're really different. |N X domain means, I've looked, and this name doesn't exist. So check your spelling. |SERVFAIL means, I couldn't find it out. One of the servers is broken, or it's giving nonsense.",
+   "cap": ""
+  },
+  {
+   "scene": "err",
+   "say": "|And there's a third one that confuses many people. No error, but no answer, either. That means, the name's there, but not with this type. For example, you asked for a version six address, and there simply isn't one.",
+   "cap": "NXDOMAIN: no such name. SERVFAIL: broken"
+  },
+  {
+   "scene": "see",
+   "say": "And who can read your questions? |Classic D N S is an open postcard. The wifi in the cafe can read it, and your provider, too. Not what you do there, but where you go. |So there's a new way. D N S over H T T P S, or over T L S. Then your question is in an envelope, and only the resolver can read it.",
+   "cap": ""
+  },
+  {
+   "scene": "see",
+   "say": "|But think about it. The resolver still knows everything. So you don't hide it, you only choose, who you trust. And in a company, the defenders often want to see these questions. In the next lesson, you'll learn why.",
+   "cap": "You choose who may know it"
+  },
+  {
+   "scene": "app1",
+   "say": "Application one. |October twentieth, twenty twenty five. In Amazon's cloud, a very important database can't be reached. |The servers are all running! But in D N S, the line with their address is empty. So nobody can find them. |What had happened? Two automatic helpers were working at the same time. One was slow, and wrote an old plan. The other one cleaned up old plans, and deleted it. And with it, the last addresses.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|Many apps in the world had trouble that day, some for about fifteen hours. Administrators have a joke for that. It's not D N S. It can't be D N S. It was D N S! So if everything's running, and nobody can reach it, look here first.",
+   "cap": "Servers fine, name empty"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. Your website is moving to a new server. How do you do it, so that nobody notices? |First, one day before, make the T T L small. Five minutes, instead of one day. |Then you change the address, and for a while, both servers are running. |After ten minutes, nearly everybody's at the new one. If you forget the first step, some resolvers remember the old address for a whole day!",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|When everything's fine, make the T T L big again, and turn the old server off. People say, D N S needs twenty four hours. No! It needs as long as you've allowed it before.",
+   "cap": "First lower the TTL, then move"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |October twenty first, twenty sixteen. Twitter, Netflix, Spotify, and many others can't be reached in parts of the world. |Had somebody attacked all of them? No, only one company. Dyn. They kept the names for all these websites. |About a hundred thousand hacked cameras and routers threw so much at it, that it couldn't answer any more. The websites themselves were fine, but nobody knew their address!",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|What do we learn from it? D N S allows more than one name server. So big companies today use two different ones. Two shops for your phone book. If one of them burns, the other one still answers.",
+   "cap": "Use two independent DNS providers"
+  },
+  {
+   "scene": "d1",
+   "say": "Is eight eight eight eight the D N S? |No, it's one servant of many, and it belongs to Google. |The real books are with the owners of the names.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Are there only thirteen root servers? |Thirteen names, but about two thousand machines, all over the world. |The same address lives in many cities at once.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "I've heard of a hosts file. Does it still work? |Yes, and it's asked first. |That's practical for tests. And malware likes it, too, so look into it, sometimes.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "How do I know, if it's D N S? |Ping a number, for example nine nine nine nine. |If this works, but names don't, then it's D N S.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You type shop dot example for the first time. Who does your computer ask? |Its resolver. And that one starts at the root.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The T T L is eighty six thousand four hundred, one day. You change the address today. What happens? |Some people see the old one, up to one day.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You've mistyped a name. Which error do you get? |N X domain. This name doesn't exist.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |D N S is a tree, from the root to the owner. |The T T L says, how long you may remember it. |Six types are enough for the start. |And the two errors tell you, who's guilty.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Now type dig, plus trace, and a name that you like. You'll see the root, the ending, and the owner, one after the other. Exactly like in my small internet.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Did you notice something? The resolver believed every answer. The first one who answers with the right number wins. So what happens, if somebody else is faster? In the next lesson, I change an address in my own small internet. And you'll see, who notices it, and who doesn't. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

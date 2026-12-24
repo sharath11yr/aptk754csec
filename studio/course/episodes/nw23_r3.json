@@ -1,0 +1,387 @@
+{
+ "id": "nw23_r3",
+ "title": "The day the internet stood still",
+ "yt": {
+  "title": "1986: the internet fell to 40 BITS a second #shorts",
+  "description": "October 1986, congestion collapse.\n\nFull lesson: Networking for Cyber Security, lesson 23, on this channel.\n\n#shorts #networking #cybersecurity",
+  "tags": [
+   "networking",
+   "computer networks",
+   "network security",
+   "networking shorts",
+   "cyber security",
+   "reliable"
+  ]
+ },
+ "chapters": {
+  "a": "Berkeley, October 1986",
+  "end": "",
+  "hook": "Congestion control",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "32,000 bit/s",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.9,
+       0
+      ],
+      [
+       0.02,
+       2.5,
+       0.1
+      ],
+      [
+       0,
+       2.1,
+       0
+      ]
+     ],
+     "at": "0.1",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "text",
+     "t": "40 bit/s",
+     "pos": [
+      0,
+      1.3,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "red",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "400 yards apart",
+     "pos": [
+      0,
+      0.2,
+      0.3
+     ],
+     "h": 0.55,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "line full  >  lost  >  again",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": ">  fuller  >  lost  >  again",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "lost? slow down!",
+     "pos": [
+      0,
+      -3.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Lost?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Slow down",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "40 bit/s",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Then came",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "congestion control",
+     "pos": [
+      0,
+      -3.158333333333333,
+      0.4
+     ],
+     "h": 0.8333333333333334,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a stadium",
+     "sub": "30,000 phones, one network",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a program",
+     "sub": "wait longer each time",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What happens if too many computers send at once? In nineteen eighty six, |the internet nearly stood still. |Then came congestion control.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Two buildings, only a few hundred metres apart. And the speed falls from thirty two thousand bits per second, to forty. |What had happened? The line was full, so packets got lost. Every computer sent them again, at once. So the line got even fuller, and even more got lost.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Van Jacobson had the idea that saved it. If something gets lost, don't shout louder, slow down. Since then, that's been built into T C P, in every phone and every server.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does that help today? |In a stadium with thirty thousand phones. |And in your own programs. If a server doesn't answer, wait longer each time.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "If everybody pushes, nobody gets through the door.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
