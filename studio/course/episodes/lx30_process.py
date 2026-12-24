@@ -82,7 +82,7 @@ L.scene("app3", "Real application 3: the program whose file is gone", dict(type=
   ("|So a defender can get it back, with a simple copy, out of the running process. I tried it with a small program, and the copy was the same, byte by byte. |But only as long as it runs. If you stop it first, the evidence is gone for ever.", "First copy, then stop"))
 
 L.doubts(
-  ("What is a zombie?", [T("Z", 0, 3.0, "0", 1.2, "violet", mono=True), T("it is already finished", 0, 1.6, "0.1", 0.6, "soft"), T("only its card is left, until the parent reads it", 0, 0.5, "0.1", 0.5, "soft", d=12), T("no core, no memory. many of them: a bug in the parent", 0, -0.8, "0.2", 0.48, "amber")], "violet",
+  ("What is a zombie?", [B("Z", 0, 3.1, "0", (6.4, 1.7, 0.9), "violet", mono=True, sub="top: 1 zombie", h=0.9), T("it is already finished", 0, 1.6, "0.1", 0.6, "soft"), T("only its card is left, until the parent reads it", 0, 0.5, "0.1", 0.5, "soft", d=12), T("no core, no memory. many of them: a bug in the parent", 0, -0.8, "0.2", 0.48, "amber")], "violet",
     ("Top says, one zombie. Is that a virus? |No. This process is already finished, and only its card is left. The parent has to read how it ended. |One zombie does no harm. If there are thousands, the parent has a mistake.", "")),
   ("400 % CPU: how can that be?", [T("100 % = one core", 0, 2.8, "0.1", 0.75, "green"), T("4 cores = 400 %", 0, 1.5, "0.2", 0.75, "amber")], "green",
     ("A process uses four hundred percent. How can that be? |In top, one hundred percent is one core. |So with four cores, one process can reach four hundred.", "")),
