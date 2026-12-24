@@ -14,10 +14,10 @@ const at = (T: Clock) => (r?: string, len = 14, delay = 0) => { if (r == null) r
 const tl = (T: Clock, L: any[]): TLine[] => (L || []).map((l) => ({ t: l.t, type: l.type, p: l.p, color: l.color ? col(l.color) : undefined, f0: when(T, l.at ?? "0", l.d || 0), f1: l.until ? when(T, l.until) : undefined, hl: l.hl ? when(T, l.hl) : undefined }));
 
 // a labelled slab. style "solid" | "glass"
-const Block: React.FC<{ o: S; hot: number }> = ({ o, hot }) => { const [w, h, d] = o.size || [3, 1.2, 0.5], c = col(o.color || "steel"), H = o.h || Math.min(0.62, h * 0.55); const long = o.t && o.t.length * H * 0.46 > w - 0.3 ? (w - 0.3) / (o.t.length * 0.46) : H;
+const Block: React.FC<{ o: S; hot: number }> = ({ o, hot }) => { const [w, h, d] = o.size || [3, 1.2, 0.5], c = col(o.color || "steel"), H = o.h || Math.min(0.62, h * 0.55); const k = o.mono ? 0.53 : 0.46, long = o.t && o.t.length * H * k > w - 0.3 ? (w - 0.3) / (o.t.length * k) : H;
   return <><Box size={[w, h, d]} color={o.fill || (o.glass ? c : hot > 0.02 ? "#24303f" : "#1c2430")} o={o.glass ? 0.22 : 1} metal={0.45} rough={0.42} r={0.07} /><Box s={o.fill ? 0 : 1} size={[w - 0.12, 0.06, 0.05]} pos={[0, -h / 2 + 0.1, d / 2 + 0.01]} color={c} glow={0.45 + hot * 1.2} r={0.02} />
     {hot > 0.02 && <Box size={[w + 0.1, h + 0.1, d * 0.8]} pos={[0, 0, -0.04]} color={c} glow={0.9 * hot} o={0.99} r={0.09} />}
-    {o.t && <Lbl t={o.t} pos={[0, (o.sub ? h * 0.13 : 0.03) + (o.ty || 0), d / 2 + 0.05]} h={long * 1.25} color={o.tc ? col(o.tc) : WHITE} weight={600} mono={o.mono} />}{o.sub && <Lbl t={o.sub} pos={[0, -h * 0.22 + (o.ty || 0), d / 2 + 0.05]} h={Math.min(0.46, h * 0.36)} color="#a9b6c6" weight={500} />}</>; };
+    {o.t && <Lbl t={o.t} pos={[0, (o.sub ? h * 0.13 : 0.03) + (o.ty || 0), d / 2 + 0.05]} h={long * 1.25} color={o.tc ? col(o.tc) : WHITE} weight={600} mono={o.mono} />}{o.sub && <Lbl t={o.sub} pos={[0, -h * 0.22 + (o.ty || 0), d / 2 + 0.05]} h={Math.min(0.46, h * 0.36, (w - 0.3) / (String(o.sub).length * 0.37))} color="#a9b6c6" weight={500} />}</>; };
 
 // one core shared by many programs: the active one sits on the processor, the turn passes on
 const Share: React.FC<{ o: S; f: number }> = ({ o, f }) => { const n = o.names.length, step = o.step || 24, u = f / step, k = Math.floor(u) % n, x = u - Math.floor(u), cs = [BIN, OCT, HEX, DEC];
