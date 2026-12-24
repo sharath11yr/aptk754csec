@@ -26,7 +26,8 @@ const drawTerm = (g: CanvasRenderingContext2D, lines: TLine[], f: number, title:
     const s = l.t.slice(0, Math.max(0, n)); const hl = l.hl && f >= l.hl; if (hl) { g.fillStyle = "rgba(242,178,74,.22)"; g.fillRect(x - 8, y - fs * 0.98, g.measureText(s).width + 16, fs * 1.32); }
     g.fillStyle = hl ? DEC : l.color || "#e8eef6"; g.fillText(s, x, y); last = [x + g.measureText(s).width, y]; if (!l.p) last = null; y += fs * 1.5; }
   // a real terminal shows its prompt as soon as it is open, long before somebody types
-  const l0 = lines[0]; if (l0 && l0.p && f < l0.f0 && lines.every((l) => f < l.f0)) { g.font = `500 ${fs}px ${MONO}`; g.fillStyle = BIN; g.fillText(l0.p, 36, y); last = [36 + g.measureText(l0.p + " ").width, y]; }
+  const l0 = lines[0]; if (l0 && l0.p && f < l0.f0 && lines.every((l) => f < l.f0)) { g.font = `500 ${fs}px ${MONO}`; g.fillStyle = BIN; g.fillText(l0.p, 36, y); last = [36 + g.measureText(l0.p + " ").width, y];
+    if (l0.f0 - f > 6) { g.save(); g.globalAlpha = Math.min(1, (l0.f0 - f - 6) / 10); g.font = `700 300px ${MONO}`; g.textAlign = "center"; g.fillText(">_", 640, 540); g.restore(); } }  // a waiting terminal is not a black screen
   if (last && f % 30 < 18) { g.fillStyle = "#dfe9f8"; g.fillRect(last[0] + 5, last[1] - fs * 0.8, fs * 0.55, fs); }
 };
 const ROWS = ["1234567890-", "qwertyuiop", "asdfghjkl;", "zxcvbnm,./"];

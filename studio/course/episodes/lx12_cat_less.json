@@ -796,6 +796,76 @@
     },
     {
      "k": "text",
+     "t": "big.log",
+     "pos": [
+      -4.6,
+      4.1,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "more",
+     "pos": [
+      4.8,
+      3.0,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "until": "1.1"
+    },
+    {
+     "k": "text",
+     "t": "page by page, only forward",
+     "pos": [
+      4.8,
+      2.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0",
+     "until": "1.1",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "less",
+     "pos": [
+      4.8,
+      0.4,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "until": "1.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "the new one: back, too",
+     "pos": [
+      4.8,
+      -0.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0",
+     "until": "1.1",
+     "d": 30
+    },
+    {
+     "k": "text",
      "t": "only this part is on the screen",
      "pos": [
       -4.6,
@@ -940,6 +1010,31 @@
    "type": "stage",
    "acc": "amber",
    "items": [
+    {
+     "k": "text",
+     "t": "access.log",
+     "pos": [
+      0,
+      4.15,
+      0.3
+     ],
+     "h": 0.5,
+     "color": "white",
+     "at": "0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "I need only a small part",
+     "pos": [
+      0,
+      -2.75,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "soft",
+     "at": "0"
+    },
     {
      "k": "block",
      "t": "",
@@ -1839,6 +1934,20 @@
     },
     {
      "k": "text",
+     "t": "access.log   12 MB",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0",
+     "mono": true,
+     "until": "1.1"
+    },
+    {
+     "k": "text",
      "t": "cat: 12 MB, every byte",
      "pos": [
       0,
@@ -1938,7 +2047,7 @@
       {
        "t": "tail -f access.log",
        "p": "$",
-       "at": "0.1",
+       "at": "0",
        "type": true
       },
       {
