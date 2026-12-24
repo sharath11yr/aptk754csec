@@ -39,6 +39,7 @@ Every lesson brings 2 to 3 new ones, and none is used twice (a short mention is 
 | 34 five fields, crontab, why it fails at night, flock | certbot looks twice a day at the certificate; the miner Kinsing comes back every minute through crontab; a silent backup, an ok ping to another machine | Debian certbot.cron.d, letsencrypt.org; MITRE S0599, Akamai; crontab(5) |
 | 35 partition, file system, mount, df and du, fstab | a deleted log that is still open fills the disk (lsof +L1); /tmp where nothing can start; a stolen laptop and LUKS | Red Hat KB 2316; CIS items at Tenable; own data |
 | 36 journalctl, /var/log, reading one line, logrotate, last | logs sent to another machine before the attacker deletes them; 14 days unnoticed (M-Trends 2026, for 2025), so keep logs longer; Twitter May 2018, passwords in an internal log | MITRE T1070; Mandiant M-Trends; Twitter statement |
+| 37 ip addr, gateway, private addresses, ping, TTL | find the broken place in 4 steps; Facebook outage of 4 October 2021; firewalls that do not answer ping | Cloudflare blog, ThousandEyes; RFC 1918; cloud docs |
 
 Facts of lesson 2: fork, execve, getdents64, write, exit and wait seen with strace on a real machine; search order and 127 from the Bash manual (Command Search and Execution); key L = 38 from the Linux input key codes.
 Facts of lesson 5: bootup(7) of systemd (firmware, boot loader, kernel, initrd, system manager, targets).
@@ -73,3 +74,4 @@ Facts of lesson 33: dpkg -L, dpkg -S and the signed lists tested on this machine
 Facts of lesson 34: fields, PATH of cron and the percent sign from crontab(5), env -i tested on this machine
 Facts of lesson 35: lsblk, df, du and a deleted open file tested on this machine
 Facts of lesson 36: log lines and the clock example (UTC and India) checked
+Facts of lesson 37: ping, TTL and light speed numbers checked
