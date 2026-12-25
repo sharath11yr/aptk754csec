@@ -1,4 +1,4 @@
-"""Makes the checked course videos public, a few every day: YouTube (long lessons and Shorts) and Instagram (Reels).
+"""Makes the checked course videos public, a few every day: YouTube (long lessons and Shorts) and Instagram and Facebook (Reels).
   python -m pipeline.course_publish [--dry]        (runs every hour, course_publish.yml)
 
 THE LOCK: nothing happens while "approved" in state/course_publish.json is empty. Only the owner's yes puts something in it:
@@ -45,13 +45,35 @@ def playlist_public(yt, title: str, state: dict) -> None:
             yt.playlists().update(part="snippet,status", body={"id": p["id"], "snippet": {"title": title, "description": p["snippet"].get("description", "")}, "status": {"privacyStatus": "public"}}).execute(); state["playlists"].append(title)
 
 
+def video(ep: str, up: dict) -> Path:
+    d = Path("ig") / ep; d.mkdir(parents=True, exist_ok=True); f = d / f"{ep}.mp4"
+    if not f.exists(): subprocess.run(["gh", "run", "download", up["run"], "-n", f"video-{ep}", "-D", str(d)], check=True)
+    return f
+
+
+def words(meta: dict) -> tuple[str, str]:
+    title = meta["title"].replace(" #shorts", ""); tags = " ".join("#" + t.replace(" ", "").replace("-", "") for t in meta.get("tags", [])[:6])
+    return title, f"{title}\n\n{tags} #reels"
+
+
 def instagram(ep: str, up: dict, meta: dict) -> str:
     from pipeline import social
-    d = Path("ig") / ep; d.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["gh", "run", "download", up["run"], "-n", f"video-{ep}", "-D", str(d)], check=True)
-    title = meta["title"].replace(" #shorts", ""); tags = " ".join("#" + t.replace(" ", "").replace("-", "") for t in meta.get("tags", [])[:6])
-    with social._PublicLink(social._ig_ready(d / f"{ep}.mp4")) as url:
-        return social._instagram(url, f"{title}\n\n{tags} #reels")
+    with social._PublicLink(social._ig_ready(video(ep, up))) as url:
+        return social._instagram(url, words(meta)[1])
+
+
+def facebook(todo: list, state: dict, uploads: dict, save) -> None:
+    """every reel that is public goes to the Facebook page too: the new ones, and one older one that is not there yet (3 tries)"""
+    from pipeline import facebook as fb, social
+    if not fb.enabled(): print("::warning::no Facebook page keys"); return
+    old = [e for e, v in state["live"].items() if is_reel(e) and not v.get("fb") and v.get("fb_tries", 0) < 3 and e not in todo][:1]
+    for ep in [e for e in todo if is_reel(e)] + old:
+        rec = state["live"][ep]
+        try:
+            title, text = words(json.loads(Path(f"studio/course/episodes/{ep}.json").read_text())["yt"])
+            print("Facebook:", ep, fb.post(social._ig_ready(video(ep, uploads[ep])), title, text, rec, save))
+        except Exception as e:
+            rec["fb_tries"] = rec.get("fb_tries", 0) + 1; save(); print(f"::warning::Facebook failed for {ep} (try {rec['fb_tries']}): {str(e)[:400]}")
 
 
 def main(dry: bool) -> None:
@@ -78,6 +100,7 @@ def main(dry: bool) -> None:
         except Exception as e:
             rec["tries"] = rec.get("tries", 0) + 1; print(f"::warning::Instagram failed for {ep} (try {rec['tries']}): {str(e)[:400]}")
         save()
+    facebook(todo, state, uploads, save)
 
 
 if __name__ == "__main__":

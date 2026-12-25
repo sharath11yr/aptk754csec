@@ -1,5 +1,5 @@
 name: Cyber course - publish (locked until the owner says yes)
-# Every hour: 2 long lessons and 3 reels a day become public (YouTube, reels also on Instagram), in the order of the course.
+# Every hour: 2 long lessons and 3 reels a day become public (YouTube, reels also on Instagram and Facebook), in the order of the course.
 # LOCK: while "approved" in state/course_publish.json is empty, nothing is published. Times (IST) are in the same file.
 on:
   schedule: [{cron: "17 2-17 * * *"}]
@@ -25,6 +25,8 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           DRY: ${{ inputs.dry == 'yes' && '--dry' || '' }}
         run: |
           source studio/course/ci.sh; apt ffmpeg; try 120 pip install -q python-dotenv google-api-python-client google-auth httpx
