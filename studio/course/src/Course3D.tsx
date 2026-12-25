@@ -1,6 +1,7 @@
 // One lesson (1920x1080) or one reel (1080x1920 when ep.portrait). Beats are grouped by scene; each scene is a 3D set from kit.tsx.
 import React, { useEffect, useMemo, useState } from "react";
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
 import { SANS } from "./theme";
@@ -17,6 +18,8 @@ const openAtOnce = (ep: any, id: string, beats: any[]) => {
 export const courseTotal = (ep: any) => ep.beats.reduce((s: number, b: any) => s + (b.frames || 90), 0);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
+// The canvas normally redraws in a loop, so every picture was drawn 4 to 10 times. This draws it exactly once, after everything in it is in place.
+const Once: React.FC<{ f: number }> = ({ f }) => { const { gl, scene, camera } = useThree(); React.useLayoutEffect(() => { gl.render(scene, camera); }, [f, gl, scene, camera]); return null; };
 export const Course3D: React.FC<{ ep: any; bare?: boolean }> = ({ ep, bare }) => {
   const f = useCurrentFrame(); const { width, height } = useVideoConfig(); const P = height > width;
   const [ready, setReady] = useState(false); const [h] = useState(() => delayRender("fonts"));
@@ -33,8 +36,8 @@ export const Course3D: React.FC<{ ep: any; bare?: boolean }> = ({ ep, bare }) =>
   const cut = Math.max(interpolate(sf, [0, 9], [si === 0 ? 0 : 1, 0], clamp), interpolate(sf, [sc.dur - 9, sc.dur - 1], [0, 1], clamp));
   const cp = interpolate(T.bf, [8, 20], [0, 1], clamp);
   return <AbsoluteFill style={{ background: BG, fontFamily: SANS }}>
-    {ready && <ThreeCanvas key={sc.id} width={width} height={height} shadows={{ type: THREE.PCFSoftShadowMap } as any} camera={{ fov: 38, near: 0.1, far: 160 }} gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.15 } as any}>
-      <Studio far={P} floor={Set.floor} acc={Set.acc} /><Rig keys={Set.cam} T={T} /><Set.C T={T} />
+    {ready && <ThreeCanvas key={sc.id} frameloop="never" width={width} height={height} shadows={{ type: THREE.PCFSoftShadowMap } as any} camera={{ fov: 38, near: 0.1, far: 160 }} gl={{ antialias: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.15 } as any}>
+      <Studio far={P} floor={Set.floor} acc={Set.acc} /><Rig keys={Set.cam} T={T} /><Set.C T={T} /><Once f={f} />
     </ThreeCanvas>}
     <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, transparent 60%, rgba(3,5,8,.5) 100%)" }} />
     <AbsoluteFill style={{ background: BG, opacity: cut }} />
