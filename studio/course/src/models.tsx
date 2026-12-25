@@ -8,7 +8,7 @@ export const Cyl: React.FC<{ pos?: V3; r: number; h: number; color?: string; rot
   <mesh position={pos} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r2 ?? r, r, h, seg]} /><meshStandardMaterial color={color} emissive={color} emissiveIntensity={glow} metalness={metal} roughness={rough} /></mesh>;
 
 // a screen we can draw on, frame by frame
-const useScreen = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
+export const useScreen = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
   const m = useMemo(() => { const c = document.createElement("canvas"); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { c, t, mat: new THREE.MeshBasicMaterial({ map: t, toneMapped: false, fog: false }) }; }, [w, h]);
   const g = m.c.getContext("2d")!; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); draw(g); m.t.needsUpdate = true; return m.mat;
 };

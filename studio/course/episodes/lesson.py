@@ -36,6 +36,7 @@ class Lesson:
     def longer(s):
         """Reels of 50 to 60 seconds (owner's rule): episodes/longer/lxNN.py adds the opening question and the scene "where is it used?".
         R = {reel number: dict(hook="Did you ever wonder ...?", pic=(text or model, colour), uses=[(model, title, below, colour), ...], say="Where ...? |first |second |third", cut=[(old, new)])}"""
+        if s.ep.pop("acted", 0): return  # an acted reel is complete by itself
         f = s.p.parent / "longer" / f"{s.ep['id'][:4]}.py"; n = s.ep["id"].split("_r")[-1]
         if not s.ep.get("portrait") or not f.exists(): return
         g = {}; exec(f.read_text(), g); m = g["R"].get(int(n)); assert m, f"{s.ep['id']}: nothing in {f.name}"

@@ -19,3 +19,9 @@
 6. Reels: 5 or more for each lesson, never cut from the long video. From lesson 6 on 50 to 60 seconds (owner's rule): an opening that makes curious, the topic explained in detail, a scene with several real uses, one clear idea at the end. The openings must differ from reel to reel, in words and in picture: "Did you ever wonder ...?", "Did you know ...?", "Let's learn about ...", a direct question, a surprising fact. The added part is in episodes/longer/lxNN.py; then run queue_build.py. Look at the picture sheet too: a check can miss something.
 7. Only one failed part is made again, never the whole video. Every install has a time limit and a retry (ci.sh).
 - Opening of every reel (owner, 24 December 2026): the FIRST sentence names the topic in plain words, as a question or a small observation ("What happens when we type ls in Linux?"), and the topic stands on the screen from the first moment. All openings are in episodes/longer/openings_*.txt, and they are varied.
+
+## Visuals are the main thing (owner, 25 December 2026) - this rule wins over all others about pictures
+- "Bring animations, not text, they won't understand like that." "Visuals are our main thing."
+- The story is ACTED: people, thieves, keys, coats, tickets, files, phones and servers in real places do what the voice says (set type "act", src/act.tsx; pattern: episodes/sb27_acted.py). Lists of sentences and rows of boxes are not a picture.
+- Test: with the sound off, a beginner must understand what happens. On the screen stand only the title and a few labels of one to three words.
+- Something moves on every sentence; no picture stands still for more than about three seconds.

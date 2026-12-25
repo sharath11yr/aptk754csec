@@ -54,9 +54,9 @@
 **People**
 16. Social engineering: why clever people fall for it (made: sb16) 17. Phishing: read a mail like a detective (made: sb17) 18. Calls, messages, OTP and payment tricks (made: sb18) 19. False voices and false videos (made: sb19)
 **Attacks and how to stop them**
-20. Malware: virus, worm, trojan, spyware (made: sb20) 21. Ransomware (made: sb21) 22. Updates, CVE and CVSS (made: sb22) 23. Zero-day (made: sb23) 24. Supply chain: the attack comes through a friend (made: sb24) 25. Doors, USB sticks and screens: physical security
+20. Malware: virus, worm, trojan, spyware (made: sb20) 21. Ransomware (made: sb21) 22. Updates, CVE and CVSS (made: sb22) 23. Zero-day (made: sb23) 24. Supply chain: the attack comes through a friend (made: sb24) 25. Doors, USB sticks and screens: physical security (made: sb25)
 **Your devices**
-26. Phone security 27. Laptop and browser 28. Cloud accounts and shared links
+26. Phone security (made: sb26) 27. Laptop and browser 28. Cloud accounts and shared links
 **Defence**
 29. Backups: 3-2-1 30. Defence in depth 31. The first hour after an attack 32. Law and permission: what you may do, and what not 33. Privacy: whose data is it? 34. Rules and frameworks: NIST CSF, ISO 27001 35. Project: a security check for a small shop
 

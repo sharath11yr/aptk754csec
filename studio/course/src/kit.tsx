@@ -2,6 +2,7 @@
 // The main set is "stage": a list of objects, each with at (enter), until (leave), pos, rot, s, to:[{at,pos}] (moves) and hot:[...] (glows).
 import React from "react";
 import { BIN, Ball, Box, Cam, Clock, D3 as D3raw, DEC, HEX, Lbl, OCT, RED, Tile, V3, WHITE, Wire, mix, pop } from "./engine";
+import { Act } from "./act";
 import { Cpu, Disk, Laptop, Mon, MODELS, OldPC, Keys, Phone, Ram, TLine } from "./models";
 // the 3D font draws a capital W with a fold in it, so words with W use the flat letters
 const D3: typeof D3raw = (q) => (/[WZ]/.test(q.t) ? <Lbl t={q.t} pos={q.pos || [0, 0, 0]} h={(q.size || 1) * 1.42} color={q.color} s={q.s} weight={600} /> : <D3raw {...q} />);
@@ -64,4 +65,5 @@ const Cards: React.FC<P> = ({ T, s }) => { const p = at(T), it: any[] = s.items,
 const End: React.FC<P> = ({ T, s }) => { const p = at(T); return <><D3 t="Next" pos={[0, 1.6, 0]} size={1.6} color="#e6eefb" glow={0.03} s={pop(p("0", 20))} />{s.next && <Lbl t={s.next} pos={[0, -0.1, 0.3]} h={0.75} color={BIN} o={p("0", 40, 20)} />}</>; };
 
 const C: Record<string, React.FC<P>> = { stage: Stage, title: Title, ask: Ask, cards: Cards, end: End };
-export const kitSet = (s: S, portrait = false) => { const K = C[s.type]; const k: Cam[] = s.cam || (portrait ? [["0.0", 0, 0.9, 26, 0, 0.2, 0]] : [["0.0", 0, 1.2, 15.6, 0, 0.6, 0]]); return { cam: k, floor: s.floor ?? (portrait ? -6.5 : -3.2), acc: col(s.acc || "green"), C: ({ T }: { T: Clock }) => <K T={T} s={s} /> }; };
+export const kitSet = (s: S, portrait = false) => { const K = C[s.type]; const k: Cam[] = s.cam || (portrait ? [["0.0", 0, 0.9, 26, 0, 0.2, 0]] : [["0.0", 0, 1.2, 15.6, 0, 0.6, 0]]); if (s.type === "act") { const fl = s.floor ?? (portrait ? -5.2 : -3.2); return { cam: k, floor: fl - 0.02, acc: col(s.acc || "green"), C: ({ T }: { T: Clock }) => <Act T={T} s={s} floor={fl} /> }; }
+  return { cam: k, floor: s.floor ?? (portrait ? -6.5 : -3.2), acc: col(s.acc || "green"), C: ({ T }: { T: Clock }) => <K T={T} s={s} /> }; };
