@@ -25,3 +25,4 @@
 - The story is ACTED: people, thieves, keys, coats, tickets, files, phones and servers in real places do what the voice says (set type "act", src/act.tsx; pattern: episodes/sb27_acted.py). Lists of sentences and rows of boxes are not a picture.
 - Test: with the sound off, a beginner must understand what happens. On the screen stand only the title and a few labels of one to three words.
 - Something moves on every sentence; no picture stands still for more than about three seconds.
+- Owner, 25 December 2026: explain everything with respect to WHERE IT REALLY WORKS. A story from daily life is only the door; then the video shows the real thing at its real place (the web server in the data centre, the phone, the bank app, the engineer at work), acted out, step by step, with the real command or screen.
