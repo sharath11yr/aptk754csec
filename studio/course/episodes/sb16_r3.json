@@ -1,0 +1,390 @@
+{
+ "id": "sb16_r3",
+ "title": "One call, taken apart",
+ "yt": {
+  "title": "\"Hi, it's Tom from IT\" - is it? #shorts",
+  "description": "Five sentences, four buttons.\n\nFull lesson: Security Basics, lesson 16, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "social engineering"
+  ]
+ },
+ "chapters": {
+  "a": "Listen to Tom",
+  "end": "",
+  "hook": "A scam call, taken apart",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "\"it's Tom from IT\"",
+     "pos": [
+      0,
+      3.7,
+      0
+     ],
+     "size": [
+      8.9,
+      1.35,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.62,
+     "sub": "one of us",
+     "subh": 0.52,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "\"I saved your mailbox\"",
+     "pos": [
+      0,
+      2.1500000000000004,
+      0
+     ],
+     "size": [
+      8.9,
+      1.35,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.62,
+     "sub": "a gift",
+     "subh": 0.52,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "\"it closes in 5 minutes\"",
+     "pos": [
+      0,
+      0.6000000000000001,
+      0
+     ],
+     "size": [
+      8.9,
+      1.35,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.62,
+     "sub": "no time",
+     "subh": 0.52,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "\"you use Outlook?\"",
+     "pos": [
+      0,
+      -0.9500000000000002,
+      0
+     ],
+     "size": [
+      8.9,
+      1.35,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "h": 0.62,
+     "sub": "a small yes",
+     "subh": 0.52,
+     "hot": []
+    },
+    {
+     "k": "block",
+     "t": "\"read me the code\"",
+     "pos": [
+      0,
+      -2.5,
+      0
+     ],
+     "size": [
+      8.9,
+      1.35,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.5",
+     "h": 0.62,
+     "sub": "the real goal",
+     "subh": 0.52,
+     "hot": [
+      "0.5"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "hang up, call back",
+     "pos": [
+      0,
+      -4.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Don't judge the call,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "call back",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "Tom ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Listen",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 1.05,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a false bank",
+     "sub": "the same five steps",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a false policeman",
+     "sub": "wants your gold, or cash",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Let's take a scam call apart, sentence by sentence. It sounds friendly, |and quite normal. That's exactly the problem. |Listen.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Hi Ben, it's Tom, from the computer department. So he's one of us. |I've just saved your mailbox. That's a gift. |But it closes in five minutes. So there's no time. |You use Outlook, right? A small yes. |Then read me the code, please. And that's the only thing he wanted.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|None of these sentences is stupid. Each one alone sounds quite normal. That's why clever people fall for it, too. So don't try to find the lie. Hang up in a friendly way, and call the computer department yourself, at the number that you know.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who else calls like that? |A false bank. |And a false policeman.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "If it was really Tom, he'll be glad about it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

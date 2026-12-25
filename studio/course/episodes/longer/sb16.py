@@ -1,6 +1,6 @@
 R = {
 1: dict(hook="", pic=("\"hold the door\"", "amber"), mono=False,
-    uses=[("person", "your building", "who comes in behind you?", "blue"), ("person", "a parcel for the neighbour", "ask for the name", "green")],
+    uses=[("person", "your building", "who comes in behind you?", "blue"), ("person", "a parcel", "for the neighbour? which name?", "green")],
     say="Where do you meet it? |At the front door of your building. |And with parcels for a neighbour, so ask for the name."),
 2: dict(hook="", pic=("7 buttons", "violet"), mono=False,
     uses=[("laptop", "online shops", "\"only 2 left!\"", "red"), ("phone", "group chats", "\"all of us signed\"", "blue")],

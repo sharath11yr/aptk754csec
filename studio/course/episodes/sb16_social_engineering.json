@@ -1,0 +1,1389 @@
+{
+ "id": "sb16",
+ "title": "Social Engineering",
+ "yt": {
+  "title": "Social Engineering: How Clever People Are Tricked, and How to Stop It | Security Basics 16",
+  "playlist": "Security Basics",
+  "description": "Why does a clever person tell a stranger a code on the phone? It isn't stupidity. There are a few buttons that work on every human being, because they're useful in normal life. In this lesson you learn the buttons, take an attack call apart sentence by sentence, and get one simple habit that stops nearly all of them.\n\nIn this lesson:\n- The friendly man with the ladder\n- Why it works on everybody\n- Seven buttons\n- One call, taken apart\n- The habit that stops it\n- How to say no, politely\n- Real applications: 297 memory sticks on a campus, a help desk that's said to have simply given out a password, and a big shop chain that couldn't sell online for weeks\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "SOCIAL",
+    "ENGINEERING"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "no hacking",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "just a call",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.03
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "social engineering",
+   "Cialdini",
+   "pretexting",
+   "help desk attack",
+   "security awareness",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "why": "Why it works on everybody",
+  "seven": "Seven buttons",
+  "call": "One call, taken apart",
+  "habit": "The habit that stops it",
+  "polite": "How to say no, politely",
+  "app1": "Real application 1: 297 memory sticks",
+  "app2": "Real application 2: a call to the help desk",
+  "app3": "Real application 3: seven weeks without the online shop",
+  "d1": "Common doubt: I'd notice that at once. Wouldn't I?",
+  "d2": "Common doubt: I already gave the code away. What now?",
+  "d3": "Common doubt: Isn't it rude to check people?",
+  "d4": "Common doubt: May I test my colleagues like this?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.2,
+      -0.6,
+      0
+     ],
+     "at": "0",
+     "s": 1.5,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "a ladder, a yellow vest",
+     "pos": [
+      2.0,
+      3.0,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "\"can you hold the door for me?\"",
+     "pos": [
+      2.0,
+      1.7,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "of course you can",
+     "pos": [
+      2.0,
+      0.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "inside. without any hacking",
+     "pos": [
+      2.0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Social Engineering",
+   "n": 16,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "why": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "fast thinking",
+     "pos": [
+      -4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      7.2,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.8,
+     "sub": "habit, feeling, no effort",
+     "subh": 0.56
+    },
+    {
+     "k": "block",
+     "t": "slow thinking",
+     "pos": [
+      4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      7.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.8,
+     "sub": "check, compare, doubt",
+     "subh": 0.56
+    },
+    {
+     "k": "text",
+     "t": "most of your day",
+     "pos": [
+      -4.7,
+      1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "only when you take time",
+     "pos": [
+      4.7,
+      1.0,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "the attacker's goal: keep you fast",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "so your best answer is: slow",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "seven": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "a gift        \"I helped you. now you ...\"  ",
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "a small yes   \"you said A, so say B\"       ",
+     "pos": [
+      0,
+      2.7,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "the others    \"your colleagues did it, too\"",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "a boss        \"this is the director\"       ",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "being nice    \"I love your work!\"          ",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "block",
+     "t": "no time       \"only 10 minutes left\"       ",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.6",
+     "mono": true,
+     "h": 0.5,
+     "hot": [
+      "0.6"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "one of us     \"we from the night shift\"    ",
+     "pos": [
+      0,
+      -1.8,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.7",
+     "mono": true,
+     "h": 0.5
+    },
+    {
+     "k": "text",
+     "t": "described by Robert Cialdini",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "1.0"
+    }
+   ]
+  },
+  "call": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "\"Hi Ben, it's Tom from IT!\"   one of us    ",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "\"I just saved your mailbox\"   a gift       ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "\"it closes in 5 minutes\"      no time      ",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "\"you use Outlook, right?\"     a small yes  ",
+     "pos": [
+      0,
+      0.1,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "\"read me the code\"            the real goal",
+     "pos": [
+      0,
+      -1.0,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.5"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "5 sentences, 4 buttons, 1 goal",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "habit": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "1  stop",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.8,
+     "sub": "nothing's that urgent",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "2  hang up",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.8,
+     "sub": "politely",
+     "subh": 0.54
+    },
+    {
+     "k": "block",
+     "t": "3  call back",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.76,
+     "sub": "a number you know",
+     "subh": 0.5,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "not the number from the mail or the call",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "you change the way, the trick breaks",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "polite": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "\"I'll gladly help. I'll call you back.\"",
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "\"our rule is: no codes on the phone.\"",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "\"let me ask my colleague quickly.\"",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "a real colleague will understand",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "an attacker gets angry",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "University of Illinois, an experiment",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "sticks on the ground   297 ",
+     "pos": [
+      0,
+      2.4,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6,
+     "d": 60
+    },
+    {
+     "k": "block",
+     "t": "picked up, or moved    98 %",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "a file was opened      45 %",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      12.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the first one: in under 6 minutes",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "many only wanted to find the owner",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Clorox against Cognizant, a lawsuit, 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "Clorox says      they just gave out the password",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Clorox wants     380 million dollars            ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "Cognizant says   security wasn't our job        ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "a court has to decide",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.4",
+     "d": 80
+    },
+    {
+     "k": "text",
+     "t": "the help desk needs the strongest rule",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Marks and Spencer, April 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "the way in      somebody pretended to be a partner",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "online shop     closed for nearly 7 weeks         ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "expected cost   about 300 million pounds          ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "they told parliament about it openly",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.4",
+     "d": 80
+    },
+    {
+     "k": "text",
+     "t": "trust in partners has to be checked, too",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "on a good day, yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "tired, sick, in a hurry? nobody does",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "say it at once. minutes count",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "then log out everywhere, new password",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "banks do it with you, too",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "same rule for all = nobody's hurt",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "only with a written order",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and never to make fun of them",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "\"the director needs it in 10 minutes\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a boss + no time",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a mail from the bank, with a number",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "take the number on your card",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "green",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a stick on the car park, \"salaries\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "don't plug it in. hand it in",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "amber",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "human",
+     "color": "amber",
+     "at": "0.1",
+     "lines": [
+      "works on",
+      "everybody"
+     ]
+    },
+    {
+     "big": "buttons",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "boss, no time,",
+      "a gift ..."
+     ]
+    },
+    {
+     "big": "slow",
+     "color": "blue",
+     "at": "0.3",
+     "lines": [
+      "stop, and",
+      "hang up"
+     ]
+    },
+    {
+     "big": "back",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "call a number",
+      "you know"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Phishing: the mail that looks real"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Someone's standing at the door of an office. |They've got a ladder on their shoulder, and a yellow vest. |They smile, and say, can you hold the door for me? |Of course you can. You're a nice person.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|And a stranger's inside. The door has a camera, an alarm, and a card reader. All of it worked perfectly. Only nobody attacked the door. Somebody attacked your kindness.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson sixteen. |Social engineering.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "Many people think, this only works on stupid people. That's wrong, and it's dangerous to believe it. |Our head has a fast way of thinking. You hold a door, you answer a question, you help. You don't think about it. |And there's a slow way. You compare, you check, you doubt. That costs effort, so we do it rarely. |An attacker wants only one thing. You should stay in the fast way.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "|A tired doctor falls for it, and a professor for computer science, too. So don't be ashamed, if it happens to you. And the best answer isn't, to be cleverer. The best answer is, to be slower.",
+   "cap": "Not cleverer. Slower"
+  },
+  {
+   "scene": "seven",
+   "say": "A researcher, Robert Cialdini, has described seven buttons, that work on people. |One. A gift. Somebody helps you, and you want to give something back. |Two. A small yes. After it, the big yes is easier. |Three. The others are doing it, too. |Four. Somebody important says so. |Five. You like the person. |Six. There's no time left. |And seven. We belong together.",
+   "cap": ""
+  },
+  {
+   "scene": "seven",
+   "say": "|Please note, these buttons aren't bad. Without them, we couldn't live together. You use them every day. It only gets bad, when somebody presses them, to get something from you, that you'd never give with a clear head. In attacks, two of them come up again and again. The boss, and no time.",
+   "cap": ""
+  },
+  {
+   "scene": "call",
+   "say": "Let's take a call apart. It's invented, but real ones sound just like this. |Hi Ben, it's Tom, from the computer department. One of us! The name was on the website. |I've just saved your mailbox. That's a gift. |But it closes in five minutes. There's no time. |You use Outlook, right? That's a small yes. Nearly everybody uses it. |Then please read me the code, that's coming now. And that was the only thing they wanted.",
+   "cap": ""
+  },
+  {
+   "scene": "call",
+   "say": "|Do you see it? None of these sentences is stupid. Each one alone sounds quite normal. But if you know the buttons, you can hear them click. Listen to your next advertising call like this. It's really fun.",
+   "cap": "Hear the buttons click"
+  },
+  {
+   "scene": "habit",
+   "say": "There's one habit, that stops nearly all of it. It has three steps. |Stop. Nothing's so urgent, that you can't wait three minutes. |Hang up, or close the mail. Politely, but do it. |And then call back yourself, with a number that you already know. From the back of your card, from the contract, or from the company's own list. |Never use the number, that they give you!",
+   "cap": ""
+  },
+  {
+   "scene": "habit",
+   "say": "|Why does this work so well? Because you choose the way. The attacker controls the call, the mail, and the number in it. But they don't control the number in your old address book. You don't even have to notice, that it's a trick.",
+   "cap": "Choose the way yourself"
+  },
+  {
+   "scene": "polite",
+   "say": "Many people know, that something's wrong, and they still say yes. Because saying no is so unpleasant. So take a ready sentence. |I'll gladly help. I'll call you back in a minute. |Or. Our rule is, no codes on the phone. Then it isn't you who says no, it's the rule. |Or. Let me ask my colleague quickly. |A real colleague will understand all of that.",
+   "cap": ""
+  },
+  {
+   "scene": "polite",
+   "say": "|And an attacker? They get impatient, loud, or angry. That's your best sign. So a good boss says to everybody, you may let me wait, too. You'll never get into trouble for checking.",
+   "cap": "Nobody gets into trouble for checking"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one is an experiment. |Researchers in America leave two hundred and ninety seven memory sticks on the ground of their university. Harmless ones, with a small counter in them. |Ninety eight percent of them were gone afterwards. |And with forty five percent, somebody opened a file on it. |The first one, after less than six minutes!",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|And why did they do it? Many said, I wanted to find the owner, and give it back. So it was kindness, once again. If you find a stick, take it to the lost property office, or to the computer department. Never into your own computer.",
+   "cap": "It was kindness"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two is a fight in court. |Clorox makes cleaning products in America, and it was attacked in twenty twenty three. |The company says, a stranger simply called the help desk, that another firm, Cognizant, was running. And there, they gave out a password, without checking who it was. |Clorox now wants three hundred and eighty million dollars. |Cognizant says, the security of Clorox was never our job. So a court has to decide, who's right.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|But we can already learn something. A help desk exists, to help people quickly. That's exactly why it's called so often. So it needs a fixed way, for every caller. Call back at the known number, or ask the boss of this person. Without any exception, even for the director.",
+   "cap": "One fixed way for every caller"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |Marks and Spencer is a famous chain of shops in Great Britain. |In April twenty twenty five, attackers get in. The chairman later says in parliament, that it was a very good impersonation. Somebody pretended to be a person from a partner company. |The online shop was closed for nearly seven weeks. |And the company expected, that it would cost about three hundred million pounds of profit.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|One conversation, and hundreds of millions. That shows, how much is behind such a call. Many companies protect themselves well, but their partners come in through a side door. So the same rule is true for partners, too. Friendly, but checked.",
+   "cap": "Friendly, but checked"
+  },
+  {
+   "scene": "d1",
+   "say": "I'd notice that at once. Wouldn't I? |On a good day, yes. |But if you're tired, sick, or in a hurry, nobody does. So use the habit, not your feeling.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "I've already given the code away. What now? |Tell somebody at once. Every minute counts. |Then log out everywhere, and change the password.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Isn't it rude, to check people? |Your bank does it with you, too. |If the rule's the same for all, nobody has to feel hurt.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "May I test my colleagues with such tricks? |Only with a written order from the company. |And never, to make fun of somebody.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. The director needs it in ten minutes. Which buttons are these? |The boss, and no time. The two classic ones.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. In a mail from your bank, there's a phone number. Do you call it? |No. You take the number on the back of your card.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. In the car park, there's a stick, and on it, it says, salaries. |Don't plug it in. Hand it in.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |It works on everybody, also on you, and on me. |There are a few buttons, and the most common are the boss, and no time. |So become slow. Stop, and hang up. |And then call back, at a number that you know.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Take the next advertisement that you see, and look for the buttons in it. Only three left! Everybody's buying it! After ten advertisements, you hear them everywhere, and then they lose their power.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "All these buttons fit into a mail, too. And a mail costs nothing, and goes to a million people at once. How do you recognise a false one, when it has no spelling mistakes, and a perfect logo? There's one line, that doesn't lie. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

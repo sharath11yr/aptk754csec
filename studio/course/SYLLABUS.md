@@ -52,9 +52,9 @@
 **Who may do what**
 12. Who are you, and what may you do? (made: sb12) 13. Least privilege and roles (made: sb13) 14. "Log in with ...": single sign-on (made: sb14) 15. New people, leaving people, insiders (made: sb15)
 **People**
-16. Social engineering: why clever people fall for it 17. Phishing: read a mail like a detective 18. Calls, messages, OTP and payment tricks 19. False voices and false videos
+16. Social engineering: why clever people fall for it (made: sb16) 17. Phishing: read a mail like a detective (made: sb17) 18. Calls, messages, OTP and payment tricks (made: sb18) 19. False voices and false videos (made: sb19)
 **Attacks and how to stop them**
-20. Malware: virus, worm, trojan, spyware 21. Ransomware 22. Updates, CVE and CVSS 23. Zero-day 24. Supply chain: the attack comes through a friend 25. Doors, USB sticks and screens: physical security
+20. Malware: virus, worm, trojan, spyware (made: sb20) 21. Ransomware (made: sb21) 22. Updates, CVE and CVSS (made: sb22) 23. Zero-day (made: sb23) 24. Supply chain: the attack comes through a friend (made: sb24) 25. Doors, USB sticks and screens: physical security
 **Your devices**
 26. Phone security 27. Laptop and browser 28. Cloud accounts and shared links
 **Defence**

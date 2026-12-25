@@ -1,0 +1,1396 @@
+{
+ "id": "sb23",
+ "title": "Zero-day",
+ "yt": {
+  "title": "Zero-Day Explained: How to Protect Yourself from a Hole Nobody Knows Yet | Security Basics 23",
+  "playlist": "Security Basics",
+  "description": "Zero days. That's how much time the maker had to repair it. It sounds like something from a film, and it's surrounded by many false stories. In this lesson you learn what a zero-day really is, who finds them, what happens on such a day in a company, and why good habits protect you even against something that nobody knows yet.\n\nIn this lesson:\n- Zero days for what?\n- The four kinds of a hole\n- Who finds them?\n- Protection against the unknown\n- What to do on such a day\n- Should you be afraid?\n- Real applications: servers all over the world on one weekend, a phone that was attacked without a click, and a team that gives every company ninety days\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "NO UPDATE",
+    "EXISTS"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "day 0",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "and now?",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "zero-day",
+   "zero day explained",
+   "0-day",
+   "responsible disclosure",
+   "Lockdown Mode",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "name": "Zero days for what?",
+  "four": "The four kinds of a hole",
+  "who": "Who finds them?",
+  "unknown": "Protection against the unknown",
+  "day": "What to do on such a day",
+  "app1": "Real application 1: one weekend in July",
+  "app2": "Real application 2: a phone, without a click",
+  "app3": "Real application 3: ninety days",
+  "d1": "Common doubt: Will a zero-day hit me?",
+  "d2": "Common doubt: Does an antivirus help against it?",
+  "d3": "Common doubt: Should I switch on Lockdown Mode?",
+  "d4": "Common doubt: Isn't it wrong to publish a hole?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Saturday evening",
+     "pos": [
+      0,
+      3.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "a hole is being used, worldwide",
+     "pos": [
+      0,
+      2.1,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "is there an update?",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "no",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 1.6,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "so what do you do?",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Zero-day",
+   "n": 23,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "name": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "normal hole   found, repaired, published, attacked",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "zero-day      attacked first, then found          ",
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the maker had 0 days to repair it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "day 0 ends when the update is there",
+     "pos": [
+      0,
+      -1.1,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "soft",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "after that it's an old hole, for many: for years",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "four": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "the maker knows it",
+     "pos": [
+      -1.6,
+      3.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "the maker doesn't",
+     "pos": [
+      5.0,
+      3.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "not used",
+     "pos": [
+      -7.0,
+      1.9,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "used",
+     "pos": [
+      -7.0,
+      -0.1,
+      0.3
+     ],
+     "h": 0.52,
+     "color": "soft",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "waiting for you",
+     "pos": [
+      -1.6,
+      1.9,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.66,
+     "sub": "install the update",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "used, but known",
+     "pos": [
+      -1.6,
+      -0.1,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.66,
+     "sub": "install it TODAY",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "sleeping",
+     "pos": [
+      5.0,
+      1.9,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "h": 0.66,
+     "sub": "nobody has seen it yet",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "zero-day",
+     "pos": [
+      5.0,
+      -0.1,
+      0
+     ],
+     "size": [
+      6.0,
+      1.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.5",
+     "h": 0.72,
+     "sub": "no repair exists",
+     "subh": 0.5,
+     "hot": [
+      "0.5"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "on the left you win with one click",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "who": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "researchers",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.74,
+     "sub": "tell the maker quietly",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "sellers",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.78,
+     "sub": "spy tools for states",
+     "subh": 0.5
+    },
+    {
+     "k": "block",
+     "t": "criminals",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.4,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.78,
+     "sub": "want money",
+     "subh": 0.5
+    },
+    {
+     "k": "text",
+     "t": "Google counted 90 used ones in 2025",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "rewards: companies pay honest finders",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "each one that's told is one less in the world",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "unknown": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "small front           what isn't open can't be hit       ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "few rights            a break-in, but not the whole house",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "separate rooms        it doesn't travel on               ",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "watch the behaviour   why's the printer mailing?         ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "you don't have to know the hole",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "you know what's normal",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "day": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   do we have it? where? (your list!)        ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "2   take it off the internet, or switch it off",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3   follow the maker's emergency advice       ",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "4   look back: was somebody already inside?   ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "5   install the update when it comes          ",
+     "pos": [
+      0,
+      -1.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.5",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "offline for two days is better than open",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "ToolShell, July 2025: SharePoint servers",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "17 July        the first attacks            ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "19 July        public warning, no update yet",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "from 20 July   the updates come             ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "about 400 servers hit, offices and companies",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "off the internet on Saturday = lucky",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "iPhone, September 2023",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "how        a message. nobody had to click  ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "who        people who work for human rights",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "found by   a laboratory in Toronto         ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "7 September: Apple's emergency update",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "Lockdown Mode: blocked it before",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Project Zero, a team at Google",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "they find a hole, and tell the maker",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "90 days              then everybody can read it",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "from February 2027   60 days                   ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "why a deadline? without it, some do nothing",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "quiet first, then public",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "very unlikely",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "an old hole: much more likely",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "the list doesn't. the behaviour may",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one more layer, no guarantee",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "journalists, activists: yes",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "you: updates are enough",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "too early: yes. never: also",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "first the maker, then the world",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "hit in May. the update came in March",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "not a zero-day",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.15,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no update yet. the strongest step?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "off the internet",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.15,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "you find a hole in a shop's app",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "tell the shop, only the shop",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "0",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "days for",
+      "the maker"
+     ]
+    },
+    {
+     "big": "rare",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "about 90",
+      "in 2025"
+     ]
+    },
+    {
+     "big": "small",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "what's off",
+      "can't be hit"
+     ]
+    },
+    {
+     "big": "normal",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "know it, and",
+      "see the rest"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Supply chain: the attack comes through a friend"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "It's Saturday evening. |You look after the computers of a company, and you read a warning. There's a hole in a program, that you use, and it's being attacked right now, all over the world. |You think of the last lesson, and you look for the update. |There is none. Nobody has built it yet.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|So what do you do now? Go home, and hope? No! There's quite a lot, that you can do. And the best thing about it is, most of it you do long before this Saturday.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty three. |Zero-day.",
+   "cap": ""
+  },
+  {
+   "scene": "name",
+   "say": "Where does this name come from? |Normally, a hole's found, repaired, and published, and only then come the attacks. You know that. |With a zero-day, the order's turned round. First, there's the attack. And only because of it, somebody notices the hole. |So the maker had zero days, to repair it. That's the whole secret behind the name. |And when the update's there, it isn't a zero-day any more. It's a normal, known hole.",
+   "cap": ""
+  },
+  {
+   "scene": "name",
+   "say": "|You often read, this company was hit by a zero-day. Then look at the date! Very often, the update had already been there for weeks. That isn't a zero-day. That's an update, that nobody installed. It just sounds better in a press release.",
+   "cap": "Look at the date"
+  },
+  {
+   "scene": "four",
+   "say": "Let's sort all holes into four boxes. |On one side, does the maker know it, yes or no? And on the other side, is it being used, yes or no? |If it's known, and not used yet, it's only waiting for your update. |If it's known, and it's used, then install the update today. |If nobody knows it, it's sleeping somewhere, perhaps for ten years already. |And only this last box is the zero-day. Unknown to the maker, and already being used.",
+   "cap": ""
+  },
+  {
+   "scene": "four",
+   "say": "|Why's this picture so useful? Because the news always talks about the box at the bottom on the right. But most successful attacks come from the left side. And there, you win with one click.",
+   "cap": "Most attacks come from the left side"
+  },
+  {
+   "scene": "who",
+   "say": "And who finds something like that? |There are researchers, at universities, and in companies. They tell the maker quietly, and wait until it's repaired. |There are firms, that sell such holes as spy tools, mostly to states. |And there are criminals, who want to earn money with them. |Google counts every year, how many were used in real attacks. In twenty twenty five, it was ninety. |And that's why many companies pay a reward, to honest finders. Some people live from that.",
+   "cap": ""
+  },
+  {
+   "scene": "who",
+   "say": "|Ninety in the whole world, in one year. And next to that, more than forty thousand normal holes. So they're rare, and they're expensive. Nobody wastes one of them, to look at your holiday photos.",
+   "cap": "Rare, and expensive"
+  },
+  {
+   "scene": "unknown",
+   "say": "Now the interesting part. How do you protect yourself against something, that nobody knows? |One. Keep the front small. What can't be reached from the internet, can't be attacked from there, even if it has a hole. |Two. Few rights. Then somebody has broken into one room, but not into the whole house. |Three. Separate rooms in the network, so that it can't travel on. |Four. Watch the behaviour. Why's the printer sending mails at three in the morning? |Do you notice something? For none of these four, you have to know the hole.",
+   "cap": ""
+  },
+  {
+   "scene": "unknown",
+   "say": "|That's the trick. You can't know everything that's bad. But you can know quite well, what's normal at your place. And everything, that isn't normal, gets your attention. A good neighbour does exactly the same thing.",
+   "cap": "Know what's normal"
+  },
+  {
+   "scene": "day",
+   "say": "Back to our Saturday evening. What do you do, step by step? |One. Do we have this program at all, and where? Now you're happy about your list from the last lesson. |Two. Take it off the internet, or switch it off. That's the strongest step. |Three. Read the page of the maker. Often, there's emergency advice, before there's an update. |Four. Look back, into the logs. Was somebody already inside, before you heard about it? |And five. As soon as the update's there, install it.",
+   "cap": ""
+  },
+  {
+   "scene": "day",
+   "say": "|Step two needs courage. Because then, something doesn't work for two days, and people complain. So talk with your boss about it before, on a quiet day. Who may switch it off on a Saturday evening, without asking? In good companies, there's a name for this question.",
+   "cap": "Who may switch it off?"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one is exactly this Saturday. |In July twenty twenty five, it was about a program, with which companies share their documents. It was only about those, who run it on their own servers. |On the seventeenth, a Thursday, the first attacks began. |On Saturday, the nineteenth, there was a public warning, but no update. |From Sunday on, the updates came, one version after the other. |Researchers found about four hundred servers, that had been broken into. Companies, universities, and public offices.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The attackers also took secret keys out of these servers. And with those, they could come back later, even after the update. So Microsoft said, install the update, and change the keys, too. You know this pattern now. Close the hole, and then ask, who still has a key?",
+   "cap": "Update, and new keys"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two is a phone. |In September twenty twenty three, |somebody sent messages with special pictures to an iPhone. The owner didn't have to click on anything. The phone only had to receive it. |It wasn't against everybody, but against somebody, who works for an organisation with international offices. |A laboratory at the university of Toronto checked this phone, and found the traces. |They told Apple, and on the seventh of September, there was an emergency update for everybody.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And now the best part. These phones have a special mode, called Lockdown Mode. It switches off many comfortable things. And it blocked this attack, although nobody knew it yet! That's the small front, from before. What's switched off, can't be attacked.",
+   "cap": "What's off can't be attacked"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three shows, how a zero-day can be prevented. |At Google, there's a team, that does nothing else but look for such holes. Also in the programs of other companies. |If they find one, they tell the maker quietly. |But at the same time, a clock starts to run. After ninety days, everybody can read about it, if it's repaired or not. |And from February twenty twenty seven, it'll be only sixty days, because the attackers have become faster. |Why this pressure? Because in the past, some makers simply did nothing, for years.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|If you ever find a hole yourself, do it like this. Tell only the maker, in a friendly way, and give them time. Don't try it out on other people's systems, and don't ask for money. Many companies have a page for it, and some say thank you with a reward.",
+   "cap": "Tell the maker first"
+  },
+  {
+   "scene": "d1",
+   "say": "Will I be hit by a zero-day? |That's very unlikely. |An old hole, without an update, is much more dangerous for you.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Does an antivirus help against it? |The list of known faces doesn't. |But it may notice the strange behaviour.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Should I switch on this Lockdown Mode? |If you're a journalist, or you're in danger, yes. |For most people, quick updates are enough.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Isn't it wrong, to publish a hole at all? |Too early, yes. But never is bad, too, because then nobody can protect themselves. |So first the maker, and then the world.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A company's hit in May. The update came out in March. Was it a zero-day? |No. It was an update, that nobody had installed.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. There's no update yet. What's the strongest step? |Take the program off the internet, until there is one.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You find a hole in the app of a shop, by chance. Who do you tell? |The shop, and only the shop. And you don't try it any further.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Zero-day means, the maker had zero days for the repair. |They're rare. About ninety in one year, in the whole world. |Keep the front small. What's off, can't be attacked. |And know what's normal, then you'll see, what isn't.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Make your own front smaller today. Look for three apps on your phone, that you haven't used for half a year, and delete them. Perhaps there's a sleeping hole in one of them. From today, that isn't your problem any more.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Today, the attacker came through a hole. But what if everything's updated, everything's closed, and the attack comes with a delivery from somebody, that you trust? That's called a supply chain attack. And it's one of the most exciting topics of all. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

@@ -1,0 +1,421 @@
+{
+ "id": "sb22_r4",
+ "title": "Which hole do you close first?",
+ "yt": {
+  "title": "9.8 or 6.5: which one FIRST? #shorts",
+  "description": "KEV, the list of used holes.\n\nFull lesson: Security Basics, lesson 22, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "updates and CVE"
+  ]
+ },
+ "chapters": {
+  "a": "Two holes on your table",
+  "end": "",
+  "hook": "Which security hole comes first?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "9.8",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      8.9,
+      1.7,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 1.05,
+     "sub": "nobody uses it",
+     "subh": 0.66
+    },
+    {
+     "k": "block",
+     "t": "6.5",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.9,
+      1.7,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 1.05,
+     "sub": "attackers use it today",
+     "subh": 0.66,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "1  used now?",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "2  do we have it?",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "3  reachable?",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.3",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "KEV: ~1,700 holes",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Used now?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Then it's first",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "9.8 or 6.5 ?",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Let me show you why",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "that's wrong",
+     "pos": [
+      0,
+      -3.1078947368421055,
+      0.4
+     ],
+     "h": 0.7894736842105263,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "public offices",
+     "sub": "must close them in time",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your first job",
+     "sub": "\"is it on the KEV list?\"",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Two security holes, |and time for only one. Would you take the bigger number? Most people do. |Let me show you why that's wrong.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|The first one has nine point eight, but nobody uses it. |The second one has only six point five, but attackers are using it today. |Three questions come before the score. Is it being used right now? Do we have it at all? And can somebody reach it from the internet?",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|For the first question, there's a list, called K E V. The American security agency collects the holes there, that are really being used. In September twenty twenty six, there were about one thousand seven hundred. In one year, more than forty thousand new holes are found.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who works with it? |American public offices have to. |And you can, in your first job.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "So you don't have to do everything at once.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

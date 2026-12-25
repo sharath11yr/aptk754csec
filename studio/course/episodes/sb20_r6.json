@@ -1,0 +1,395 @@
+{
+ "id": "sb20_r6",
+ "title": "How an antivirus works",
+ "yt": {
+  "title": "How does an ANTIVIRUS know? #shorts",
+  "description": "Faces, behaviour, and a test room.\n\nFull lesson: Security Basics, lesson 20, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "malware"
+  ]
+ },
+ "chapters": {
+  "a": "Three ways",
+  "end": "",
+  "hook": "How an antivirus works",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "known faces",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.55,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.86,
+     "sub": "a list of fingerprints",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "behaviour",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      8.9,
+      1.55,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.86,
+     "sub": "1,000 files in a minute?",
+     "subh": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a test room",
+     "pos": [
+      0,
+      -0.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.55,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.86,
+     "sub": "let it run, and watch",
+     "subh": 0.6
+    },
+    {
+     "k": "text",
+     "t": "a guard,",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "not a promise",
+     "pos": [
+      0,
+      -3.9,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Keep the guard",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "at the door",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "guard",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "It has three ways, and",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "one of them is like a",
+     "pos": [
+      0,
+      -2.9840909090909093,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    },
+    {
+     "k": "text",
+     "t": "detective",
+     "pos": [
+      0,
+      -3.768181818181818,
+      0.4
+     ],
+     "h": 0.6818181818181818,
+     "color": "green",
+     "at": "0.2",
+     "d": 14
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at home",
+     "sub": "built in, switched on",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "violet",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a company",
+     "sub": "EDR: watches all computers",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "How does an antivirus know, |that a file is bad? |It has three ways, and one of them is like a detective.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|First, it knows many faces. For every bad file, there's a fingerprint in a long list. |But new ones come every day. So it also looks at the behaviour. Why's this small calculator changing a thousand files in a minute? |And if it isn't sure, it can let a file run in a closed test room, and watch, what it does.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A good one's already built into Windows, and for most people at home, that's enough. But never switch it off, because a download asks you to.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where's it used? |At home, it's built in. |And in a company, one system watches all the computers.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Look now, if yours is switched on.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

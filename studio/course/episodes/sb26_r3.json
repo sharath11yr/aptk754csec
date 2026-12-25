@@ -1,0 +1,377 @@
+{
+ "id": "sb26_r3",
+ "title": "The thief who saw your PIN",
+ "yt": {
+  "title": "He saw your PIN. Now he takes it #shorts",
+  "description": "Stolen device protection.\n\nFull lesson: Security Basics, lesson 26, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "phone security"
+  ]
+ },
+ "chapters": {
+  "a": "In a bar",
+  "end": "",
+  "hook": "Protection when your phone is stolen",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "at": "0.1",
+     "s": 1.05,
+     "color": "red"
+    },
+    {
+     "k": "text",
+     "t": "PIN + phone",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "= your whole life",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.1",
+     "d": 50
+    },
+    {
+     "k": "block",
+     "t": "away from home:",
+     "pos": [
+      0,
+      -1.6,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.78
+    },
+    {
+     "k": "block",
+     "t": "face, 1 hour, face",
+     "pos": [
+      0,
+      -2.9,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.74,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "switch it on",
+     "pos": [
+      0,
+      -4.6,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Cover your PIN,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "switch it on",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "PIN + phone",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Or it was, until one",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "new setting came",
+     "pos": [
+      0,
+      -3.0625,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      2.0980000000000003,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in the train",
+     "sub": "cover your PIN",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at a concert",
+     "sub": "face, not PIN",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A stolen phone's annoying. A stolen phone |together with your PIN is a disaster. |Or it was, until one new setting came.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Somebody watches you, while you're typing your PIN. Five minutes later, your phone's gone. Now they could lock you out of your own account. |So the makers built something new. At a strange place, the PIN alone isn't enough. |For big changes, the iPhone wants to see your face. Then it waits for one hour, and then it wants to see it again.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|For you, one hour's nothing. For a thief, it's much too long, because in this hour, you've already marked the phone as lost. On Android, it's called Identity Check.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where should you think of it? |In the train. |And at a concert, so use your face, and not the PIN.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Search for theft in your settings.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

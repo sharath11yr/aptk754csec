@@ -1,0 +1,1475 @@
+{
+ "id": "sb22",
+ "title": "Updates, CVE, CVSS",
+ "yt": {
+  "title": "CVE and CVSS Explained: How a Hole Gets Its Name, Its Number and Its Repair | Security Basics 22",
+  "playlist": "Security Basics",
+  "description": "Your computer wants to restart, again. Why are there so many updates, and what's really inside them? In this lesson you follow one hole from the day it's found to the day it's closed. You learn to read its name and its score, and you learn the one question that's more important than the score.\n\nIn this lesson:\n- What's inside an update?\n- The life of a hole\n- A name for every hole: CVE\n- A score from 0 to 10: CVSS\n- The score isn't everything\n- A plan for home and for work\n- Real applications: an update that wasn't enough, a list that was almost switched off, and a list with only the holes that are really used\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "CVE-2023",
+    "-4966"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "9.4",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "what now?",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "CVE",
+   "CVSS",
+   "KEV",
+   "patch management",
+   "software updates",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "inside": "What's inside an update?",
+  "life": "The life of a hole",
+  "cve": "A name for every hole: CVE",
+  "cvss": "A score from 0 to 10: CVSS",
+  "not": "The score isn't everything",
+  "plan": "A plan for home and for work",
+  "app1": "Real application 1: updated, and still open",
+  "app2": "Real application 2: the list that almost disappeared",
+  "app3": "Real application 3: too many for everybody",
+  "d1": "Common doubt: What if an update breaks something?",
+  "d2": "Common doubt: My phone doesn't get any more updates",
+  "d3": "Common doubt: May I look for holes myself?",
+  "d4": "Common doubt: Who gives out these numbers?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "mon",
+     "pos": [
+      -5.9,
+      1.2,
+      0
+     ],
+     "at": "0",
+     "s": 1.4,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "\"restart now?\"",
+     "pos": [
+      2.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "remind me tomorrow",
+     "pos": [
+      2.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "tomorrow. tomorrow. tomorrow",
+     "pos": [
+      2.6,
+      0.7,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "an update is also a message",
+     "pos": [
+      2.6,
+      -1.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "to everybody: here was a hole",
+     "pos": [
+      2.6,
+      -2.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "red",
+     "at": "1.1"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Updates, CVE, CVSS",
+   "n": 22,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "inside": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "new things",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.78,
+     "sub": "buttons, colours",
+     "subh": 0.54
+    },
+    {
+     "k": "block",
+     "t": "mistakes",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.78,
+     "sub": "it crashes less",
+     "subh": 0.54
+    },
+    {
+     "k": "block",
+     "t": "holes",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.3",
+     "h": 0.78,
+     "sub": "closed",
+     "subh": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "why so many? millions of lines, by people",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "many updates: somebody's taking care",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "life": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   somebody finds it, and tells the maker ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "2   it gets a number, and a repair is built",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "3   update and hole are published together ",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "4   a race: you install, others attack     ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "average: from 63 days down to less than zero",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "only step 4 is yours",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cve": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "CVE - 2023 - 4966",
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "size": [
+      12.0,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 1.15,
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "common list",
+     "pos": [
+      -4.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "the year",
+     "pos": [
+      0,
+      1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "a number",
+     "pos": [
+      4.4,
+      1.2,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "like a number plate: one hole, one name",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "search for it, and you find everything",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "cvss": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "0.1 - 3.9    low     ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "4.0 - 6.9    medium  ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "7.0 - 8.9    high    ",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "9.0 - 10.0   critical",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      9.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.62
+    },
+    {
+     "k": "text",
+     "t": "from far away? without a login?",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "without your click? what's lost?",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "how bad COULD it be",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "not": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "9.8   in a program that you don't have  ",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "6.5   used right now, on your front door",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "which one first?",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "1  is it being used?   2  do we have it?",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "3  can the internet reach it?",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "KEV: a list of holes that are really used",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "plan": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "at home",
+     "pos": [
+      -4.7,
+      2.9,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.8
+    },
+    {
+     "k": "text",
+     "t": "automatic updates: on",
+     "pos": [
+      -4.7,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "restart once a week",
+     "pos": [
+      -4.7,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "router, TV, camera, too",
+     "pos": [
+      -4.7,
+      -0.3,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "at work",
+     "pos": [
+      4.7,
+      2.9,
+      0
+     ],
+     "size": [
+      8.0,
+      1.2,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "h": 0.8
+    },
+    {
+     "k": "text",
+     "t": "a list: what do we have?",
+     "pos": [
+      4.7,
+      1.5,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "try it on 10, then on all",
+     "pos": [
+      4.7,
+      0.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "used holes: today, not next month",
+     "pos": [
+      4.7,
+      -0.3,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "red",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "you can't update what you don't know",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Citrix Bleed, October 2023",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "10 October         the update is there     ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "the hole           gave away open logins   ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "after the update   stolen logins still work",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "Boeing's parts business was hit, too",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.4",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "update AND log everybody out",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "the CVE list, April 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "15 April   \"the contract ends tomorrow\"",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "16 April   extended, in the last hours   ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the whole world used it. one country paid",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "others have started their own lists since then",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the American database, NIST",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "+263 %",
+     "pos": [
+      -4.4,
+      1.8,
+      0.3
+     ],
+     "h": 1.35,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "new entries",
+     "pos": [
+      2.8,
+      2.2,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "from 2020 to 2025",
+     "pos": [
+      2.8,
+      1.3,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "block",
+     "t": "April 2026   only the important ones first",
+     "pos": [
+      0,
+      0.0,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "used now? important software? then it's first",
+     "pos": [
+      0,
+      -1.3,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "nobody can do everything. so sort!",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "it happens, but rarely",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a copy first, then the update",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no banking on it any more",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "before buying: how many years?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes, on your own things",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "elsewhere: only with permission",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "several hundred organisations",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "Microsoft, Google, countries...",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "CVE-2024-12345: how bad is it?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the name doesn't say it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.05,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "9.8 not used   or   7.2 used now?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "the 7.2 first",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "update installed. is everything fine?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "was somebody already inside?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "update",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "repair, and",
+      "message"
+     ]
+    },
+    {
+     "big": "CVE",
+     "color": "violet",
+     "at": "0.2",
+     "lines": [
+      "one hole,",
+      "one name"
+     ]
+    },
+    {
+     "big": "CVSS",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "how bad it",
+      "could be"
+     ]
+    },
+    {
+     "big": "KEV",
+     "color": "red",
+     "at": "0.4",
+     "lines": [
+      "really used:",
+      "do it first"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Zero-day: the hole nobody knows yet"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "You're in the middle of something, and there's this window again. |Restart now? |And you click on, remind me tomorrow. We've all done that. |And tomorrow, you click on it again.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|But think about this. An update isn't only a repair. It's also a message to the whole world. |Look, here was a hole, exactly at this place! From this moment on, the attackers know it, too. So the clock's ticking. Today, you learn to read that clock.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty two. |Updates, C V E, and C V S S.",
+   "cap": ""
+  },
+  {
+   "scene": "inside",
+   "say": "What's really inside an update? Three kinds of things. |New things, like a button, or a new colour. |Repaired mistakes, so that it crashes less often. |And closed holes. A hole's a mistake, that a stranger can use, to do something that they shouldn't be able to do. |And why are there so many of them? Because a system has many millions of lines, and people wrote them. If you write a book with so many lines, there are mistakes in it, too.",
+   "cap": ""
+  },
+  {
+   "scene": "inside",
+   "say": "|Some people say, this program gets updates all the time, so it must be bad. I think, it's the other way round. If there are updates, somebody's taking care of it. Be careful with the program, that hasn't had one for three years.",
+   "cap": "No updates? That's the bad sign"
+  },
+  {
+   "scene": "life",
+   "say": "Let's follow one hole through its life. |Somebody finds it. In the best case, that's a friendly person, who quietly tells the maker. |The hole gets a number, and the maker builds the repair. |Then, on one day, both are published together. The update, and the news about the hole. |And now, there's a race. You install, and others try to attack those, who haven't installed it yet. |A few years ago, there were on average about sixty three days of time. In twenty twenty five, the average was below zero. Many holes were used, before the repair was there.",
+   "cap": ""
+  },
+  {
+   "scene": "life",
+   "say": "|You can't do anything about the first three steps. But step four belongs to you, and it costs only one restart. If you let your devices do it alone at night, you win this race while you're asleep.",
+   "cap": "Win the race while you're asleep"
+  },
+  {
+   "scene": "cve",
+   "say": "Now the name. In the past, every company had its own name for the same hole. That was chaos. Since nineteen ninety nine, there's one common list. |It looks like this. |C V E means common vulnerabilities and exposures. So it's the list of the known holes. |Then there's the year, in which the number was given out. |And then, simply a number. It doesn't say, how bad it is. |It's like the number plate of a car. One hole, one name, and everybody in the world means the same one.",
+   "cap": ""
+  },
+  {
+   "scene": "cve",
+   "say": "|That's very practical for you. If you hear about a hole in the news, look for this number. Then you find the page of the maker, the versions that have the problem, and the update that closes it. You've read the original, and not only the headline.",
+   "cap": "Search for the number"
+  },
+  {
+   "scene": "cvss",
+   "say": "And how bad is it? For that, there's a score, called C V S S. |It goes from zero to ten. Low, medium, high, and from nine on, critical. And it isn't guessed. It comes from simple questions. |Can somebody use it from far away, over the internet? Do they need a login for it? |Does a person have to click on something? And what's lost at the end? The secret, the truth, or the service? You know these three from lesson two.",
+   "cap": ""
+  },
+  {
+   "scene": "cvss",
+   "say": "|So a ten means, from far away, without a login, without a click, and everything's lost. But notice one small word. The score says, how bad it could be. It doesn't say, how bad it's for you. And that's a big difference.",
+   "cap": "How bad it COULD be"
+  },
+  {
+   "scene": "not",
+   "say": "Let's do an example. You've got two holes on your table. |One has nine point eight, but it's in a program, that you don't have at all. |The other one has only six point five, but it's being used at the moment, and it's on the device at your front door. |Which one do you take first? The second one, of course! |So three questions come before the score. Is it really being used by attackers? Do we have it? And can the internet reach it?",
+   "cap": ""
+  },
+  {
+   "scene": "not",
+   "say": "|For the first question, there's a wonderful list. The American security agency collects the holes, that are really being used. It's called K E V, and in September twenty twenty six, it had about one thousand seven hundred entries. That's few, compared with the more than forty thousand new holes in a single year.",
+   "cap": "First the ones that are really used"
+  },
+  {
+   "scene": "plan",
+   "say": "Now let's make a plan. |At home, it's easy. Switch the automatic updates on, and restart once a week. |And think of the silent ones, too. The router, the television, the camera at the door. |At work, it begins with a list. What do we have at all? |Then you try an update on ten computers, and if they still run on the next day, it goes to all. Only for the holes, that are already being used, you don't wait so long.",
+   "cap": ""
+  },
+  {
+   "scene": "plan",
+   "say": "|And why's the list the most important thing? Because you can't update, what you don't know. In many big attacks, it was a forgotten server, in a corner, that nobody had on their list any more.",
+   "cap": "First the list, then the updates"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one is the number, that you've just seen. |It's a device, that many companies use as a front door for people, who work from home. |On the tenth of October twenty twenty three, the update came out. |The hole was nasty. The device gave away pieces of its memory, and in them, there were open logins of other people. With those, you're inside, without a password, and without a second factor. |So many companies installed the update, and thought, we're done. But the stolen logins still worked. The aircraft maker Boeing was hit, too, in its business with spare parts.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|What do we learn? First, read what the maker writes. There, it said, please end all the open sessions, too. And second, an update closes the hole, but it doesn't throw out anybody, who's already inside.",
+   "cap": "It doesn't throw anybody out"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two is a small thriller. |This common list of names is used by the whole world. By every antivirus, by every company, and by every country. |In April twenty twenty five, a letter was suddenly public. The contract for it ends tomorrow. |For one day, thousands of experts were really frightened. Then, only a few hours before the end, it was extended. |And many people noticed for the first time, that one single country was paying for it.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|You know this from lesson two. Availability. Even a list needs a second leg to stand on. Since then, others have begun to build their own lists, for example in Europe. So here's a question for you. On which one single thing does your work depend?",
+   "cap": "What do you depend on?"
+  },
+  {
+   "scene": "app3",
+   "say": "And application three shows, that even the experts have too much on their desk. |There's an American office, that describes every hole in detail. Which versions, how bad, and why. |Between twenty twenty, and twenty twenty five, the number of entries grew by two hundred and sixty three percent! |So in April twenty twenty six, they changed the rule. Now, they first describe those, that matter most. |The ones that are really used, and the ones in very important software. The others have to wait.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|I find that comforting. If even they can't do everything, then you don't have to, either. But you have to sort. And now you know how. First what's being used, then what the internet can reach, and then the score.",
+   "cap": "Used, reachable, then the score"
+  },
+  {
+   "scene": "d1",
+   "say": "What if an update breaks something? |It happens, but rarely. |So make a copy first, and a company tries it on a few computers.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "My phone doesn't get any more updates. Is that bad? |Don't do your banking on it any more. |And ask before you buy the next one, how many years it gets them.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "May I look for holes myself? |Yes, on your own computers. |Everywhere else, only with permission. Some companies even invite you, and pay for it.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Who gives out these numbers? |Several hundred organisations, with common rules. |Big makers do it for their own products.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You only see the number of a hole. How bad is it? |The name doesn't say that. Look at the score, and at the description.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. One hole has nine point eight, but nobody uses it. Another one has seven point two, and it's being used now. Which one's first? |The seven point two.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. The update's installed. Is everything fine? |Not quite. Ask, if somebody was already inside before.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |An update's a repair, and a message to everybody. |C V E gives every hole one name. |C V S S says, how bad it could be. |And the list called K E V says, which ones are really being used. Those come first.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Look at three devices today. Your phone, your computer, and your router. When was the last update, and is the automatic one switched on? Most people get a surprise with the third one.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Today, there was always an update. But I also told you, that many holes are used, before the repair's there. How do you protect yourself against something, that nobody knows yet? It sounds impossible, but it isn't. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

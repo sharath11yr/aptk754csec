@@ -1,0 +1,348 @@
+{
+ "id": "sb24_r5",
+ "title": "The list of ingredients",
+ "yt": {
+  "title": "What's really INSIDE your app? #shorts",
+  "description": "What an SBOM is.\n\nFull lesson: Security Basics, lesson 24, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "supply chain attacks"
+  ]
+ },
+ "chapters": {
+  "a": "Like a packet of biscuits",
+  "end": "",
+  "hook": "What is an SBOM?",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "biscuits",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "h": 0.88,
+     "sub": "flour, sugar, may contain nuts",
+     "subh": 0.56
+    },
+    {
+     "k": "block",
+     "t": "an app",
+     "pos": [
+      0,
+      1.5,
+      0
+     ],
+     "size": [
+      8.9,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "h": 0.88,
+     "sub": "block A 2.1, block B 5.0 ...",
+     "subh": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "SBOM",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 1.3,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "the list of ingredients",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "\"is it in ours?\"",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "minutes, not weeks",
+     "pos": [
+      0,
+      -4.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Know what's",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "inside",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SBOM",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Turn the packet round",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.1",
+     "color": "blue",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a hospital's devices",
+     "sub": "what's inside this scanner?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "green",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "your own project",
+     "sub": "one command makes the list",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "What does an S BOM have to do |with a packet of biscuits? More than you'd think. |Turn the packet round.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|On a packet of biscuits, there's a list. Flour, sugar, may contain nuts. If you've got an allergy, this list is worth gold. |An app also has ingredients. Perhaps two hundred building blocks, from people that the company's never met. |And the list of them is called S BOM. That's short for, software bill of materials.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Why's that so useful? Because one day, the news says, there's a bad hole in building block B. Without a list, a company searches for weeks. With a list, it looks inside, and it knows after a few minutes, are we hit, and where.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who uses it? |Hospitals, for their devices. |And you, for your own project.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "In more and more countries, the law asks for it.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

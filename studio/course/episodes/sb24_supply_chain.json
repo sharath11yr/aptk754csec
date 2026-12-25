@@ -1,0 +1,1318 @@
+{
+ "id": "sb24",
+ "title": "Supply Chain",
+ "yt": {
+  "title": "Supply Chain Attacks: When the Danger Comes with a Delivery from a Friend | Security Basics 24",
+  "playlist": "Security Basics",
+  "description": "Your door is closed, your updates are installed, and you're careful with every mail. Then the attack comes with a delivery from a company that you trust. In this lesson you see what your digital supply chain looks like, the four ways in, why attackers love it, and what you can do without distrusting everybody.\n\nIn this lesson:\n- The baker and the flour\n- Your supply chain\n- Four ways in\n- Why attackers love it\n- Signed doesn't mean clean\n- What you can do\n- Real applications: one attack that led to the next one, airports that wrote by hand again, and a small line on more than a hundred thousand websites\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "TRUSTED",
+    "SUPPLIER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "attack",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "supply chain attack",
+   "3CX",
+   "polyfill",
+   "third party risk",
+   "SBOM",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "chain": "Your supply chain",
+  "ways": "Four ways in",
+  "why": "Why attackers love it",
+  "sign": "Signed doesn't mean clean",
+  "do": "What you can do",
+  "app1": "Real application 1: one attack leads to the next",
+  "app2": "Real application 2: airports that wrote by hand",
+  "app3": "Real application 3: one small line",
+  "d1": "Common doubt: Should I stop installing updates now?",
+  "d2": "Common doubt: Is free software more dangerous?",
+  "d3": "Common doubt: How do I choose a good supplier?",
+  "d4": "Common doubt: Does this concern a small shop?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "flour mill",
+     "pos": [
+      -5.8,
+      2.5,
+      0
+     ],
+     "size": [
+      5.0,
+      1.4,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "baker",
+     "pos": [
+      0,
+      2.5,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.86
+    },
+    {
+     "k": "block",
+     "t": "you",
+     "pos": [
+      5.8,
+      2.5,
+      0
+     ],
+     "size": [
+      4.6,
+      1.4,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.3",
+     "h": 0.9
+    },
+    {
+     "k": "text",
+     "t": "the baker did nothing wrong",
+     "pos": [
+      0,
+      0.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "he trusted the flour. you trusted him",
+     "pos": [
+      0,
+      -1.8,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Supply Chain",
+   "n": 24,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "chain": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.6,
+      0.8,
+      0
+     ],
+     "at": "0",
+     "s": 1.6,
+     "color": "blue"
+    },
+    {
+     "k": "block",
+     "t": "one app           from a small company",
+     "pos": [
+      2.2,
+      3.3,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "building blocks   from 200 strangers  ",
+     "pos": [
+      2.2,
+      2.1,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "tools             that build the app  ",
+     "pos": [
+      2.2,
+      0.9,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "services          login, maps, payment",
+     "pos": [
+      2.2,
+      -0.3,
+      0
+     ],
+     "size": [
+      11.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "you installed one app, and trusted hundreds",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ways": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   the update           the maker is attacked    ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "2   the building block   someone changes it       ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "3   the service          it stands still, or leaks",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "4   the helper           a firm with a key to you ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "in all four, your own door stays closed",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "why": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "normal attack",
+     "pos": [
+      -4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      8.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.8,
+     "sub": "1 break-in = 1 victim",
+     "subh": 0.62
+    },
+    {
+     "k": "block",
+     "t": "supply chain",
+     "pos": [
+      4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      8.2,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "sub": "1 break-in = 1,000s of victims",
+     "subh": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "and it comes by the front door:",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "expected, trusted, with the right name",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "the smallest link decides",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "sign": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "signature",
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "size": [
+      7.6,
+      1.3,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.9
+    },
+    {
+     "k": "text",
+     "t": "says: it's really from this maker",
+     "pos": [
+      0,
+      1.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "says: nobody changed it on the way",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "0.2",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "doesn't say: the maker's house was clean",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "like a sealed bottle from a dirty factory",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "do": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "fewer deliveries   delete what you don't use          ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "a list             what's inside? (SBOM)              ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "small keys         a helper gets one room, for one day",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "a plan B           what if this service is gone?      ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "trust, but give small keys",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "3CX, telephone software, March 2023",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "first   an old trading program, infected",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "then    an employee installs it         ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "then    3CX's own update is infected    ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "signed, from the real maker, to its customers",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "a chain of two chains",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "London, Brussels, Berlin, September 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "attacked      not the airports, but a supplier",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "its program   the check-in at the desk        ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "result        long queues, lists on paper     ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "Brussels, Monday: 140 of 276 flights to cancel",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "the plan B was a pen",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "polyfill.io, June 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "a helper for old browsers, free for all",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "February 2024   the address is sold           ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "June 2024       it sends visitors to bad pages",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "more than 100,000 websites had this line",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "copy it to your own server",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no! please don't",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "old holes are the bigger danger",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. everybody can look inside",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but someone really has to look",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "ask: what do you do when it happens?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a good answer is a plan, not \"never\"",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes: till, website, bookkeeper",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who has a key to you?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "the update's signed. surely clean?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "real maker, yes. clean? no proof",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "amber",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "the heating firm wants an admin login",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "only for the heating, only today",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "blue",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "your payment service is down",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "plan B: cash, a second service",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "1 app",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "hundreds of",
+      "people"
+     ]
+    },
+    {
+     "big": "4 ways",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "update, block,",
+      "service, helper"
+     ]
+    },
+    {
+     "big": "seal",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "says who, not",
+      "how clean"
+     ]
+    },
+    {
+     "big": "keys",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "small ones,",
+      "and a plan B"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Doors, USB sticks and screens"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Imagine a good baker. |He's clean, he's careful, and you've bought there for years. |But one day, there's something bad in the flour. Not at his place. At the mill, fifty kilometres away. |In the evening, you've got a stomach ache. |And the baker did nothing wrong.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|He trusted the flour, and you trusted him. And that's exactly how one of the cleverest kinds of attack works. It doesn't come through your door. It comes with a delivery, from a friend. Today, we look at how that works, and what you can do, without distrusting the whole world.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty four. |Supply chain.",
+   "cap": ""
+  },
+  {
+   "scene": "chain",
+   "say": "Let's look at one single app on your phone. |It comes from a small company, that you like. |But they didn't write everything themselves. Nobody does. They use ready building blocks, perhaps two hundred, from people, that they've never met. |They use tools, that put all of it together. |And they use services of others, for the login, for the map, and for the payment.",
+   "cap": ""
+  },
+  {
+   "scene": "chain",
+   "say": "|So you've installed one app, but you've trusted hundreds of people. That isn't bad. It's how the whole modern world works, and without it, there wouldn't be any apps at all. But it means, that your security also depends on people, whose names you'll never hear.",
+   "cap": "One app, hundreds of people"
+  },
+  {
+   "scene": "ways",
+   "say": "There are four ways in. |One. The update. Attackers break into the maker of a program, and hide something in its next update. And you install it, because you're careful! |Two. The building block. Somebody takes over a small, free piece of code, that thousands of others use, and changes it. |Three. The service. If your payment service stands still, your shop stands still. |And four, the helper. A firm that repairs your computers, or cleans your offices, has a key to your house. Perhaps a real one, perhaps a digital one.",
+   "cap": ""
+  },
+  {
+   "scene": "ways",
+   "say": "|And in all four cases, your own door stays closed the whole time. That's why people are so surprised. We didn't do anything wrong, they say. And often, that's even true.",
+   "cap": "Your own door stays closed"
+  },
+  {
+   "scene": "why",
+   "say": "Why do attackers like that so much? It's simple arithmetic. |Normally, one break-in gives them one victim. |Here, one break-in gives them thousands, because all the customers get the same delivery. |And it doesn't come through a hole. It comes by the front door. |It's expected, it's trusted, and it has the right name on it.",
+   "cap": ""
+  },
+  {
+   "scene": "why",
+   "say": "|And they don't look for the strongest link. A big bank's hard to attack. But the small company, that makes the program for its coffee machines? You remember the chain from lesson one. The smallest link decides.",
+   "cap": "The smallest link decides"
+  },
+  {
+   "scene": "sign",
+   "say": "Now you may think, wait. Updates are signed, aren't they? You told us that. |Yes, they are. |And the signature says two things. This is really from this maker, and nobody has changed it on the way. |But it doesn't say, that everything was clean in the house of the maker, before he signed it.",
+   "cap": ""
+  },
+  {
+   "scene": "sign",
+   "say": "|It's like a bottle with a seal. The seal's perfect. But if something fell in before, in the factory, it's now perfectly sealed inside. And please don't take the wrong idea from that. Updates are still right! For one bad update, there are thousands, that protect you.",
+   "cap": "Keep updating, it's still right"
+  },
+  {
+   "scene": "do",
+   "say": "So what can you do? Four things. |Fewer deliveries. Every program, that you don't have, can't bring you anything bad. |A list. What's inside our programs? There's a word for it, S BOM, a software bill of materials. It's like the list of ingredients on a packet of biscuits. |Small keys. The firm, that repairs the heating, gets a key for the heating, and not for the whole house. And only for that day. |And a plan B. What do we do, if this service is gone tomorrow?",
+   "cap": ""
+  },
+  {
+   "scene": "do",
+   "say": "|You don't have to distrust everybody. That would be a sad life, and it wouldn't work. The baker's still a good baker. Trust people, but give them small keys, and notice, if a delivery behaves strangely.",
+   "cap": "Trust, but small keys"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one is like one of these wooden dolls, with another doll inside. |Three C X makes a program, with which companies make phone calls. In March twenty twenty three, bad code was found in its update. |When experts looked for the beginning, they found another company. It had once made a program for trading, and this one was infected, too. |An employee of three C X had installed it. |So the attackers came into three C X, and from there, into its update. |And that was signed correctly, and it went out to the customers.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The experts said, that they'd never seen that before. One supply chain attack, that led to the next one. And who noticed it first? Programs, that look at the behaviour. They said, why's this telephone program suddenly doing such strange things? You know that from the last lesson.",
+   "cap": "Behaviour gave it away"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two happened on one weekend in September, twenty twenty five. |In London, Brussels, and Berlin, people suddenly stood in long queues. |But nobody had attacked the airports. The attackers were at a company, that makes a program for them. Ransomware. |With this program, many airlines share the same desks, for the check-in. |So the employees wrote with a pen again, and carried laptops around. |Brussels asked the airlines to cancel about half of the departures on Monday.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|One supplier, and several countries stood still. That's way number three, the service. And do you see, what saved the day? People who still knew, how to do it on paper. So practise your plan B, before you need it. Most employees had never done it like that before.",
+   "cap": "Practise it on paper"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is one small line. |There was a little free helper, that made modern websites work in old browsers. |Website owners put just one line into their page. Load this helper from that address. |Then, in February twenty twenty four, the address was sold to somebody else. |And in June, researchers noticed, that it now sometimes sent visitors to betting pages, and other bad places. |More than a hundred thousand websites had this line, and most owners didn't even know it any more.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|The websites themselves hadn't been changed at all. Only the friend, behind the address, was somebody else now. So if you build a website, copy such helpers to your own server. And once a year, go through your page, and ask, who's this, and do I still need it?",
+   "cap": "Who's this, and do I need it?"
+  },
+  {
+   "scene": "d1",
+   "say": "Should I stop installing updates now? |No, please don't! |Old holes are a much bigger danger for you.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "Is free, open software more dangerous? |No. Everybody can look inside. |But somebody really has to do it, and that's a lot of work.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "How do I choose a good supplier? |Ask them, what do you do, when it happens? |A good answer's a plan. A bad answer's, that never happens to us.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "I only have a small shop. Does this concern me? |Yes. The till, the website, the bookkeeper. |Write down, who has a key to you.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. An update's signed correctly. Is it surely clean? |It's really from this maker. But whether his house was clean, the signature doesn't say.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The heating firm wants an administrator login. What do you give them? |A login only for the heating, and only for today.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your payment service is down, on a Saturday. What helps you now? |A plan B. Cash, or a second service, that you've already tried.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |One app means, that you trust hundreds of people. |There are four ways in. The update, the building block, the service, and the helper. |A signature says, who it's from, but not how clean it is. |So give small keys, and have a plan B.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Write down five companies, that your life depends on every day. The mail, the bank, the photos, the electricity. And next to each one, write one sentence. What do I do, if it's gone for two days?",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "We've talked about programs, and networks, and suppliers. But some attackers do it much more simply. They walk in, sit down at a free desk, and take the laptop with them. Next time, we leave the internet, and look at doors, at screens, and at a stick on the ground. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

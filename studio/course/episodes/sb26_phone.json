@@ -1,0 +1,1383 @@
+{
+ "id": "sb26",
+ "title": "Your Phone",
+ "yt": {
+  "title": "Your Phone: Apps, Rights and the Ten Settings That Really Matter | Security Basics 26",
+  "playlist": "Security Basics",
+  "description": "It sleeps next to you, it knows where you've been, and it knows your bank. In this lesson you look into your phone like a security expert: how it separates the apps from each other, what the permissions really mean, where apps come from, and which settings turn a stolen phone into a useless piece of glass.\n\nIn this lesson:\n- What your phone knows\n- Every app in its own room\n- What may this app do?\n- Where do apps come from?\n- The stolen phone\n- Ten minutes of settings\n- Real applications: a data dealer that knew where millions of people were, twenty seven million bad apps outside the store, and a delay that annoys thieves\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "A TORCH APP",
+    "WANTS THIS?"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "contacts",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "no!",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "phone security",
+   "app permissions",
+   "Android security",
+   "iPhone security",
+   "sideloading",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "rooms": "Every app in its own room",
+  "rights": "What may this app do?",
+  "store": "Where do apps come from?",
+  "lost": "The stolen phone",
+  "ten": "Ten minutes of settings",
+  "app1": "Real application 1: the dealer who knew where you were",
+  "app2": "Real application 2: inside and outside the store",
+  "app3": "Real application 3: a delay that annoys thieves",
+  "d1": "Common doubt: Does my phone listen all the time?",
+  "d2": "Common doubt: iPhone or Android, what's safer?",
+  "d3": "Common doubt: Do I need a virus scanner on it?",
+  "d4": "Common doubt: May I check my partner's phone?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.4,
+      0.3,
+      0
+     ],
+     "at": "0",
+     "s": 2.0,
+     "color": "blue"
+    },
+    {
+     "k": "text",
+     "t": "where you sleep",
+     "pos": [
+      1.8,
+      3.2,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "who you love",
+     "pos": [
+      1.8,
+      2.0,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "what you earn",
+     "pos": [
+      1.8,
+      0.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "what you worry about at night",
+     "pos": [
+      1.8,
+      -0.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "and who else knows it?",
+     "pos": [
+      1.8,
+      -2.3,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Your Phone",
+   "n": 26,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "rooms": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "game",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.84
+    },
+    {
+     "k": "block",
+     "t": "bank",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.84,
+     "d": 20
+    },
+    {
+     "k": "block",
+     "t": "chat",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      4.8,
+      1.5,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.1",
+     "h": 0.84,
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "no app can look into another one",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "to leave its room, it has to ask YOU",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "so you're the one with the keys",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "rights": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "a map wants your location     makes sense",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "a torch wants your contacts   why?       ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "only while using it, only roughly",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "one photo, not all 8,000",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "the strongest one: \"accessibility\"",
+     "pos": [
+      0,
+      -1.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "does it need that to do its job?",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "store": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "official store",
+     "pos": [
+      -4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      8.0,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.1",
+     "h": 0.8,
+     "sub": "checked, not perfect",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "a link, a file",
+     "pos": [
+      4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      8.0,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "h": 0.8,
+     "sub": "nobody has checked it",
+     "subh": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "before you install: who made it?",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "since when? what do the BAD reviews say?",
+     "pos": [
+      0,
+      -0.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "your bank never sends an app by message",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "lost": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   a long PIN, and cover it with your hand",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "2   \"find my device\": on, and tried once ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "3   theft protection: on                   ",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "4   a PIN for the SIM card                 ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "who sees your PIN, and takes the phone,",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "has both keys at once",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "ten": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "updates: automatic",
+     "pos": [
+      -4.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "PIN: 6 digits or more",
+     "pos": [
+      -4.6,
+      2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "find my device: on",
+     "pos": [
+      -4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "theft protection: on",
+     "pos": [
+      -4.6,
+      0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "green",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "backup: on",
+     "pos": [
+      -4.6,
+      -0.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "location: look at the list",
+     "pos": [
+      4.6,
+      3.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "camera, microphone: too",
+     "pos": [
+      4.6,
+      2.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "amber",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "tracking: no",
+     "pos": [
+      4.6,
+      1.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "lock screen: hide messages",
+     "pos": [
+      4.6,
+      0.2,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "white",
+     "at": "0.4",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "old apps: delete",
+     "pos": [
+      4.6,
+      -0.8,
+      0.3
+     ],
+     "h": 0.62,
+     "color": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "ten minutes, once a year",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "Gravy Analytics, January 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "its business   selling where phones are ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "then           it was broken into itself",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in the data    names of 3,455 apps      ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "games, dating, flights: mostly by the adverts",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "no permission, no exact place",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Android, the year 2025, says Google",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "kept out of the store   1,750,000 apps     ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "found outside it        27,000,000 bad apps",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Play Protect looks at every app, wherever from",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "somebody says \"switch it off\"? that's the attack",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Stolen Device Protection, since 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "away from home   the PIN isn't enough            ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "big changes      face, wait an hour, face again  ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "Android          Identity Check, and a theft lock",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "one hour is a long time for a thief",
+     "pos": [
+      0,
+      -2.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "and enough for you: \"mark as lost\"",
+     "pos": [
+      0,
+      -3.0,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "1.0",
+     "d": 40
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "no proof. it doesn't have to",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "places and searches say enough",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "the one that gets updates",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "ask: for how many years?",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "mostly not. it's built in",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "many \"cleaner\" apps are the problem",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. never in secret",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "with children: openly, and together",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a calculator wants your location",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no. it doesn't need it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.05,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "\"install our bank app from this link\"",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "only from the store",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "codes appear on the lock screen",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "hide what's in the messages",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "rooms",
+     "color": "violet",
+     "at": "0.1",
+     "lines": [
+      "each app has",
+      "its own"
+     ]
+    },
+    {
+     "big": "need?",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "does it need",
+      "that right?"
+     ]
+    },
+    {
+     "big": "store",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "no apps by",
+      "message"
+     ]
+    },
+    {
+     "big": "lost",
+     "color": "blue",
+     "at": "0.4",
+     "lines": [
+      "PIN, find it,",
+      "theft lock"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Your laptop and your browser"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Who knows you best? Your mother? Your best friend? |There's somebody, who knows where you sleep. |Who you write to first in the morning. |What you earn, and what you spend it on. |And what you type into the search at three o'clock at night.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|It's lying next to you. And the question isn't, if the phone's good or bad. The question's, who else is allowed to look in? Today, we open the settings together, and you'll be surprised, how much you can decide yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty six. |Your phone.",
+   "cap": ""
+  },
+  {
+   "scene": "rooms",
+   "say": "First, some good news. A phone's built more securely, than an old computer. |Every app lives in its own room. The game, the bank, the chat. |The game can't simply look into the bank. The system stands between them, like a wall. On Android, each app is even its own user. You know users from the Linux playlist! |And if an app wants something from outside its room, the camera, the contacts, the place where you are, then it has to ask.",
+   "cap": ""
+  },
+  {
+   "scene": "rooms",
+   "say": "|And who does it ask? You! So the technology's really good. But at the end, there's a small window with two buttons, and most people press yes, before they've read it. The strongest wall doesn't help, if you give away the keys.",
+   "cap": "You've got the keys"
+  },
+  {
+   "scene": "rights",
+   "say": "So let's read this window once. |A map wants to know, where you are. That makes sense. |A torch wants to see your contacts. Why? It only has to be bright! So, no. |And there's more than yes and no. You can say, only while I'm using it. Or, only roughly. The weather needs your city, and not your bed. |With photos, you can pick one single picture, instead of all eight thousand. |And there's one right on Android, where you should become really careful. It's called accessibility. It's made for people, who can't see well. An app with this right can read the whole screen, and press buttons for you.",
+   "cap": ""
+  },
+  {
+   "scene": "rights",
+   "say": "|There's only one question, and you know it already from least privilege. Does it need that, to do its job? If not, say no. Mostly, the app works anyway. And if it doesn't, you can still change it later.",
+   "cap": "Does it need that for its job?"
+  },
+  {
+   "scene": "store",
+   "say": "And where does the app come from? |The official store checks the apps. Not perfectly, bad ones sometimes get in. But they also get thrown out again, even from your phone. |An app that comes by a link, or as a file, hasn't been checked by anybody. Install this app for your parcel, says the message. That's the favourite way of the attackers. |In the store, look at the name of the maker. There are copies, that look nearly the same. |And read the bad reviews, not the good ones. Good ones, you can buy.",
+   "cap": ""
+  },
+  {
+   "scene": "store",
+   "say": "|And here's a simple rule. Your bank never sends you an app by message, and the police don't, either. If somebody on the phone helps you to install something, then hang up. You know this person from lesson eighteen.",
+   "cap": "No apps by message"
+  },
+  {
+   "scene": "lost",
+   "say": "And if it's stolen? Then four things decide. |A long PIN, with six digits at least. And cover it with your hand, like at the cash machine. |Find my device is on, and you've tried it once, from another computer. |The new theft protection's on. More about it in a moment. |And the SIM card has a PIN, so that nobody puts it into another phone, and gets your codes. |Why's the PIN so important? In bars, thieves have watched people while they were typing it, and taken the phone five minutes later.",
+   "cap": ""
+  },
+  {
+   "scene": "lost",
+   "say": "|Because then, they've got both keys at once. The thing that you have, and the thing that you know. With them, they could change your account password, and lock you out of your own photos. That's why the makers built something new.",
+   "cap": "Thing and PIN: both keys"
+  },
+  {
+   "scene": "ten",
+   "say": "Now take your phone in your hand. Ten settings, ten minutes. |Automatic updates, a long PIN, and find my device. |The theft protection, and a backup, that runs alone. |Then the list of the apps, that know your location. Go through it, one after the other. And the same with camera, and microphone. |Tracking across apps, no. And on the lock screen, hide what's in the messages, or a thief reads your codes, without unlocking anything. |And at the end, delete the apps, that you haven't used since last summer.",
+   "cap": ""
+  },
+  {
+   "scene": "ten",
+   "say": "|You can pause the video now, and do it. Really! And do it again once a year, for example on your birthday. The settings move from time to time. So if you don't find something, use the search at the top, in the settings.",
+   "cap": "Pause, and do it now"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one is a company, whose name you've probably never heard. |Gravy Analytics dealt in places. Where was this phone yesterday, and where did it sleep? |In January twenty twenty five, the dealer was broken into itself. Attackers showed a sample, with millions of places. |A researcher found the names of three thousand four hundred and fifty five apps in it. |Games, dating apps, an app for watching planes. |Many of them said, we've never worked with this company! And that's probably true, because the data mostly came by the adverts inside the apps.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|So you don't only trust the app, but also its adverts, and everybody behind them. You know this chain. And what helps? If the app doesn't get your exact place, then it can't be in the data. This small click on, only roughly, is worth more, than you think.",
+   "cap": "What it doesn't have, it can't lose"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two are two numbers from one year. |In twenty twenty five, Google stopped one million seven hundred and fifty thousand apps, before they came into the store. |And outside the store, it found more than twenty seven million new, bad apps. |There's a small guard on every normal Android phone, called Play Protect. It looks at each app, no matter where it comes from.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And now you understand a sentence, that the attackers like to say on the phone. Please switch off Play Protect first, it disturbs the installation. Of course it does! That's its job. If somebody asks you to send the guard home, you know, who's calling.",
+   "cap": "Never send the guard home"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is the answer to the thieves in the bar. |Since the beginning of twenty twenty four, iPhones have had a special protection against theft. |If the phone's at a strange place, the PIN alone isn't enough any more for important things. It wants to see your face, or your finger. |And if somebody wants to change the password of the account, it says, wait one hour, and then show me your face again. |Android has something similar, called Identity Check. And many Android phones lock themselves, if they feel, that somebody pulls them out of your hand, and runs.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|I like this idea, because it's so simple. For you, one hour's nothing, you do that once a year. For a thief, it's much too long. Because in this hour, you've already marked the phone as lost. Look, if it's switched on at your place.",
+   "cap": "One hour helps you, not the thief"
+  },
+  {
+   "scene": "d1",
+   "say": "Does my phone listen to me all the time, for the adverts? |There's no good proof for that. |And it doesn't have to. Your places and your searches say enough.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What's safer, an iPhone, or an Android? |The one that gets updates, and that you've set up well. |So ask before you buy, how many years it gets them.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "Do I need an antivirus app on my phone? |Mostly not. The guard's already built in. |And many of these cleaner apps are the problem themselves.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "May I secretly check the phone of my partner? |No. In many countries, that's even a crime. |With children, do it openly, and together with them.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. A calculator wants to know, where you are. What do you press? |No. It doesn't need that, to calculate.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A message says, install our new bank app from this link. What do you do? |Nothing with this link. You look into the store yourself.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. Your codes appear on the locked screen. Why's that bad? |A thief can read them, without unlocking it. Hide the content of the messages.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Every app lives in its own room, and you've got the keys. |Ask, does it need this right, to do its job? |Apps come from the store, and never by message. |And before it's lost, you switch on find my device, and the theft protection.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise is on your own phone. Open the list of the apps, that know your location. How many are there? Take the location away from three of them. And then look tomorrow, if you miss anything. I think, you won't.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "The phone's ready. Next, we take your laptop, and the program on it, that you use for almost everything. The browser. It remembers a lot more, than you'd think. And there are little helpers in it, that can read everything along. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

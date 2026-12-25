@@ -1,0 +1,386 @@
+{
+ "id": "sb20_r2",
+ "title": "The thief who stays one minute",
+ "yt": {
+  "title": "It steals your logins in ONE minute #shorts",
+  "description": "Infostealers explained.\n\nFull lesson: Security Basics, lesson 20, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "malware"
+  ]
+ },
+ "chapters": {
+  "a": "An infostealer",
+  "end": "",
+  "hook": "What an infostealer does",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "a false download",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.8
+    },
+    {
+     "k": "block",
+     "t": "saved passwords",
+     "pos": [
+      0,
+      1.8,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.84
+    },
+    {
+     "k": "block",
+     "t": "open logins",
+     "pos": [
+      0,
+      0.3,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.88,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "394,000 computers",
+     "pos": [
+      0,
+      -1.2,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "in two months",
+     "pos": [
+      0,
+      -2.1,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "soft",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "change passwords:",
+     "pos": [
+      0,
+      -3.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "on ANOTHER device",
+     "pos": [
+      0,
+      -4.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "New keys,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "log out everywhere",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "1 minute",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Let's look over its",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "shoulder for a moment",
+     "pos": [
+      0,
+      -3.621428571428572,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "amber",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "\"free\" video tools",
+     "sub": "from an advert",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      -3.0840000000000005,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.2",
+     "color": "red",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "\"I'm not a robot\"",
+     "sub": "press these keys? no!",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "An infostealer is a thief, who stays for one minute, |and takes all your logins. |Let's look over its shoulder for a moment.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|It comes with a false download. |Then it takes your saved passwords, and also your open logins. And after a minute, it's gone again. |In twenty twenty five, Microsoft saw one of these programs on three hundred and ninety four thousand computers, in only two months.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So cleaning the computer isn't enough. The thief still has your keys at home. Change the passwords, but from another device, like your phone. And then click on, log out everywhere, because that throws away the stolen logins.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where does it wait? |In adverts for free video tools. |And behind false tests, that want you to press keys.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "And never paste a line, that you don't understand.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

@@ -1,0 +1,1332 @@
+{
+ "id": "sb25",
+ "title": "Doors, Sticks, Screens",
+ "yt": {
+  "title": "Physical Security: Why the Best Firewall Doesn't Help When the Door Is Open | Security Basics 25",
+  "playlist": "Security Basics",
+  "description": "Somebody with a ladder and a friendly smile walks past the best firewall in the world. In this lesson we leave the internet and walk through a building: the door, the desk, the screen, the stick on the ground and the laptop in the car. You learn what really protects you, what's only a story, and why one switch turns a disaster into a small annoyance.\n\nIn this lesson:\n- The person with the ladder\n- Rings around the thing\n- Desk and screen\n- Sticks and chargers\n- A stolen laptop\n- Old devices\n- Real applications: three million hotel doors, a stick on a street in London, and a laptop in a parked car that cost a million dollars\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "FIREWALL ON",
+    "DOOR OPEN"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "lock",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "ladder",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "physical security",
+   "tailgating",
+   "USB drop",
+   "disk encryption",
+   "clean desk",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "rings": "Rings around the thing",
+  "desk": "Desk and screen",
+  "usb": "Sticks and chargers",
+  "laptop": "A stolen laptop",
+  "old": "Old devices",
+  "app1": "Real application 1: three million hotel doors",
+  "app2": "Real application 2: a stick on the street",
+  "app3": "Real application 3: a laptop in a parked car",
+  "d1": "Common doubt: Is a camera sticker a good idea?",
+  "d2": "Common doubt: Fingerprint, or PIN on the phone?",
+  "d3": "Common doubt: My phone's stolen. What now?",
+  "d4": "Common doubt: May I test the doors at work?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -6.3,
+      0.9,
+      0
+     ],
+     "at": "0",
+     "s": 1.7,
+     "color": "amber"
+    },
+    {
+     "k": "text",
+     "t": "a ladder, a cap, both hands full",
+     "pos": [
+      2.0,
+      3.2,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "\"could you hold the door?\"",
+     "pos": [
+      2.0,
+      2.0,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "firewall: on.  updates: done",
+     "pos": [
+      2.0,
+      0.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and now he's in the server room",
+     "pos": [
+      2.0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "no program can hold that door",
+     "pos": [
+      1.6,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Doors, Sticks, Screens",
+   "n": 25,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "rings": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "fence, light",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      14.0,
+      0.95,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "door, reception",
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "size": [
+      11.4,
+      0.95,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "floor, card",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      8.8,
+      0.95,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "h": 0.62
+    },
+    {
+     "k": "block",
+     "t": "the server",
+     "pos": [
+      0,
+      -0.2,
+      0
+     ],
+     "size": [
+      6.2,
+      0.95,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.4",
+     "h": 0.66,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "each ring: keeps out, or at least notices",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "who may go in, and who was here?",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "desk": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "holding the door           \"may I walk you to reception?\"",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.52
+    },
+    {
+     "k": "block",
+     "t": "a note with the password   away with it                    ",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "screen lock                Windows + L, every time         ",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "on the train               who's reading along?            ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      14.2,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "text",
+     "t": "polite, and careful: both at once",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "usb": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "a found stick      never plug it in, hand it to IT",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "it can say: \"I'm a keyboard\", and type",
+     "pos": [
+      0,
+      2.15,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "a public charger   no confirmed case so far       ",
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "still easy         your own plug, or a power bank ",
+     "pos": [
+      0,
+      -0.15,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "fear in the right place",
+     "pos": [
+      0,
+      -2.3,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "laptop": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "not encrypted",
+     "pos": [
+      -4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      8.0,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.8,
+     "sub": "take out the disk, read everything",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "encrypted",
+     "pos": [
+      4.7,
+      2.7,
+      0
+     ],
+     "size": [
+      8.0,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.84,
+     "sub": "only a thing is gone",
+     "subh": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the login password alone doesn't help",
+     "pos": [
+      0,
+      0.7,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "BitLocker, FileVault, on the phone: built in",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "one switch today, and it's only a laptop",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "old": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "deleted   only the entry in the list is gone ",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "phone     log out, then reset. it's encrypted",
+     "pos": [
+      0,
+      1.95,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "disk      overwrite it, or destroy it        ",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "paper     the shredder is IT security, too   ",
+     "pos": [
+      0,
+      -0.55,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "and the office printer has a disk inside",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "Unsaflok, March 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "where          about 3 million doors, 131 countries",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "the hole       a copied card could open any room   ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "told in 2022   by March 2024: 36 % repaired        ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "a lock is a computer now, too",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "in the room: use the bolt as well",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "London, Heathrow airport, October 2017",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "found   by a passer-by, on the ground     ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "on it   more than 1,000 files, no password",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cost    120,000 pounds fine               ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "trained in data protection: 2 % of 6,500 people",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "encrypted: only a lost stick",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a hospital group in America, 2017",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "stolen   one laptop, from a parked car",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "on it    data of about 20,000 patients",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "cost     1,040,000 dollars            ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "the encryption was planned. but not switched on",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "soft",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "one switch was missing",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "yes, cheap and it always works",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "but it doesn't cover the microphone",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "both are good. six digits or more",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "no screen lock: that's the real mistake",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "lock it from another device",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "call the bank and the phone company",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "only with a written order",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "violet",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "there are people who do it as a job",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "someone without a card wants to come in",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "\"I'll take you to reception\"",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "green",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "stolen laptop, strong login password",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "was the disk encrypted?",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "you sell your old phone",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "log out, then reset",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.05,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "rings",
+     "color": "blue",
+     "at": "0.1",
+     "lines": [
+      "door, floor,",
+      "room"
+     ]
+    },
+    {
+     "big": "lock",
+     "color": "amber",
+     "at": "0.2",
+     "lines": [
+      "the screen,",
+      "every time"
+     ]
+    },
+    {
+     "big": "stick",
+     "color": "red",
+     "at": "0.3",
+     "lines": [
+      "found? don't",
+      "plug it in"
+     ]
+    },
+    {
+     "big": "disk",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "encrypted: only",
+      "a thing is gone"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Your phone: apps, rights and settings"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A man with a ladder stands at the entrance. |He's got a cap, and both hands full. |Could you hold the door for me, please? Of course, you do. You're polite! |The firewall's switched on, and all the updates are installed. |And two minutes later, he's standing in the room with the servers.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|No program in the world can hold that door. Today, we leave the internet, and we walk through a real building. From the door, to the desk, to the laptop in the car. And you'll see, that most of it costs almost nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson twenty five. |Doors, sticks, and screens.",
+   "cap": ""
+  },
+  {
+   "scene": "rings",
+   "say": "Good protection has rings, like an onion. |On the outside, a fence, and good light. |Then the door, with somebody who says hello. |Then a card for each floor, because not everybody has to go everywhere. |And only in the middle, there's the room with the servers. |Each ring keeps somebody out. Or, if it can't do that, it at least notices them.",
+   "cap": ""
+  },
+  {
+   "scene": "rings",
+   "say": "|You know that already, from least privilege, and from the logs. It's the same idea, only with real doors. Two questions. Who may go in here, and who was here? If nobody can answer the second one, then you don't notice, that something's missing.",
+   "cap": "Who may go in, who was here?"
+  },
+  {
+   "scene": "desk",
+   "say": "Now into the office. |Somebody without a card wants to come in with you. You don't have to be rude. Just say, come, I'll take you to the reception. An honest person's happy about that. |A note with a password, on the screen, or under the keyboard? Everybody looks there first. |If you stand up, lock your screen. Windows key, and L. On a Mac, control, command, and Q. It takes one second. |And on the train, think about who's sitting behind you. For that, there's a film, so that only you can see something.",
+   "cap": ""
+  },
+  {
+   "scene": "desk",
+   "say": "|The second sentence is the most important one. You can be polite, and careful, both at once. The people with the ladder live from the idea, that asking is impolite. It isn't. It's part of your job, and it takes one friendly sentence.",
+   "cap": "One friendly sentence"
+  },
+  {
+   "scene": "usb",
+   "say": "There's a stick on the ground, in the car park. |You know from lesson sixteen, how many people plug it in. Don't do it. Give it to the I T people. |Because such a stick doesn't have to be a stick. It can say to the computer, hello, I'm a keyboard. And then it types, faster than you can read. |And what about chargers at airports? There are many warnings. But experts say, there's no confirmed case until now. In twenty twenty five, researchers in Graz showed that it's possible, and then the phones were repaired. |If you use your own plug, or a power bank, the question's gone anyway.",
+   "cap": ""
+  },
+  {
+   "scene": "usb",
+   "say": "|Why am I telling you that so exactly? Because fear costs strength. If you're afraid of everything, you're careful with nothing. So be strict with the stick on the ground, and relaxed at the airport.",
+   "cap": "Fear in the right place"
+  },
+  {
+   "scene": "laptop",
+   "say": "Somebody steals your laptop from the car. What happens now? |Without encryption, they simply take out the disk, and put it into another computer. Then they read everything. Your mails, your photos, your bills. |With encryption, they've only got a piece of metal. Nobody can read the disk without the key. |And notice, the password at the login doesn't help alone. It protects the door, but not the wall. |Look in the settings. On Windows, it's BitLocker, or device encryption. On a Mac, it's FileVault. On modern phones, it's already on, if you've got a screen lock.",
+   "cap": ""
+  },
+  {
+   "scene": "laptop",
+   "say": "|For me, that's the best switch in this whole playlist. It costs nothing, and you don't notice it in your daily life. And on the bad day, it turns a disaster into a boring form for the insurance. But write down the recovery key, and keep it somewhere else.",
+   "cap": "And keep the recovery key"
+  },
+  {
+   "scene": "old",
+   "say": "And at the end of its life? |If you delete a file, only its entry in the list's gone. The content often stays, until something else is written over it. You know that from the Linux playlist. |With a modern phone, it's easy. Log out of your account, and then reset it. Because it's encrypted, the key's thrown away, and that's enough. |An old disk, you overwrite completely, or you destroy it. |And don't laugh, but paper belongs here, too. The shredder's a piece of security technology.",
+   "cap": ""
+  },
+  {
+   "scene": "old",
+   "say": "|And here's one, that almost everybody forgets. Many big office printers have a disk inside, with copies of what was printed. If the printer goes back to the company, that rented it out, ask, what happens with the disk? They know this question.",
+   "cap": "Ask about the printer's disk"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one is about a door, that perhaps you've already stood at. |In March twenty twenty four, researchers told the world about a hole in the locks of many hotels. |It was about three million doors, in one hundred and thirty one countries. |With one card from the hotel, and a small device, they could've made a card, that opens any room there. |They'd told the maker already in twenty twenty two, quietly. But a door in a hotel can't be updated at night. Somebody has to go to each one. In March twenty twenty four, thirty six percent were done. |So a lock's a computer now, too, and it needs updates.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|The maker said, that they didn't know of any real attack. And what do you do with that? In the hotel room, use the bolt or the chain on the inside, too. That's a second ring, and it doesn't have a chip.",
+   "cap": "A second ring without a chip"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two. |In October twenty seventeen, somebody's walking through London, and there's a stick on the ground. |They look at it, in a library. And there are more than a thousand files from Heathrow, one of the biggest airports in the world. |There was no password, and no encryption. |The airport had to pay one hundred and twenty thousand pounds. |And the office for data protection found something else. Only two percent of the six thousand five hundred employees had been trained in it.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|Somebody had simply lost it on the way. That happens to everybody. So the question isn't, how do we make sure, that nobody ever loses anything? The question's, what happens, when it's lost? With encryption, nothing. That's the whole difference.",
+   "cap": "What happens when it's lost?"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three. |An employee of a hospital group in America parks their car. |Somebody breaks into it, and steals a laptop. It's worth perhaps one thousand dollars. |But through this laptop, one could reach the data of about twenty thousand patients. Names, and medicines. |In twenty twenty, the hospital group agreed to pay one million and forty thousand dollars. |And the bitter thing about it is, they'd known, that they needed encryption. It had been planned, but it wasn't switched on everywhere.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|I think, that's the best sentence at the end of this lesson. Planned isn't protected. How many things have you planned already, that aren't switched on? Take this one today. It's really only one switch.",
+   "cap": "Planned isn't protected"
+  },
+  {
+   "scene": "d1",
+   "say": "Is it silly to put a sticker on the camera? |No. It's cheap, and it always works. |But remember, it doesn't cover the microphone.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What's better on the phone, a finger, or a PIN? |Both are good, with a PIN of six digits, or more. |The real mistake's, to have none.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "My phone's been stolen. What do I do? |Lock it from another device, with find my device. |Then call your bank, and your phone company.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "May I test the doors at my work, just to see? |Only with a written order. |There are people, who do exactly that as a job.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Somebody without a card wants to come in with you. What do you say? |Come, I'll take you to the reception. Friendly, and careful.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. A laptop's stolen. The login password was very strong. Is everything fine? |Only, if the disk was encrypted. Otherwise, they take the disk out.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You sell your old phone. What do you do before? |You log out of your account, and then you reset it.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |Good protection has rings, and each one keeps out, or notices. |You lock your screen, every time. |A stick that you've found, you never plug in. |And if the disk's encrypted, only a thing is gone.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Look into the settings of your laptop now, and search for encryption. Is it on? If not, switch it on, and write the recovery key on paper. That's five minutes, for a much better sleep.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "And now we come to the part, that's all about your own things. We begin with the one device, that knows more about you than your best friend. It's lying next to you right now. Your phone. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

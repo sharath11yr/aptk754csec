@@ -1,0 +1,432 @@
+{
+ "id": "sb18_r4",
+ "title": "Fake QR codes on parking machines",
+ "yt": {
+  "title": "DON'T scan this parking sticker #shorts",
+  "description": "Quishing.\n\nFull lesson: Security Basics, lesson 18, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "scam calls and codes"
+  ]
+ },
+ "chapters": {
+  "a": "At the parking machine",
+  "end": "",
+  "hook": "Fake QR codes",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "a sticker on top",
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.82,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       0,
+       2.7,
+       0
+      ],
+      [
+       0.02,
+       2.3,
+       0.1
+      ],
+      [
+       0,
+       1.9,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "red",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "a copied page",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.9,
+      0.95,
+      0.7
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.86
+    },
+    {
+     "k": "text",
+     "t": "wants your card",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "red",
+     "at": "0.2",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "Orlando: ~200",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "printed, or glued?",
+     "pos": [
+      0,
+      -3.2,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "use the city's app",
+     "pos": [
+      0,
+      -4.3,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Glued on top?",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "Don't scan it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "[ QR ]",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "blue",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -5.5,
+      -3.4,
+      0
+     ],
+     "s": 1.7,
+     "color": "blue",
+     "at": "0",
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        -1.3,
+        -3.4,
+        0
+       ],
+       "len": 26
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      1.0,
+      -1.9,
+      0.3
+     ],
+     "h": 1.5,
+     "color": "amber",
+     "at": "0.1",
+     "d": 0,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      2.1,
+      -2.7,
+      0.3
+     ],
+     "h": 1.2,
+     "color": "amber",
+     "at": "0.1",
+     "d": 7,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      3.2,
+      -3.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "amber",
+     "at": "0.1",
+     "d": 14,
+     "flat": false,
+     "until": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "Look closely, before",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "you scan it",
+     "pos": [
+      0,
+      -3.0625,
+      0.4
+     ],
+     "h": 0.75,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      2.0980000000000003,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.1",
+     "color": "amber",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "in a restaurant",
+     "sub": "a sticker on the menu?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "phone",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a letter from the bank",
+     "sub": "scan? no, use the app",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Q R codes are practical, on menus, posters, |and parking machines. But who put this one there? |Look closely, before you scan it.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|You're in a hurry, and on the machine, there's a square picture. But somebody has glued it over the real sign. |It leads to a page, that looks like the one of the city, and it asks for your card. |In Orlando, in America, the police found about two hundred of these stickers in one summer.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|Such a picture's only a written address. So look first. Is it printed, or glued on? If you're not sure, pay at the machine, or in the city's own app.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Where should you look, too? |At the menu in a restaurant. |And in letters, so use the app.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "If you see one, tell the city.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

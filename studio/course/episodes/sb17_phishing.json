@@ -1,0 +1,1388 @@
+{
+ "id": "sb17",
+ "title": "Phishing",
+ "yt": {
+  "title": "Phishing: How to Read a Fake Email When Everything Looks Real | Security Basics 17",
+  "playlist": "Security Basics",
+  "description": "No spelling mistakes, a perfect logo, your correct name. The old tips for false mails don't help any more. In this lesson you learn to read the one part of a link that can't lie, look at a real looking mail line by line, and see what works in the background to keep billions of false mails away from you.\n\nIn this lesson:\n- The perfect mail\n- What a false mail wants\n- Reading a link from the right side\n- One mail, line by line\n- What the mail server checks\n- You clicked. What now?\n- Real applications: two giants that paid false bills for more than 100 million dollars, a programmer who was tired for one moment, and 265 billion mails that never arrived\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "PHISHING",
+    "READ THE LINK"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "looks real",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": true,
+     "h": 1.14
+    },
+    {
+     "k": "block",
+     "t": "is fake",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "phishing",
+   "fake email",
+   "how to read a URL",
+   "SPF DKIM DMARC",
+   "spear phishing",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "want": "What a false mail wants",
+  "link": "Reading a link from the right side",
+  "mail": "One mail, line by line",
+  "server": "What the mail server checks",
+  "clicked": "You clicked. What now?",
+  "app1": "Real application 1: false bills for two giants",
+  "app2": "Real application 2: one tired moment",
+  "app3": "Real application 3: 265 billion mails less",
+  "d1": "Common doubt: Is it dangerous to only read a mail?",
+  "d2": "Common doubt: There's a lock in the browser. Is it safe?",
+  "d3": "Common doubt: The mail came from my friend's address",
+  "d4": "Common doubt: What do I do with a false mail?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "no spelling mistakes",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.66
+    },
+    {
+     "k": "block",
+     "t": "the real logo",
+     "pos": [
+      0,
+      1.95,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.66
+    },
+    {
+     "k": "block",
+     "t": "your real name",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      11.0,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.66
+    },
+    {
+     "k": "text",
+     "t": "and still a trap",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "one line can't lie. which one?",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "Phishing",
+   "n": 17,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "want": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "your login",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.78,
+     "sub": "a copied login page",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "a program",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "h": 0.78,
+     "sub": "\"open the bill\"",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "your money",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.78,
+     "sub": "new bank details",
+     "subh": 0.52
+    },
+    {
+     "k": "text",
+     "t": "to everybody: phishing",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "only to you: spear phishing",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.4",
+     "d": 50
+    },
+    {
+     "k": "text",
+     "t": "it only wants one small click",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "link": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "https://login.bank.example/help",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "white",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.72
+    },
+    {
+     "k": "text",
+     "t": "1. find the first single /",
+     "pos": [
+      -3.6,
+      1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "2. go left: two parts",
+     "pos": [
+      3.8,
+      1.9,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.3"
+    },
+    {
+     "k": "block",
+     "t": "bank.example      the owner",
+     "pos": [
+      0,
+      0.5,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.66,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "bank.example.login-help.example",
+     "pos": [
+      0,
+      -0.9,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.66
+    },
+    {
+     "k": "text",
+     "t": "the owner here: login-help.example",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "mail": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -2.9,
+      -1.8,
+      0
+     ],
+     "s": 1.28,
+     "at": "0",
+     "title": "Terminal",
+     "fs": 46,
+     "lines": [
+      {
+       "t": "From: Your Bank",
+       "at": "0.1"
+      },
+      {
+       "t": "  <service@bank-secure.example>",
+       "at": "0.2",
+       "color": "red"
+      },
+      {
+       "t": "Subject: Your account is locked",
+       "at": "0.3",
+       "color": "amber"
+      },
+      {
+       "t": "",
+       "at": "0"
+      },
+      {
+       "t": "Dear Asha, please confirm",
+       "at": "0.4"
+      },
+      {
+       "t": "your data within 2 hours.",
+       "at": "0.4",
+       "color": "amber"
+      },
+      {
+       "t": "[ Confirm now ]",
+       "at": "0.5",
+       "color": "blue"
+      },
+      {
+       "t": "  -> bank.example.check.example",
+       "at": "0.5",
+       "color": "red"
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "name: anyone can",
+     "pos": [
+      6.3,
+      3.0,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "write that",
+     "pos": [
+      6.3,
+      2.4,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "address: strange",
+     "pos": [
+      6.3,
+      1.5,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "fear, no time",
+     "pos": [
+      6.3,
+      0.6,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "amber",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "link: other owner",
+     "pos": [
+      6.3,
+      -0.3,
+      0.3
+     ],
+     "h": 0.46,
+     "color": "red",
+     "at": "0.5"
+    },
+    {
+     "k": "text",
+     "t": "go there",
+     "pos": [
+      6.3,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "yourself",
+     "pos": [
+      6.3,
+      -2.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "server": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "SPF     may this server send for the bank?",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "DKIM    is the seal on the mail unbroken? ",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "DMARC   if not: throw it away             ",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      13.8,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "stops: mails that use the bank's real name",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "doesn't stop: bank-secure.example",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "clicked": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "block",
+     "t": "only opened the page   close it                ",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "typed the password     change it now           ",
+     "pos": [
+      0,
+      2.1,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "card number            call the bank           ",
+     "pos": [
+      0,
+      0.9,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "block",
+     "t": "opened a file          off the network, tell IT",
+     "pos": [
+      0,
+      -0.3,
+      0
+     ],
+     "size": [
+      13.2,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.58
+    },
+    {
+     "k": "text",
+     "t": "the first hour is worth gold. say it!",
+     "pos": [
+      0,
+      -2.2,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Facebook and Google, 2013 to 2015",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "a real partner   builds their servers in Taiwan",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "a false firm     with the same name            ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.54
+    },
+    {
+     "k": "block",
+     "t": "false bills      about 120 million dollars paid",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.54,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "5 years in prison",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0.4",
+     "d": 100
+    },
+    {
+     "k": "text",
+     "t": "new bank details? call the known number",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "npm, building blocks for programmers, Sept. 2025",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "mail from   npmjs.help, not npmjs.com               ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "text        \"renew your second factor by 10 Sept.\"",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "result      18 blocks with bad code inside          ",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "noticed quickly, removed within hours",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.58,
+     "color": "green",
+     "at": "0.4",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "used more than 2 billion times a week",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Gmail, since February 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "who    sends more than 5,000 mails a day",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "must   use SPF, DKIM, and DMARC         ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "265,000,000,000",
+     "pos": [
+      0,
+      -0.5,
+      0.3
+     ],
+     "h": 1.15,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "fewer unchecked mails in one year",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.4",
+     "d": 20
+    },
+    {
+     "k": "text",
+     "t": "the best mail is the one you never see",
+     "pos": [
+      0,
+      -2.8,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "normally not",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "keep the mail program up to date",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "the lock: nobody reads along",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it doesn't say who's at the other end",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "perhaps their account was stolen",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "ask on another way",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "report it as phishing, then delete",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "one click protects others, too",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "shop.example.gift.example/shop",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "0",
+     "until": "1.0",
+     "mono": true
+    },
+    {
+     "k": "text",
+     "t": "owner: gift.example",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "a perfect mail, SPF and DKIM are fine",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "still not proof",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "password typed into a false page",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "change it, log out everywhere, say it",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "3 wishes",
+     "color": "red",
+     "at": "0.1",
+     "lines": [
+      "login, program,",
+      "money"
+     ]
+    },
+    {
+     "big": "left of /",
+     "color": "blue",
+     "at": "0.2",
+     "lines": [
+      "there stands",
+      "the owner"
+     ]
+    },
+    {
+     "big": "go there",
+     "color": "green",
+     "at": "0.3",
+     "lines": [
+      "yourself, not",
+      "by the link"
+     ]
+    },
+    {
+     "big": "say it",
+     "color": "amber",
+     "at": "0.4",
+     "lines": [
+      "at once, if",
+      "you clicked"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Calls, messages, codes and payment tricks"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "A mail lies in your mailbox. |It has no spelling mistakes. |It has the real logo. |It knows your name, and your last order. |And it's still a trap.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|In the past, people said, look for bad grammar. Today, a computer writes every false mail perfectly, in any language. So we need something better. In every link, there's one place that can't lie, and today, you'll learn to read it.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson seventeen. |Phishing.",
+   "cap": ""
+  },
+  {
+   "scene": "want",
+   "say": "What does a false mail want from you? There are only three things. |Your login. It takes you to a page, that looks like the real one. |Or you should start a program. Open the bill, it says. |Or it wants your money, directly. Our bank details are new. |If the same mail goes to a million people, it's phishing. If it's written only for you, it's called spear phishing.",
+   "cap": ""
+  },
+  {
+   "scene": "want",
+   "say": "|And it uses the buttons from the last lesson. The boss, and no time. The mail itself does nothing, when you read it. It needs you, for one small click. So you have more power than you think.",
+   "cap": "The mail needs you"
+  },
+  {
+   "scene": "link",
+   "say": "Now the most important minute of this lesson. How do you read a link? |Most people read it from the left. That's exactly the mistake. |Look for the first single slash, after the two at the beginning. |From there, go to the left, and take the last two parts. Bank dot example. That's the owner. Everything before it can be invented freely by the owner. |Now look at this one. It begins with bank dot example. Does it belong to the bank?",
+   "cap": ""
+  },
+  {
+   "scene": "link",
+   "say": "|No! Before the first slash, there's login help dot example. That's the owner, and it's a stranger. The bank stands only at the beginning, as decoration. By the way, some countries have an ending with two parts, like co dot u k. Then you take three.",
+   "cap": "The owner stands just before the slash"
+  },
+  {
+   "scene": "mail",
+   "say": "Let's read a mail together, line by line. |From, your bank. That's only a name. Everybody can write there, what they want. |The address behind it's more interesting. Bank minus secure. That's not the bank's own name. |The subject makes you afraid. |Your data within two hours. No time, again. |And the button. On a computer, hold the mouse on it, without a click. On a phone, press it long. Now you see the real address, and you know how to read it.",
+   "cap": ""
+  },
+  {
+   "scene": "mail",
+   "say": "|But I'll tell you honestly, what experts do. They don't look for mistakes at all. They close the mail, open the bank's app themselves, and look, if there's a message. If there's nothing there, the mail was false. That takes ten seconds, and it's always right.",
+   "cap": "Don't judge the mail. Go there yourself"
+  },
+  {
+   "scene": "server",
+   "say": "Before a mail reaches you, computers have already checked it. There are three tests, and their names are ugly, but the ideas are simple. |S, P, F. The bank has a public list, which servers may send its mails. |D, K, I, M. That's a seal. If somebody changes the mail on the way, it breaks. |And DMARC says, what should happen, if both fail. Throw it away, for example. |So nobody can simply write, with the real address of the bank.",
+   "cap": ""
+  },
+  {
+   "scene": "server",
+   "say": "|But be careful. An attacker can buy their own name, bank minus secure, and do all three tests perfectly right. Then the mail's really from bank minus secure. The tests say, who sent it. They don't say, that this person's honest.",
+   "cap": "Checked sender doesn't mean honest sender"
+  },
+  {
+   "scene": "clicked",
+   "say": "And if it's happened? Don't panic. It depends on, what you did. |You only opened the page? Then usually, nothing's happened. Close it, and keep your browser up to date. |You typed in your password? Change it at once, on the real page, and log out everywhere. |Your card number? Call your bank, now. |You opened a file? Take the computer off the network, and tell the computer people.",
+   "cap": ""
+  },
+  {
+   "scene": "clicked",
+   "say": "|The worst thing is, to say nothing, because you're ashamed. If you speak in the first minutes, one mailbox is lost. If you speak after a week, perhaps the whole company is. So if a colleague tells you, I clicked, then say one word. Thanks.",
+   "cap": "Say thanks to the one who tells you"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |Even the biggest computer companies in the world fell for it. |Facebook and Google bought parts from a company in Taiwan. |Somebody founded a firm with the same name, in another country, and wrote mails, that looked like they came from this partner. |With them came bills, contracts, and false signatures. And the two giants paid, together, about one hundred and twenty million dollars. A big part of it came back, and the man got five years in prison.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|There was no virus in it, and no broken password. Only a bill, that looked right. So there's a rule for every office. If the bank details change, somebody calls the partner, at the old number. This one call would've saved more than one hundred million.",
+   "cap": "One call saves millions"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two shows, how big a small mail can become. |Programmers build their pages out of ready blocks. Many of them come from a place called npm. |An experienced programmer gets a mail. Look at the address. Npmjs dot help. The real one ends with dot com. |It says, please renew your second factor, by the tenth of September. |One tired moment, and strangers have the account. They put bad code into eighteen blocks, that wanted to steal digital money. Other people noticed it quickly, and within hours, most of it was gone.",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|These blocks are downloaded more than two billion times a week. And the programmer said openly, yes, I fell for it, I'm sorry. That's how it should be. A passkey would've helped here, because it doesn't work on npmjs dot help. You know why, from lesson ten.",
+   "cap": "A passkey doesn't get tired"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is a good piece of news. |Since February twenty twenty four, there's a new rule at Google and Yahoo. |If you send more than five thousand mails a day, |you have to use our three tests. Otherwise, your mails don't arrive any more. |And after one year, Google counted. Two hundred and sixty five billion fewer mails without a check. That's about sixty five percent less.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|So a boring rule for a few big senders has protected more people than any poster with ten tips. Remember that for your work. Don't ask a million people to be careful, if you can change one thing in the background.",
+   "cap": "Change the background, not a million people"
+  },
+  {
+   "scene": "d1",
+   "say": "Is it already dangerous, to only read a mail? |Normally not. |But keep your mail program up to date. Then it stays that way.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "The page has the lock in the browser. So it's safe, isn't it? |The lock only says, that nobody reads along. |False pages have it, too.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "But the mail really came from my friend's address. |Perhaps their account was stolen. |Ask them on another way. Call them, for example.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "What should I do with a false mail? |Report it, with the button, report phishing. |Then the filter learns, and other people are protected, too.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. Shop dot example, dot gift, dot example, slash shop. Who's the owner? |Gift dot example. You read it from the first slash to the left.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. The mail looks perfect, and all the technical tests are fine. Is it honest? |That's not proven. The tests only say, who sent it.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. You typed your password into a false page. |Change it on the real one, log out everywhere, and tell somebody.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A false mail wants your login, a program, or your money. |In a link, the owner stands just before the first single slash. |Even better, don't use the link at all. Go there yourself. |And if you've clicked, say it at once.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. Open your folder with the spam mails, but don't click on anything. Take three of them, and find for each one, which button it presses, and who really sent it. After that, you'll read mails with other eyes.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Mails are only one way. Today, the same tricks come by phone, by message, and with a small square picture on a parking machine. And very often, the last question is, can you read me the code? That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

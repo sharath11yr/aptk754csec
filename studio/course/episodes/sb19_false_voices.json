@@ -1,0 +1,1294 @@
+{
+ "id": "sb19",
+ "title": "False Voices and Videos",
+ "yt": {
+  "title": "Deepfakes: When the Voice Is Real and the Person Isn't | Security Basics 19",
+  "playlist": "Security Basics",
+  "description": "The phone rings, and it's your sister. It's her voice, she's crying, and she needs money at once. But your sister's at the cinema. In this lesson you see how a computer learns a voice from a few seconds, why your ears can't save you, and why one simple question does what no program can do.\n\nIn this lesson:\n- The call at night\n- How a computer learns a voice\n- Can you hear it?\n- Signs you shouldn't trust\n- The question that works\n- Real pictures with a seal\n- Real applications: a video meeting where the other faces were false, a car maker saved by a book title, and a law that wants labels\n- Four common doubts, and three practice questions\n\nPractise only on systems that are yours, or where you have permission.\n\nWatch the playlist in order. Every video builds on the last one.\n\n#cybersecurity #securitybasics #onlinesafety",
+  "thumb": {
+   "lines": [
+    "HER VOICE",
+    "NOT HER"
+   ],
+   "items": [
+    {
+     "k": "block",
+     "t": "3 seconds",
+     "pos": [
+      -4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0",
+     "mono": true,
+     "h": 1.24
+    },
+    {
+     "k": "block",
+     "t": "of sound",
+     "pos": [
+      4.4,
+      -0.9,
+      0
+     ],
+     "size": [
+      7.0,
+      2.0,
+      0.9
+     ],
+     "color": "red",
+     "at": "0",
+     "mono": true,
+     "hot": [
+      "0"
+     ],
+     "hold": 400,
+     "h": 1.24
+    }
+   ],
+   "badge": "SEC"
+  },
+  "tags": [
+   "cyber security",
+   "deepfake",
+   "voice cloning",
+   "AI scam",
+   "deepfake detection",
+   "C2PA",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security course"
+  ]
+ },
+ "chapters": {
+  "hook": "",
+  "title": "",
+  "learn": "How a computer learns a voice",
+  "hear": "Can you hear it?",
+  "signs": "Signs you shouldn't trust",
+  "question": "The question that works",
+  "seal": "Real pictures with a seal",
+  "app1": "Real application 1: a meeting full of false faces",
+  "app2": "Real application 2: saved by a book",
+  "app3": "Real application 3: a law wants labels",
+  "d1": "Common doubt: Should I delete all my videos now?",
+  "d2": "Common doubt: What if I'm the one in a false video?",
+  "d3": "Common doubt: May I copy a friend's voice for fun?",
+  "d4": "Common doubt: Do banks still use my voice as a login?",
+  "practice": "Try it yourself: three questions",
+  "recap": "Recap",
+  "end": ""
+ },
+ "sets": {
+  "hook": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "phone",
+     "pos": [
+      -6.4,
+      0.3,
+      0
+     ],
+     "at": "0",
+     "s": 2.0,
+     "color": "violet"
+    },
+    {
+     "k": "text",
+     "t": "your sister. crying",
+     "pos": [
+      1.8,
+      3.2,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "\"I had an accident. I need money\"",
+     "pos": [
+      1.8,
+      1.9,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "it's her voice. no doubt",
+     "pos": [
+      1.8,
+      0.7,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "amber",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "your sister is at the cinema",
+     "pos": [
+      1.8,
+      -1.6,
+      0.3
+     ],
+     "h": 0.88,
+     "color": "red",
+     "at": "1.0"
+    }
+   ]
+  },
+  "title": {
+   "type": "title",
+   "text": "False Voices and Videos",
+   "n": 19,
+   "at": "0.1",
+   "course": "SECURITY BASICS"
+  },
+  "learn": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "block",
+     "t": "1   millions of voices: how people speak",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "block",
+     "t": "2   a few seconds of you: what's special",
+     "pos": [
+      0,
+      1.95,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "3   any text, spoken like you           ",
+     "pos": [
+      0,
+      0.7,
+      0
+     ],
+     "size": [
+      13.4,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.6
+    },
+    {
+     "k": "text",
+     "t": "like an actor who has studied for years",
+     "pos": [
+      0,
+      -0.9,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "a short clip is enough: about 3 seconds",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "hear": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "University College London, 2023",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "529 people listened",
+     "pos": [
+      0,
+      2.4,
+      0.3
+     ],
+     "h": 0.66,
+     "color": "soft",
+     "at": "0.1",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "73 %",
+     "pos": [
+      -4.6,
+      0.8,
+      0.3
+     ],
+     "h": 1.7,
+     "color": "amber",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "of the false ones",
+     "pos": [
+      2.6,
+      1.3,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "were noticed",
+     "pos": [
+      2.6,
+      0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.2"
+    },
+    {
+     "k": "text",
+     "t": "training helped only a little",
+     "pos": [
+      0,
+      -1.0,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "red",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "and those programs were already old",
+     "pos": [
+      0,
+      -2.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "signs": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "block",
+     "t": "strange fingers, blinking    better every year  ",
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.1",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "\"turn your head!\"          often works already",
+     "pos": [
+      0,
+      2.0,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "a program that finds fakes   also wrong, often  ",
+     "pos": [
+      0,
+      0.8,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "no sign doesn't mean: it's real",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "look at the WISH, not at the face",
+     "pos": [
+      0,
+      -2.5,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "question": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "call back",
+     "pos": [
+      -5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.78,
+     "sub": "the number you know",
+     "subh": 0.52
+    },
+    {
+     "k": "block",
+     "t": "a question",
+     "pos": [
+      0,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.78,
+     "sub": "only we two know it",
+     "subh": 0.52,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a word",
+     "pos": [
+      5.7,
+      2.6,
+      0
+     ],
+     "size": [
+      5.2,
+      1.6,
+      0.9
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "h": 0.78,
+     "sub": "agreed before",
+     "subh": 0.52
+    },
+    {
+     "k": "text",
+     "t": "not: \"what's our dog's name?\"",
+     "pos": [
+      0,
+      0.5,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "red",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "better: \"what did we eat on Sunday?\"",
+     "pos": [
+      0,
+      -0.6,
+      0.3
+     ],
+     "h": 0.68,
+     "color": "green",
+     "at": "0.4",
+     "d": 60
+    },
+    {
+     "k": "text",
+     "t": "a computer copies a voice, not a memory",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "seal": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "block",
+     "t": "the camera",
+     "pos": [
+      -5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "h": 0.76,
+     "sub": "signs the picture",
+     "subh": 0.56
+    },
+    {
+     "k": "wire",
+     "pts": [
+      [
+       -1.6,
+       2.7,
+       0
+      ],
+      [
+       0.0,
+       2.8200000000000003,
+       0.1
+      ],
+      [
+       1.6,
+       2.7,
+       0
+      ]
+     ],
+     "at": "0.2",
+     "color": "green",
+     "r": 0.07
+    },
+    {
+     "k": "block",
+     "t": "the page",
+     "pos": [
+      5.0,
+      2.7,
+      0
+     ],
+     "size": [
+      6.4,
+      1.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.76,
+     "sub": "checks the seal",
+     "subh": 0.56
+    },
+    {
+     "k": "text",
+     "t": "who made it, when, what was changed",
+     "pos": [
+      0,
+      0.8,
+      0.3
+     ],
+     "h": 0.72,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "C2PA, or \"content credentials\"",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.64,
+     "color": "soft",
+     "at": "0.3",
+     "d": 40
+    },
+    {
+     "k": "text",
+     "t": "no seal doesn't mean false",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app1": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "Arup, an engineering company, Hong Kong, 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "first    a strange mail. he doubts it    ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "then     a video call with \"colleagues\"",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56,
+     "hot": [
+      "0.3"
+     ]
+    },
+    {
+     "k": "block",
+     "t": "result   15 transfers, 25 million dollars",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      13.6,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "according to the police, all the others were false",
+     "pos": [
+      0,
+      -1.4,
+      0.3
+     ],
+     "h": 0.56,
+     "color": "soft",
+     "at": "0.4",
+     "d": 90
+    },
+    {
+     "k": "text",
+     "t": "his first feeling was right",
+     "pos": [
+      0,
+      -2.7,
+      0.3
+     ],
+     "h": 0.76,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app2": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "Ferrari, July 2024",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.74,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "messages       from a strange number, \"the boss\"  ",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "amber",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "then a call    his voice, even his accent           ",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "red",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "the question   \"which book did you tell me about?\"",
+     "pos": [
+      0,
+      -0.1,
+      0
+     ],
+     "size": [
+      14.4,
+      0.8,
+      0.6
+     ],
+     "color": "green",
+     "at": "0.4",
+     "mono": true,
+     "h": 0.52,
+     "hot": [
+      "0.4"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "the line went dead",
+     "pos": [
+      0,
+      -1.9,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1.0"
+    }
+   ]
+  },
+  "app3": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "European Union, since 2 August 2026",
+     "pos": [
+      0,
+      3.6,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "white",
+     "at": "0.1"
+    },
+    {
+     "k": "block",
+     "t": "deepfakes     have to be marked as made by AI",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "blue",
+     "at": "0.2",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "block",
+     "t": "chat robots   have to say that they're robots",
+     "pos": [
+      0,
+      1.1,
+      0
+     ],
+     "size": [
+      14.0,
+      0.8,
+      0.6
+     ],
+     "color": "violet",
+     "at": "0.3",
+     "mono": true,
+     "h": 0.56
+    },
+    {
+     "k": "text",
+     "t": "honest people now put a label on it",
+     "pos": [
+      0,
+      -0.4,
+      0.3
+     ],
+     "h": 0.7,
+     "color": "green",
+     "at": "0.4"
+    },
+    {
+     "k": "text",
+     "t": "criminals don't. so keep asking",
+     "pos": [
+      0,
+      -2.4,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "d1": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "text",
+     "t": "no. live your life",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.96,
+     "color": "green",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "prepare the family word instead",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d2": {
+   "type": "stage",
+   "acc": "amber",
+   "items": [
+    {
+     "k": "text",
+     "t": "save proof, report it, tell someone",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.86,
+     "color": "amber",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "it's a crime in many countries",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d3": {
+   "type": "stage",
+   "acc": "red",
+   "items": [
+    {
+     "k": "text",
+     "t": "only if they said yes before",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.92,
+     "color": "red",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "and never to trick anybody",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.8,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "d4": {
+   "type": "stage",
+   "acc": "blue",
+   "items": [
+    {
+     "k": "text",
+     "t": "some do. ask for another way",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "blue",
+     "at": "0.1"
+    },
+    {
+     "k": "text",
+     "t": "a passkey is better",
+     "pos": [
+      0,
+      1.4,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.2"
+    }
+   ]
+  },
+  "practice": {
+   "type": "stage",
+   "acc": "violet",
+   "items": [
+    {
+     "k": "text",
+     "t": "a video call, five known faces",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.94,
+     "color": "white",
+     "at": "0",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "no proof any more",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.1,
+     "color": "red",
+     "at": "0.1",
+     "until": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "\"what's our dog's name?\" a good test?",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "no, it's on the internet",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "amber",
+     "at": "1.1",
+     "until": "2.0"
+    },
+    {
+     "k": "text",
+     "t": "a picture without a seal",
+     "pos": [
+      0,
+      2.8,
+      0.3
+     ],
+     "h": 0.98,
+     "color": "white",
+     "at": "2"
+    },
+    {
+     "k": "text",
+     "t": "proves nothing, either way",
+     "pos": [
+      0,
+      0.9,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "blue",
+     "at": "2.1"
+    }
+   ]
+  },
+  "recap": {
+   "type": "cards",
+   "acc": "green",
+   "items": [
+    {
+     "big": "3 s",
+     "color": "violet",
+     "at": "0.1",
+     "lines": [
+      "are enough",
+      "for a voice"
+     ]
+    },
+    {
+     "big": "ears",
+     "color": "red",
+     "at": "0.2",
+     "lines": [
+      "can't save",
+      "you"
+     ]
+    },
+    {
+     "big": "wish",
+     "color": "amber",
+     "at": "0.3",
+     "lines": [
+      "look at it, not",
+      "at the face"
+     ]
+    },
+    {
+     "big": "ask",
+     "color": "green",
+     "at": "0.4",
+     "lines": [
+      "what only you",
+      "two know"
+     ]
+    }
+   ]
+  },
+  "end": {
+   "type": "end",
+   "next": "Malware: virus, worm, trojan, spyware"
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.95,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "It's late, and your phone rings. |It's your sister, and she's crying. |I had an accident. I need money, right now. |It's her voice. The same way of speaking, the same small pause. You've known it for twenty years.",
+   "cap": ""
+  },
+  {
+   "scene": "hook",
+   "say": "|But your sister's at the cinema, and her phone's switched off. What you're hearing, is a computer. In the past, a voice was a proof. Today, it isn't any more. Let's look at how it works, and then at the one thing, that a computer can't do.",
+   "cap": ""
+  },
+  {
+   "scene": "title",
+   "say": "Lesson nineteen. |False voices, and false videos.",
+   "cap": ""
+  },
+  {
+   "scene": "learn",
+   "say": "How does a computer learn a voice? In two steps. |First, long before you, it listens to millions of voices. So it already knows, how people speak. |Then it only needs a small piece of you. What's special about you? High or deep, fast or slow, a bit rough. |And now you can type in any text, and it's spoken like you. |Think of a very good actor. They've studied for years, and then they only need to listen to you for a moment.",
+   "cap": ""
+  },
+  {
+   "scene": "learn",
+   "say": "|Scientists say, that about three seconds can be enough. One short video of your holidays has more than that. So please don't think, my voice isn't on the internet. And don't be afraid of it either. We don't protect the voice. We protect the decision.",
+   "cap": "Don't protect the voice. Protect the decision"
+  },
+  {
+   "scene": "hear",
+   "say": "Would you notice it? |In London, five hundred and twenty nine people listened to real, and to false voices. |They noticed seventy three percent of the false ones. |Then they got some training. And it only helped a little.",
+   "cap": ""
+  },
+  {
+   "scene": "hear",
+   "say": "|That's from twenty twenty three, and the researchers say, these programs were already old at that time. Today, it's harder. And remember, these people sat there quietly, and they knew, that some were false. You're standing in the kitchen, and your sister's crying. So don't rely on your ears.",
+   "cap": "Don't rely on your ears"
+  },
+  {
+   "scene": "signs",
+   "say": "On the internet, there are many tips. Look at the fingers. Look, if the person blinks. |That was true once. But every year, it gets better, and the tips get old. |Others say, the person should turn their head in the video. That often works already, without any mistake. |And programs, that find false videos? They're wrong too often, in both directions. |So if you find a mistake, it's false. But if you find none, that proves nothing.",
+   "cap": ""
+  },
+  {
+   "scene": "signs",
+   "say": "|So don't look at the face. Look at the wish. What does this person want from me? Money, a code, a secret, and all of it now, and I shouldn't tell anybody? Then it doesn't matter at all, how real it looks. You know the buttons.",
+   "cap": "Look at the wish, not at the face"
+  },
+  {
+   "scene": "question",
+   "say": "And what does work? Three things, and they cost nothing. |You call back, at the number that you know. |You ask a question, that only the two of you can answer. |Or you use a word, that you've agreed on before. |But choose the question well. The name of your dog is on the internet, with a photo. What did we eat on Sunday? That isn't written anywhere.",
+   "cap": ""
+  },
+  {
+   "scene": "question",
+   "say": "|The computer can copy the voice. It can't copy what you've lived through together. And isn't that a nice thought? The best protection against the newest technology is something very old. That we really know each other.",
+   "cap": "It can't copy a memory"
+  },
+  {
+   "scene": "seal",
+   "say": "There's another idea, and it's clever. Don't search for the false ones. Mark the real ones! |A camera signs the picture, at the moment when it's taken. You know such signatures from the passkeys. |Later, everybody can check, if the seal's unbroken. |In it, it says who made the picture, when, and what was changed afterwards. The name of it's C two P A, and some cameras and phones can already do it.",
+   "cap": ""
+  },
+  {
+   "scene": "seal",
+   "say": "|But it's only at the beginning. Most real pictures don't have a seal yet, and some pages simply throw it away. So no seal doesn't mean, that it's false. It's one more good hint, and no more than that.",
+   "cap": "A good hint, not a judge"
+  },
+  {
+   "scene": "app1",
+   "say": "Real application one. |In Hong Kong, an employee of a big engineering company gets a mail, from the head of finance. It's about a secret payment. |He finds it strange, and he doubts it. That's exactly right! |Then he's invited to a video call. The head of finance is there, and some colleagues, that he knows. Now he believes it. |He makes fifteen transfers, together about twenty five million dollars. Later, the police say, that all the others in this call were false.",
+   "cap": ""
+  },
+  {
+   "scene": "app1",
+   "say": "|His first feeling was right, and then, the video took his doubts away. That's the real danger. So a video call is no proof any more, and not even one with many people. One call back to the head of finance would've ended it. And with four eyes, he couldn't have paid alone.",
+   "cap": "The video took his doubts away"
+  },
+  {
+   "scene": "app2",
+   "say": "Application two has a better end. |At the car maker Ferrari, a manager gets messages from a strange number, from the boss of the company. It's about a big, secret deal. |Then the boss calls. It's his voice, even with the accent from the south of Italy. |But something in the sound is strange. |So the manager says, sorry, but I have to be sure. What was the title of the book, that you recommended to me a few days ago?",
+   "cap": ""
+  },
+  {
+   "scene": "app2",
+   "say": "|And the call was over, at once. One friendly question, against the best technology. And notice how it was asked. Politely, without any accusation. The real boss would've laughed, and told the title. You can do that, too, with every boss in the world.",
+   "cap": "One friendly question"
+  },
+  {
+   "scene": "app3",
+   "say": "Application three is a law. |In the European Union, there are new rules, since the second of August twenty twenty six. |Who publishes a picture, a sound, or a video, that was made to look real by artificial intelligence, has to say so. |And a chat robot has to tell you, that you're speaking to a machine. |That's good, for advertising, for news, and for films. You'll see such labels more and more often.",
+   "cap": ""
+  },
+  {
+   "scene": "app3",
+   "say": "|But be careful with the opposite. If there's no label, you can't say, so it's real. A criminal doesn't stick a label on it. A law helps against honest mistakes. Against a trick, there's still your question, and your call back.",
+   "cap": "No label proves nothing"
+  },
+  {
+   "scene": "d1",
+   "say": "Should I delete all my videos now? |No. Live your life. |But prepare the family word, and tell everybody why.",
+   "cap": ""
+  },
+  {
+   "scene": "d2",
+   "say": "What if somebody makes a false video of me? |Save the proof, report it on the page, and tell somebody that you trust. |It's a crime in many countries, and it isn't your fault.",
+   "cap": ""
+  },
+  {
+   "scene": "d3",
+   "say": "May I copy the voice of a friend, just for fun? |Only, if they've said yes before. |And never, to trick somebody.",
+   "cap": ""
+  },
+  {
+   "scene": "d4",
+   "say": "Some banks know me by my voice. Is that still good? |Ask for another way. |A passkey's better.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Your turn. Question one. You're in a video call, with five faces that you know. Is that a proof? |Not any more. Call back, on another way.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question two. You ask, what's the name of our dog? Is that a good question? |No, because it's on the internet. Ask for something, that only you two have lived through.",
+   "cap": ""
+  },
+  {
+   "scene": "practice",
+   "say": "Question three. A picture has no seal. Is it false? |You can't say that. Most real pictures don't have one yet.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Let's put it together. |A few seconds are enough, to copy a voice. |Your eyes and your ears can't save you. |So look at the wish, not at the face. |And ask something, that only you two know, or call back.",
+   "cap": ""
+  },
+  {
+   "scene": "recap",
+   "say": "Your exercise. At dinner today, tell the story of the book at Ferrari. Everybody likes it. And then you say, what's our word? In five minutes, your family's protected against something, that's only a few years old.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Until now, we've looked at tricks on people. Next, we look at the programs themselves. A virus, a worm, a trojan. Many people say virus to all of them, but they're as different as a cold, and a broken leg. That's next time. See you there.",
+   "cap": ""
+  }
+ ],
+ "early": []
+}

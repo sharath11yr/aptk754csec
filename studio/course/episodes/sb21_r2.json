@@ -1,0 +1,361 @@
+{
+ "id": "sb21_r2",
+ "title": "The backup that beats ransomware",
+ "yt": {
+  "title": "This backup gets LOCKED too #shorts",
+  "description": "Unplugged, and tested.\n\nFull lesson: Security Basics, lesson 21, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "ransomware"
+  ]
+ },
+ "chapters": {
+  "a": "Which disk survives?",
+  "end": "",
+  "hook": "The backup against ransomware",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "always plugged in",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      8.9,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.84,
+     "sub": "locked with all the others",
+     "subh": 0.62
+    },
+    {
+     "k": "block",
+     "t": "in the drawer",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.9,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.84,
+     "sub": "nobody can reach it",
+     "subh": 0.62,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "cloud: older versions",
+     "pos": [
+      0,
+      -0.7,
+      0.3
+     ],
+     "h": 0.82,
+     "color": "blue",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "often for 30 days",
+     "pos": [
+      0,
+      -1.6,
+      0.3
+     ],
+     "h": 0.78,
+     "color": "soft",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "plug in, copy,",
+     "pos": [
+      0,
+      -3.4,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "pull out, test",
+     "pos": [
+      0,
+      -4.5,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "green",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "Pull it out,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "and test it",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "copy",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0",
+       "pos": [
+        0,
+        -0.30000000000000027,
+        3.0
+       ],
+       "len": 40
+      },
+      {
+       "at": "0.2",
+       "pos": [
+        0,
+        1.9,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Only one of them",
+     "pos": [
+      0,
+      -2.8000000000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "helps you",
+     "pos": [
+      0,
+      -3.8781250000000003,
+      0.4
+     ],
+     "h": 0.9375,
+     "color": "green",
+     "at": "0.2",
+     "d": 10
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a photographer",
+     "sub": "two disks, one at home",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "rack",
+     "pos": [
+      -3.05,
+      -2.2,
+      0
+     ],
+     "s": 0.68,
+     "at": "0.2",
+     "color": "green",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a town hall",
+     "sub": "copies nobody can change",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Which backup survives ransomware? You've got two disks at home. One's plugged in, |and one's in the drawer. |Only one of them helps you.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|If the disk's always plugged in, it's locked with all the others. The attackers even look for it first. |But if it's in the drawer, nobody can reach it. It's so simple, that many people don't believe it. |And in the cloud? The locked version's copied up, too. But many clouds keep older versions, often for thirty days.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|So plug the disk in, make your copy, and pull it out again. And then comes the step, that almost everybody forgets. Open three files from the copy. Only then do you know, that it works.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who does it like that? |A photographer, with two disks. |And a town hall, with copies that nobody can change.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Do it today, with your photos.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}

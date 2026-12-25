@@ -1,0 +1,375 @@
+{
+ "id": "sb25_r3",
+ "title": "One switch for a stolen laptop",
+ "yt": {
+  "title": "Stolen laptop: is your PASSWORD enough? #shorts",
+  "description": "Disk encryption.\n\nFull lesson: Security Basics, lesson 25, on this channel.\n\n#shorts #cyber security #cybersecurity",
+  "tags": [
+   "cyber security",
+   "cyber security basics",
+   "learn cyber security",
+   "cyber security shorts",
+   "cyber security",
+   "physical security"
+  ]
+ },
+ "chapters": {
+  "a": "What does the thief get?",
+  "end": "",
+  "hook": "What a thief sees on a stolen laptop",
+  "uses": "Where is it used?"
+ },
+ "sets": {
+  "a": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "not encrypted",
+     "pos": [
+      0,
+      3.3,
+      0
+     ],
+     "size": [
+      8.9,
+      1.6,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.1",
+     "h": 0.86,
+     "sub": "takes out the disk, reads all",
+     "subh": 0.6
+    },
+    {
+     "k": "block",
+     "t": "encrypted",
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "size": [
+      8.9,
+      1.6,
+      0.9
+     ],
+     "color": "green",
+     "at": "0.2",
+     "h": 0.9,
+     "sub": "gets a piece of metal",
+     "subh": 0.6,
+     "hot": [
+      "0.2"
+     ]
+    },
+    {
+     "k": "text",
+     "t": "Windows: BitLocker",
+     "pos": [
+      0,
+      -0.8,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.3"
+    },
+    {
+     "k": "text",
+     "t": "Mac: FileVault",
+     "pos": [
+      0,
+      -1.7,
+      0.3
+     ],
+     "h": 0.84,
+     "color": "white",
+     "at": "0.3",
+     "d": 30
+    },
+    {
+     "k": "text",
+     "t": "keep the",
+     "pos": [
+      0,
+      -3.6,
+      0.3
+     ],
+     "h": 0.9,
+     "color": "white",
+     "at": "1.0"
+    },
+    {
+     "k": "text",
+     "t": "recovery key",
+     "pos": [
+      0,
+      -4.5,
+      0.3
+     ],
+     "h": 0.95,
+     "color": "amber",
+     "at": "1.0"
+    }
+   ]
+  },
+  "end": {
+   "type": "stage",
+   "items": [
+    {
+     "k": "text",
+     "t": "Remember",
+     "pos": [
+      0,
+      3.2,
+      0.3
+     ],
+     "h": 0.6,
+     "color": "soft",
+     "at": "0"
+    },
+    {
+     "k": "text",
+     "t": "One switch,",
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "white",
+     "at": "0",
+     "d": 6
+    },
+    {
+     "k": "text",
+     "t": "only a thing is gone",
+     "pos": [
+      0,
+      0.1,
+      0.3
+     ],
+     "h": 1.0,
+     "color": "green",
+     "at": "0",
+     "d": 14
+    }
+   ]
+  },
+  "hook": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "block",
+     "t": "the disk",
+     "pos": [
+      0,
+      1.9,
+      0
+     ],
+     "size": [
+      8.0,
+      2.7,
+      1.4
+     ],
+     "color": "green",
+     "at": "0",
+     "mono": false,
+     "h": 1.3,
+     "hot": [
+      "0.2"
+     ],
+     "hold": 400,
+     "to": [
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        2.3,
+        0.8
+       ],
+       "len": 24
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "?",
+     "pos": [
+      0,
+      -5.5,
+      0.4
+     ],
+     "h": 2.8,
+     "color": "amber",
+     "at": "0",
+     "d": 4,
+     "flat": false,
+     "until": "0.2",
+     "to": [
+      {
+       "at": "0",
+       "d": 4,
+       "pos": [
+        0,
+        -2.2,
+        0.4
+       ],
+       "len": 26
+      },
+      {
+       "at": "0.1",
+       "pos": [
+        0,
+        -2.9000000000000004,
+        1.6
+       ],
+       "len": 20
+      }
+     ]
+    },
+    {
+     "k": "text",
+     "t": "One switch is missing",
+     "pos": [
+      0,
+      -2.2,
+      0.4
+     ],
+     "h": 0.7142857142857143,
+     "color": "green",
+     "at": "0.2",
+     "d": 6
+    }
+   ]
+  },
+  "uses": {
+   "type": "stage",
+   "acc": "green",
+   "items": [
+    {
+     "k": "laptop",
+     "pos": [
+      -3.05,
+      1.316,
+      0
+     ],
+     "s": 0.3808000000000001,
+     "at": "0.1",
+     "color": "blue",
+     "lines": [
+      {
+       "t": "",
+       "p": "asha@lab:~$",
+       "at": "0"
+      }
+     ],
+     "fs": 110,
+     "title": "",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "at university",
+     "sub": "your thesis on it?",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "blue",
+     "at": "0.1",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.1"
+     ]
+    },
+    {
+     "k": "person",
+     "pos": [
+      -3.05,
+      -2.302,
+      0
+     ],
+     "s": 1.02,
+     "at": "0.2",
+     "color": "red",
+     "rot": [
+      0,
+      0.25,
+      0
+     ]
+    },
+    {
+     "k": "block",
+     "t": "a doctor's visit",
+     "sub": "patients on a tablet",
+     "subh": 0.68,
+     "pos": [
+      1.35,
+      -2.2,
+      0
+     ],
+     "size": [
+      5.6,
+      2.5,
+      0.9
+     ],
+     "color": "red",
+     "at": "0.2",
+     "d": 5,
+     "h": 0.68,
+     "hot": [
+      "0.2"
+     ]
+    }
+   ]
+  }
+ },
+ "kokoro_voice": "af_heart",
+ "speed": 0.98,
+ "beats": [
+  {
+   "scene": "hook",
+   "say": "Your laptop's stolen, |but it has a good password. So is everything fine? Sadly not. |One switch is missing.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|A thief doesn't have to know your password at all. They take out the disk, put it into another computer, and read everything. Your mails, your photos, and your bills. |If the disk's encrypted, they've only got a piece of metal. |On Windows, look for BitLocker, or device encryption. On a Mac, it's called FileVault. It's one switch, it costs nothing, and you don't notice it later.",
+   "cap": ""
+  },
+  {
+   "scene": "a",
+   "say": "|But write down the recovery key, and keep it somewhere else. Because the encryption's really good. Without the key, you can't get in, either.",
+   "cap": ""
+  },
+  {
+   "scene": "uses",
+   "say": "Who needs that? |You, with your thesis. |And a doctor, with patients on a tablet.",
+   "cap": ""
+  },
+  {
+   "scene": "end",
+   "say": "Phones do it alone, if you've got a screen lock.",
+   "cap": ""
+  }
+ ],
+ "early": [],
+ "portrait": true
+}
